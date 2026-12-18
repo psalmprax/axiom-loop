@@ -1,0 +1,355 @@
+[
+ {
+  "iteration": 1,
+  "tag": "cand-1",
+  "parent": "uniform",
+  "gated_against": "uniform",
+  "status": "promoted",
+  "promote": true,
+  "reason": "pooled wins 74 vs losses 2, p=0.0000",
+  "paired": [
+   {
+    "domain": "nnps",
+    "wins": 33,
+    "losses": 1,
+    "ties": 26,
+    "p_better": 2.0372681319713593e-09,
+    "p_worse": 0.9999999999417923
+   },
+   {
+    "domain": "mag",
+    "wins": 39,
+    "losses": 1,
+    "ties": 10,
+    "p_better": 3.728928277269006e-11,
+    "p_worse": 0.9999999999990905
+   },
+   {
+    "domain": "apedp",
+    "wins": 2,
+    "losses": 0,
+    "ties": 28,
+    "p_better": 0.25,
+    "p_worse": 1.0
+   }
+  ],
+  "incumbent": {
+   "nnps": {
+    "n": 60,
+    "verified": 25,
+    "judge_errors": 0,
+    "correct": 25,
+    "mean_cost": 639.6166666666667
+   },
+   "mag": {
+    "n": 50,
+    "verified": 32,
+    "judge_errors": 0,
+    "correct": 32,
+    "mean_cost": 430.8
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 1,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9666666666666667
+   }
+  },
+  "candidate": {
+   "nnps": {
+    "n": 60,
+    "verified": 34,
+    "judge_errors": 0,
+    "correct": 34,
+    "mean_cost": 500.3666666666667
+   },
+   "mag": {
+    "n": 50,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 181.16
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 3,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9
+   }
+  },
+  "collected": {
+   "nnps": {
+    "n": 200,
+    "verified": 96,
+    "judge_errors": 0,
+    "correct": 96,
+    "mean_cost": 603.28,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 96,
+    "total_examples": 96,
+    "data_digest": "6a14fdf54294bd9e10292a49e421c02b69daceb76db866dbc17a852a782c7fcd"
+   },
+   "mag": {
+    "n": 120,
+    "verified": 69,
+    "judge_errors": 0,
+    "correct": 69,
+    "mean_cost": 487.09166666666664,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 69,
+    "total_examples": 69,
+    "data_digest": "9797a539b1d1d0037ba5bb9fab47bd85fb9f932f160a5d43c19ff4bcbc00953b"
+   },
+   "apedp": {
+    "n": 40,
+    "verified": 2,
+    "judge_errors": 0,
+    "correct": 0,
+    "mean_cost": 0.95,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 2,
+    "total_examples": 2,
+    "data_digest": "f086bc55b819df7fb40385101bfdba77dea0218486b86d26eb002e3ccc3c1c5a"
+   }
+  },
+  "train_loss": 0.08534656807780266,
+  "review": "runs/r3-archive/review/cand-1.md"
+ },
+ {
+  "iteration": 2,
+  "tag": "cand-2",
+  "parent": "cand-1",
+  "gated_against": "cand-1",
+  "status": "promoted",
+  "promote": true,
+  "reason": "pooled wins 29 vs losses 14, p=0.0158",
+  "paired": [
+   {
+    "domain": "nnps",
+    "wins": 17,
+    "losses": 9,
+    "ties": 34,
+    "p_better": 0.08431877195835114,
+    "p_worse": 0.9622406512498856
+   },
+   {
+    "domain": "mag",
+    "wins": 12,
+    "losses": 4,
+    "ties": 34,
+    "p_better": 0.0384063720703125,
+    "p_worse": 0.9893646240234375
+   },
+   {
+    "domain": "apedp",
+    "wins": 0,
+    "losses": 1,
+    "ties": 29,
+    "p_better": 1.0,
+    "p_worse": 0.5
+   }
+  ],
+  "incumbent": {
+   "nnps": {
+    "n": 60,
+    "verified": 34,
+    "judge_errors": 0,
+    "correct": 34,
+    "mean_cost": 500.3666666666667
+   },
+   "mag": {
+    "n": 50,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 181.16
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 3,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9
+   }
+  },
+  "candidate": {
+   "nnps": {
+    "n": 60,
+    "verified": 37,
+    "judge_errors": 0,
+    "correct": 36,
+    "mean_cost": 463.0833333333333
+   },
+   "mag": {
+    "n": 50,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 161.66
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 2,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9333333333333333
+   }
+  },
+  "collected": {
+   "nnps": {
+    "n": 200,
+    "verified": 147,
+    "judge_errors": 0,
+    "correct": 146,
+    "mean_cost": 369.505,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 147,
+    "total_examples": 243,
+    "data_digest": "43de5b5c3938460fc539c7b2673729bfca85abad91b1de4cc77389ebb4ba82e2"
+   },
+   "mag": {
+    "n": 120,
+    "verified": 96,
+    "judge_errors": 0,
+    "correct": 96,
+    "mean_cost": 223.0,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 96,
+    "total_examples": 165,
+    "data_digest": "d3b14bc26fe3a1e01608c23826c603e2745f48307d9a56b2c21ac3f4bef0a077"
+   },
+   "apedp": {
+    "n": 40,
+    "verified": 1,
+    "judge_errors": 1,
+    "correct": 0,
+    "mean_cost": 0.975,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 1,
+    "total_examples": 3,
+    "data_digest": "c523b14749bd71eec7292394d33114b047581995c3d75a3459ba197fc48488c1"
+   }
+  },
+  "train_loss": 0.1014447981864214,
+  "review": "runs/r3-archive/review/cand-2.md"
+ },
+ {
+  "iteration": 3,
+  "tag": "cand-3",
+  "parent": "cand-1",
+  "gated_against": "cand-2",
+  "status": "rejected",
+  "promote": false,
+  "reason": "not significant: pooled wins 18 vs losses 11, p=0.1325",
+  "paired": [
+   {
+    "domain": "nnps",
+    "wins": 14,
+    "losses": 6,
+    "ties": 40,
+    "p_better": 0.057659149169921875,
+    "p_worse": 0.9793052673339844
+   },
+   {
+    "domain": "mag",
+    "wins": 4,
+    "losses": 5,
+    "ties": 41,
+    "p_better": 0.74609375,
+    "p_worse": 0.5
+   },
+   {
+    "domain": "apedp",
+    "wins": 0,
+    "losses": 0,
+    "ties": 30,
+    "p_better": 1.0,
+    "p_worse": 1.0
+   }
+  ],
+  "incumbent": {
+   "nnps": {
+    "n": 60,
+    "verified": 37,
+    "judge_errors": 0,
+    "correct": 36,
+    "mean_cost": 463.0833333333333
+   },
+   "mag": {
+    "n": 50,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 161.66
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 2,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9333333333333333
+   }
+  },
+  "candidate": {
+   "nnps": {
+    "n": 60,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 385.1666666666667
+   },
+   "mag": {
+    "n": 50,
+    "verified": 41,
+    "judge_errors": 0,
+    "correct": 41,
+    "mean_cost": 161.84
+   },
+   "apedp": {
+    "n": 30,
+    "verified": 2,
+    "judge_errors": 0,
+    "correct": 1,
+    "mean_cost": 0.9333333333333333
+   }
+  },
+  "collected": {
+   "nnps": {
+    "n": 200,
+    "verified": 137,
+    "judge_errors": 0,
+    "correct": 137,
+    "mean_cost": 398.05,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 137,
+    "total_examples": 380,
+    "data_digest": "66f56e5baf019ad0c1e46c821813c1d8d93f47a99783d3609afc5b43bf6c74c1"
+   },
+   "mag": {
+    "n": 120,
+    "verified": 90,
+    "judge_errors": 0,
+    "correct": 90,
+    "mean_cost": 266.5083333333333,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 90,
+    "total_examples": 255,
+    "data_digest": "ff19fb00dfb4c996294cc69f8c7d7931dff996ca4aca5c3c8eec023e7e9061ed"
+   },
+   "apedp": {
+    "n": 40,
+    "verified": 3,
+    "judge_errors": 0,
+    "correct": 0,
+    "mean_cost": 0.925,
+    "dropped_holdout_overlaps": 0,
+    "new_examples": 3,
+    "total_examples": 6,
+    "data_digest": "b402f41cf94d0a63f038fffc2ca12a87f12cb2bc0a4319484520cce2243aecd7"
+   }
+  },
+  "train_loss": 0.14587031155824662
+ }
+]

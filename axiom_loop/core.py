@@ -50,10 +50,22 @@ class Ledger:
         self.head = self.verify() if self.path.exists() else self.GENESIS
 
     def append(self, kind: str, payload: dict[str, Any]) -> str:
-        body = {"kind": kind, "time": time.time(), "prev": self.head, "payload": payload}
-        record = {**body, "hash": digest(body)}
-        with open(self.path, "a") as f:
-            f.write(json.dumps(record, sort_keys=True, default=str) + "\n")
+        """Locked append that chains to the file's last record, so a second process
+        (the approval command) can write to a ledger the loop is also writing."""
+        import fcntl
+        with open(self.path, "a+") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            try:
+                f.seek(0)
+                lines = [line for line in f.read().splitlines() if line.strip()]
+                prev = json.loads(lines[-1])["hash"] if lines else self.GENESIS
+                body = {"kind": kind, "time": time.time(), "prev": prev, "payload": payload}
+                record = {**body, "hash": digest(body)}
+                f.seek(0, 2)
+                f.write(json.dumps(record, sort_keys=True, default=str) + "\n")
+                f.flush()
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
         self.head = record["hash"]
         return self.head
 
@@ -116,6 +128,28 @@ class VerifierPin:
 
     def record(self) -> dict[str, Any]:
         return {"name": self.name, "root": self.root, "commit": self.commit, "files": dict(self.files)}
+
+
+@dataclass(frozen=True)
+class FilePin:
+    """Hashes of the loop's own judging code, checked every iteration, so the gate cannot change mid-run."""
+
+    name: str
+    root: str
+    files: tuple[tuple[str, str], ...]
+
+    @classmethod
+    def create(cls, name: str, root: str | Path, rel_files: Iterable[str]) -> "FilePin":
+        root = Path(root).resolve()
+        return cls(name, str(root), tuple((r, file_digest(root / r)) for r in sorted(set(rel_files))))
+
+    def check(self) -> None:
+        for rel, want in self.files:
+            if file_digest(Path(self.root) / rel) != want:
+                raise IntegrityError(f"{self.name}: {rel} changed during the run")
+
+    def record(self) -> dict[str, Any]:
+        return {"name": self.name, "root": self.root, "files": dict(self.files)}
 
 
 # ---------------------------------------------------------------------------

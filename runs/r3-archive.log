@@ -1,0 +1,14 @@
+/home/claude/psalmprax/science/apedp_dyn/conf/canonical_spec.py:12: RuntimeWarning: Governance manifest is sealed to a different canonical-spec hash (a6d026f303a7…) than the one on disk (a8177b252d81…). The Python pin passes, but the signed certification does not cover this spec revision; re-signing requires the registered trustees (AGENTS.md §1.3, FLAW-01).
+  from apedp_referee import canonical_spec as _module
+/home/claude/psalmprax/science/apedp_dyn/conf/canonical_spec.py:12: RuntimeWarning: Governance manifest is sealed to a different canonical-spec hash (a6d026f303a7…) than the one on disk (a8177b252d81…). The Python pin passes, but the signed certification does not cover this spec revision; re-signing requires the registered trustees (AGENTS.md §1.3, FLAW-01).
+  from apedp_referee import canonical_spec as _module
+/home/claude/psalmprax/science/apedp_dyn/discovery_l2/main_search.py:122: RuntimeWarning: overflow encountered in square
+  return float(np.sqrt(np.mean(np.asarray(resid, dtype=float) ** 2))) / max(scale, 1e-300)
+<lambdifygenerated-2680>:2: RuntimeWarning: overflow encountered in exp
+  return exp(a*exp(b))
+ ** On entry to DLASCL parameter number  4 had an illegal value
+/home/claude/psalmprax/science/apedp_dyn/discovery_l2/main_search.py:122: RuntimeWarning: overflow encountered in square
+  return float(np.sqrt(np.mean(np.asarray(resid, dtype=float) ** 2))) / max(scale, 1e-300)
+{"iteration": 1, "tag": "cand-1", "parent": "uniform", "status": "promoted", "reason": "pooled wins 74 vs losses 2, p=0.0000"}
+{"iteration": 2, "tag": "cand-2", "parent": "cand-1", "status": "promoted", "reason": "pooled wins 29 vs losses 14, p=0.0158"}
+{"iteration": 3, "tag": "cand-3", "parent": "cand-1", "status": "rejected", "reason": "not significant: pooled wins 18 vs losses 11, p=0.1325"}

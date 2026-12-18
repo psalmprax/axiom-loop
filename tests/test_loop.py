@@ -14,8 +14,8 @@ def run(tmp_path_factory):
 
 def test_one_iteration_records_everything(run):
     kinds = [rec["kind"] for rec in Ledger(run.dir / "ledger.jsonl").records()]
-    assert kinds[:3] == ["pins", "holdouts", "baseline"]
-    assert {"collect", "model", "train", "gate", "done"} <= set(kinds)
+    assert kinds[:4] == ["pins", "operator_card", "holdouts", "baseline"]
+    assert {"select", "collect", "model", "train", "gate", "done"} <= set(kinds)
     g = run.history[0]
     assert set(g["candidate"]) == {"nnps", "mag", "apedp"}
     for name, rows in run.data.items():

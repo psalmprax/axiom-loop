@@ -28,6 +28,39 @@ What the loop can change: model weights and its own training set. What it
 cannot: the judges (pinned, re-hashed before every collection and evaluation),
 the holdouts (sealed), the gate and the ledger (code outside the loop).
 
+## Self-improvement options
+
+**Archive (`--archive`, Darwin Gödel Machine style).** Every child model stays
+in an archive as a possible parent. Each iteration draws a parent with weight
+`sigmoid(10 * (score - median score)) / (1 + children)`, score being the mean
+solved fraction on the holdouts, so strong models are favoured, much-used
+parents are discounted and no model is ever ruled out (a weaker one that opened
+a new direction can still be built on). The uniform baseline stays in the
+archive as a restart point. Without `--archive` the parent is always the
+incumbent. Either way the incumbent changes only through the gate.
+
+**Human sign-off (`--approval human`).** A child that passes the gate is
+written to the ledger as `pending`, with a review packet in
+`runs/<run>/review/<tag>.md`: per-project wins, losses and p-values, and the
+holdout tasks it won and lost with its answers and whether each answer is
+wrong per the hidden truth. Nothing is promoted until a person runs
+
+```
+python -m axiom_loop.approve runs/<run> --list
+python -m axiom_loop.approve runs/<run> cand-3 --by NAME [--reject] [--note TEXT]
+```
+
+An approval is refused if the weights on disk differ from the gated model, or
+if another model was promoted after the candidate was gated (re-gate first).
+The incumbent is read from the ledger, so a running loop picks up an approval
+at its next iteration; ledger appends are file-locked for this.
+
+**Operator card and harness pin.** The first ledger records state what the
+run may change (weights, its verified training set) and what it may not
+(project verifiers, holdouts, gate, ledger, adapters). The loop's own judging
+code is hash-pinned at start and re-checked every iteration, alongside the
+project verifiers.
+
 ## The model
 
 A GPT-NeoX built from scratch (128 wide, 4 layers, 160-token vocabulary shared
@@ -57,8 +90,8 @@ APEDP-X's own LLM client (https-only for API keys) is not touched.
 ```
 export AXIOM_GTC_SRC=/path/to/axiom-gtc/src AXIOM_GTC_LIB=/path/to/libaxiom_gtc_native.so
 export AXIOM_LOOP_NNPS=... AXIOM_LOOP_MAGGRAV=... AXIOM_LOOP_APEDP=...
-python -m pytest                       # ~1 min
-python -m axiom_loop.loop --workdir runs/r1 --iterations 4
+python -m pytest                       # ~2 min
+python -m axiom_loop.loop --workdir runs/r1 --iterations 4 [--archive] [--approval human]
 ```
 
 APEDP-X needs `pint`, `sympy`, `scipy`, `pandas`. Each checkout must be clean
@@ -71,9 +104,9 @@ in the pinned files (the pin refuses uncommitted changes).
 - APEDP-X counts a solution only when its contest confirms the model's
   formula. A law the project's first pass settles on its own gives the model
   no credit and no training data.
-- Each candidate is compared against the incumbent only (no archive of earlier
-  candidates), and promotion is automatic on the sign test.
 - The search code is fixed; the loop improves weights, not its own harness.
+  Letting it edit its own search or adapters needs a model that can write
+  code; the harness pin would then have to become a per-candidate review.
 - Prefix reuse: `NativeNeoX` has no public rewind, so each expansion re-runs
   its prompt (cached per prefix). A rewind call in axiom-gtc would cut that cost.
 
@@ -103,3 +136,13 @@ the adapter records that as a judge error with no credit.
 
 The same frozen holdout decides every gate, so repeated gates carry some
 selection effect; the fresh-task check above is the unbiased number.
+
+## Archive run (runs/r3-archive, 3 iterations, ~18 min)
+
+Same seeds as runs/r2. Iterations 1 and 2 drew the incumbent as parent
+(weights 1.0, then 0.79), so they match r2 exactly: cand-1 and cand-2 promoted.
+Iteration 3 drew cand-1 (weight 0.29) rather than the incumbent cand-2 (0.59);
+its child solved 41 of 60 NNPS holdout tasks (incumbent 37) but was not
+significantly better pooled (p = 0.13) and was rejected. It stays in the
+archive as a possible parent. Three iterations are too few to show whether the
+archive helps; that needs longer runs.
