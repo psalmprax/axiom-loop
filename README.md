@@ -1,7 +1,8 @@
 # axiom-loop
 
-Self-improvement loops around three projects, with one shared model built and run by
-[axiom-gtc](https://github.com/psalmprax/axiom-gtc). Two loops live here:
+Two self-improvement loops learn from project verifiers. Both support the shared NeoX model
+run by [axiom-gtc](https://github.com/psalmprax/axiom-gtc). The self-rewriting loop also
+supports a small CPU memory model that learns from verified examples.
 
 | | `axiom_loop.rsi` (self-rewriting loop) | `axiom_loop.loop` (first loop) |
 |---|---|---|
@@ -19,7 +20,30 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
-## Self-rewriting loop: what it did, and what it is worth
+## Try the memory model
+
+On the [seed 17 CPU comparison](docs/memory.md), the memory loop solved **179 of 200**
+fresh tasks and passed **176** hidden checks. The NeoX loop solved **140** and passed
+**138**. Both had three minutes to earn promotions. These are synthetic tasks from one
+training seed. NeoX remains the default.
+
+On Linux with Python 3.12, start from the repository root in a fresh virtual environment.
+The test script fetches the two pinned project judges into `.test-projects`.
+
+```bash
+python -m pip install numpy scipy sympy pytest
+bash scripts/test_projects.sh --memory
+export AXIOM_LOOP_NNPS="$PWD/.test-projects/non-neural-program-search"
+export AXIOM_LOOP_MAGGRAV="$PWD/.test-projects/mag-grav"
+python -m axiom_loop.rsi --backend memory --workdir runs/demo --generations 3 --seed 17
+echo '{"ins":[[3,1,3],[2,5,-1,0],[4,4,0,1]],"outs":[[3,1,3],[0,-1,5,2],[1,0,4,4]]}' |
+  python -m axiom_loop.solve runs/demo nnps
+```
+
+[How retrieval, budgets, evaluation and restart checks work](docs/memory.md) ·
+[Full experiment output](runs/memory-s17/results.json)
+
+## Original NeoX experiments
 
 Full description: [docs/self_rewriting_loop.md](docs/self_rewriting_loop.md).
 
@@ -180,7 +204,7 @@ project verifiers.
 
 A GPT-NeoX built from scratch (128 wide, 4 layers, 192-token vocabulary shared
 by all three projects: ASCII prompt characters, each project's answer tokens,
-and the tokens the self-rewriting loop writes its own rules in). Training is torch autograd on CPU. Every proposal during search and
+and the tokens the self-rewriting loop writes its own rules in). Training is torch autograd on CPU. In the first loop, every learned proposal during search and
 every served reply is computed by axiom-gtc's native NeoX engine
 (`NativeNeoX`), at FP32 by default; `tests/test_model_serve.py` checks it
 against torch.

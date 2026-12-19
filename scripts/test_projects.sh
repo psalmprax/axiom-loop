@@ -28,7 +28,7 @@ if [[ -z "${AXIOM_LOOP_MAGGRAV:-}" ]]; then
 fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 if [[ "${1:-}" == "--memory" ]]; then
-    python -m pytest -q tests/test_{budget,memory,core,cert,engine_rules,solve}.py -k 'not growth_changes'
+    python -m pytest -q tests/test_{budget,memory,core,cert,engine_rules,solve,experiment}.py -k 'not growth_changes'
     exit
 fi
 if [[ -z "${AXIOM_LOOP_APEDP:-}" ]]; then
