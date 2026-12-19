@@ -1,0 +1,662 @@
+{
+ "about": {
+  "source": "547b14fb84e26b81817e3edaf9f986cde0e7fb393332be48ac2a902160bad224",
+  "quick": false,
+  "versions": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "sympy": "1.14.0",
+   "torch": "2.10.0+cpu"
+  },
+  "machine": "x86_64",
+  "note": "timings vary from run to run; every other number follows from the seeds"
+ },
+ "targets": {
+  "exact transformations": {
+   "target": "independently verified with explicit assumptions",
+   "evidence": "symbolic proof or exact arithmetic",
+   "measured": {
+    "A B sin(t1 - t2) = Im(z1 conj z2)": "proved",
+    "(x + 1)^2 = x^2 + 2x + 1 as graphs": "proved",
+    "three spellings of one polynomial program": "proved",
+    "logistic growth is linear in 1/x": "proved",
+    "classical kinetic energy is the slow limit": "proved",
+    "mass-spring-damper and series RLC correspond": "proved",
+    "Lagrangian and Hamiltonian oscillator agree": "proved",
+    "Kepler scaling symmetry": "proved",
+    "matrix chain orders agree on integers": "proved",
+    "two masses decouple into k/m and (k + 2 k_c)/m": "proved",
+    "a quartic in nested form: 4 multiplications instead of 9": "proved",
+    "(s^2 - 1)/(s - 1) = s + 1 wherever both are defined": "proved"
+   },
+   "met": true
+  },
+  "approximate transformations": {
+   "target": "quantified and independently measured error",
+   "evidence": "error measured on inputs the fit did not use",
+   "measured": {
+    "low rank within 1% of a noisy matrix": {
+     "form": "low rank",
+     "rank": 6,
+     "error": 0.0008764019744516598
+    },
+    "tensor train within 30% of a generic tensor": {
+     "error": 0.15328896036238077
+    },
+    "modes found from motion alone": {
+     "error": 3.4411080188924815e-15,
+     "frequency_error": 9.992007221626409e-15
+    }
+   },
+   "met": true
+  },
+  "invariant discovery": {
+   "target": "recover at least 90% of a predefined benchmark set",
+   "evidence": "a benchmark defined in this package; each system comes with a function library that contains its invariants",
+   "measured": {
+    "systems": [
+     {
+      "system": "harmonic oscillator",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "free particle",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "isotropic oscillator in the plane",
+      "known": 4,
+      "recovered": 4,
+      "found": 4,
+      "proved": 4,
+      "independent": 3
+     },
+     {
+      "system": "two bodies joined by a spring",
+      "known": 2,
+      "recovered": 2,
+      "found": 3,
+      "proved": 3,
+      "independent": 2
+     },
+     {
+      "system": "free rigid body",
+      "known": 2,
+      "recovered": 2,
+      "found": 2,
+      "proved": 2,
+      "independent": 2
+     },
+     {
+      "system": "predator and prey",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "pendulum",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "Duffing oscillator",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "epidemic",
+      "known": 2,
+      "recovered": 2,
+      "found": 2,
+      "proved": 2,
+      "independent": 2
+     },
+     {
+      "system": "rotation about an axis",
+      "known": 2,
+      "recovered": 2,
+      "found": 3,
+      "proved": 3,
+      "independent": 2
+     },
+     {
+      "system": "charge in a magnetic field",
+      "known": 3,
+      "recovered": 3,
+      "found": 6,
+      "proved": 6,
+      "independent": 3
+     },
+     {
+      "system": "Henon-Heiles",
+      "known": 1,
+      "recovered": 1,
+      "found": 1,
+      "proved": 1,
+      "independent": 1
+     },
+     {
+      "system": "quartic central force",
+      "known": 2,
+      "recovered": 2,
+      "found": 3,
+      "proved": 3,
+      "independent": 2
+     }
+    ],
+    "known": 23,
+    "recovered": 23,
+    "rate": 1.0
+   },
+   "met": true
+  },
+  "program search": {
+   "target": "at least 30% fewer evaluated candidates at matched solution quality",
+   "evidence": "synthetic list tasks and a plain shortest-first enumerator written for the comparison, not the engine of the loop",
+   "measured": {
+    "depth_3": {
+     "tasks": 40,
+     "max_len": 3,
+     "solved": 29,
+     "identical_results": 40,
+     "evaluated_plain": 238346,
+     "evaluated_merged": 173306,
+     "reduction": 0.2728806021498158
+    },
+    "depth_4": {
+     "tasks": 40,
+     "max_len": 4,
+     "solved": 38,
+     "identical_results": 40,
+     "evaluated_plain": 1903990,
+     "evaluated_merged": 866086,
+     "reduction": 0.5451205100867127
+    }
+   },
+   "met": true,
+   "note": "identical programs are returned in both modes; the saving grows with depth"
+  },
+  "tensor acceleration": {
+   "target": "at least 1.25x sustained end to end, 98% agreement, NLL increase at most 0.005",
+   "evidence": "stopwatch and predictions of one trained checkpoint, PyTorch on one CPU thread",
+   "measured": {
+    "kernel": {
+     "size": 4096,
+     "rank": 256,
+     "multiplications_dense": 16777216,
+     "multiplications_factorized": 2097152,
+     "speedup": 7.671330648390763,
+     "relative_difference": 1.2941909958852744e-15
+    },
+    "plans": {
+     "3% of entries, 300 by 300": {
+      "by_count": "sparse",
+      "by_stopwatch": "sparse",
+      "speed_of_the_counted_choice": 2.36990583326442
+     },
+     "40% of entries, 300 by 300": {
+      "by_count": "sparse",
+      "by_stopwatch": "dense",
+      "speed_of_the_counted_choice": 0.3926730199897155
+     },
+     "circulant, 64 by 64": {
+      "by_count": "circulant",
+      "by_stopwatch": "dense",
+      "speed_of_the_counted_choice": 0.15048814635180516
+     },
+     "Kronecker product, 30 by 35": {
+      "by_count": "Kronecker",
+      "by_stopwatch": "dense",
+      "speed_of_the_counted_choice": 0.4155498210063716
+     },
+     "no structure, 40 by 40": {
+      "by_count": "dense",
+      "by_stopwatch": "dense",
+      "speed_of_the_counted_choice": 1.0
+     },
+     "rank 4, 1009 by 1009": {
+      "by_count": "low rank",
+      "by_stopwatch": "low rank",
+      "speed_of_the_counted_choice": 75.82992520218745
+     },
+     "circulant, 1024 by 1024": {
+      "by_count": "circulant",
+      "by_stopwatch": "circulant",
+      "speed_of_the_counted_choice": 16.74561976513131
+     }
+    },
+    "model": {
+     "weights": "e1d6d3f7a685f4187277f534bbf4a9a1dd7fe2d03250b4b7bd70d0ecad36935a",
+     "layers": [
+      {
+       "layer": "gpt_neox.layers.0.attention.query_key_value",
+       "shape": [
+        384,
+        128
+       ],
+       "rank": 119,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.0.attention.dense",
+       "shape": [
+        128,
+        128
+       ],
+       "rank": 90,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.0.mlp.dense_h_to_4h",
+       "shape": [
+        512,
+        128
+       ],
+       "rank": 122,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.0.mlp.dense_4h_to_h",
+       "shape": [
+        128,
+        512
+       ],
+       "rank": 122,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.1.attention.query_key_value",
+       "shape": [
+        384,
+        128
+       ],
+       "rank": 119,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.1.attention.dense",
+       "shape": [
+        128,
+        128
+       ],
+       "rank": 92,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.1.mlp.dense_h_to_4h",
+       "shape": [
+        512,
+        128
+       ],
+       "rank": 123,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.1.mlp.dense_4h_to_h",
+       "shape": [
+        128,
+        512
+       ],
+       "rank": 123,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.2.attention.query_key_value",
+       "shape": [
+        384,
+        128
+       ],
+       "rank": 118,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.2.attention.dense",
+       "shape": [
+        128,
+        128
+       ],
+       "rank": 91,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.2.mlp.dense_h_to_4h",
+       "shape": [
+        512,
+        128
+       ],
+       "rank": 123,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.2.mlp.dense_4h_to_h",
+       "shape": [
+        128,
+        512
+       ],
+       "rank": 123,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.3.attention.query_key_value",
+       "shape": [
+        384,
+        128
+       ],
+       "rank": 118,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.3.attention.dense",
+       "shape": [
+        128,
+        128
+       ],
+       "rank": 92,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.3.mlp.dense_h_to_4h",
+       "shape": [
+        512,
+        128
+       ],
+       "rank": 122,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "gpt_neox.layers.3.mlp.dense_4h_to_h",
+       "shape": [
+        128,
+        512
+       ],
+       "rank": 122,
+       "full": 128,
+       "cheaper": false
+      },
+      {
+       "layer": "embed_out",
+       "shape": [
+        192,
+        128
+       ],
+       "rank": 28,
+       "full": 128,
+       "cheaper": true
+      }
+     ],
+     "target": {
+      "speedup": 1.25,
+      "agreement": 0.98,
+      "nll_increase": 0.005
+     },
+     "sequences": 512,
+     "answer_tokens": 2559,
+     "baseline_nll": 1.1432569026947021,
+     "rows": [
+      {
+       "tolerance": 0.05,
+       "layers_replaced": 1,
+       "weights_before": 811008,
+       "weights_after": 809152,
+       "speedup": 1.003012904385362,
+       "agreement": 0.9937475323677063,
+       "nll_increase": 0.0008679628372192383,
+       "meets_target": false
+      },
+      {
+       "tolerance": 0.1,
+       "layers_replaced": 1,
+       "weights_before": 811008,
+       "weights_after": 795392,
+       "speedup": 1.0030404769058971,
+       "agreement": 0.9374755620956421,
+       "nll_increase": 0.015542745590209961,
+       "meets_target": false
+      },
+      {
+       "tolerance": 0.2,
+       "layers_replaced": 1,
+       "weights_before": 811008,
+       "weights_after": 787072,
+       "speedup": 1.0267865791400035,
+       "agreement": 0.2688550353050232,
+       "nll_increase": 1.59828519821167,
+       "meets_target": false
+      },
+      {
+       "tolerance": 0.3,
+       "layers_replaced": 17,
+       "weights_before": 811008,
+       "weights_after": 693184,
+       "speedup": 0.9500329497424097,
+       "agreement": 0.2590855658054352,
+       "nll_increase": 1.9176526069641113,
+       "meets_target": false
+      },
+      {
+       "tolerance": 0.4,
+       "layers_replaced": 17,
+       "weights_before": 811008,
+       "weights_after": 549312,
+       "speedup": 0.9863216324239332,
+       "agreement": 0.2590855658054352,
+       "nll_increase": 1.9180471897125244,
+       "meets_target": false
+      },
+      {
+       "tolerance": 0.5,
+       "layers_replaced": 17,
+       "weights_before": 811008,
+       "weights_after": 410432,
+       "speedup": 1.1761620244474964,
+       "agreement": 0.2590855658054352,
+       "nll_increase": 1.9180841445922852,
+       "meets_target": false
+      }
+     ],
+     "met": false
+    }
+   },
+   "met": false,
+   "note": "low-rank layers without retraining; the native AXIOM-GTC engine was not benchmarked"
+  },
+  "physical conservation": {
+   "target": "residuals consistent with verified numerical uncertainty",
+   "evidence": "simulation",
+   "measured": {
+    "momentum_residual": 6.8655809024339164e-15,
+    "roundoff_bound": 4.440892098500626e-12,
+    "centre_of_mass_shift_under_internal_drive": 6.139533326177116e-14,
+    "internal_energy_change_under_that_drive": 4.557725671000898,
+    "energy_drift": {
+     "step_0_002": 3.5719538457985327e-06,
+     "step_0_001": 8.929884656952279e-07,
+     "observed_order": 1.9999999931408985
+    },
+    "plane_wave_energy_balance": {
+     "points_2000": 6.573058957665738e-06,
+     "points_4000": 1.6382689559314321e-06,
+     "observed_order": 2.004392700667701
+    },
+    "one_sided_force_detected": true,
+    "skyrmion_charge": -1.0,
+    "field_energy_of_1000_tesla_in_a_cubic_metre_kg": 4.427093906400193e-06
+   },
+   "met": true,
+   "note": "simulated systems only; nothing here is a measurement of a physical device"
+  },
+  "scientific discovery": {
+   "target": "independent predictions on unseen measurements",
+   "evidence": "simulation",
+   "measured": {
+    "power_transfer": {
+     "laws": [
+      {
+       "law": "K A B w sin(phi)",
+       "held_out_error": 1.8906806669150914e-16
+      },
+      {
+       "law": "K A B w sin|phi|",
+       "held_out_error": 1.0021674488325876
+      },
+      {
+       "law": "K A B",
+       "held_out_error": 1.0035306179774233
+      },
+      {
+       "law": "K A B w",
+       "held_out_error": 1.0039527233099859
+      },
+      {
+       "law": "K A B w cos(phi)",
+       "held_out_error": 1.0045880079728133
+      }
+     ],
+     "selected": "K A B w sin(phi)",
+     "signed_phase_needed": true,
+     "complex_amplitude_identity": "proved",
+     "carries_to": {
+      "evolve/mechanics": {
+       "by_shape": 20,
+       "by_domain": 20,
+       "untaught": 3,
+       "of": 20
+      },
+      "evolve/circuits": {
+       "by_shape": 20,
+       "by_domain": 4,
+       "untaught": 3,
+       "of": 20
+      },
+      "evolve/optics": {
+       "by_shape": 20,
+       "by_domain": 7,
+       "untaught": 3,
+       "of": 20
+      },
+      "power/mechanics": {
+       "by_shape": 20,
+       "by_domain": 20,
+       "untaught": 7,
+       "of": 20
+      },
+      "power/circuits": {
+       "by_shape": 20,
+       "by_domain": 3,
+       "untaught": 7,
+       "of": 20
+      },
+      "power/optics": {
+       "by_shape": 20,
+       "by_domain": 4,
+       "untaught": 7,
+       "of": 20
+      }
+     }
+    },
+    "kinetic_energy": {
+     "constant": 0.4999742685741751,
+     "coefficient": 0.3826917715165562,
+     "exponent": 2.0,
+     "fitted_exponent": 2.0312894176432055,
+     "breaks_at": 0.11747899159663865
+    }
+   },
+   "met": null,
+   "note": "laws are recovered from simulated data and scored on held-out simulated data; no measurement of a real system is involved"
+  },
+  "cross-domain transfer": {
+   "target": "demonstrated improvement across at least three distinct domains",
+   "evidence": "a constructed benchmark: the three fields were built to share a mathematical shape",
+   "measured": {
+    "evolve/mechanics": {
+     "by_shape": 20,
+     "by_domain": 20,
+     "untaught": 3,
+     "of": 20
+    },
+    "evolve/circuits": {
+     "by_shape": 20,
+     "by_domain": 4,
+     "untaught": 3,
+     "of": 20
+    },
+    "evolve/optics": {
+     "by_shape": 20,
+     "by_domain": 4,
+     "untaught": 3,
+     "of": 20
+    },
+    "power/mechanics": {
+     "by_shape": 20,
+     "by_domain": 20,
+     "untaught": 6,
+     "of": 20
+    },
+    "power/circuits": {
+     "by_shape": 20,
+     "by_domain": 5,
+     "untaught": 6,
+     "of": 20
+    },
+    "power/optics": {
+     "by_shape": 20,
+     "by_domain": 6,
+     "untaught": 6,
+     "of": 20
+    }
+   },
+   "met": true,
+   "note": "what carries over is the choice among four fixed transformations; a hand-written dispatch on the problem's shape would do as well"
+  },
+  "self-improvement": {
+   "target": "statistically supported improvement under matched compute budgets",
+   "evidence": "a constructed benchmark: four fixed transformations, one attempt per problem",
+   "measured": {
+    "problems": 200,
+    "budget": 1,
+    "learned": 195,
+    "random": 58,
+    "fixed": 42,
+    "learned_last_half": 100,
+    "wins": 140,
+    "losses": 3,
+    "p_learned_better_than_random": 4.371943588971369e-38
+   },
+   "met": true,
+   "note": "what improves is the order in which the transformations are tried; this says nothing about the self-rewriting loop, which was not run"
+  }
+ }
+}
