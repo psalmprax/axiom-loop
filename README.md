@@ -83,6 +83,27 @@ against 95.78% after its 100 updates ([control](docs/research.md#how-much-did-th
 [Run the experiment or load a checkpoint](docs/research.md#run-it) ·
 [Paired results](runs/research-g16/summary.json) · [Stress probes](runs/research-g16/stress.json)
 
+## Representation tools
+
+[Twenty roadmap workstreams as small checked tools](docs/representation.md):
+conserved quantities, symmetries, collective coordinates, momentum and energy
+accounts, cheaper forms of matrices, and equality of computations. Each change of
+description is proposed by one method and accepted only after another has checked
+it, and each result says how strong the check was. The package is opt-in and
+separate from both loops.
+
+Against the roadmap's targets: all **23 of 23** known invariants of 13 textbook
+systems were recovered and proved, and merging equivalent list programs evaluated
+**54.5% fewer** candidates at four operations with the same program returned. The
+tensor speed target was **not met** on a trained checkpoint: 0.95x to 1.18x
+against the 1.25x asked for, and never with agreement intact. The transfer and
+self-improvement lines are met only on benchmarks constructed for them, and every
+data set is simulated. Nothing in the package gives a route to lift; its physics
+checks say why.
+
+[Results](runs/representation/acceptance.json) ·
+[What each workstream became and what is not claimed](docs/representation.md)
+
 ## Try the memory model
 
 On the [seed 17 CPU comparison](docs/memory.md), the memory loop solved **179 of 200**
