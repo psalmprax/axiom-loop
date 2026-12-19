@@ -42,7 +42,7 @@ from typing import Any
 import numpy as np
 
 from . import approval as A
-from . import audit, cert, dreams, engine, grow, rules, vocab
+from . import audit, cert, dreams, engine, grow, memory, rules, vocab
 from . import model as M
 from .core import FilePin, IntegrityError, Ledger, VerifierPin, digest, file_digest
 from .domains import maggrav, nnps
@@ -51,7 +51,7 @@ DOMAINS = {"nnps": nnps, "mag": maggrav}
 UNIFORM = M.UniformScorer()
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS_FILES = [f"axiom_loop/{n}.py" for n in ("core", "cert", "engine", "rules", "rsi", "approval", "audit",
-                                                "dreams", "grow", "vocab")] + \
+                                                "dreams", "grow", "vocab", "model", "memory")] + \
                 ["axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py"]
 SCALES = {
     "small": dict(budget={"nnps": 60_000.0, "mag": 120_000.0}, dev=12, batch=20, max_batches=12,
@@ -73,6 +73,13 @@ GENE_EDITS = {
     "lr+": ("lr", lambda v: v * 2 if v < 3e-3 else None),
     "lr-": ("lr", lambda v: v / 2 if v > 3e-4 else None),
 }
+MEMORY_GENES = {"neighbors": 32, "shortlist": 96}
+MEMORY_EDITS = {
+    "neighbors+": ("neighbors", lambda v: v * 2 if v < 128 else None),
+    "neighbors-": ("neighbors", lambda v: v // 2 if v > 8 else None),
+    "shortlist+": ("shortlist", lambda v: v * 2 if v < 128 else None),
+    "shortlist-": ("shortlist", lambda v: v // 2 if v > 12 else None),
+}
 STRUCTURAL = ("deepen", "widen")
 CARD = {
     "may_change": ["model weights (also their depth and MLP width)", "search rules (two formulas and a switch per project)",
@@ -92,6 +99,8 @@ def default_rules(overrides: dict | None = None) -> dict:
            for d in DOMAINS}
     for d, r in (overrides or {}).items():
         for k, v in r.items():
+            if k not in ("use", "priority", "consult") or (k == "use" and type(v) is not bool):
+                raise ValueError("invalid rule setting")
             if k != "use" and not rules.valid(tuple(v)):
                 raise ValueError(f"not a rule: {v}")
             out[d][k] = v
@@ -101,7 +110,7 @@ def default_rules(overrides: dict | None = None) -> dict:
 def apply_edit(genes: dict, edit: str) -> dict | None:
     if edit in STRUCTURAL:
         return dict(genes)
-    gene, change = GENE_EDITS[edit]
+    gene, change = (MEMORY_EDITS if edit in MEMORY_EDITS else GENE_EDITS)[edit]
     value = change(genes[gene])
     return None if value is None else {**genes, gene: value}
 
@@ -121,9 +130,47 @@ def sample_rule(scorer, prompt: list[int], rng: random.Random, eps: float = 0.1)
     return tuple(out)
 
 
+def checkpoint(directory, records):
+    """Validate all three files as one generation before reading any state."""
+    i = next((i for i in reversed(range(len(records))) if records[i]["kind"] == "generation"), None)
+    if i is None or any(r["kind"] not in {"resume", "done", "approval", "promote", "rejection"}
+                        for r in records[i+1:]):
+        raise IntegrityError("incomplete generation, cannot safely resume")
+    seal = records[i]["payload"].get("checkpoint", {})
+    data = {}
+    for name in ("pool.json", "used.json", "state.json"):
+        path = directory / name
+        if not path.is_file() or file_digest(path) != seal.get(name):
+            raise IntegrityError(f"checkpoint mismatch: {name}")
+        data[name] = json.loads(path.read_text())
+    state = data["state.json"]
+    attempts = [r["payload"]["k"] for r in records if r["kind"] == "certificate"]
+    if state["generation"] != records[i]["payload"]["generation"] or attempts != list(range(1, state["alpha_used"] + 1)):
+        raise IntegrityError("checkpoint and certificate history disagree")
+    return state, data["pool.json"], {d: set(v) for d, v in data["used.json"].items()}
+
+
+def model_record(records, tag):
+    return next(r["payload"] for r in reversed(records)
+                if r["kind"] == "model" and r["payload"]["tag"] == tag)
+
+
+def load_scorer(directory, records, tag, uid):
+    card = next(r["payload"] for r in records if r["kind"] == "operator_card")
+    backend = card.get("backend", "neox")
+    path = directory / "models" / tag
+    A.check_model(path, model_record(records, tag), backend)
+    if backend == "memory":
+        return memory.Scorer(path, DOMAINS, uid)
+    return M.Scorer(M.load(path), uid=uid)
+
+
 class Run:
     def __init__(self, workdir: str | Path, arm: str = "self", seed: int = 0, scale: str = "small",
-                 approval: str = "auto", alpha: float = 0.05, init_rules: dict | None = None, resume: bool = False):
+                 approval: str = "auto", alpha: float = 0.05, init_rules: dict | None = None, resume: bool = False,
+                 backend: str = "neox"):
+        if backend not in ("neox", "memory"):
+            raise ValueError("unknown backend")
         if arm not in ("self", "frozen") or approval not in ("auto", "human"):
             raise ValueError("arm is self or frozen; approval is auto or human")
         self.dir = Path(workdir)
@@ -133,22 +180,29 @@ class Run:
         self.harness = FilePin.create("axiom-loop", ROOT, HARNESS_FILES)
         pins = {**{n: p.record() for n, p in self.pins.items()}, "harness": self.harness.record()}
         self.scorers: dict[str, Any] = {}
-        if resume and (self.dir / "state.json").exists():
+        if resume:
+            if not self.ledger.records():
+                raise IntegrityError("no run to resume")
             first = next(r["payload"] for r in self.ledger.records() if r["kind"] == "pins")
             if first != json.loads(json.dumps(pins)):
                 raise IntegrityError("verifiers or loop code changed since this run started")
             card = next(r["payload"] for r in self.ledger.records() if r["kind"] == "operator_card")
+            backend = card.get("backend", "neox")
             self.arm, self.seed, self.approval = card["arm"], card["seed"], card["approval"]
             scale, alpha = card["scale"], card["alpha"]          # a resumed run keeps the settings it started with
-            self.state = json.loads((self.dir / "state.json").read_text())
-            self.pool = json.loads((self.dir / "pool.json").read_text())
-            self.used = {d: set(v) for d, v in json.loads((self.dir / "used.json").read_text()).items()}
+            self.state, self.pool, self.used = checkpoint(self.dir, self.ledger.records())
             self.ledger.append("resume", {"after_generation": self.state["generation"]})
         else:
             if self.ledger.records():
                 raise ValueError("this workdir already holds a run; pass resume=True to continue it")
             self.arm, self.seed, self.approval = arm, seed, approval
-            self.state = {"generation": 0, "parent": None, "genes": dict(GENES[scale]), "streams": {},
+            genes = dict(GENES[scale])
+            if backend == "memory":
+                genes = {k: v for k, v in genes.items() if k not in ("lr", "steps")}
+                genes.update(MEMORY_GENES)
+            cert.AlphaSpender(alpha)
+            initial = default_rules(init_rules)
+            self.state = {"generation": 0, "parent": None, "genes": genes, "streams": {},
                           "alpha_used": 0, "edits": {},
                           "audit": {d: {"accepted": 0, "wrong": 0} for d in DOMAINS}, "elapsed": 0.0}
             self.pool = {**{d: {} for d in DOMAINS}, "self": {}}
@@ -156,8 +210,9 @@ class Run:
             self.ledger.append("pins", pins)
             self.ledger.append("operator_card", {
                 **CARD, "version": 2, "arm": arm, "seed": seed, "scale": scale, "approval": approval, "alpha": alpha,
-                "rules": default_rules(init_rules), "genes": dict(GENES[scale]), "budget": SCALES[scale]["budget"],
+                "rules": initial, "genes": genes, "backend": backend, "budget": SCALES[scale]["budget"],
                 "ticks": engine.TICKS, "verify_ticks": {d: m.VERIFY_TICKS for d, m in DOMAINS.items()}})
+        self.backend = backend
         self.p = SCALES[scale]
         self.budget = self.p["budget"]
         self.spender = cert.AlphaSpender(alpha, self.state["alpha_used"])
@@ -183,18 +238,21 @@ class Run:
         if tag is None:
             return UNIFORM
         if tag not in self.scorers:
-            self.scorers[tag] = M.Scorer(M.load(self.mdir(tag)), uid=tag)
+            self.scorers[tag] = load_scorer(self.dir, self.ledger.records(), tag, tag)
         return self.scorers[tag]
 
-    def save_state(self) -> None:
+    def save_state(self) -> dict:
         self.state["alpha_used"] = self.spender.used
         self.state["elapsed"] = self.elapsed()
         self.t0 = time.time()
+        seal = {}
         for name, obj in (("pool.json", self.pool), ("used.json", {d: sorted(v) for d, v in self.used.items()}),
                           ("state.json", self.state)):       # state last: it marks the generation as complete
             tmp = self.dir / (name + ".tmp")
             tmp.write_text(json.dumps(obj))
+            seal[name] = file_digest(tmp)
             os.replace(tmp, self.dir / name)
+        return seal
 
     def fresh(self, dom: str, n: int, purpose: str) -> list[dict]:
         """n tasks that this run has never drawn before, for any purpose."""
@@ -255,6 +313,10 @@ class Run:
     def dream(self, gen: int, genes: dict, who: str) -> dict[str, list[dict]]:
         out = {}
         for dom, mod in DOMAINS.items():
+            tally = self.state["audit"][dom]
+            if audit.quarantined(tally["wrong"], tally["accepted"]):
+                out[dom] = []
+                continue
             prior = dreams.Prior(mod.GRAMMAR).fit(
                 mod.to_local(e["answer"]) for e in self.pool[dom].values() if e["src"] != "dream")
             out[dom] = dreams.make(mod, prior, genes["dreams"], genes["stretch"], self.rng("dream", gen, who, dom),
@@ -286,6 +348,15 @@ class Run:
 
     def train(self, gen: int, who: str, parent: str | None, genes: dict, batch, structural: str | None = None) -> str:
         tag = f"g{gen}-{who}"
+        if self.backend == "memory":
+            t0 = time.perf_counter()
+            counts = memory.save(self.mdir(tag), self.pool, batch, genes)
+            self.ledger.append("model", {"tag": tag, "sha256": file_digest(self.mdir(tag) / memory.FILE)})
+            self.ledger.append("train", {"generation": gen, "tag": tag, "parent": None, "genes": genes,
+                                         "backend": "memory", "rows": counts, "seconds": time.perf_counter() - t0})
+            return tag
+        if parent:
+            A.check_model(self.mdir(parent), model_record(self.ledger.records(), parent), self.backend)
         base = M.load(self.mdir(parent)) if parent else M.build(self.seed, vocab_size=vocab.VOCAB)
         if structural:
             base = grow.apply(base, structural, self.seed + gen)
@@ -295,7 +366,8 @@ class Run:
                               seed=int(digest([self.seed, "train", gen, who])[:8], 16), threads=1)
         M.save(child, self.mdir(tag))
         cfg = child.config
-        self.ledger.append("model", {"tag": tag, "sha256": file_digest(self.mdir(tag) / "model.safetensors")})
+        self.ledger.append("model", {"tag": tag, "sha256": file_digest(self.mdir(tag) / "model.safetensors"),
+                                     "config_sha256": file_digest(self.mdir(tag) / "config.json")})
         self.ledger.append("train", {"generation": gen, "tag": tag, "parent": parent, "genes": genes,
                                      "structural": structural, "sequences": len(seqs), "loss": loss,
                                      "seconds": time.time() - t0, "layers": cfg.num_hidden_layers,
@@ -304,9 +376,11 @@ class Run:
 
     def choose_edit(self, gen: int, genes: dict, parent: str | None) -> str | None:
         """Thompson sampling over the edits that are possible right now."""
-        cfg = M.load(self.mdir(parent)).config if parent else M.build(self.seed).config
-        ok = [e for e in GENE_EDITS if apply_edit(genes, e) is not None]
-        ok += [e for e in STRUCTURAL if (cfg.num_hidden_layers < 8 if e == "deepen" else cfg.intermediate_size < 2048)]
+        edits = {**GENE_EDITS, **MEMORY_EDITS}
+        ok = [e for e, (key, _) in edits.items() if key in genes and apply_edit(genes, e) is not None]
+        if self.backend == "neox":
+            cfg = M.load(self.mdir(parent)).config if parent else M.build(self.seed).config
+            ok += [e for e in STRUCTURAL if (cfg.num_hidden_layers < 8 if e == "deepen" else cfg.intermediate_size < 2048)]
         rng = self.rng("edit", gen)
         draws = {e: rng.betavariate(1 + self.state["edits"].get(e, [0, 0])[0],
                                     1 + self.state["edits"].get(e, [0, 0])[1]) for e in ok}
@@ -460,9 +534,19 @@ class Run:
         return str(path)
 
     def generation(self) -> dict:
+        import fcntl
+        with (self.dir / ".worker.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return self._generation()
+
+    def _generation(self) -> dict:
         gen = self.state["generation"] + 1
         self.check()
-        cur = A.system(self.ledger.records())
+        records = self.ledger.records()
+        last = next((r for r in reversed(records) if r["kind"] == "generation"), None)
+        if (last["payload"]["generation"] if last else 0) != self.state["generation"]:
+            raise IntegrityError("another worker advanced this run")
+        cur = A.system(records)
         s0 = {"weights": cur["weights"], "rules": cur["rules"]}
         genes, parent = self.state["genes"], self.state["parent"]
         self.collect(gen, s0, genes["tasks"])
@@ -498,7 +582,7 @@ class Run:
                 cand, self.state["genes"] = edited, genes1
         for dom in DOMAINS:
             self.harvest(dom, dev[dom], "dev", gen)
-        promising = max(screen.values()) >= self.p["screen"]
+        promising = screen["edited" if took_edit else "candidate"] >= self.p["screen"]
         self.ledger.append("screen", {"generation": gen, "saved_on_dev": screen, "dev_tasks": sum(map(len, dev.values())),
                                       "edit": edit, "edit_taken": took_edit, "genes": self.state["genes"],
                                       "rules_changed": new_rules != s0["rules"], "tested": promising})
@@ -506,9 +590,13 @@ class Run:
         certified = bool(test) and test.status == "certified"
         if certified:
             new = {"weights": cand["weights"], "rules": cand["rules"], "genes": self.state["genes"]}
-            payload = {**new, "generation": gen, "gated_against": A.system_id(cur), "tests": [test.k],
+            artifact = model_record(self.ledger.records(), new["weights"])
+            A.check_model(self.mdir(new["weights"]), artifact, self.backend)
+            payload = {**new, "backend": self.backend, "generation": gen, "gated_against": A.system_id(cur), "tests": [test.k],
                        "edit": edit if took_edit else None, "elapsed": self.elapsed(),
-                       "model_sha256": file_digest(self.mdir(new["weights"]) / "model.safetensors")}
+                       "model_sha256": artifact["sha256"]}
+            if "config_sha256" in artifact:
+                payload["config_sha256"] = artifact["config_sha256"]
             if self.approval == "auto":
                 self.ledger.append("promote", {**payload, "by": "gate"})
             else:
@@ -527,9 +615,8 @@ class Run:
             self.scorers.pop(tag).close()
         self.state["generation"] = gen
         report = {"generation": gen, "edit": edit, "edit_taken": took_edit, "saved_on_dev": screen,
-                  "test": test.status if test else "not promising", "adopted": certified, "elapsed": self.elapsed()}
-        self.ledger.append("generation", report)
-        self.save_state()
+                  "test": test.status if test else "not promising", "adopted": certified and self.approval == "auto", "elapsed": self.elapsed()}
+        self.ledger.append("generation", {**report, "checkpoint": self.save_state()})
         return report
 
     def run(self, minutes: float | None = None, generations: int | None = None) -> None:
@@ -556,12 +643,13 @@ def main() -> None:
     ap.add_argument("--approval", default="auto", choices=["auto", "human"])
     ap.add_argument("--alpha", type=float, default=0.05, help="lifetime chance of any false certificate")
     ap.add_argument("--rules", help='starting rules as JSON, e.g. {"nnps": {"consult": ["-", "1", "d"]}}')
+    ap.add_argument("--backend", choices=["neox", "memory"], default="neox")
     ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
     if a.minutes is None and a.generations is None:
         ap.error("give --minutes or --generations")
     Run(a.workdir, a.arm, a.seed, a.scale, a.approval, a.alpha, json.loads(a.rules) if a.rules else None,
-        a.resume).run(a.minutes, a.generations)
+        a.resume, a.backend).run(a.minutes, a.generations)
 
 
 if __name__ == "__main__":

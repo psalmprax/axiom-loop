@@ -20,6 +20,13 @@ for out in map(Path, sys.argv[1:]):
             m = mlp[seed]
             print(f"| project's MLP proposer ({m['n_train']} labelled tasks, {m['microseconds_per_call']:.0f} us/call, rule {m['priority']}) "
                   f"| {m['solved']} | n/a | {m['ticks_s']:.1f} | {m['real_s']:.1f} |")
+        if r.get("audit"):
+            print("\n| system | NNPS correct | mag-grav correct | shortlist pops | checks | model calls |")
+            print("|---|---|---|---|---|---|")
+            for name, a in r["audit"].items():
+                totals = [sum(x[k] for x in a.values()) for k in ("retrieved", "verifies", "forwards")]
+                print(f"| {name} | {a['nnps']['correct']} | {a['mag']['correct']} | "
+                      f"{totals[0]} | {totals[1]} | {totals[2]} |")
         print("\n| self vs | budgets saved (of %d) | p (mean cost lower) | solved only by self / only by other | p (solves more) | faster / slower |\n|---|---|---|---|---|---|" % (2 * n))
         for other, p in r["paired_self_vs"].items():
             print(f"| {other} | {p['budgets_saved']:+.1f} | {p['p_mean_cost_lower']:.4f} | {p['solved_only_by_self']} / {p['solved_only_by_other']} "

@@ -60,6 +60,8 @@ class Result:
     pops: int
     expands: int = 0
     fwd_tokens: int = 0
+    retrieved: int = 0
+    spent: float = 0.0  # actual ticks charged, including on failure
 
 
 @functools.lru_cache(maxsize=None)
@@ -75,93 +77,152 @@ def fwd_ticks(tokens: int, factor: float, costs=TICKS) -> float:
 
 def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str], budget: float,
            eps: float = EPS, costs=TICKS) -> Result:
+    """Run in strict queue order. Never start an operation that cannot be paid for.
+
+    A scorer may prepare a task-specific guide with a bounded shortlist and
+    prefix distributions. Charge setup, pops, calls and checks even on replay.
+    """
+    if not math.isfinite(budget) or budget < 0 or not 0 < eps <= 1:
+        raise ValueError("invalid budget or smoothing")
+    if any(not math.isfinite(x) or x < 0 for x in (*costs.values(), ctx.verify_ticks)):
+        raise ValueError("invalid operation cost")
     g = ctx.grammar
-    ar = np.asarray(g.arity)
-    ids = g.ids
+    ids, ar = g.ids, g.arity
     legal_by_slack = _legal(g)
     top = len(legal_by_slack) - 1
     pri_fn, con_fn = rules.fn(tuple(priority)), rules.fn(tuple(consult))
     is_model = scorer.is_model
     cache = ctx.dists.setdefault(scorer.uid, {}) if is_model else None
-    verdicts = ctx.verdicts
     prompt, plen = ctx.prompt, len(ctx.prompt)
-    heap: list = []
-    recs: list = []
-    count = 0
+    heap = []
+    count = forwards = verifies = pops = expands = fwd_tokens = retrieved = 0
     ticks = 0.0
-    forwards = verifies = pops = expands = fwd_tokens = 0
+    tested = set()
+    guide = None
+    bag = None
+    templates = {}
 
-    bag: list = []                                   # the bag distribution once fetched ([None] without a model)
+    def result(answer=None):
+        return Result(answer is not None, ticks if answer is not None else budget + 1,
+                      answer, forwards, verifies, pops, expands, fwd_tokens, retrieved, ticks)
+
+    def pay(amount):
+        nonlocal ticks
+        if not math.isfinite(amount) or amount < 0:
+            raise ValueError("invalid operation cost")
+        if ticks + amount > budget:
+            return False
+        ticks += amount
+        return True
+
+    def judge(prefix):
+        nonlocal verifies
+        if not pay(ctx.verify_ticks):
+            return result()
+        verifies += 1
+        if prefix not in ctx.verdicts:
+            ctx.verdicts[prefix] = bool(ctx.verify(prefix))
+        return result(prefix) if ctx.verdicts[prefix] else None
+
+    if is_model and hasattr(scorer, "prepare"):
+        if not pay(scorer.setup_ticks(ctx.domain)):
+            return result()
+        if "guide" not in cache:
+            cache["guide"] = scorer.prepare(prompt, g)
+        guide = cache["guide"]
+        for prefix in guide.shortlist:
+            if not pay(costs["pop"]):
+                return result()
+            pops += 1
+            retrieved += 1
+            tested.add(prefix)
+            outcome = judge(prefix)
+            if outcome is not None:
+                return outcome
 
     def expand(prefix, open_, L, U, l, H):
-        nonlocal ticks, forwards, count, expands, fwd_tokens
+        nonlocal forwards, count, expands, fwd_tokens, bag
         d = len(prefix)
         slack = g.max_nodes - d - open_
         if slack < 0:
-            return
+            return True
         legal = legal_by_slack[min(slack, top)]
         if not len(legal):
-            return
-        ticks += costs["expand"]
+            return True
+        if not pay(costs["expand"]):
+            return False
         expands += 1
-        full = None
-        if is_model and float(con_fn(L, l, float(d), float(open_), H, U)) > 0:
-            full = cache.get(prefix)
-            if full is None:
-                full = cache[prefix] = scorer.dist(prompt + [ids[t] for t in prefix], ids)
-            ticks += fwd_ticks(plen + d, scorer.factor, costs)
+        exact = is_model and float(con_fn(L, l, float(d), float(open_), H, U)) > 0
+        if exact or (is_model and ctx.bag_prompt is not None and bag is None):
+            key = prefix if exact else "bag"
+            length = plen + d if exact else len(ctx.bag_prompt)
+            charge = guide.call_ticks if guide is not None else fwd_ticks(length, scorer.factor, costs)
+            if not pay(charge):
+                return False
             forwards += 1
-            fwd_tokens += plen + d
-        elif is_model and ctx.bag_prompt is not None:
-            if not bag:
-                got = cache.get("bag")
-                if got is None:
-                    got = cache["bag"] = scorer.dist(ctx.bag_prompt, ids)
-                bag.append(got)
-                ticks += fwd_ticks(len(ctx.bag_prompt), scorer.factor, costs)
-                forwards += 1
-                fwd_tokens += len(ctx.bag_prompt)
-            full = bag[0]
-        if full is None:
-            q = np.full(len(legal), 1.0 / len(legal))
+            fwd_tokens += length
+            if key not in cache:
+                if guide is not None:
+                    cache[key] = guide.distribution(prefix) if exact else guide.bag
+                else:
+                    query = prompt + [ids[t] for t in prefix] if exact else ctx.bag_prompt
+                    cache[key] = scorer.dist(query, ids)
+            full = cache[key]
+            if not exact:
+                bag = full
         else:
-            q = full[legal]
-            total = q.sum()
-            q = q / total if total > 0 else np.full(len(legal), 1.0 / len(legal))
-            q = (1 - eps) * q + eps / len(legal)
-        logq = np.log(q)
-        h = float(-(q * logq).sum())
-        u = U - math.log(len(legal))
-        left = open_ - 1 + ar[legal]                       # open slots after each choice
-        pri = np.asarray(pri_fn(L + logq, logq, d + 1.0, left.astype(float), h, u), float)
-        pri = np.nan_to_num(np.broadcast_to(pri, (len(legal),)), nan=-1e18, posinf=1e18, neginf=-1e18)
-        order = np.lexsort((left > 0, -pri))               # best first; on ties, complete answers first
-        recs.append((prefix, open_, L, u, h, legal[order], logq[order], pri[order], (left > 0)[order]))
-        heapq.heappush(heap, (-float(pri[order[0]]), bool(left[order[0]] > 0), count, len(recs) - 1, 0))
+            full = bag
+
+        # Uniform and bag probabilities are constant within a search. All
+        # priority inputs then depend only on this state, never on the prefix.
+        state = (d, open_, L, U)
+        template = None if exact else templates.get(state)
+        if template is None:
+            if full is None:
+                q = np.full(len(legal), 1.0 / len(legal))
+            else:
+                q = full[legal]
+                total = q.sum()
+                if not np.isfinite(total) or (q < 0).any():
+                    raise ValueError("invalid distribution")
+                q = q / total if total > 0 else np.full(len(legal), 1.0 / len(legal))
+                q = (1 - eps) * q + eps / len(legal)
+            logq = np.log(q)
+            h = float(-(q * logq).sum())
+            u = U - math.log(len(legal))
+            left = open_ - 1 + np.asarray(ar)[legal]
+            pri = np.asarray(pri_fn(L + logq, logq, d + 1.0, left.astype(float), h, u), float)
+            pri = np.nan_to_num(np.broadcast_to(pri, (len(legal),)), nan=-1e18, posinf=1e18, neginf=-1e18)
+            order = np.lexsort((left > 0, -pri))
+            template = u, h, legal[order], logq[order], pri[order], (left > 0)[order]
+            if not exact and len(templates) < 512:
+                templates[state] = template
+        rec = (prefix, open_, L, *template)
+        heapq.heappush(heap, (-float(template[4][0]), bool(template[5][0]), count, rec, 0))
         count += 1
+        return True
 
     with np.errstate(all="ignore"):
-        expand((), 1, 0.0, 0.0, 0.0, math.log(len(legal_by_slack[min(g.max_nodes - 1, top)])))
-        while heap and ticks < budget:
-            _, _, _, ri, i = heapq.heappop(heap)
-            ticks += costs["pop"]
+        initial = legal_by_slack[min(g.max_nodes - 1, top)]
+        if not len(initial) or not expand((), 1, 0.0, 0.0, 0.0, math.log(len(initial))):
+            return result()
+        while heap and pay(costs["pop"]):
+            _, _, _, rec, i = heapq.heappop(heap)
             pops += 1
-            prefix0, open0, L0, u, h, toks, logqs, pris, opens = recs[ri]
-            if i + 1 < len(toks):      # siblings enter the queue one at a time, best first
-                heapq.heappush(heap, (-float(pris[i + 1]), bool(opens[i + 1]), count, ri, i + 1))
+            prefix0, open0, L0, u, h, toks, logqs, pris, opens = rec
+            if i + 1 < len(toks):
+                heapq.heappush(heap, (-float(pris[i + 1]), bool(opens[i + 1]), count, rec, i + 1))
                 count += 1
             t = int(toks[i])
             prefix = prefix0 + (t,)
-            open_ = open0 - 1 + int(ar[t])
-            lq = float(logqs[i])
+            open_ = open0 - 1 + ar[t]
             if open_ == 0:
-                ticks += ctx.verify_ticks
-                verifies += 1
-                ok = verdicts.get(prefix)
-                if ok is None:
-                    ok = verdicts[prefix] = bool(ctx.verify(prefix))
-                if ok:
-                    return Result(True, min(ticks, budget), prefix, forwards, verifies, pops, expands, fwd_tokens)
+                if prefix not in tested:
+                    outcome = judge(prefix)
+                    if outcome is not None:
+                        return outcome
             else:
-                expand(prefix, open_, L0 + lq, u, lq, h)
-    return Result(False, budget + 1, None, forwards, verifies, pops, expands, fwd_tokens)
+                lq = float(logqs[i])
+                if not expand(prefix, open_, L0 + lq, u, lq, h):
+                    break
+    return result()
