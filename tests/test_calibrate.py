@@ -30,6 +30,12 @@ def test_the_engine_in_the_tree_has_a_recorded_calibration():
     mine = [r for r in reports if r["engine"] == current]
     assert mine, "engine.py changed: run python -m scripts.calibrate --out runs/calibration/NAME.json"
     rates = {k: v["ticks_per_microsecond"] for k, v in mine[-1]["kinds"].items()}
-    # The documented state of this engine: blind search is over-charged, the rest is close to one.
-    assert rates["blind"] > 3 and all(0.7 < v < 1.4 for k, v in rates.items() if k != "blind")
-    assert mine[-1]["comparable"] is False
+    # Lineage 2: every kind of search, blind ones included, is charged close to one tick per microsecond.
+    assert {"blind", "always", "root", "bag"} <= set(rates) and all(0.7 < v < 1.4 for v in rates.values())
+    assert mine[-1]["comparable"] is True and mine[-1]["spread"] <= calibrate.SPREAD
+    assert mine[-1]["reuse"] == {"exact": True, "rewind": True}         # the prices describe an engine that can roll back
+
+
+def test_the_earlier_lineage_charged_blind_search_several_times_too_much():
+    old = json.loads((RECORDS / "engine-f0d6584.json").read_text())
+    assert old["kinds"]["blind"]["ticks_per_microsecond"] > 3 and old["comparable"] is False

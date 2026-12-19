@@ -133,6 +133,9 @@ for ordinary search remain unchanged for comparability.
 
 ### What a tick buys now
 
+This section describes lineage 1, with which the results on this page were made.
+[Lineage 2](lineage2.md) fits the prices again.
+
 A tick is meant to be one microsecond. After the speed-up it no longer is for
 every kind of search. `python -m scripts.calibrate` measures the rate on the
 current host ([recorded run](../runs/calibration/engine-f0d6584.json), 432

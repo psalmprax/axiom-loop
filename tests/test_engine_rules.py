@@ -47,7 +47,9 @@ def test_blind_search_is_exhaustive_in_order_and_charges_every_step(mod):
     sizes = [len(a) for a in seen]
     assert sizes == sorted(sizes)                                       # shortest answers first
     t = engine.TICKS
-    assert r.cost <= 40_001 and r.pops * t["pop"] + r.expands * t["expand"] + r.verifies * ctx.verify_ticks >= min(r.cost, 40_000) - 1e-6
+    paid = r.pops * t["pop"] + r.expands * t["expand"] + r.templates * t["template"] + r.verifies * ctx.verify_ticks
+    assert r.cost <= 40_001 and paid >= min(r.cost, 40_000) - 1e-6
+    assert 0 < r.templates < r.expands                                  # states repeat, so templates are reused
     if r.solved:
         assert ctx.verify(r.answer)
 
@@ -89,8 +91,10 @@ def test_consult_rule_decides_when_the_model_is_paid_for():
     assert always.forwards == len(answer) and len(o1.calls) == len(answer)       # one exact call per step
     assert never.forwards == 1 and o2.calls == [len(ctx.bag_prompt)]            # one bag call, nothing else
     assert 1 <= root.forwards <= 2
-    fwd = engine.fwd_ticks(len(ctx.prompt), 1.0)
-    assert always.cost >= len(answer) * fwd and never.cost < always.cost or len(answer) == 1
+    # The first call runs the whole prompt; each later one runs the single token that is new.
+    assert always.fwd_tokens == len(ctx.prompt) + len(answer) - 1 and never.fwd_tokens == len(ctx.bag_prompt)
+    fwd = engine.fwd_ticks(len(ctx.prompt), 1.0) + (len(answer) - 1) * engine.fwd_ticks(1, 1.0)
+    assert always.cost >= fwd and never.cost < always.cost or len(answer) == 1
 
 
 def test_cached_replay_gives_identical_results():

@@ -15,8 +15,11 @@ least-squares fit of real microseconds per operation next to the price the engin
 
 Each pop is followed by one expansion or one judge call, so the pop price cannot be fitted
 on its own: the fitted "expand" and "verify" rows include it, and so do the charged ones.
-Prompts have nearly one length per project, so the split between "model call" and "model
-token" is weakly determined; read their sum per call. The fit is constrained to be nonnegative.
+"template" is the extra time of an expansion that has to order its next tokens afresh.
+"model token" counts the tokens a model call has to run, which is the part of its query
+that the call before it did not already begin with; the model scorers here keep the
+engine's cached prompt (axiom_loop/representation/reuse.py), and every search starts with
+that cache forgotten. The fit is constrained to be nonnegative.
 
 Kinds whose ratios differ are not comparable in ticks: a saving in ticks between them need
 not be a saving in time. The prices live in axiom_loop/engine.py, axiom_loop/memory.py and
@@ -37,12 +40,13 @@ from scipy.optimize import nnls
 from axiom_loop import engine, memory, model as M, rsi
 from axiom_loop.core import file_digest
 from axiom_loop.domains import maggrav, nnps
+from axiom_loop.representation.reuse import ReusingScorer
 
 BUDGET = 150_000
 RULES = {"always": (("1",), ("L",)),
          "root": (("-", "1", "d"), ("-", "L", "*", "2", "o")),
          "bag": (("L",), ("-", "L", "*", "2", "*", "2", "o"))}
-COLUMNS = ("per search", "expand", "verify nnps", "verify mag", "model call", "model token")
+COLUMNS = ("per search", "expand", "template", "verify nnps", "verify mag", "model call", "model token")
 SPREAD = 1.5
 
 
@@ -52,18 +56,20 @@ def measure(mod, task, scorer, consult, priority, repeats):
     for _ in range(repeats):
         if isinstance(scorer, M.Scorer):
             scorer.cache.clear()
+            scorer.forget()                              # every search pays for its own prompt
         ctx = mod.context(task)
         start = time.perf_counter()
         r = engine.search(ctx, scorer, priority, consult, BUDGET)
         wall = (time.perf_counter() - start) * 1e6
         best = wall if best is None else min(best, wall)
-    return dict(domain=mod.NAME, wall=best, charged=r.spent, expands=r.expands, verifies=r.verifies,
-                forwards=r.forwards, tokens=r.fwd_tokens * getattr(scorer, "factor", 1.0))
+    factor = getattr(scorer, "factor", 1.0)              # both parts of a model call grow with the model
+    return dict(domain=mod.NAME, wall=best, charged=r.spent, expands=r.expands, templates=r.templates,
+                verifies=r.verifies, forwards=r.forwards * factor, tokens=r.fwd_tokens * factor)
 
 
 def fit(rows):
-    a = np.array([[1, r["expands"], r["verifies"] * (r["domain"] == "nnps"), r["verifies"] * (r["domain"] == "mag"),
-                   r["forwards"], r["tokens"]] for r in rows], float)
+    a = np.array([[1, r["expands"], r["templates"], r["verifies"] * (r["domain"] == "nnps"),
+                   r["verifies"] * (r["domain"] == "mag"), r["forwards"], r["tokens"]] for r in rows], float)
     y = np.array([r["wall"] for r in rows])
     keep = [i for i in range(a.shape[1]) if a[:, i].any()]
     coef, _ = nnls(a[:, keep], y)          # no operation takes negative time
@@ -74,7 +80,8 @@ def fit(rows):
 
 def charged():
     pop = engine.TICKS["pop"]
-    return {"expand": engine.TICKS["expand"] + pop, "verify nnps": nnps.VERIFY_TICKS + pop,
+    return {"expand": engine.TICKS["expand"] + pop,
+            "template": engine.TICKS["template"], "verify nnps": nnps.VERIFY_TICKS + pop,
             "verify mag": maggrav.VERIFY_TICKS + pop, "model call": engine.TICKS["fwd0"],
             "model token": engine.TICKS["fwd_tok"]}
 
@@ -83,7 +90,7 @@ def calibrate(tasks=12, rounds=2, repeats=3, snapshot=None):
     if min(tasks, rounds, repeats) < 1:
         raise ValueError("counts must be positive")
     models = [M.build(0), M.build(0, num_hidden_layers=6, intermediate_size=768)]
-    scorers = [M.Scorer(m, uid=f"m{i}") for i, m in enumerate(models)]
+    scorers = [ReusingScorer(m, uid=f"m{i}") for i, m in enumerate(models)]
     blind = M.UniformScorer()
     recall = memory.Scorer(snapshot, rsi.DOMAINS, "calibrate") if snapshot else None
     rows = {k: [] for k in ("blind", *RULES, *(["memory"] if recall else []))}
@@ -108,7 +115,9 @@ def calibrate(tasks=12, rounds=2, repeats=3, snapshot=None):
     return dict(host=dict(platform=platform.platform(), python=platform.python_version(), numpy=np.__version__,
                           cpus=os.cpu_count()),
                 engine=file_digest(Path(engine.__file__)), budget=BUDGET, charged=charged(), kinds=kinds,
-                fit={"blind": fit(rows["blind"]), "model": fit([r for k in RULES for r in rows[k]])},
+                reuse=dict(exact=all(s.reuse for s in scorers), rewind=all(s.rewind for s in scorers)),
+                fit={"blind": fit(rows["blind"]), "model": fit([r for k in RULES for r in rows[k]]),
+                     "all": fit([r for k in ("blind", *RULES) for r in rows[k]])},
                 spread=round(max(ratios) / min(ratios), 2), comparable=max(ratios) / min(ratios) <= SPREAD)
 
 
@@ -126,11 +135,16 @@ def main():
     print(f"{'kind':8} {'runs':>5} {'wall s':>9} {'charged s':>10} {'ticks per microsecond':>22}")
     for kind, k in report["kinds"].items():
         print(f"{kind:8} {k['runs']:5} {k['wall_s']:9.2f} {k['charged_s']:10.2f} {k['ticks_per_microsecond']:22.2f}")
-    print(f"\n{'operation':12} {'charged':>8} {'blind fit':>10} {'model fit':>10}   (microseconds)")
+    print(f"\n{'operation':12} {'charged':>8} {'blind fit':>10} {'model fit':>10} {'one fit':>10}   (microseconds)")
     for name in COLUMNS:
-        cells = [report["charged"].get(name), *(report["fit"][k]["microseconds"].get(name) for k in ("blind", "model"))]
-        print(f"{name:12} " + " ".join(f"{'' if c is None else c:>{w}}" for c, w in zip(cells, (8, 10, 10))))
-    print(f"fit quality (R2): blind {report['fit']['blind']['r2']}, model {report['fit']['model']['r2']}")
+        cells = [report["charged"].get(name),
+                 *(report["fit"][k]["microseconds"].get(name) for k in ("blind", "model", "all"))]
+        print(f"{name:12} " + " ".join(f"{'' if c is None else c:>{w}}" for c, w in zip(cells, (8, 10, 10, 10))))
+    fits = report["fit"]
+    print(f"fit quality (R2): blind {fits['blind']['r2']}, model {fits['model']['r2']}, one fit {fits['all']['r2']}")
+    if not report["reuse"]["rewind"]:
+        print("\nThis native engine cannot roll back, so model calls run more tokens than they are charged for.",
+              file=sys.stderr)
     if not report["comparable"]:
         print(f"\nThe kinds differ by {report['spread']}x. Tick savings between them are not time savings.",
               file=sys.stderr)

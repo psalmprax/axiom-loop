@@ -1,0 +1,488 @@
+{
+ "plan_sha256": "ea5fc32c6c40af5900e090e32f44a5a413ce1f9ec54658b63a5235a640d8fba2",
+ "seeds": {
+  "0": {
+   "n_test": 100,
+   "audit": {
+    "self": {
+     "nnps": {
+      "correct": 71,
+      "retrieved": 0,
+      "verifies": 269313,
+      "forwards": 0
+     },
+     "mag": {
+      "correct": 84,
+      "retrieved": 0,
+      "verifies": 140027,
+      "forwards": 100
+     }
+    },
+    "frozen-hand": {
+     "nnps": {
+      "correct": 71,
+      "retrieved": 0,
+      "verifies": 269313,
+      "forwards": 0
+     },
+     "mag": {
+      "correct": 83,
+      "retrieved": 0,
+      "verifies": 191239,
+      "forwards": 0
+     }
+    },
+    "blind": {
+     "nnps": {
+      "correct": 64,
+      "retrieved": 0,
+      "verifies": 142327,
+      "forwards": 0
+     },
+     "mag": {
+      "correct": 36,
+      "retrieved": 0,
+      "verifies": 38950,
+      "forwards": 0
+     }
+    },
+    "blind-tuned": {
+     "nnps": {
+      "correct": 71,
+      "retrieved": 0,
+      "verifies": 269313,
+      "forwards": 0
+     },
+     "mag": {
+      "correct": 83,
+      "retrieved": 0,
+      "verifies": 191239,
+      "forwards": 0
+     }
+    },
+    "self@g1": {
+     "nnps": {
+      "correct": 71,
+      "retrieved": 0,
+      "verifies": 269313,
+      "forwards": 0
+     },
+     "mag": {
+      "correct": 84,
+      "retrieved": 0,
+      "verifies": 140027,
+      "forwards": 100
+     }
+    }
+   },
+   "solved": {
+    "self": {
+     "nnps": 71,
+     "mag": 84,
+     "ticks_s": 6.3455987999999675,
+     "real_s": 10.231397403988012,
+     "ticks_per_microsecond": 0.6202084182094783
+    },
+    "frozen-hand": {
+     "nnps": 71,
+     "mag": 83,
+     "ticks_s": 5.281479099999989,
+     "real_s": 7.377843996990123,
+     "ticks_per_microsecond": 0.715856705855346
+    },
+    "blind": {
+     "nnps": 64,
+     "mag": 36,
+     "ticks_s": 11.129461100000002,
+     "real_s": 22.763483721011653,
+     "ticks_per_microsecond": 0.48891730441624104
+    },
+    "blind-tuned": {
+     "nnps": 71,
+     "mag": 83,
+     "ticks_s": 5.281479099999989,
+     "real_s": 7.167808932001208,
+     "ticks_per_microsecond": 0.7368331313102444
+    },
+    "self@g1": {
+     "nnps": 71,
+     "mag": 84,
+     "ticks_s": 6.3455987999999675,
+     "real_s": 7.812052558994765,
+     "ticks_per_microsecond": 0.8122831678460319
+    }
+   },
+   "tasks_sha256": "a58f3279aca828780d5bb14fd122454a2e5117bcc9c82233d7dac36937d1b12a",
+   "tight_enumerator": {
+    "nnps": 78,
+    "mag": 83
+   },
+   "paired_self_vs": {
+    "frozen-hand": {
+     "budgets_saved": -8.867581936817016,
+     "p_mean_cost_lower": 0.991900404979751,
+     "solved_only_by_self": 11,
+     "solved_only_by_other": 10,
+     "p_solves_more": 0.5,
+     "faster": 17,
+     "slower": 77,
+     "p_faster_more_often": 0.9999999999710772,
+     "saved_by_domain": {
+      "nnps": 0.0,
+      "mag": -8.867581936817016
+     },
+     "wall_seconds_saved": -2.8535534069978894,
+     "p_wall_lower": 1.0,
+     "ticks_comparable": true
+    },
+    "blind": {
+     "budgets_saved": 48.00969168399851,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 55,
+     "solved_only_by_other": 0,
+     "p_solves_more": 2.7755575615628914e-17,
+     "faster": 121,
+     "slower": 34,
+     "p_faster_more_often": 6.051071432161789e-13,
+     "saved_by_domain": {
+      "nnps": 16.28822852952451,
+      "mag": 31.721463154473998
+     },
+     "wall_seconds_saved": 12.53208631702364,
+     "p_wall_lower": 4.999750012499375e-05,
+     "ticks_comparable": true
+    },
+    "blind-tuned": {
+     "budgets_saved": -8.867581936817016,
+     "p_mean_cost_lower": 0.991900404979751,
+     "solved_only_by_self": 11,
+     "solved_only_by_other": 10,
+     "p_solves_more": 0.5,
+     "faster": 17,
+     "slower": 77,
+     "p_faster_more_often": 0.9999999999710772,
+     "saved_by_domain": {
+      "nnps": 0.0,
+      "mag": -8.867581936817016
+     },
+     "wall_seconds_saved": -3.0635884719868045,
+     "p_wall_lower": 0.999850007499625,
+     "ticks_comparable": true
+    },
+    "self@g1": {
+     "budgets_saved": 0.0,
+     "p_mean_cost_lower": 1.0,
+     "solved_only_by_self": 0,
+     "solved_only_by_other": 0,
+     "p_solves_more": 1.0,
+     "faster": 0,
+     "slower": 0,
+     "p_faster_more_often": 1.0,
+     "saved_by_domain": {
+      "nnps": 0.0,
+      "mag": 0.0
+     },
+     "wall_seconds_saved": -2.4193448449932475,
+     "p_wall_lower": 1.0,
+     "ticks_comparable": true
+    }
+   },
+   "systems": {
+    "self": {
+     "weights": "g1-c0",
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     },
+     "rules": {
+      "mag": {
+       "consult": "l",
+       "priority": "L + (2 * (2 * l))",
+       "use": true
+      },
+      "nnps": {
+       "consult": "1",
+       "priority": "L - (2 * (2 * o))",
+       "use": false
+      }
+     }
+    },
+    "frozen-hand": {
+     "weights": null,
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     },
+     "rules": {
+      "mag": {
+       "consult": "1 - d",
+       "priority": "L - (2 * (2 * o))",
+       "use": true
+      },
+      "nnps": {
+       "consult": "1 - d",
+       "priority": "L - (2 * (2 * o))",
+       "use": true
+      }
+     }
+    },
+    "blind": {
+     "weights": null,
+     "genes": null,
+     "rules": {
+      "nnps": {
+       "priority": "L",
+       "consult": "1",
+       "use": true
+      },
+      "mag": {
+       "priority": "L",
+       "consult": "1",
+       "use": true
+      }
+     }
+    },
+    "blind-tuned": {
+     "weights": null,
+     "genes": null,
+     "rules": {
+      "nnps": {
+       "priority": "L - (2 * (2 * o))",
+       "consult": "1",
+       "use": true
+      },
+      "mag": {
+       "priority": "U - (2 * o)",
+       "consult": "1",
+       "use": true
+      }
+     }
+    }
+   },
+   "self_steps": [
+    {
+     "name": "self@g1",
+     "generation": 1,
+     "minutes": 1.791995147864024,
+     "edit": null,
+     "rules": {
+      "mag": {
+       "consult": "l",
+       "priority": "L + (2 * (2 * l))",
+       "use": true
+      },
+      "nnps": {
+       "consult": "1",
+       "priority": "L - (2 * (2 * o))",
+       "use": false
+      }
+     },
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     }
+    }
+   ],
+   "generations": {
+    "self": 6,
+    "frozen-hand": 14
+   },
+   "self_solved_by_prompt_novelty": {
+    "nnps": {
+     "prompt_trained_on": [
+      0,
+      0
+     ],
+     "prompt_new": [
+      71,
+      100
+     ]
+    },
+    "mag": {
+     "prompt_trained_on": [
+      80,
+      85
+     ],
+     "prompt_new": [
+      4,
+      15
+     ]
+    }
+   },
+   "certificates": {
+    "self": {
+     "tests": 2,
+     "certified": 2,
+     "promotions": 2
+    },
+    "frozen-hand": {
+     "tests": 1,
+     "certified": 0,
+     "promotions": 0
+    }
+   }
+  }
+ },
+ "proposal_quality": {
+  "overall": {
+   "model": {
+    "n": 96,
+    "beat_incumbent": 23,
+    "mean_saved": -0.5112604166666666
+   },
+   "step": {
+    "n": 235,
+    "beat_incumbent": 57,
+    "mean_saved": -0.17075744680851063
+   },
+   "prior": {
+    "n": 71,
+    "beat_incumbent": 12,
+    "mean_saved": -0.7165915492957746
+   },
+   "mutation": {
+    "n": 53,
+    "beat_incumbent": 10,
+    "mean_saved": -0.872245283018868
+   }
+  },
+  "beat_incumbent_by_generation": {
+   "1": {
+    "model": [
+     3,
+     16
+    ],
+    "step": [
+     33,
+     90
+    ],
+    "prior": [
+     6,
+     12
+    ],
+    "mutation": [
+     1,
+     8
+    ]
+   },
+   "2": {
+    "model": [
+     4,
+     16
+    ],
+    "step": [
+     9,
+     30
+    ],
+    "prior": [
+     1,
+     12
+    ],
+    "mutation": [
+     1,
+     8
+    ]
+   },
+   "3": {
+    "model": [
+     2,
+     16
+    ],
+    "step": [
+     9,
+     31
+    ],
+    "prior": [
+     1,
+     12
+    ],
+    "mutation": [
+     1,
+     7
+    ]
+   },
+   "4": {
+    "step": [
+     4,
+     27
+    ],
+    "model": [
+     6,
+     16
+    ],
+    "prior": [
+     2,
+     12
+    ],
+    "mutation": [
+     3,
+     9
+    ]
+   },
+   "5": {
+    "model": [
+     4,
+     16
+    ],
+    "step": [
+     0,
+     30
+    ],
+    "mutation": [
+     2,
+     10
+    ],
+    "prior": [
+     0,
+     11
+    ]
+   },
+   "6": {
+    "model": [
+     4,
+     16
+    ],
+    "mutation": [
+     2,
+     11
+    ],
+    "step": [
+     2,
+     27
+    ],
+    "prior": [
+     2,
+     12
+    ]
+   }
+  },
+  "from_generation_2": {
+   "model": [
+    20,
+    80
+   ],
+   "step": [
+    24,
+    145
+   ],
+   "prior": [
+    6,
+    59
+   ],
+   "mutation": [
+    9,
+    45
+   ]
+  },
+  "model_vs_prior_fisher_p": 0.0210280034654194
+ }
+}

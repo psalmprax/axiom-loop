@@ -104,7 +104,7 @@ from ..engine import Grammar, TaskCtx  # noqa: E402
 
 END = len(vocab.NNPS_IDS)                # local index of the token that closes a program
 GRAMMAR = Grammar(ids=(*vocab.NNPS_IDS, vocab.EOS), arity=(1,) * END + (0,), max_nodes=MAX_NODES)
-VERIFY_TICKS = 7.0                       # scripts/calibrate.py
+VERIFY_TICKS = 5.0                       # scripts/calibrate.py
 
 
 def context(task: dict) -> TaskCtx:

@@ -125,10 +125,11 @@ def test_charge_before_inference_and_checks():
     net = Network(48, np.random.default_rng(42))
     model = Controller(a, net)
     t = mag.make_tasks(10, 1)[0]
-    for budget in (1, 49, 50, 199, 205, 206, 223, 224, 120000):
+    first_check = 206 + mag.VERIFY_TICKS                 # the controller's own charges, then the judge's price
+    for budget in (1, 49, 50, 199, 205, 206, first_check - 0.5, first_check, 120000):
         r = model.solve("mag", t, budget)
         assert r.spent <= budget
-        if budget < 224:
+        if budget < first_check:
             assert not r.checks and not r.answer and r.cost == budget+1
     assert r.answer
 

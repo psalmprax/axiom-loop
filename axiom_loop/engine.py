@@ -4,6 +4,15 @@ A tick is one modelled microsecond of this implementation on the machine it was 
 (scripts/calibrate.py writes the constants below). The model's own forward passes are charged,
 so a learned model has to win at equal compute, not at an equal number of candidates.
 
+Prices, lineage 2. Building the ordered list of next tokens for a state (a "template") is
+charged apart from an expansion that reuses one, because it takes about ten times as long.
+A model call is charged for the tokens that have to be run: the part of the query that the
+previous model query of this search does not already begin with. That is what a scorer that
+keeps the engine's cached prompt pays in real time (axiom_loop/representation/reuse.py),
+and the charge is computed from the queries alone, so it does not depend on any cache. The
+fixed part of a call grows with the model like the part per token, so both are multiplied
+by the model's cost factor.
+
 How a search runs: partial answers wait in a queue ordered by the ``priority`` rule. Taking one
 out costs a pop. A complete answer goes to the judge (a verify). An incomplete one is expanded:
 the ``consult`` rule decides whether to ask the model for the next-token distribution at this exact
@@ -24,8 +33,8 @@ import numpy as np
 
 from . import rules
 
-# calibrated by scripts/calibrate.py (modelled microseconds)
-TICKS = {"pop": 4.0, "expand": 20.0, "fwd0": 140.0, "fwd_tok": 100.0}
+# calibrated by scripts/calibrate.py (modelled microseconds); see runs/calibration
+TICKS = {"pop": 0.5, "expand": 2.5, "template": 32.0, "fwd0": 260.0, "fwd_tok": 100.0}
 EPS = 0.02
 
 
@@ -59,9 +68,10 @@ class Result:
     verifies: int
     pops: int
     expands: int = 0
-    fwd_tokens: int = 0
+    fwd_tokens: int = 0        # tokens charged: for each model call, the part not shared with the call before
     retrieved: int = 0
     spent: float = 0.0  # actual ticks charged, including on failure
+    templates: int = 0
 
 
 @functools.lru_cache(maxsize=None)
@@ -72,7 +82,17 @@ def _legal(grammar: Grammar) -> tuple[np.ndarray, ...]:
 
 
 def fwd_ticks(tokens: int, factor: float, costs=TICKS) -> float:
-    return costs["fwd0"] + costs["fwd_tok"] * tokens * factor
+    return (costs["fwd0"] + costs["fwd_tok"] * tokens) * factor
+
+
+def new_tokens(query: Sequence[int], previous: Sequence[int] | None) -> int:
+    """How many tokens of `query` have to be run when the engine still holds `previous`. At least one."""
+    if previous is None:
+        return max(1, len(query))
+    shared, limit = 0, min(len(query), len(previous))
+    while shared < limit and query[shared] == previous[shared]:
+        shared += 1
+    return max(1, len(query) - shared)
 
 
 def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str], budget: float,
@@ -95,16 +115,17 @@ def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str]
     cache = ctx.dists.setdefault(scorer.uid, {}) if is_model else None
     prompt, plen = ctx.prompt, len(ctx.prompt)
     heap = []
-    count = forwards = verifies = pops = expands = fwd_tokens = retrieved = 0
+    count = forwards = verifies = pops = expands = fwd_tokens = retrieved = built = 0
     ticks = 0.0
     tested = set()
     guide = None
     bag = None
     templates = {}
+    previous = None                                # the last model query of this search
 
     def result(answer=None):
         return Result(answer is not None, ticks if answer is not None else budget + 1,
-                      answer, forwards, verifies, pops, expands, fwd_tokens, retrieved, ticks)
+                      answer, forwards, verifies, pops, expands, fwd_tokens, retrieved, ticks, built)
 
     def pay(amount):
         nonlocal ticks
@@ -141,7 +162,7 @@ def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str]
                 return outcome
 
     def expand(prefix, open_, L, U, l, H):
-        nonlocal forwards, count, expands, fwd_tokens, bag
+        nonlocal forwards, count, expands, fwd_tokens, bag, previous, built
         d = len(prefix)
         slack = g.max_nodes - d - open_
         if slack < 0:
@@ -155,17 +176,22 @@ def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str]
         exact = is_model and float(con_fn(L, l, float(d), float(open_), H, U)) > 0
         if exact or (is_model and ctx.bag_prompt is not None and bag is None):
             key = prefix if exact else "bag"
-            length = plen + d if exact else len(ctx.bag_prompt)
-            charge = guide.call_ticks if guide is not None else fwd_ticks(length, scorer.factor, costs)
+            if guide is not None:
+                length, charge = (plen + d if exact else len(ctx.bag_prompt)), guide.call_ticks
+            else:
+                query = prompt + [ids[t] for t in prefix] if exact else ctx.bag_prompt
+                length = new_tokens(query, previous)
+                charge = fwd_ticks(length, scorer.factor, costs)
             if not pay(charge):
                 return False
             forwards += 1
             fwd_tokens += length
+            if guide is None:
+                previous = query
             if key not in cache:
                 if guide is not None:
                     cache[key] = guide.distribution(prefix) if exact else guide.bag
                 else:
-                    query = prompt + [ids[t] for t in prefix] if exact else ctx.bag_prompt
                     cache[key] = scorer.dist(query, ids)
             full = cache[key]
             if not exact:
@@ -178,6 +204,9 @@ def search(ctx: TaskCtx, scorer, priority: Sequence[str], consult: Sequence[str]
         state = (d, open_, L, U)
         template = None if exact else templates.get(state)
         if template is None:
+            if not pay(costs["template"]):
+                return False
+            built += 1
             if full is None:
                 q = np.full(len(legal), 1.0 / len(legal))
             else:

@@ -12,6 +12,11 @@ supports a small CPU memory model that learns from verified examples.
 | adopts a change when | an anytime-valid certificate on never-reused tasks says so; all certificates share one 5% error budget | a sign test on a frozen holdout passes |
 | details | [docs/self_rewriting_loop.md](docs/self_rewriting_loop.md), results below | second half of this file |
 
+**This branch is [lineage 2](docs/lineage2.md): the engine's prices were fitted again to the
+stopwatch.** Blind search was charged 5 to 10 ticks per microsecond and is now charged 0.7 to
+1.0; a model call is charged for the tokens it has to run. Every result below was made with the
+earlier prices and none was rerun, except one short run described on that page.
+
 Judges are always the projects' own code, imported from checkouts pinned by commit and file hash:
 
 | Project | Task the model gets | Judge |

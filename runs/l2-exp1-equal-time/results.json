@@ -1,0 +1,246 @@
+{
+ "experiment": "ea5fc32c6c40af5900e090e32f44a5a413ce1f9ec54658b63a5235a640d8fba2",
+ "question": "At equal wall-clock time per task, does the self arm's certified system solve more fresh tasks than search without a model: the engine's blind search with a tuned rule, and a plain enumerator?",
+ "allowance_microseconds": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "seeds": {
+  "0": {
+   "plan_sha256": "13377ba5d74bbc1c6a45a7d5688d963cfb5ccc089f910238e17e83f2560231e7",
+   "reuse": {
+    "exact": true,
+    "rewind": true
+   },
+   "ticks_per_microsecond_at_the_nominal_budget": {
+    "blind": {
+     "nnps": 0.7516573721907909,
+     "mag": 0.7103155448727325
+    },
+    "self": {
+     "nnps": 1.2808790394066452,
+     "mag": 1.0260048629861014
+    },
+    "self+reuse": {
+     "nnps": 0.9071668699925481,
+     "mag": 0.7111416480960185
+    },
+    "model at every step": {
+     "nnps": 0.24019387197942915,
+     "mag": 0.10948192797613024
+    },
+    "model at every step+reuse": {
+     "nnps": 0.8333620902227499,
+     "mag": 0.7584450029316961
+    },
+    "blind-tuned": {
+     "nnps": 0.9950641064631784,
+     "mag": 1.034466802087029
+    }
+   },
+   "solved": {
+    "blind": {
+     "nnps": 45,
+     "mag": 38
+    },
+    "self": {
+     "nnps": 63,
+     "mag": 73
+    },
+    "self+reuse": {
+     "nnps": 62,
+     "mag": 73
+    },
+    "model at every step": {
+     "nnps": 15,
+     "mag": 5
+    },
+    "model at every step+reuse": {
+     "nnps": 22,
+     "mag": 7
+    },
+    "blind-tuned": {
+     "nnps": 63,
+     "mag": 78
+    },
+    "plain enumerator": {
+     "nnps": 72,
+     "mag": 78
+    }
+   },
+   "seconds_per_task": {
+    "blind": {
+     "nnps": {
+      "mean": 0.07181639178987098,
+      "mean_when_unsolved": 0.1265600613452989,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 120000.0
+     },
+     "mag": {
+      "mean": 0.16177594475004298,
+      "mean_when_unsolved": 0.25605157401617273,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 120000.0
+     }
+    },
+    "self": {
+     "nnps": {
+      "mean": 0.05277827633004563,
+      "mean_when_unsolved": 0.132336486324159,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 96065.92795549838
+     },
+     "mag": {
+      "mean": 0.07552884201993948,
+      "mean_when_unsolved": 0.1986955263704052,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 153900.72944791522
+     }
+    },
+    "self+reuse": {
+     "nnps": {
+      "mean": 0.044312416180036965,
+      "mean_when_unsolved": 0.10589605152625536,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 136075.03049888223
+     },
+     "mag": {
+      "mean": 0.06260392070002126,
+      "mean_when_unsolved": 0.16102291962953233,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 240000.0
+     }
+    },
+    "model at every step": {
+     "nnps": {
+      "mean": 0.22167110685993976,
+      "mean_when_unsolved": 0.2565585938470844,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 60000.0
+     },
+     "mag": {
+      "mean": 1.1362563997200414,
+      "mean_when_unsolved": 1.1923108739264103,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 120000.0
+     }
+    },
+    "model at every step+reuse": {
+     "nnps": {
+      "mean": 0.06660459046999677,
+      "mean_when_unsolved": 0.07977252534615567,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 125004.31353341248
+     },
+     "mag": {
+      "mean": 0.15266422528000476,
+      "mean_when_unsolved": 0.16181976869890888,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 240000.0
+     }
+    },
+    "blind-tuned": {
+     "nnps": {
+      "mean": 0.04891087140998934,
+      "mean_when_unsolved": 0.11927722343224977,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 74629.80798473838
+     },
+     "mag": {
+      "mean": 0.05183733484003824,
+      "mean_when_unsolved": 0.17706504200015677,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 310340.04062610865
+     }
+    }
+   },
+   "paired": {
+    "self vs blind-tuned": {
+     "solved": [
+      136,
+      141
+     ],
+     "only_first": 7,
+     "only_second": 12,
+     "p_two_sided": 0.359283447265625
+    },
+    "self vs plain enumerator": {
+     "solved": [
+      136,
+      150
+     ],
+     "only_first": 7,
+     "only_second": 21,
+     "p_two_sided": 0.012540951371192932
+    },
+    "self+reuse vs self": {
+     "solved": [
+      135,
+      136
+     ],
+     "only_first": 1,
+     "only_second": 2,
+     "p_two_sided": 1.0
+    },
+    "model at every step+reuse vs model at every step": {
+     "solved": [
+      29,
+      20
+     ],
+     "only_first": 9,
+     "only_second": 0,
+     "p_two_sided": 0.00390625
+    },
+    "model at every step+reuse vs self": {
+     "solved": [
+      29,
+      136
+     ],
+     "only_first": 0,
+     "only_second": 107,
+     "p_two_sided": 1.232595164407831e-32
+    },
+    "model at every step+reuse vs blind-tuned": {
+     "solved": [
+      29,
+      141
+     ],
+     "only_first": 0,
+     "only_second": 112,
+     "p_two_sided": 3.851859888774472e-34
+    }
+   }
+  }
+ },
+ "total_solved": {
+  "blind": {
+   "nnps": 45,
+   "mag": 38
+  },
+  "self": {
+   "nnps": 63,
+   "mag": 73
+  },
+  "self+reuse": {
+   "nnps": 62,
+   "mag": 73
+  },
+  "model at every step": {
+   "nnps": 15,
+   "mag": 5
+  },
+  "model at every step+reuse": {
+   "nnps": 22,
+   "mag": 7
+  },
+  "blind-tuned": {
+   "nnps": 63,
+   "mag": 78
+  },
+  "plain enumerator": {
+   "nnps": 72,
+   "mag": 78
+  }
+ },
+ "tests_per_project_and_seed": 100
+}

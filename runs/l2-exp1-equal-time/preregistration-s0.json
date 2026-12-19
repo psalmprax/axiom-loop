@@ -1,0 +1,159 @@
+{
+ "question": "At equal wall-clock time per task, does the self arm's certified system solve more fresh tasks than search without a model: the engine's blind search with a tuned rule, and a plain enumerator?",
+ "primary": "tasks solved within the allowance of real time by 'self' against 'blind-tuned' and against the plain enumerator, exact two-sided McNemar tests over both projects",
+ "seed": 0,
+ "plain_enumerator": "experiment.tight: shortest-first generate and test with a stopwatch, outside the engine",
+ "tests_per_project": 100,
+ "allowance_microseconds": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "ticks_per_microsecond_at_the_nominal_budget": {
+  "blind": {
+   "nnps": 0.7516573721907909,
+   "mag": 0.7103155448727325
+  },
+  "self": {
+   "nnps": 1.2808790394066452,
+   "mag": 1.0260048629861014
+  },
+  "self+reuse": {
+   "nnps": 0.9071668699925481,
+   "mag": 0.7111416480960185
+  },
+  "model at every step": {
+   "nnps": 0.24019387197942915,
+   "mag": 0.10948192797613024
+  },
+  "model at every step+reuse": {
+   "nnps": 0.8333620902227499,
+   "mag": 0.7584450029316961
+  },
+  "blind-tuned": {
+   "nnps": 0.9950641064631784,
+   "mag": 1.034466802087029
+  }
+ },
+ "first_tick_caps": {
+  "blind": {
+   "nnps": 60000.0,
+   "mag": 120000.0
+  },
+  "self": {
+   "nnps": 96065.92795549838,
+   "mag": 153900.72944791522
+  },
+  "self+reuse": {
+   "nnps": 68037.51524944112,
+   "mag": 120000.0
+  },
+  "model at every step": {
+   "nnps": 60000.0,
+   "mag": 120000.0
+  },
+  "model at every step+reuse": {
+   "nnps": 62502.15676670624,
+   "mag": 120000.0
+  },
+  "blind-tuned": {
+   "nnps": 74629.80798473838,
+   "mag": 155170.02031305432
+  }
+ },
+ "systems": {
+  "blind": {
+   "weights": null,
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "self": {
+   "weights": "g1-c0",
+   "rules": {
+    "mag": {
+     "consult": "l",
+     "priority": "L + (2 * (2 * l))",
+     "use": true
+    },
+    "nnps": {
+     "consult": "1",
+     "priority": "L - (2 * (2 * o))",
+     "use": false
+    }
+   }
+  },
+  "self+reuse": {
+   "weights": "g1-c0",
+   "rules": {
+    "mag": {
+     "consult": "l",
+     "priority": "L + (2 * (2 * l))",
+     "use": true
+    },
+    "nnps": {
+     "consult": "1",
+     "priority": "L - (2 * (2 * o))",
+     "use": false
+    }
+   }
+  },
+  "model at every step": {
+   "weights": "g1-c0",
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "model at every step+reuse": {
+   "weights": "g1-c0",
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "blind-tuned": {
+   "weights": null,
+   "rules": {
+    "nnps": {
+     "priority": "L - (2 * (2 * o))",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "U - (2 * o)",
+     "consult": "1",
+     "use": true
+    }
+   }
+  }
+ },
+ "reuse": {
+  "exact": true,
+  "rewind": true
+ }
+}
