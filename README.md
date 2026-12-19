@@ -20,6 +20,15 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Experimental synthesis and million-task results
+
+[Run the new solvers and audit the results](docs/synthesis.md). The revised system
+passed 995,114 of 1,000,000 synthetic tasks, split equally between short programs
+and small equations. With the same 128-candidate cap, a learned decision tree
+improved from 55.10% to 84.84% over five rounds on a separate program test.
+On harder draws it remains difficult to identify long programs from five examples.
+All synthesis modes are opt-in and leave the promotion ledger alone.
+
 ## Optional second pass for difficult tasks
 
 [Deep search](docs/deep.md) retries unsolved tasks with a compiled list-program

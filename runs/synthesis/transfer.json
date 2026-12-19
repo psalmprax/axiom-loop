@@ -1,0 +1,1329 @@
+{
+  "revision": "393cbf5a5c29a33b642e386286bbbdee47cc2ef7",
+  "status": {
+    "manifest_present": true,
+    "sealed_sha256": "a6d026f303a77cbb2f1dd5f8a74c394dd09f8139d811a9bfe4142c82063f6d47",
+    "disk_sha256": "a8177b252d81bf5a60fb58916dc850f323810c11434536dd2c5ab0f2a8f37329",
+    "drift": true
+  },
+  "seed": 1210207,
+  "promotion_allowed": false,
+  "rows": [
+    {
+      "key": "ac9d5d60fd2d55722faf3230d362b9d704713e30ed552114a0cae0aca0c908e2",
+      "count": 8,
+      "refined": [
+        "exp(-sin(1.6007002923478*a))",
+        "exp(cos(2.0434012147644*a))",
+        "0.527561635157545*exp(-cos(a))",
+        "sin(0.521768903821427*a)**2",
+        "0.536959656486402 - cos(a)",
+        "0.536959656486402 - cos(a)",
+        "sin(1.72293827423947*log(a))",
+        "(cos(a) - 0.526314722667681)**2"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "exp(-sin(1.60036879039611*a))",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8665176071194165,
+          "noise": 0.010127817272448372
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "30d2d681967d75682aa2c58b9bfc64b17bdc905a79927a1285e5aee671893493",
+      "count": 8,
+      "refined": [
+        "sqrt(exp(0.900083369297298*a))",
+        "exp(0.450041684648383*a)",
+        "exp(0.450041684648383*a)",
+        "0.853420004554467*sqrt(exp(a))",
+        "0.853420004554467*sqrt(exp(a))",
+        "0.853420004554467*sqrt(exp(a))",
+        "exp(sqrt(a - 0.979623127415953))",
+        "exp(sqrt(a - 0.979623127415953))"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          136,
+          134,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "exp(0.450245546982488*a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(0.45024554698404*a)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8757044681568524,
+          "noise": 0.009896345127240773
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "efbe7a13bc530a1c33412b9de9a82be27577b01749b0c0bf16cb64a3b7c0ae56",
+      "count": 8,
+      "refined": [
+        "-cos(a - 0.990133483373159)",
+        "-cos(a - 0.990133483373159)",
+        "-sin(a + 0.58066284342993)",
+        "-sin(a + 0.58066284342993)",
+        "cos(a + 2.15145917022524)",
+        "cos(a + 2.15145917022524)",
+        "sin(a - 2.56092981016806)",
+        "sin(a - 2.56092981016806)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          142,
+          139,
+          132,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(a + 2.15180799568117)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "cos(a + 2.151807995111)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8756192751793089,
+          "noise": 0.00953307279236362
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "8d01dfbe4a89a919584c8f49964a32c25e033f4c05c909f7cbe7f13ea006ef58",
+      "count": 8,
+      "refined": [
+        "cos(a - 1.80998483318338)",
+        "cos(a - 1.80998483318338)",
+        "-cos(a + 1.3316078204186)",
+        "-cos(a + 1.3316078204186)",
+        "sin(a - 0.239188506388852)",
+        "sin(a - 0.239188506388852)",
+        "sin(cos(a - 1.80988319096812))",
+        "sin(cos(a - 1.80988319096812))"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": false,
+        "action": "widen_search",
+        "law": null,
+        "found_by": null,
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "f70607ff28fd812912bf125c859a5ffa474e26cbe6734c2228b118ff47e1d09f",
+      "count": 8,
+      "refined": [
+        "cos(exp(a) - 0.610882201273756)",
+        "cos(exp(a) - 0.610882201273756)",
+        "-sin(exp(a) - 2.18167852806568)",
+        "sin(exp(a) + 0.959914125521135)",
+        "sin(exp(a) + 0.959914125521135)",
+        "-exp(-2.2762232215278*a)",
+        "-0.00548166564106384/a**2",
+        "-0.00548166564106384/a**2"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          133,
+          136,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(exp(a) - 0.611131668363556)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "cos(exp(a) - 0.611131668407224)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8613457205396687,
+          "noise": 0.009668920498281972
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "fcc279c93db29379367bd50abc4bbc1a93ac2229e2f1e6e33aedbec0ee37637e",
+      "count": 8,
+      "refined": [
+        "sin(1.26000029543812*b)",
+        "sin(1.26000029543812*b)",
+        "sin(sin(1.25999993570344*b))",
+        "cos(1.0*sqrt(b))",
+        "-cos(b + 2.83747559321505)",
+        "-cos(b + 2.83747559321505)",
+        "-sin(b - 1.87491344444879)",
+        "-sin(b - 1.87491344444879)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          138,
+          135,
+          144,
+          145
+        ],
+        "action": "confirmed",
+        "law": "sin(1.2600111985327*b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "sin(1.26001119852983*b)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8050718942383206,
+          "noise": 0.010115367602045025
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "ef37b6834db835a19882cbd11376b80c425c09ccb130408559184b8a1b58396e",
+      "count": 8,
+      "refined": [
+        "sin(cos(a) + 2.21170194886971)",
+        "sin(cos(a) + 2.21170194886971)",
+        "-sin(cos(a) - 0.929890703722729)",
+        "cos(cos(a) + 0.640905622044607)",
+        "cos(cos(a) + 0.640905622044607)",
+        "sin(log(1.59689711322419*a))",
+        "cos(log(a) - 1.10273405346558)",
+        "cos(log(a) - 1.10273405346558)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          138,
+          132,
+          139,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sin(cos(a) + 2.21126666988499)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "sin(cos(a) + 2.21126667370716)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8403465415031421,
+          "noise": 0.010246761109699071
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "9db97349af2872314a81f43714833d6ccd5fe655179d4bab437f153a8b1a53ad",
+      "count": 8,
+      "refined": [
+        "exp(1.54974246450223*a)",
+        "exp(1.54974246450223*a)",
+        "exp(1.54974246450223*a)",
+        "1.57337127700137*a**4",
+        "(a**2 + 0.997303172296196)**2",
+        "(a**2 + 0.997303172296196)**2",
+        "(-a**2 - 0.997303173113737)**2",
+        "(a + 0.264928176008608)**4"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          136,
+          135,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "exp(1.5497187549255*a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "exp(1.5497187549253*a)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8311696779563313,
+          "noise": 0.009484782273113198
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "12bbaa8d9938b88ff6fc3d752f74acc41a033c09cf3bf8d30a858de5cdcbedb5",
+      "count": 8,
+      "refined": [
+        "sin(1.74000521483507*b)",
+        "sin(1.74000521483507*b)",
+        "sin(sin(1.74000506992725*b))",
+        "-sin(0.000208296681257115*log(b))",
+        "-sin(5.37540963531666e-5*sqrt(b))",
+        "sin(cos(1.0*b))",
+        "cos(1.0*b)",
+        "-cos(1.0*b)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          138,
+          134,
+          144,
+          145
+        ],
+        "action": "confirmed",
+        "law": "sin(1.73995131333785*b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "sin(1.73995131334258*b)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.7718746289378146,
+          "noise": 0.010504884539322114
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "16e02ce76d778d4b06692e57c8d65f372e38129026de3dfd3eb2548d6d197368",
+      "count": 8,
+      "refined": [
+        "(b + 0.499070180869562)**2",
+        "(b + 0.499070180869562)**2",
+        "(-b - 0.499070180869562)**2",
+        "(-b - 0.499070180869562)**2",
+        "b*(b + 1.12454173674882)",
+        "b*(b + 1.12454173674882)",
+        "b**2 + 1.9273766986637",
+        "b**2 + 1.9273766986637"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(b + 0.499989437342465)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "(b + 0.499989437348518)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8349713003270565,
+          "noise": 0.01065666771028262
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "f334a18e926e4301df8a564258fbad760abf7f6e37ed4c0b18e4ad55dc35051a",
+      "count": 8,
+      "refined": [
+        "exp(1.35136664831971/b)",
+        "exp(1.35136664831971/b)",
+        "exp(1.35136664831971/b)",
+        "exp(sin(1.48808546244977/b))",
+        "sqrt(exp(2.70273329672031/b))",
+        "(b + 1.90629515915009)/b",
+        "(b + 1.90629515915009)/b",
+        "exp(exp(-0.240955121065966*b))"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          136,
+          135,
+          145,
+          142,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "exp(1.35022188910143/b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(1.35022188905916/b)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.9390327424333798,
+          "noise": 0.009413034923612944
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "a77adcab8806cec4590e49eec7af3a984fae63ecb5f193beec23e8180e9106ac",
+      "count": 8,
+      "refined": [
+        "log(1.38808395328531*a)",
+        "sqrt(a - 0.940173455638716)",
+        "sqrt(a - 0.940173455638716)",
+        "-log(0.720417520577674/a)",
+        "log(a) + 0.327924345329378",
+        "log(a) + 0.327924345329378",
+        "0.450080624197766*a",
+        "0.450080624197766*a"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          133,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sqrt(a - 0.941037548789224)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "sqrt(a - 0.941037544500247)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8526780767628511,
+          "noise": 0.01035578953173499
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "6d2c64ed7812c3ed2754d2119fee8d8141680dc9330289102e31832233bfa1ac",
+      "count": 8,
+      "refined": [
+        "sqrt(exp(2.08099293175234/a))",
+        "exp(1.04049646609047/a)",
+        "exp(1.04049646609047/a)",
+        "exp(1.04049646609047/a)",
+        "exp(sin(1.11172825357905/a))",
+        "(a + 1.36722448857521)/a",
+        "(a + 1.36722448857521)/a",
+        "2.50067338362937/sqrt(a)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          136,
+          135,
+          145,
+          143
+        ],
+        "action": "equivalent_class",
+        "law": "exp(1.04120855503088/a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(1.04120855491959/a)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8441684371268082,
+          "noise": 0.01049267760619439
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "5aed87393256d3131f0f3d408da7d01cb24a26a93a85b9e25554ae31e5216698",
+      "count": 8,
+      "refined": [
+        "(a - 1.40014642453595)**2",
+        "(1.40014642453571 - a)**2",
+        "(a - 1.40014642453595)**2",
+        "(1.40014642453571 - a)**2",
+        "0.000797137185437658*a**4",
+        "(cos(a) - 0.173475152370006)**2",
+        "(cos(a) - 0.173475152370006)**2",
+        "(0.173475152351374 - cos(a))**2"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(a - 1.40396942282664)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "(a - 1.40396942284152)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 1.0362428776158679,
+          "noise": 0.009714636746275073
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "e118822d73e5be65bb1ece710eb00fc22cce7baa0caa6a79e6f6db6e689fbac0",
+      "count": 8,
+      "refined": [
+        "1.05963334290568*exp(-sqrt(b))",
+        "0.53252050828919*sqrt(b**(-2))",
+        "0.532520508291659/b",
+        "exp(-0.969547942469594*sqrt(b))",
+        "sin(sin(0.545199054056945/b))",
+        "sin(0.539007534904978/b)",
+        "sin(0.539007534895095/b)",
+        "0.532520508291659/b"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "1.199486770332282 - 0.4400720010329732*exp(cos(sqrt(1/b)))",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "1.199486770332282 - 0.4400720010329732*exp(cos(sqrt(1/b)))",
+        "found_by": "first_pass",
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "1ee843b8e9fcb93a74ccd671f88b0842d21b5da0660efcc5db1b7c1428755220",
+      "count": 8,
+      "refined": [
+        "cos(b**2 - 1.92000370701005)",
+        "cos(b**2 - 1.92000370701005)",
+        "sin(b**2 - 0.349207380214917)",
+        "sin(b**2 - 0.349207380214917)",
+        "sin((b - 0.0570633997917177)**2)",
+        "sin((b - 0.0570633997917177)**2)",
+        "sin((0.0570633998085664 - b)**2)",
+        "-sin(b**2 + 2.79238527337506)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          133,
+          141,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(b**2 - 1.92017473881928)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": false,
+        "action": "widen_search",
+        "law": null,
+        "found_by": null,
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "08aa2f6d8ec03f2433fd1631b3a0ad3611f20c15fe37a026eec5e2c23d0b9adb",
+      "count": 8,
+      "refined": [
+        "cos(sqrt(a - 0.601237695384773))",
+        "cos(sqrt(a - 0.601237695384773))",
+        "sin(sqrt(a) + 1.38978375533289)",
+        "sin(sqrt(a) + 1.38978375533289)",
+        "cos(log(1.56824327972141*a))",
+        "-sin(log(a) - 1.12084026400018)",
+        "sin(log(a) + 2.02075238958995)",
+        "sin(log(a) + 2.02075238958995)"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "-2.180537575834102*exp(exp(-2/a)) + 0.24771192308233525*log(a) + 3.3935409689075793",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "-2.180537575834102*exp(exp(-2/a)) + 0.24771192308233525*log(a) + 3.3935409689075793",
+        "found_by": "first_pass",
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "1b2685bd9e3a2162810a799438bf06102b8335416dcb1fb42a23110c47da4989",
+      "count": 8,
+      "refined": [
+        "(b - 1.78991453731918)**2",
+        "(b - 1.78991453731918)**2",
+        "(1.78991453731912 - b)**2",
+        "(1.78991453731912 - b)**2",
+        "sin(b + 1.35111303003498)**2",
+        "sin(b + 1.35111303003498)**2",
+        "cos(b - 0.219683296747356)**2",
+        "cos(b - 0.219683296747356)**2"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(b - 1.78825962430421)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "(b - 1.78825962434573)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8780036757936378,
+          "noise": 0.00999839003028399
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "6481dd247ac7f58b9aaf95c693f14e04ebf48db6f6ad3c1cb175cafd8cadc92c",
+      "count": 8,
+      "refined": [
+        "cos(1.90998156313017*b)",
+        "sin(cos(1.91013069783768*b))",
+        "cos(2.08442244728544*sin(b))",
+        "cos(2*b)",
+        "sin(cos(b) - 2.50858302170055)",
+        "sin(cos(b) - 2.50858302170055)",
+        "cos(cos(b) + 2.20380589787951)",
+        "cos(cos(b) + 2.20380589787951)"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": false,
+        "action": "widen_search",
+        "law": null,
+        "found_by": null,
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "4813504de65ce8ef52e896723d98b3fccf573a4d762b4aff48a35efaa857af78",
+      "count": 8,
+      "refined": [
+        "(a - 1.56005115231029)**2",
+        "(1.56005115231055 - a)**2",
+        "(a - 1.56005115231029)**2",
+        "(1.56005115231055 - a)**2",
+        "1.33256332690717*cos(a)**2",
+        "0.000824314155809588*a**4",
+        "(cos(a) - 0.0213533625041426)**2",
+        "(cos(a) - 0.0213533625041426)**2"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(a - 1.56157438185825)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "(a - 1.56157438165795)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.7921220171406381,
+          "noise": 0.009921898163829554
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "ddcc9677e2236a21c17535019a59115608550a3fa7b3c945ce89bdd8fb89c738",
+      "count": 8,
+      "refined": [
+        "cos(b + 0.989889650519786)",
+        "cos(b + 0.989889650519786)",
+        "-sin(b - 0.580906676275242)",
+        "-sin(b - 0.580906676275242)",
+        "sin(cos(b + 0.989953164969961))",
+        "sin(cos(b + 0.989953164969961))",
+        "-cos(b - 2.15170300307031)",
+        "-cos(b - 2.15170300307031)"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": false,
+        "action": "widen_search",
+        "law": null,
+        "found_by": null,
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "76fca39abccbb8fb01713c9c51fbc819e2ae1d5f089907a498b01dea5a6bcb58",
+      "count": 8,
+      "refined": [
+        "0.396505401721277*exp(-sqrt(a))",
+        "sin(sin(0.199460399872856/a))",
+        "sin(0.199064742903527/a)",
+        "sin(0.199064742898814/a)",
+        "0.198666272703482/a",
+        "0.198666272703482/a",
+        "0.198666272704521*sqrt(a**(-2))",
+        "log(exp(0.19866627273634/a))"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "0.2890242715750287*exp(exp(-sqrt(a))) - 0.27586539665962534",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "0.2890242715750287*exp(exp(-sqrt(a))) - 0.27586539665962534",
+        "found_by": "first_pass",
+        "replication": null,
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "568c25070719b3c37689142595d8a03acc8a7b04fd730268ecb418bf6e70fd3f",
+      "count": 8,
+      "refined": [
+        "0.0335732656686197/log(b)",
+        "0.0335732656686197/log(b)",
+        "exp(1.34990453234144/b)",
+        "exp(1.34990453234144/b)",
+        "exp(1.34990453234144/b)",
+        "exp(sin(1.90610228840011/b))",
+        "exp(-0.00640475041385682/log(b))",
+        "5.0*exp(-sqrt(b))"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": [
+          136,
+          135,
+          145,
+          142,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "exp(0.23712167882071/b)",
+        "keys": {
+          "judge": true,
+          "replication": false
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(0.23459440280158/b)",
+        "found_by": "search",
+        "replication": {
+          "passed": false,
+          "z_rms": 5.0,
+          "noise": 0.00971297184156875
+        },
+        "verified": false,
+        "correct": false
+      }
+    },
+    {
+      "key": "dc7dd1c0f50be1bdd4c5c2b774507f6e175d63ac7f8ff5614b8fb8c0d5ffdbbe",
+      "count": 8,
+      "refined": [
+        "cos(a**2 - 2.39099393548422)",
+        "cos(a**2 - 2.39099393548422)",
+        "sin(a**2 - 0.820197608689406)",
+        "sin(a**2 - 0.820197608689406)",
+        "-sin(a**2 + 2.32139504490005)",
+        "sin((a - 0.124960843163724)**2)",
+        "sin((0.124960843084443 - a)**2)",
+        "sin((a - 0.124960843163724)**2)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          132,
+          141,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(a**2 + 3.89260601633256)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "cos(a**2 - 2.39057929104422)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.7897780322716214,
+          "noise": 0.010027472272444993
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "6811a3ab21cf496723421250abc8eb1d40bc9d8a2a2911ac95626dc48513100a",
+      "count": 8,
+      "refined": [
+        "(a + 0.738237916665296)**2",
+        "(-a - 0.738237916645434)**2",
+        "(a + 0.738237916665296)**2",
+        "(-a - 0.738237916645434)**2",
+        "a*(a + 1.74735845946359)",
+        "a*(a + 1.74735845946359)",
+        "2.73032973038421*sqrt(exp(a))",
+        "2.73032973038421*sqrt(exp(a))"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(a + 0.741648115161337)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "(a + 0.741648114709539)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8922148680445727,
+          "noise": 0.009791331307744346
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "b672e7f00cad402181b03549a6835b1228cf030e6980dc1bd143f98661290560",
+      "count": 8,
+      "refined": [
+        "exp(-1.32015204716297*b)",
+        "sin(exp(-1.32000330266962*b))",
+        "exp(-1.32015204716297*b)",
+        "exp(-1.32015204716297*b)",
+        "sqrt(exp(-2.64030409426835*b))",
+        "0.307496714521193*exp(-b)",
+        "0.307496714521193*exp(-b)",
+        "sin(0.307450691883837*exp(-b))"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          136,
+          135,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "exp(-1.32006664562533*b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(-1.32006664774604*b)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.7689827529932198,
+          "noise": 0.010550464235324812
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "fad9c83e8ad3542962de92f71f80a1469ab3187f089df1e74cdd6192e2b1d2bb",
+      "count": 8,
+      "refined": [
+        "exp(-1.78933724798715/b)",
+        "exp(-1.78933724798715/b)",
+        "exp(-1.78933724798715/b)",
+        "sin(exp(-1.72169914726725/b))",
+        "sin(sin(0.201468787290635*b))",
+        "log(log(b + 2.3623244233797))",
+        "sin(0.187709669841668*b)",
+        "sin(0.187709669842203*b)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          136,
+          135,
+          145,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "exp(-1.78849320441988/b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(-1.78849320434179/b)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8716417457580521,
+          "noise": 0.009860598091448434
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "ff6109af61824ac654c34847a8079a5f1e5c711e455b907073393f78b2adc679",
+      "count": 8,
+      "refined": [
+        "sqrt(exp(-1.28210195515759/a))",
+        "cos(1.05874406666044*sqrt(1/a))",
+        "exp(-0.641050977234971/a)",
+        "exp(-0.641050977234971/a)",
+        "exp(-0.641050977234971/a)",
+        "exp(-sin(0.658572274605662/a))",
+        "cos(1.05874406667426/sqrt(a))",
+        "(a - 0.526377371913058)/a"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          136,
+          135,
+          145,
+          143
+        ],
+        "action": "equivalent_class",
+        "law": "exp(-0.639725545313524/a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "exp(-0.639725546609992/a)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8632819643295763,
+          "noise": 0.009585126447720258
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "92c4d8da4ab8d406270238e196c270a6ea019745f33125af3a1d6763a3d05d60",
+      "count": 8,
+      "refined": [
+        "log(1.87652464782894*b)**2",
+        "log(exp(b) - 1.33207222439647)",
+        "log(exp(b) - 1.33207222439647)",
+        "(log(b) + 0.629421474404594)**2",
+        "(log(b) + 0.629421474404594)**2",
+        "(-log(b) - 0.629421474407351)**2",
+        "b - 0.612447621470382/b",
+        "sqrt(b**2 - 0.907358377909922)"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          137,
+          134,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "log(1.87890166984243*b)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "log(1.87890166987306*b)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8198460845146877,
+          "noise": 0.009918335786740345
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "377f98f842bbd27d7242b4627ee9908bb4e36990c71ac258ebed26ccd3a51208",
+      "count": 8,
+      "refined": [
+        "log(sqrt(a) - 0.79530192846231)",
+        "log(sqrt(a) - 0.79530192846231)",
+        "sqrt(a) - 1.79692022465352",
+        "sqrt(a) - 1.79692022465352",
+        "sin(sqrt(a) - 1.79686563863883)",
+        "sin(sqrt(a) - 1.79686563863883)",
+        "log(a) - 1.17115080181086",
+        "log(a) - 1.17115080181086"
+      ],
+      "prior": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          132,
+          137,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "log(a) - 1.17075220819653",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "equivalent_class",
+        "law": "log(a) - 1.17075220819653",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8986059971506675,
+          "noise": 0.010360937275151695
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "1851468eaf8d7d4e6ffd03f0500ebbd46b6373ce2579fb036bda971c903fe5c5",
+      "count": 8,
+      "refined": [
+        "cos(0.230000172887915*b**2)",
+        "sin(sin(1.0*b))",
+        "-cos(1.73653476588999*b)",
+        "sin(1.0*b)",
+        "-sin(1.0*b)",
+        "sin(exp(1.0*b))",
+        "-cos(b - 1.0)",
+        "-cos(b + 1.0)"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "cos(0.229995285697949*b**2)",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8108595772683727,
+          "noise": 0.010199993992531688
+        },
+        "verified": true,
+        "correct": true
+      }
+    },
+    {
+      "key": "78a16cb479b96dbec491217a1fb4740a21ed00b4243062a70d7c4b02ad2f0503",
+      "count": 8,
+      "refined": [
+        "sin(1.59999864404941*a)**2",
+        "sin((a + 1.0)**2)",
+        "sin((a - 1.0)**2)",
+        "sin((1.0 - a)**2)",
+        "(cos(a) + 0.541054336590856)**2",
+        "(cos(a) + 0.541054336590856)**2",
+        "(-cos(a) - 0.541054336605539)**2",
+        "0.369153137506362*exp(-exp(a))"
+      ],
+      "prior": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "calibrated": {
+        "confirmed": true,
+        "action": "confirmed",
+        "law": "sin(1.60001148857928*a)**2",
+        "found_by": "search",
+        "replication": {
+          "passed": true,
+          "z_rms": 0.8261424664041704,
+          "noise": 0.009477327587283783
+        },
+        "verified": true,
+        "correct": true
+      }
+    }
+  ]
+}

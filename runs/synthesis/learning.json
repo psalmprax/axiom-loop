@@ -1,0 +1,498 @@
+{
+  "model": {
+    "seed": 118173,
+    "source": "0e65281ff1dbc103443815aa3d90dcb040318cd8867915025d6a80d64a3ccca0",
+    "budget": 2048,
+    "operators": [
+      [
+        14,
+        3
+      ],
+      [
+        18,
+        1
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        14,
+        24
+      ],
+      [
+        27,
+        26
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        26
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        14,
+        19
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        2,
+        18
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        19,
+        15
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        16,
+        25
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        3,
+        37
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        21,
+        12
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        25,
+        0
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        30,
+        5
+      ]
+    ],
+    "history": [
+      {
+        "generation": 1,
+        "inherited": false,
+        "genome": [
+          1.0,
+          -0.38,
+          -0.3,
+          0.0
+        ],
+        "dev_edits": [
+          [
+            1.0,
+            0.0,
+            -0.3,
+            0.0
+          ],
+          [
+            1.0,
+            0.0,
+            -0.27999999999999997,
+            0.0
+          ],
+          [
+            1.0,
+            -0.3,
+            -0.27999999999999997,
+            0.0
+          ],
+          [
+            1.0,
+            -0.4,
+            -0.27999999999999997,
+            0.0
+          ],
+          [
+            1.0,
+            -0.4,
+            -0.3,
+            0.0
+          ],
+          [
+            1.0,
+            -0.38,
+            -0.3,
+            0.0
+          ]
+        ],
+        "gate_before": [
+          734,
+          -855412
+        ],
+        "gate_after": [
+          851,
+          -491903
+        ],
+        "operator_count": 6,
+        "examples": 13175,
+        "checkpoint": "74414c33d2257765a526963240968cb7a5f8493d47afe24f74bbd394dfdc589d"
+      },
+      {
+        "generation": 2,
+        "inherited": false,
+        "genome": [
+          1.0,
+          -0.28,
+          -0.3,
+          0.1
+        ],
+        "dev_edits": [
+          [
+            1.0,
+            -0.38,
+            -0.3,
+            0.1
+          ],
+          [
+            1.0,
+            -0.28,
+            -0.3,
+            0.1
+          ]
+        ],
+        "gate_before": [
+          836,
+          -491055
+        ],
+        "gate_after": [
+          864,
+          -464234
+        ],
+        "operator_count": 12,
+        "examples": 23175,
+        "checkpoint": "bfffa9d094a0130c6b2f42317ff60f0ecd168aee465c7dfce5e27ba6daa0e1d3"
+      },
+      {
+        "generation": 3,
+        "inherited": false,
+        "genome": [
+          1.0,
+          0.039999999999999966,
+          -0.3,
+          0.06
+        ],
+        "dev_edits": [
+          [
+            1.0,
+            0.019999999999999962,
+            -0.3,
+            0.1
+          ],
+          [
+            1.0,
+            0.019999999999999962,
+            -0.3,
+            0.08
+          ],
+          [
+            1.0,
+            0.039999999999999966,
+            -0.3,
+            0.08
+          ],
+          [
+            1.0,
+            0.039999999999999966,
+            -0.3,
+            0.06
+          ]
+        ],
+        "gate_before": [
+          863,
+          -445296
+        ],
+        "gate_after": [
+          876,
+          -442476
+        ],
+        "operator_count": 18,
+        "examples": 33172,
+        "checkpoint": "634c54c9305b46bc44899b6fafd1ce3a427398a1dfdf5e3976fc4877cd59effd"
+      },
+      {
+        "generation": 4,
+        "inherited": false,
+        "genome": [
+          1.0,
+          0.039999999999999966,
+          -0.32,
+          -0.04000000000000001
+        ],
+        "dev_edits": [
+          [
+            1.0,
+            0.039999999999999966,
+            -0.3,
+            -0.04000000000000001
+          ],
+          [
+            1.0,
+            0.039999999999999966,
+            -0.32,
+            -0.04000000000000001
+          ]
+        ],
+        "gate_before": [
+          887,
+          -434328
+        ],
+        "gate_after": [
+          888,
+          -417348
+        ],
+        "operator_count": 24,
+        "examples": 43170,
+        "checkpoint": "b7347aa34424d2d7e3c12a974725076a43ffd7bba34d1ac9fbcd52ae4a404ef0"
+      },
+      {
+        "generation": 5,
+        "inherited": true,
+        "genome": [
+          1.0,
+          0.039999999999999966,
+          -0.32,
+          -0.04000000000000001
+        ],
+        "dev_edits": [
+          [
+            1.0,
+            0.039999999999999966,
+            -0.32,
+            0.06
+          ],
+          [
+            1.0,
+            0.039999999999999966,
+            -0.32,
+            0.36
+          ],
+          [
+            1.0,
+            0.13999999999999996,
+            -0.32,
+            0.36
+          ]
+        ],
+        "gate_before": [
+          892,
+          -403743
+        ],
+        "gate_after": [
+          885,
+          -452944
+        ],
+        "operator_count": 30,
+        "examples": 53164,
+        "checkpoint": "b7347aa34424d2d7e3c12a974725076a43ffd7bba34d1ac9fbcd52ae4a404ef0"
+      }
+    ],
+    "monitor_size": 5000,
+    "curve": [
+      {
+        "correct": 3504,
+        "accepted": 3548,
+        "work": 4333916
+      },
+      {
+        "correct": 4079,
+        "accepted": 4110,
+        "work": 2407549
+      },
+      {
+        "correct": 4165,
+        "accepted": 4199,
+        "work": 2285366
+      },
+      {
+        "correct": 4225,
+        "accepted": 4256,
+        "work": 2266826
+      },
+      {
+        "correct": 4215,
+        "accepted": 4246,
+        "work": 2182501
+      },
+      {
+        "correct": 4215,
+        "accepted": 4246,
+        "work": 2182501
+      }
+    ]
+  },
+  "policy": {
+    "source": "0e65281ff1dbc103443815aa3d90dcb040318cd8867915025d6a80d64a3ccca0",
+    "seed": 827311,
+    "code": "ab92338e09f924d8d47a4d8f81eaa862e50fe3d9bb253c11ab7660113d30de28",
+    "size": 128,
+    "n": 5000,
+    "curve": [
+      {
+        "correct": 2755,
+        "accepted": 2782,
+        "work": 450016
+      },
+      {
+        "correct": 3130,
+        "accepted": 3162,
+        "work": 475052
+      },
+      {
+        "correct": 3539,
+        "accepted": 3576,
+        "work": 432706
+      },
+      {
+        "correct": 3850,
+        "accepted": 3891,
+        "work": 375762
+      },
+      {
+        "correct": 4087,
+        "accepted": 4136,
+        "work": 339475
+      },
+      {
+        "correct": 4242,
+        "accepted": 4322,
+        "work": 301958
+      }
+    ],
+    "history": [
+      {
+        "depth": 1,
+        "gate_before": [
+          1139,
+          -175712
+        ],
+        "gate_after": [
+          1274,
+          -185865
+        ],
+        "adopted": true,
+        "program": "94b8b719bd08f9cc07ee3a772ca04fa5ddd09b8eaf962030f471796e3bf9a5c1"
+      },
+      {
+        "depth": 2,
+        "gate_before": [
+          1231,
+          -197286
+        ],
+        "gate_after": [
+          1404,
+          -180545
+        ],
+        "adopted": true,
+        "program": "b078023474c8cfc5800471193ebb2eaf2d9ce83ebe8c7a9e3b1e4a821248ce17"
+      },
+      {
+        "depth": 3,
+        "gate_before": [
+          1418,
+          -177807
+        ],
+        "gate_after": [
+          1546,
+          -152900
+        ],
+        "adopted": true,
+        "program": "518b18d64e405dfdbe7de999436a65cf9270184c8d3f3c928739743f98fb7b0a"
+      },
+      {
+        "depth": 4,
+        "gate_before": [
+          1580,
+          -147509
+        ],
+        "gate_after": [
+          1666,
+          -131992
+        ],
+        "adopted": true,
+        "program": "07aa11aa3d9cc5c3a75bec440fd97ef5ff8e7f593d28090fc66623aee1694c55"
+      },
+      {
+        "depth": 5,
+        "gate_before": [
+          1673,
+          -131127
+        ],
+        "gate_after": [
+          1726,
+          -117883
+        ],
+        "adopted": true,
+        "program": "5feeb13c4b7469235dec9a0b921a4fbf7bad9a79e0a1757a5aa2948a8019909e"
+      }
+    ]
+  },
+  "weighted": {
+    "meta": {
+      "parent": "cf14484f5ec2da31d3b9eb6fcc56eac679ffcd7a6054f97c50b6cd3f4b18067b",
+      "seed": 377193,
+      "demonstrations": 400000,
+      "unique": 42340,
+      "classes": 20262,
+      "probe_digest": "f94a4a9d5bb1d76dbca9943f7cecd627caeabadecba6f9fe4313ef735c707e32",
+      "order": 56420
+    }
+  }
+}
