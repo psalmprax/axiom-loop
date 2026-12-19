@@ -103,17 +103,24 @@ as formulas, the gene changes and the certificate numbers.
 
 ## Scoring by the stopwatch
 
-Ticks are a model of time, not time, and the model is uneven. Measured on fresh tasks at the
-nominal budgets, the engine's blind search is charged 6 to 10 ticks per microsecond and a
-model-guided search about 1 (`runs/exp1-equal-time/preregistration-s*.json`). At equal ticks
-blind search therefore gets a sixth to a tenth of the real time.
+Ticks are a model of time, not time, and since the engine was made faster the model is uneven.
+The prices were fitted to the engine that ran the registered experiment, and for that engine
+ticks stayed within 20% of real time for every system, blind search included. The engine has
+since learned to reuse the ordered list of next tokens between states (commit 584a57b), which
+makes an expansion without a fresh model answer about ten times faster. The prices were not
+changed. Measured on fresh tasks at the nominal budgets, today's engine charges blind search
+6 to 10 ticks per microsecond and a model-guided search about 1
+(`runs/exp1-equal-time/preregistration-s*.json`). At equal ticks blind search now gets a sixth
+to a tenth of the real time, so a comparison in ticks made with today's engine favours the
+model. The experiment's own tick comparisons were made before that change and were fair by
+the stopwatch at the time.
 
 ```
 python -m axiom_loop.equal_time runs/exp1 runs/exp1-equal-time --tests 100
 ```
 
-rescores the systems of a finished experiment by the stopwatch. Every system gets the same
-real time per fresh task, 60 ms for program tasks and 120 ms for mag-grav tasks, and a task
+rescores the systems of a finished experiment by the stopwatch, all on today's engine. Every
+system gets the same real time per fresh task, 60 ms for program tasks and 120 ms for mag-grav tasks, and a task
 counts as solved only if its answer came within that time. Ticks only cap a single search:
 the cap starts at 1.25 times the system's measured rate and doubles until the task is solved,
 the time is used up or the candidates run out. The plan, with every system's rules and first
@@ -154,7 +161,13 @@ What this says:
   hand-written rules, as in the registered experiment.
 - The engine's blind search is a weak baseline. The plain enumerator solves 291 where the
   engine's blind search with its best rule solves 243, so a result "against blind search"
-  overstates what the model adds.
+  overstates what the model adds. The registered experiment already reported the plain
+  enumerator level with its systems (153 and 160 of 200 against 157 and 155).
+- The faster engine did not change the picture between the self-rewriting system and blind
+  search with its best rule: 157 and 155 against 131 and 130 in the registered experiment,
+  150 and 154 against 120 and 123 at equal real time on today's engine, on other tasks. The
+  certified rules ask the model about 1.5 times per task, so that system is mostly blind
+  search too and became faster with it.
 - Reusing the cached prompt nearly doubles what the starting design solves, and that design
   still loses to blind search. The rules the loop certified ask the model about 1.5 times per
   task, so they have almost nothing to reuse.
@@ -220,9 +233,9 @@ judges are measured rather than trusted; and no task is ever used twice.
 - The evidence so far is three seeds of 12 to 18 minutes on one machine, 100 test tasks per project.
 - The tasks are synthetic and small: plain enumeration nearly exhausts them within the budget
   (see the results in the README).
-- Ticks are calibrated to this machine and this Python implementation, and they charge blind
-  search several times more per microsecond than model-guided search (see "Scoring by the
-  stopwatch").
+- Ticks are calibrated to this machine and to the engine that ran the registered experiment.
+  Today's engine runs blind search several times faster than its price says (see "Scoring by
+  the stopwatch").
 - APEDP-X is not in this loop: its judge takes seconds per call and has no cost model here. It
   stays in the first loop, with the replication key.
 - Genes move on development-task evidence without a certificate, because they only shape future

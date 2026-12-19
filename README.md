@@ -217,8 +217,11 @@ proposers as its model) and harder tasks (longer programs, where enumeration can
 
 ### Rescored by the stopwatch, and a transfer test
 
-Ticks charge the engine's blind search 6 to 10 times more per microsecond than model-guided
-search, so [the systems of seeds 0 and 1 were rescored at equal real time](docs/self_rewriting_loop.md#scoring-by-the-stopwatch)
+The numbers above were made with the engine of that time, for which ticks stayed within 20% of
+real time. The engine has since become about ten times faster at expansions that need no fresh
+model answer, at unchanged prices, so today it charges blind search 6 to 10 times more per
+microsecond than model-guided search. [The systems of seeds 0 and 1 were therefore rescored at
+equal real time on today's engine](docs/self_rewriting_loop.md#scoring-by-the-stopwatch),
 on 400 fresh tasks (`python -m axiom_loop.equal_time`). Solved: hand-written rules **324**,
 self-rewriting loop **304**, a plain enumerator without engine or model **291**, blind search
 with its best rule **243**, the starting design **111** and with the cached prompt reused **193**.
@@ -229,6 +232,8 @@ with its best rule **243**, the starting design **111** and with the cached prom
 - The self-rewriting loop does not: 150 against 146 and 154 against 145 (p = 0.60 and 0.11).
 - Results "against blind search" overstate the model, because the plain enumerator beats the
   engine's blind search by 48 tasks.
+- Any comparison in ticks made with today's engine favours the model until the prices are
+  fitted again.
 
 [A second experiment](docs/self_rewriting_loop.md#practice-on-one-project-tested-on-the-other)
 asked whether practice on one project lowers search cost on the other
