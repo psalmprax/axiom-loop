@@ -1,0 +1,205 @@
+{
+ "question": "At equal wall-clock time per task, does the self arm's certified system solve more fresh tasks than search without a model: the engine's blind search with a tuned rule, and a plain enumerator?",
+ "primary": "tasks solved within the allowance of real time by 'self' against 'blind-tuned' and against the plain enumerator, exact two-sided McNemar tests over both projects",
+ "seed": 1,
+ "plain_enumerator": "experiment.tight: shortest-first generate and test with a stopwatch, outside the engine",
+ "tests_per_project": 100,
+ "allowance_microseconds": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "ticks_per_microsecond_at_the_nominal_budget": {
+  "blind": {
+   "nnps": 6.655034150700807,
+   "mag": 6.080181988526981
+  },
+  "self": {
+   "nnps": 0.946175646321842,
+   "mag": 0.95092075388473
+  },
+  "self+reuse": {
+   "nnps": 1.1777177526166511,
+   "mag": 1.6666932576812175
+  },
+  "model at every step": {
+   "nnps": 1.0410616994690045,
+   "mag": 0.979608642141416
+  },
+  "model at every step+reuse": {
+   "nnps": 4.16553999678115,
+   "mag": 8.267898790310376
+  },
+  "frozen-hand": {
+   "nnps": 0.8421423343900339,
+   "mag": 1.3130684857003123
+  },
+  "frozen-hand+reuse": {
+   "nnps": 1.0354975174323895,
+   "mag": 1.6424623474163829
+  },
+  "blind-tuned": {
+   "nnps": 4.890021765810102,
+   "mag": 1.8593158024831882
+  }
+ },
+ "first_tick_caps": {
+  "blind": {
+   "nnps": 499127.56130256056,
+   "mag": 912027.2982790471
+  },
+  "self": {
+   "nnps": 70963.17347413815,
+   "mag": 142638.1130827095
+  },
+  "self+reuse": {
+   "nnps": 88328.83144624883,
+   "mag": 250003.98865218263
+  },
+  "model at every step": {
+   "nnps": 78079.62746017534,
+   "mag": 146941.2963212124
+  },
+  "model at every step+reuse": {
+   "nnps": 312415.49975858623,
+   "mag": 1240184.8185465564
+  },
+  "frozen-hand": {
+   "nnps": 63160.67507925255,
+   "mag": 196960.27285504685
+  },
+  "frozen-hand+reuse": {
+   "nnps": 77662.31380742921,
+   "mag": 246369.35211245742
+  },
+  "blind-tuned": {
+   "nnps": 366751.63243575767,
+   "mag": 278897.3703724782
+  }
+ },
+ "systems": {
+  "blind": {
+   "weights": null,
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "self": {
+   "weights": "g11-c0",
+   "rules": {
+    "mag": {
+     "consult": "1 - o",
+     "priority": "L - (2 * o)",
+     "use": true
+    },
+    "nnps": {
+     "consult": "L + 2",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    }
+   }
+  },
+  "self+reuse": {
+   "weights": "g11-c0",
+   "rules": {
+    "mag": {
+     "consult": "1 - o",
+     "priority": "L - (2 * o)",
+     "use": true
+    },
+    "nnps": {
+     "consult": "L + 2",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    }
+   }
+  },
+  "model at every step": {
+   "weights": "g11-c0",
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "model at every step+reuse": {
+   "weights": "g11-c0",
+   "rules": {
+    "nnps": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "L",
+     "consult": "1",
+     "use": true
+    }
+   }
+  },
+  "frozen-hand": {
+   "weights": "g21-c0",
+   "rules": {
+    "mag": {
+     "consult": "1 - d",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    },
+    "nnps": {
+     "consult": "1 - d",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    }
+   }
+  },
+  "frozen-hand+reuse": {
+   "weights": "g21-c0",
+   "rules": {
+    "mag": {
+     "consult": "1 - d",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    },
+    "nnps": {
+     "consult": "1 - d",
+     "priority": "L - (2 * (2 * o))",
+     "use": true
+    }
+   }
+  },
+  "blind-tuned": {
+   "weights": null,
+   "rules": {
+    "nnps": {
+     "priority": "L / (2 / (o * o))",
+     "consult": "1",
+     "use": true
+    },
+    "mag": {
+     "priority": "o / (d / U)",
+     "consult": "1",
+     "use": true
+    }
+   }
+  }
+ },
+ "reuse": {
+  "exact": true,
+  "rewind": true
+ }
+}

@@ -63,6 +63,42 @@ def test_the_weighted_objective_picks_among_verified_descriptions():
     assert [a.transformation for a in select.descriptions(plain)] == ["as posed"]
 
 
+def test_every_description_can_be_run_and_gives_the_answer_as_posed():
+    rng = np.random.default_rng(3)
+    for kind, fields in select.FIELDS.items():
+        for domain in fields:
+            problem = select.make(domain, kind, rng)
+            for attempt in select.descriptions(problem)[1:]:
+                before, after, agree = select.measure(attempt, repeats=1)
+                assert agree and before > 0 and after > 0, (kind, domain, attempt.detail)
+                assert attempt.seconds == (before, after, agree)
+    with pytest.raises(ValueError):
+        select.measure(select.descriptions(problem)[0])                    # the problem as posed has nothing to compare
+
+
+def test_the_stopwatch_can_overrule_the_operation_count():
+    rng = np.random.default_rng(4)
+    long = select.make("mechanics", "evolve", rng)
+    timed = select.choose(long, by="time", repeats=2)
+    assert timed.transformation == "collective coordinates"
+    assert timed.seconds[2] and timed.seconds[1] < timed.seconds[0] / 5      # cosines against a stepped integration
+    # A circulant matrix of size 64: fewer multiplications through the transform, yet slower than the plain product.
+    values, i = rng.standard_normal(64), np.arange(64)
+    small = select.Problem("signal", "apply", dict(matrix=values[(i[:, None] - i[None, :]) % 64]))
+    counted, timed = select.choose(small), select.choose(small, by="time", repeats=5)
+    assert counted.detail["form"] == "circulant"
+    assert timed.transformation == "as posed" and timed.seconds == (timed.seconds[0], timed.seconds[0], True)
+    assert select.measured_gain(counted) == 0                               # verified and the same answer, but not faster
+    with pytest.raises(ValueError):
+        select.choose(small, by="guess")
+    plain = select.Problem("learning", "apply", dict(matrix=rng.standard_normal((30, 30))))
+    assert select.choose(plain, by="time").transformation == "as posed"
+    report = select.counts_against_time(seed=1, n=8, repeats=1)
+    assert sum(row["problems"] for row in report.values()) == 8
+    assert all(row["same_choice"] <= row["problems"] and row["slowest"] <= row["median"] <= row["fastest"]
+               for row in report.values())
+
+
 def test_shape_ignores_the_field_of_origin():
     rng = np.random.default_rng(1)
     shapes = {kind: {select.shape(select.make(d, kind, rng)) for d in fields} for kind, fields in select.FIELDS.items()}

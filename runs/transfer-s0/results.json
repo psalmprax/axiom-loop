@@ -1,0 +1,187 @@
+{
+ "plan_sha256": "39e855c252534e4b83f84e746930a4f686d3b399c23c52f100bea7d6151bb953",
+ "question": "Does practising on one project lower the model's search cost on the other project?",
+ "tests": [
+  {
+   "test": "transfer to mag-grav",
+   "candidate": "programs only",
+   "baseline": "untrained",
+   "k": 1,
+   "alpha": 0.025,
+   "needed_log_e": 3.6888794541139363,
+   "log_e": 0.038357645362241524,
+   "pairs": 240,
+   "saved": 0.08273264389463421,
+   "wins": 2,
+   "losses": 1,
+   "ties": 237,
+   "status": "futile",
+   "by_domain": {
+    "mag": {
+     "pairs": 240,
+     "saved": 0.08273264389463421,
+     "wins": 2,
+     "losses": 1,
+     "log_e_worse": -0.044353412989737676
+    }
+   },
+   "project": "mag",
+   "tasks": 240,
+   "solved": {
+    "programs only": 3,
+    "untrained": 3
+   }
+  },
+  {
+   "test": "transfer to programs",
+   "candidate": "mag-grav only",
+   "baseline": "untrained",
+   "k": 2,
+   "alpha": 0.008333333333333333,
+   "needed_log_e": 4.787491742782046,
+   "log_e": 4.4772463267561875,
+   "pairs": 240,
+   "saved": 7.650039166013901,
+   "wins": 38,
+   "losses": 0,
+   "ties": 202,
+   "status": "exhausted",
+   "by_domain": {
+    "nnps": {
+     "pairs": 240,
+     "saved": 7.650039166013901,
+     "wins": 38,
+     "losses": 0,
+     "log_e_worse": -2.624192858542081
+    }
+   },
+   "project": "nnps",
+   "tasks": 240,
+   "solved": {
+    "mag-grav only": 38,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "control on programs",
+   "candidate": "programs only",
+   "baseline": "untrained",
+   "k": 3,
+   "alpha": 0.004166666666666667,
+   "needed_log_e": 5.480638923341991,
+   "log_e": 6.041707549091262,
+   "pairs": 80,
+   "saved": 11.455825736237728,
+   "wins": 15,
+   "losses": 0,
+   "ties": 65,
+   "status": "certified",
+   "by_domain": {
+    "nnps": {
+     "pairs": 80,
+     "saved": 11.455825736237728,
+     "wins": 15,
+     "losses": 0,
+     "log_e_worse": -3.6011161810981918
+    }
+   },
+   "project": "nnps",
+   "tasks": 80,
+   "solved": {
+    "programs only": 15,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "control on mag-grav",
+   "candidate": "mag-grav only",
+   "baseline": "untrained",
+   "k": 4,
+   "alpha": 0.0025,
+   "needed_log_e": 5.991464547107982,
+   "log_e": 6.255533034304923,
+   "pairs": 60,
+   "saved": 11.193856717860683,
+   "wins": 22,
+   "losses": 0,
+   "ties": 38,
+   "status": "certified",
+   "by_domain": {
+    "mag": {
+     "pairs": 60,
+     "saved": 11.193856717860683,
+     "wins": 22,
+     "losses": 0,
+     "log_e_worse": -3.484830478510716
+    }
+   },
+   "project": "mag",
+   "tasks": 60,
+   "solved": {
+    "mag-grav only": 22,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "both against own project, programs",
+   "candidate": "both",
+   "baseline": "programs only",
+   "k": 5,
+   "alpha": 0.0016666666666666668,
+   "needed_log_e": 6.396929655216146,
+   "log_e": -2.2231735742571,
+   "pairs": 80,
+   "saved": -5.83885268578857,
+   "wins": 2,
+   "losses": 20,
+   "ties": 58,
+   "status": "vetoed",
+   "by_domain": {
+    "nnps": {
+     "pairs": 80,
+     "saved": -5.83885268578857,
+     "wins": 2,
+     "losses": 20,
+     "log_e_worse": 3.0845676657128918
+    }
+   },
+   "project": "nnps",
+   "tasks": 80,
+   "solved": {
+    "both": 21,
+    "programs only": 26
+   }
+  },
+  {
+   "test": "both against own project, mag-grav",
+   "candidate": "both",
+   "baseline": "mag-grav only",
+   "k": 6,
+   "alpha": 0.0011904761904761906,
+   "needed_log_e": 6.733401891837359,
+   "log_e": -2.5145811885268574,
+   "pairs": 80,
+   "saved": -7.137690519245673,
+   "wins": 3,
+   "losses": 26,
+   "ties": 51,
+   "status": "vetoed",
+   "by_domain": {
+    "mag": {
+     "pairs": 80,
+     "saved": -7.137690519245673,
+     "wins": 3,
+     "losses": 26,
+     "log_e_worse": 4.010972829086553
+    }
+   },
+   "project": "mag",
+   "tasks": 80,
+   "solved": {
+    "both": 16,
+    "mag-grav only": 32
+   }
+  }
+ ],
+ "reuse_exact": true
+}

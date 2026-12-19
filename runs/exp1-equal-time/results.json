@@ -1,0 +1,583 @@
+{
+ "experiment": "f264af5b6d1e83b97a83b02f87819f56619b9077bc5b6c6b0f37653551dba8a6",
+ "question": "At equal wall-clock time per task, does the self arm's certified system solve more fresh tasks than search without a model: the engine's blind search with a tuned rule, and a plain enumerator?",
+ "allowance_microseconds": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "seeds": {
+  "0": {
+   "plan_sha256": "ec559dc201855a5e6b76325e71ffc6c4ba171340e5447360eca6fb7be7af4fa0",
+   "reuse": {
+    "exact": true,
+    "rewind": true
+   },
+   "ticks_per_microsecond_at_the_nominal_budget": {
+    "blind": {
+     "nnps": 10.125950195506956,
+     "mag": 7.345880522023924
+    },
+    "self": {
+     "nnps": 0.9673138297224255,
+     "mag": 1.489364721370522
+    },
+    "self+reuse": {
+     "nnps": 1.1177573614445528,
+     "mag": 1.6970318584420077
+    },
+    "model at every step": {
+     "nnps": 1.1222314956146962,
+     "mag": 1.0334652743276576
+    },
+    "model at every step+reuse": {
+     "nnps": 4.910703630064527,
+     "mag": 9.702818556944855
+    },
+    "frozen-hand": {
+     "nnps": 1.0095454382907967,
+     "mag": 1.3737798017489848
+    },
+    "frozen-hand+reuse": {
+     "nnps": 1.22823848166085,
+     "mag": 1.693410886036772
+    },
+    "blind-tuned": {
+     "nnps": 5.731428105907649,
+     "mag": 1.9157555734146814
+    }
+   },
+   "solved": {
+    "blind": {
+     "nnps": 54,
+     "mag": 28
+    },
+    "self": {
+     "nnps": 68,
+     "mag": 82
+    },
+    "self+reuse": {
+     "nnps": 65,
+     "mag": 82
+    },
+    "model at every step": {
+     "nnps": 39,
+     "mag": 11
+    },
+    "model at every step+reuse": {
+     "nnps": 50,
+     "mag": 42
+    },
+    "frozen-hand": {
+     "nnps": 75,
+     "mag": 88
+    },
+    "frozen-hand+reuse": {
+     "nnps": 75,
+     "mag": 88
+    },
+    "blind-tuned": {
+     "nnps": 63,
+     "mag": 57
+    },
+    "plain enumerator": {
+     "nnps": 70,
+     "mag": 76
+    }
+   },
+   "seconds_per_task": {
+    "blind": {
+     "nnps": {
+      "mean": 0.0909003635999943,
+      "mean_when_unsolved": 0.18488351849998214,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 759446.2646630217
+     },
+     "mag": {
+      "mean": 0.2146457215799933,
+      "mean_when_unsolved": 0.29555138240277123,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 1101882.0783035886
+     }
+    },
+    "self": {
+     "nnps": {
+      "mean": 0.03788602611999295,
+      "mean_when_unsolved": 0.09121729937501044,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 72548.53722918191
+     },
+     "mag": {
+      "mean": 0.05507101209999291,
+      "mean_when_unsolved": 0.1819291722777684,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 446809.4164111566
+     }
+    },
+    "self+reuse": {
+     "nnps": {
+      "mean": 0.04138335789001303,
+      "mean_when_unsolved": 0.10242760888570826,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 83831.80210834146
+     },
+     "mag": {
+      "mean": 0.048106087929998015,
+      "mean_when_unsolved": 0.16463943299999706,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 509109.5575326023
+     }
+    },
+    "model at every step": {
+     "nnps": {
+      "mean": 0.05416996361001111,
+      "mean_when_unsolved": 0.0799222548852614,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 84167.36217110221
+     },
+     "mag": {
+      "mean": 0.1591114928299885,
+      "mean_when_unsolved": 0.17250013896627575,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 155019.79114914863
+     }
+    },
+    "model at every step+reuse": {
+     "nnps": {
+      "mean": 0.06152760497999225,
+      "mean_when_unsolved": 0.11064290608000192,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 368302.7722548395
+     },
+     "mag": {
+      "mean": 0.14009147644001588,
+      "mean_when_unsolved": 0.21614734387933682,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 1455422.7835417283
+     }
+    },
+    "frozen-hand": {
+     "nnps": {
+      "mean": 0.030088670110021667,
+      "mean_when_unsolved": 0.08821711792003953,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 75715.90787180974
+     },
+     "mag": {
+      "mean": 0.049457559779989425,
+      "mean_when_unsolved": 0.1966414074999534,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 412133.94052469544
+     }
+    },
+    "frozen-hand+reuse": {
+     "nnps": {
+      "mean": 0.03405652130999897,
+      "mean_when_unsolved": 0.10989700219999576,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 92117.88612456375
+     },
+     "mag": {
+      "mean": 0.04128032687000996,
+      "mean_when_unsolved": 0.16264839408338125,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 508023.2658110316
+     }
+    },
+    "blind-tuned": {
+     "nnps": {
+      "mean": 0.04566691837000007,
+      "mean_when_unsolved": 0.11459968010811625,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 429857.1079430737
+     },
+     "mag": {
+      "mean": 0.09098940369998218,
+      "mean_when_unsolved": 0.1567572334185919,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 287363.3360122022
+     }
+    }
+   },
+   "paired": {
+    "self vs blind-tuned": {
+     "solved": [
+      150,
+      120
+     ],
+     "only_first": 35,
+     "only_second": 5,
+     "p_two_sided": 1.382612026645802e-06
+    },
+    "self vs plain enumerator": {
+     "solved": [
+      150,
+      146
+     ],
+     "only_first": 18,
+     "only_second": 14,
+     "p_two_sided": 0.5966148958541453
+    },
+    "frozen-hand vs blind-tuned": {
+     "solved": [
+      163,
+      120
+     ],
+     "only_first": 46,
+     "only_second": 3,
+     "p_two_sided": 6.981082378842984e-11
+    },
+    "frozen-hand vs plain enumerator": {
+     "solved": [
+      163,
+      146
+     ],
+     "only_first": 22,
+     "only_second": 5,
+     "p_two_sided": 0.0015137195587158203
+    },
+    "self+reuse vs self": {
+     "solved": [
+      147,
+      150
+     ],
+     "only_first": 2,
+     "only_second": 5,
+     "p_two_sided": 0.453125
+    },
+    "model at every step+reuse vs model at every step": {
+     "solved": [
+      92,
+      50
+     ],
+     "only_first": 42,
+     "only_second": 0,
+     "p_two_sided": 4.547473508864641e-13
+    },
+    "model at every step+reuse vs self": {
+     "solved": [
+      92,
+      150
+     ],
+     "only_first": 0,
+     "only_second": 58,
+     "p_two_sided": 6.938893903907228e-18
+    },
+    "model at every step+reuse vs blind-tuned": {
+     "solved": [
+      92,
+      120
+     ],
+     "only_first": 12,
+     "only_second": 40,
+     "p_two_sided": 0.0001275387838557407
+    }
+   }
+  },
+  "1": {
+   "plan_sha256": "8e7dcf5966913f5d25b200b3c243248dfd36464e9642f8dcbe7693ad2965dc13",
+   "reuse": {
+    "exact": true,
+    "rewind": true
+   },
+   "ticks_per_microsecond_at_the_nominal_budget": {
+    "blind": {
+     "nnps": 6.655034150700807,
+     "mag": 6.080181988526981
+    },
+    "self": {
+     "nnps": 0.946175646321842,
+     "mag": 0.95092075388473
+    },
+    "self+reuse": {
+     "nnps": 1.1777177526166511,
+     "mag": 1.6666932576812175
+    },
+    "model at every step": {
+     "nnps": 1.0410616994690045,
+     "mag": 0.979608642141416
+    },
+    "model at every step+reuse": {
+     "nnps": 4.16553999678115,
+     "mag": 8.267898790310376
+    },
+    "frozen-hand": {
+     "nnps": 0.8421423343900339,
+     "mag": 1.3130684857003123
+    },
+    "frozen-hand+reuse": {
+     "nnps": 1.0354975174323895,
+     "mag": 1.6424623474163829
+    },
+    "blind-tuned": {
+     "nnps": 4.890021765810102,
+     "mag": 1.8593158024831882
+    }
+   },
+   "solved": {
+    "blind": {
+     "nnps": 59,
+     "mag": 28
+    },
+    "self": {
+     "nnps": 70,
+     "mag": 84
+    },
+    "self+reuse": {
+     "nnps": 71,
+     "mag": 87
+    },
+    "model at every step": {
+     "nnps": 38,
+     "mag": 23
+    },
+    "model at every step+reuse": {
+     "nnps": 49,
+     "mag": 52
+    },
+    "frozen-hand": {
+     "nnps": 73,
+     "mag": 88
+    },
+    "frozen-hand+reuse": {
+     "nnps": 73,
+     "mag": 88
+    },
+    "blind-tuned": {
+     "nnps": 62,
+     "mag": 61
+    },
+    "plain enumerator": {
+     "nnps": 67,
+     "mag": 78
+    }
+   },
+   "seconds_per_task": {
+    "blind": {
+     "nnps": {
+      "mean": 0.07163968996000904,
+      "mean_when_unsolved": 0.15062542641465193,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 499127.56130256056
+     },
+     "mag": {
+      "mean": 0.20014355927999758,
+      "mean_when_unsolved": 0.27555491147223343,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 1824054.5965580943
+     }
+    },
+    "self": {
+     "nnps": {
+      "mean": 0.04076873362998413,
+      "mean_when_unsolved": 0.10347192203331208,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 70963.17347413815
+     },
+     "mag": {
+      "mean": 0.04804229071997952,
+      "mean_when_unsolved": 0.15772868837494514,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 285276.226165419
+     }
+    },
+    "self+reuse": {
+     "nnps": {
+      "mean": 0.04054709055999638,
+      "mean_when_unsolved": 0.11334682575863617,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 88328.83144624883
+     },
+     "mag": {
+      "mean": 0.041773802690017875,
+      "mean_when_unsolved": 0.16056723276925858,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 500007.97730436525
+     }
+    },
+    "model at every step": {
+     "nnps": {
+      "mean": 0.05196432466998431,
+      "mean_when_unsolved": 0.07469724890321201,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 78079.62746017534
+     },
+     "mag": {
+      "mean": 0.13115233400000761,
+      "mean_when_unsolved": 0.15456847215583874,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 146941.2963212124
+     }
+    },
+    "model at every step+reuse": {
+     "nnps": {
+      "mean": 0.05284373965000668,
+      "mean_when_unsolved": 0.09149570427452286,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 312415.49975858623
+     },
+     "mag": {
+      "mean": 0.10181146770001305,
+      "mean_when_unsolved": 0.17235272229165824,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 1240184.8185465564
+     }
+    },
+    "frozen-hand": {
+     "nnps": {
+      "mean": 0.02863845864999121,
+      "mean_when_unsolved": 0.07868655666665189,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 126321.3501585051
+     },
+     "mag": {
+      "mean": 0.04605777242999011,
+      "mean_when_unsolved": 0.18101973058332987,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 393920.5457100937
+     }
+    },
+    "frozen-hand+reuse": {
+     "nnps": {
+      "mean": 0.0304655545200103,
+      "mean_when_unsolved": 0.09137997725927696,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 77662.31380742921
+     },
+     "mag": {
+      "mean": 0.03924780335001287,
+      "mean_when_unsolved": 0.16186695416668803,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 246369.35211245742
+     }
+    },
+    "blind-tuned": {
+     "nnps": {
+      "mean": 0.04366457125001034,
+      "mean_when_unsolved": 0.10614087647370166,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 366751.63243575767
+     },
+     "mag": {
+      "mean": 0.0776464094100038,
+      "mean_when_unsolved": 0.14934249343589448,
+      "unsolved_that_ran_out_of_candidates": 0,
+      "largest_cap": 557794.7407449564
+     }
+    }
+   },
+   "paired": {
+    "self vs blind-tuned": {
+     "solved": [
+      154,
+      123
+     ],
+     "only_first": 41,
+     "only_second": 10,
+     "p_two_sided": 1.4737715885004832e-05
+    },
+    "self vs plain enumerator": {
+     "solved": [
+      154,
+      145
+     ],
+     "only_first": 17,
+     "only_second": 8,
+     "p_two_sided": 0.10775214433670044
+    },
+    "frozen-hand vs blind-tuned": {
+     "solved": [
+      161,
+      123
+     ],
+     "only_first": 41,
+     "only_second": 3,
+     "p_two_sided": 1.6183321349672042e-09
+    },
+    "frozen-hand vs plain enumerator": {
+     "solved": [
+      161,
+      145
+     ],
+     "only_first": 21,
+     "only_second": 5,
+     "p_two_sided": 0.002493917942047119
+    },
+    "self+reuse vs self": {
+     "solved": [
+      158,
+      154
+     ],
+     "only_first": 4,
+     "only_second": 0,
+     "p_two_sided": 0.125
+    },
+    "model at every step+reuse vs model at every step": {
+     "solved": [
+      101,
+      61
+     ],
+     "only_first": 40,
+     "only_second": 0,
+     "p_two_sided": 1.8189894035458565e-12
+    },
+    "model at every step+reuse vs self": {
+     "solved": [
+      101,
+      154
+     ],
+     "only_first": 0,
+     "only_second": 53,
+     "p_two_sided": 2.220446049250313e-16
+    },
+    "model at every step+reuse vs blind-tuned": {
+     "solved": [
+      101,
+      123
+     ],
+     "only_first": 20,
+     "only_second": 42,
+     "p_two_sided": 0.007148733833163067
+    }
+   }
+  }
+ },
+ "total_solved": {
+  "blind": {
+   "nnps": 113,
+   "mag": 56
+  },
+  "self": {
+   "nnps": 138,
+   "mag": 166
+  },
+  "self+reuse": {
+   "nnps": 136,
+   "mag": 169
+  },
+  "model at every step": {
+   "nnps": 77,
+   "mag": 34
+  },
+  "model at every step+reuse": {
+   "nnps": 99,
+   "mag": 94
+  },
+  "frozen-hand": {
+   "nnps": 148,
+   "mag": 176
+  },
+  "frozen-hand+reuse": {
+   "nnps": 148,
+   "mag": 176
+  },
+  "blind-tuned": {
+   "nnps": 125,
+   "mag": 118
+  },
+  "plain enumerator": {
+   "nnps": 137,
+   "mag": 154
+  }
+ },
+ "tests_per_project_and_seed": 100
+}

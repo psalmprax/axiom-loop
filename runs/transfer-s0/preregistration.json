@@ -1,0 +1,82 @@
+{
+ "question": "Does practising on one project lower the model's search cost on the other project?",
+ "seed": 0,
+ "practice_examples": {
+  "nnps": 3000,
+  "mag": 3000
+ },
+ "training_steps": 1500,
+ "final_training_loss": {
+  "untrained": NaN,
+  "programs only": 1.6172662687301635,
+  "mag-grav only": 0.8122179579734802,
+  "both": 1.358874032497406
+ },
+ "rules": {
+  "nnps": {
+   "priority": [
+    "L"
+   ],
+   "consult": [
+    "1"
+   ],
+   "use": true
+  },
+  "mag": {
+   "priority": [
+    "L"
+   ],
+   "consult": [
+    "1"
+   ],
+   "use": true
+  }
+ },
+ "budget": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "tests": [
+  {
+   "name": "transfer to mag-grav",
+   "project": "mag",
+   "candidate": "programs only",
+   "baseline": "untrained"
+  },
+  {
+   "name": "transfer to programs",
+   "project": "nnps",
+   "candidate": "mag-grav only",
+   "baseline": "untrained"
+  },
+  {
+   "name": "control on programs",
+   "project": "nnps",
+   "candidate": "programs only",
+   "baseline": "untrained"
+  },
+  {
+   "name": "control on mag-grav",
+   "project": "mag",
+   "candidate": "mag-grav only",
+   "baseline": "untrained"
+  },
+  {
+   "name": "both against own project, programs",
+   "project": "nnps",
+   "candidate": "both",
+   "baseline": "programs only"
+  },
+  {
+   "name": "both against own project, mag-grav",
+   "project": "mag",
+   "candidate": "both",
+   "baseline": "mag-grav only"
+  }
+ ],
+ "primary": "the first two tests; the next two are controls that must be certified for a null to mean anything",
+ "certificate": "cert.Test: anytime-valid mean-cost test on paired fresh tasks, unsolved = the whole budget",
+ "alpha": 0.05,
+ "batch": 20,
+ "max_batches": 12
+}

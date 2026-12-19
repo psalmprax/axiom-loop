@@ -43,9 +43,12 @@ def relation(a, b, variable, maps=None, small=None, interval=None, tolerance=0.0
         gap = np.abs(sp.lambdify(variable, a, "numpy")(points) - sp.lambdify(variable, b, "numpy")(points))
         seen = dict(measurements=len(points), separation=float(np.sqrt((gap ** 2).sum()) / noise),
                     most_telling_input=float(points[int(np.argmax(gap))]))
-    if small is not None and sp.limit(a / b, small, 0) == 1:
+    limit = sp.limit(a / b, small, 0) if small is not None else None
+    if limit is not None and limit.is_number and abs(float(limit) - 1) < 1e-9:
+        exact = limit == 1                               # a decimal constant in a law makes the limit a decimal too
         out = dict(number=3, relation=RELATIONS[2], **seen,
-                   verdict=Verdict("proved", f"the ratio of the two laws tends to 1 as {small} tends to 0"))
+                   verdict=Verdict("proved" if exact else "measured",
+                                   f"the ratio of the two laws tends to 1 as {small} tends to 0", abs(float(limit) - 1)))
         if interval is not None:
             try:
                 out["parts_at"] = validity.boundary(a, b, small, tolerance, *interval)

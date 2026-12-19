@@ -41,10 +41,12 @@ def verify(mass, stiffness, shapes, tol=1e-9) -> Verdict:
                    "off-diagonal coupling left in mode coordinates, relative to the largest diagonal entry", worst)
 
 
-def evolve(mass, stiffness, x0, v0, times):
-    """Exact motion from the mode coordinates: one cosine per mode instead of a coupled integration."""
+def evolve(mass, stiffness, x0, v0, times, decomposition=None):
+    """Exact motion from the mode coordinates: one cosine per mode instead of a coupled integration.
+
+    Pass the result of `normal_modes` as `decomposition` to reuse it."""
     m, _ = _matrices(mass, stiffness)
-    omega, shapes = normal_modes(mass, stiffness)
+    omega, shapes = decomposition if decomposition is not None else normal_modes(mass, stiffness)
     q0, p0 = shapes.T @ m @ np.asarray(x0, float), shapes.T @ m @ np.asarray(v0, float)
     t = np.asarray(times, float)[:, None]
     slow = omega < 1e-12
