@@ -1,0 +1,31 @@
+{
+ "question": "At equal wall-clock time, does the loop that rewrites its own rules and genes end with a better certified system than the same loop with rules and genes fixed?",
+ "primary": "paired sign test on per-task compute cost (ticks to a judge-accepted answer, unsolved = budget + 1) of the self arm's final system vs each control's, pooled over projects, on fresh test tasks; one-sided exact binomial, alpha 0.05, per seed",
+ "controls": [
+  "frozen: same loop, default rules",
+  "frozen-hand: same loop, hand-written rules",
+  "blind: no model, default rule",
+  "blind-tuned: no model, priority rule tuned for it",
+  "tight enumerator at equal real time"
+ ],
+ "secondary": [
+  "number and kind of certified self-rewrites",
+  "model-proposed vs prior-proposed rules on dev tasks",
+  "real seconds per task vs modelled ticks"
+ ],
+ "stopping": "every arm runs for the same number of minutes; the system at the end is the one scored",
+ "arms": [
+  "self",
+  "frozen-hand"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "minutes": 18.0,
+ "budget": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "written": 1797637112.46194
+}

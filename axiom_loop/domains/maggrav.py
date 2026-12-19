@@ -176,3 +176,82 @@ def render(answer: list[int]) -> str:
 
 def recheck(task: dict, answer: list[int]) -> bool:
     return verify(task, answer)
+
+
+# ---------------------------------------------------------------------------
+# Equal-compute engine adapter (axiom_loop.engine)
+# ---------------------------------------------------------------------------
+from ..engine import Grammar, TaskCtx  # noqa: E402
+
+LOCAL = list(OPS.values())               # local index -> symbol, same order as vocab.MAG_IDS
+GRAMMAR = Grammar(ids=tuple(vocab.MAG_IDS), arity=tuple(ARITY[t] for t in vocab.MAG_IDS), max_nodes=MAX_NODES)
+VERIFY_TICKS = 18.0                      # scripts/calibrate.py
+
+
+def _tree_local(prefix):
+    it = iter(prefix)
+
+    def take():
+        op = LOCAL[next(it)]
+        return (op, take(), take()) if op in ("+", "*", "/") else op
+
+    return take()
+
+
+def context(task: dict) -> TaskCtx:
+    au = _au()
+    train = au.records([_dec(au, r) for r in task["train"]])
+    hold = au.records([_dec(au, r) for r in task["holdout"]])
+
+    def check(prefix):
+        t = _tree_local(prefix)
+        try:
+            au.validate(t, MAX_NODES)
+        except ValueError:
+            return False
+        scale = train_interval(au, t, train)
+        return scale is not None and robust(au, t, scale, hold)
+
+    text = prompt_text(task)
+    return TaskCtx(NAME, vocab.prompt_ids(NAME, text), GRAMMAR, check, VERIFY_TICKS, task,
+                   vocab.bag_prompt_ids(NAME, text))
+
+
+def to_answer(prefix) -> list[int]:
+    return [vocab.MAG_IDS[t] for t in prefix]
+
+
+def bag_tokens(answer: list[int]) -> list[int]:
+    return list(answer)
+
+
+def to_local(answer) -> tuple[int, ...]:
+    return tuple(vocab.MAG_IDS.index(t) for t in answer)
+
+
+def novel_key(task: dict) -> str:
+    """One measured task (law, scale and all). The same law can come back with another scale; the
+    final report says how many test tasks had a prompt the model had already trained on."""
+    return key(task)
+
+
+def truth(task: dict, prefix) -> bool:
+    """Audit only: is the answer the hidden law up to a constant factor?"""
+    return correct(task, to_answer(prefix))
+
+
+def dream(prefix, rng) -> dict | None:
+    """A practice task made from a law of the loop's own choosing, measured with the project's arithmetic."""
+    au = _au()
+    law = _tree_local(prefix)
+    try:
+        au.validate(law, MAX_NODES)
+    except ValueError:
+        return None
+    values = [au.value(law, r, s) for r, s in TRAIN_RS + HOLD_RS]
+    if any(v <= 0 for v in values) or len(set(values)) == 1 or max(values) / min(values) > 10 ** 6:
+        return None
+    scale = Q(rng.randint(11, 99), 10)
+    return {"train": [_enc(o) for o in _rows(au, law, scale, TRAIN_RS, "train-")],
+            "holdout": [_enc(o) for o in _rows(au, law, scale, HOLD_RS, "hold-")],
+            "hidden": {"law": repr(law), "scale": str(scale)}}

@@ -140,7 +140,7 @@ def make_tasks(seed: int, n: int) -> list[dict]:
         y = y * (1 + 0.01 * drng.standard_normal(300))
         seen.add(str(law))
         tasks.append({"X": X.round(6).tolist(), "y": y.tolist(), "pool": pool.round(6).tolist(),
-                      "noise_seed": noise_seed, "hidden": {"law": str(law)}})
+                      "noise_seed": noise_seed, "hidden": {"law": str(law), "tokens": list(toks)}})
     return tasks
 
 
@@ -230,36 +230,118 @@ def same_shape(u: np.ndarray, v: np.ndarray, tol: float = 1e-4) -> bool:
     return bool(abs(np.corrcoef(u, v)[0, 1]) > 1 - tol)
 
 
-def judge(task: dict, proposals: Sequence[list[int]]) -> dict[str, Any]:
+NOISE = 0.01          # relative measurement noise of the synthetic experiments
+TWO_KEYS = True       # a confirmed law must also predict fresh measurements before the loop may learn from it
+
+
+def _law_fn(expr: str):
+    import sympy as sp
+    a, b = sp.Symbol("a"), sp.Symbol("b")
+    return sp.lambdify([a, b], sp.sympify(expr, locals={"a": a, "b": b}), "numpy")
+
+
+def _values(fn, X: np.ndarray) -> np.ndarray:
+    with np.errstate(all="ignore"):
+        v = np.asarray(fn(X[:, 0], X[:, 1]))
+    if np.iscomplexobj(v):
+        return np.full(len(X), np.nan)
+    return np.broadcast_to(v.astype(float), (len(X),))
+
+
+def experiment(task: dict, stream: int):
+    """Fresh noisy measurements of the task's law at any rows: an experiment, not the answer."""
+    fn = _law_fn(task["hidden"]["law"])
+    rng = np.random.default_rng([task["noise_seed"], stream])
+    return lambda X: _values(fn, X) * (1 + NOISE * rng.standard_normal(len(X)))
+
+
+def replicate(task: dict, law: str, m: int = 800, margin: float = 1.15) -> dict[str, Any]:
+    """Second key, with no access to the hidden law: does the confirmed law predict fresh
+    measurements to within the noise? Noise is estimated by measuring the same fresh rows twice."""
+    X = np.random.default_rng([task["noise_seed"], 7]).uniform(1.0, 5.0, (m, 2))
+    measure = experiment(task, 11)
+    y1, y2 = measure(X), measure(X)
+    mean = (y1 + y2) / 2
+    floor = 1e-3 * float(np.median(np.abs(mean))) + 1e-300
+    noise = float(np.median(np.abs(y1 - y2) / (np.abs(mean) + floor)) / 0.6745 / np.sqrt(2))
+    try:
+        pred = _values(_law_fn(law), X)
+    except Exception:  # noqa: BLE001 - a law that cannot be evaluated does not replicate
+        pred = np.full(m, np.nan)
+    if not np.all(np.isfinite(pred)):
+        return {"passed": False, "z_rms": None, "noise": noise}
+    z = (pred - mean) / (noise * np.abs(mean) / np.sqrt(2) + floor)
+    z_rms = float(np.sqrt(np.mean(np.clip(z ** 2, 0, 25))))
+    return {"passed": z_rms <= margin, "z_rms": z_rms, "noise": noise}
+
+
+def agreement(task: dict, law: str) -> dict[str, Any]:
+    """Audit only (reads the hidden law): systematic gap between a law and the truth, in units of
+    one measurement's noise, inside the data range and beyond it. 'right' = inside gap <= 0.6."""
+    truth = _law_fn(task["hidden"]["law"])
+    try:
+        fn = _law_fn(law)
+    except Exception:  # noqa: BLE001
+        return {"inside": None, "outside": None, "right": False}
+    out: dict[str, Any] = {}
+    for name, lo, hi in (("inside", 1.0, 5.0), ("outside", 5.0, 7.0)):
+        X = np.random.default_rng([task["noise_seed"], 13]).uniform(lo, hi, (400, 2))
+        t, v = _values(truth, X), _values(fn, X)
+        keep = np.isfinite(t)
+        if not keep.any() or not np.all(np.isfinite(v[keep])):
+            out[name] = None
+            continue
+        t, v = t[keep], v[keep]
+        gap = (v - t) / (NOISE * np.abs(t) + 1e-3 * float(np.median(np.abs(t))) + 1e-300)
+        out[name] = float(np.sqrt(np.mean(np.clip(gap ** 2, 0, 25))))
+    out["right"] = out["inside"] is not None and out["inside"] <= 0.6
+    return out
+
+
+def confirm(task: dict, formulas: Sequence[str]) -> dict[str, Any]:
+    """First key: APEDP-X's own verdict on a set of proposed formulas."""
     main_search, *_ = _import()
+    X, y, pool, measure = problem(task)
+    try:
+        r = main_search.discover(X, y, pool, measure, proposer=make_proposer(formulas), always_search=True)
+    except (np.linalg.LinAlgError, ValueError, OverflowError, ZeroDivisionError) as exc:
+        # discover() can fail on a numerically extreme proposal (seen: LinAlgError from the least-squares
+        # refit in contrast_confirmation.fit_candidate). That is no verdict, so no credit.
+        return {"confirmed": False, "action": f"judge_error:{type(exc).__name__}", "law": None, "found_by": None}
+    ok = r.action in OK_ACTIONS and bool((r.adequacy or {}).get("passed"))
+    return {"confirmed": ok, "action": r.action, "law": r.law, "found_by": r.found_by}
+
+
+def judge(task: dict, proposals: Sequence[list[int]]) -> dict[str, Any]:
     formulas, sources = [], []
     for toks in proposals:
         f = usable(toks)
         if f is not None and f not in formulas:
             formulas.append(f)
             sources.append(toks)
-    X, y, pool, measure = problem(task)
+    keys: dict[str, Any] = {"judge": None, "replication": None}
     if not formulas:
-        return {"verified": False, "correct": False, "answer": None, "action": "no_proposals", "law": None}
-    try:
-        r = main_search.discover(X, y, pool, measure, proposer=make_proposer(formulas), always_search=True)
-    except (np.linalg.LinAlgError, ValueError, OverflowError, ZeroDivisionError) as exc:
-        # APEDP-X's discover() can fail on a numerically extreme proposal (seen: LinAlgError from the
-        # least-squares refit in contrast_confirmation.fit_candidate). That is no verdict, so no credit.
-        return {"verified": False, "correct": False, "answer": None, "action": f"judge_error:{type(exc).__name__}",
-                "law": None}
-    verified = r.action in OK_ACTIONS and bool((r.adequacy or {}).get("passed")) and r.found_by == "search"
+        return {"verified": False, "correct": False, "answer": None, "action": "no_proposals", "law": None,
+                "keys": keys}
+    c = confirm(task, formulas)
+    keys["judge"] = c["confirmed"]
+    verified = c["confirmed"] and c["found_by"] == "search"
     answer = None
     if verified:
-        dev = np.column_stack([X["a"], X["b"]])
-        law = _shape(r.law, dev)
+        X = np.asarray(task["X"])
+        y = np.asarray(task["y"])
+        law = _shape(c["law"], X)
         for toks, f in zip(sources, formulas):
-            if same_shape(_shape(f, dev, y), law):
+            if same_shape(_shape(f, X, y), law):
                 answer = toks
                 break
         verified = answer is not None
-    correct = verified and same_shape(_shape(r.law, None), _shape(task["hidden"]["law"], None))
-    return {"verified": verified, "correct": correct, "answer": answer, "action": r.action, "law": r.law}
+    if verified and TWO_KEYS:
+        keys["replication"] = replicate(task, c["law"])["passed"]
+        verified = bool(keys["replication"])
+    correct = verified and agreement(task, c["law"])["right"]
+    return {"verified": verified, "correct": correct, "answer": answer, "action": c["action"], "law": c["law"],
+            "keys": keys}
 
 
 def propose(scorer, task: dict, k: int, explore: int = 0, rng: random.Random | None = None) -> list[list[int]]:

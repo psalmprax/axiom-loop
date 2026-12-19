@@ -23,8 +23,8 @@ CONFIG = dict(vocab_size=vocab.VOCAB, hidden_size=128, num_hidden_layers=4, num_
 
 
 def _gtc_paths() -> tuple[str, str]:
-    src = os.environ.get("AXIOM_GTC_SRC", "/home/claude/work/axiom-gtc-pr/src")
-    lib = os.environ.get("AXIOM_GTC_LIB", "/tmp/gtc-build/pr-blas/libaxiom_gtc_native.so")
+    src = os.environ.get("AXIOM_GTC_SRC", "/home/claude/work/axiom-gtc-v2/src")
+    lib = os.environ.get("AXIOM_GTC_LIB", "/home/claude/work/gtc-build-final/libaxiom_gtc_native.so")
     return src, lib
 
 
@@ -76,7 +76,7 @@ def train(model, sequences: Sequence[list[int]], *, steps: int, batch: int = 64,
         for i, r in enumerate(rows):
             ids[i, :len(r)] = torch.tensor(r)
             mask[i, :len(r)] = 1
-            sep = r.index(vocab.SEP)
+            sep = next(j for j, t in enumerate(r) if t in (vocab.SEP, vocab.BAG))
             labels[i, sep + 1:len(r)] = torch.tensor(r[sep + 1:])
         loss = model(input_ids=ids, attention_mask=mask, labels=labels).loss
         opt.zero_grad()
@@ -89,12 +89,24 @@ def train(model, sequences: Sequence[list[int]], *, steps: int, batch: int = 64,
     return model, float(np.mean(losses[-50:]))
 
 
+BASE_LAYER_COST = 4 * 128 ** 2 + 2 * 128 * 512
+
+
+def cost_factor(config) -> float:
+    """Compute per token relative to the starting model (4 layers, 128 wide, 512 MLP)."""
+    h, m = config.hidden_size, config.intermediate_size
+    return config.num_hidden_layers / 4 * (4 * h * h + 2 * h * m) / BASE_LAYER_COST
+
+
 class Scorer:
     """Next-token distributions over an allowed answer vocabulary, computed by axiom-gtc NativeNeoX."""
 
     name = "model"
+    is_model = True
 
-    def __init__(self, model, *, bits: int = 32, threads: int = 1, capacity: int = 256):
+    def __init__(self, model, *, uid: str = "model", bits: int = 32, threads: int = 1, capacity: int = 256):
+        self.uid = uid
+        self.factor = cost_factor(model.config)
         src, lib = _gtc_paths()
         if src not in sys.path:
             sys.path.insert(0, src)
@@ -128,6 +140,9 @@ class UniformScorer:
     """The non-neural baseline: every allowed token equally likely."""
 
     name = "uniform"
+    uid = "uniform"
+    is_model = False
+    factor = 0.0
     forwards = 0
 
     def dist(self, ids: Sequence[int], allowed: Sequence[int]) -> np.ndarray:

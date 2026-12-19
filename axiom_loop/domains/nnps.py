@@ -95,3 +95,73 @@ def render(answer: list[int]) -> str:
 
 def recheck(task: dict, answer: list[int]) -> bool:
     return verify(task, [vocab.NNPS_IDS.index(t) for t in answer])
+
+
+# ---------------------------------------------------------------------------
+# Equal-compute engine adapter (axiom_loop.engine)
+# ---------------------------------------------------------------------------
+from ..engine import Grammar, TaskCtx  # noqa: E402
+
+END = len(vocab.NNPS_IDS)                # local index of the token that closes a program
+GRAMMAR = Grammar(ids=(*vocab.NNPS_IDS, vocab.EOS), arity=(1,) * END + (0,), max_nodes=MAX_NODES)
+VERIFY_TICKS = 7.0                       # scripts/calibrate.py
+
+
+def context(task: dict) -> TaskCtx:
+    dsl, _ = _import()
+    ins, outs = task["ins"], task["outs"]
+
+    def check(prefix):
+        prog = list(prefix[:-1])
+        return all(dsl.run(prog, x) == y for x, y in zip(ins, outs))
+
+    text = prompt_text(task)
+    return TaskCtx(NAME, vocab.prompt_ids(NAME, text), GRAMMAR, check, VERIFY_TICKS, task,
+                   vocab.bag_prompt_ids(NAME, text))
+
+
+def to_answer(prefix) -> list[int]:
+    return [vocab.NNPS_IDS[t] for t in prefix[:-1]]       # vocab.sequence adds the closing token
+
+
+def bag_tokens(answer: list[int]) -> list[int]:
+    return [*answer, vocab.EOS]                           # the closing token's share sets the length
+
+
+def to_local(answer) -> tuple[int, ...]:
+    return (*(vocab.NNPS_IDS.index(t) for t in answer), END)
+
+
+def novel_key(task: dict) -> str:
+    return key(task)
+
+
+def truth(task: dict, prefix) -> bool:
+    """Audit only: does the answer also match the hidden program on inputs the judge never saw?"""
+    dsl, _ = _import()
+    h = task["hidden"]
+    return all(dsl.run(list(prefix[:-1]), x) == y for x, y in zip(h["gen_ins"], h["gen_outs"]))
+
+
+def nondegenerate(ins, outs) -> bool:
+    """The six conditions dsl.make_task puts on its own tasks."""
+    if any(o is None for o in outs) or sum(1 for o in outs if o) < 4 or sum(len(o) for o in outs) < 6:
+        return False
+    if len({tuple(o) for o in outs}) < 3 or outs == ins:
+        return False
+    return max(abs(v) for o in outs for v in o) <= 999
+
+
+def dream(prefix, rng) -> dict | None:
+    """A practice task made from a program of the loop's own choosing, run by the project's executor."""
+    dsl, _ = _import()
+    prog = list(prefix[:-1])
+    if not prog:
+        return None
+    ins = dsl.sample_inputs(rng)
+    outs = [dsl.run(prog, a) for a in ins]
+    if not nondegenerate(ins, outs):
+        return None
+    gen_ins = dsl.sample_inputs(rng)
+    return {"ins": ins, "outs": outs, "feat": list(dsl.features(ins, outs)),
+            "hidden": {"prog": prog, "gen_ins": gen_ins, "gen_outs": [dsl.run(prog, x) for x in gen_ins]}}

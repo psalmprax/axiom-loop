@@ -1,0 +1,88 @@
+/home/claude/psalmprax/science/apedp_dyn/conf/canonical_spec.py:12: RuntimeWarning: Governance manifest is sealed to a different canonical-spec hash (a6d026f303a7…) than the one on disk (a8177b252d81…). The Python pin passes, but the signed certification does not cover this spec revision; re-signing requires the registered trustees (AGENTS.md §1.3, FLAW-01).
+  from apedp_referee import canonical_spec as _module
+{"task": 0, "condition": "truth offered", "hidden": "sin(a + 1.56)", "confirmed": true, "action": "equivalent_class", "law": "sin(a + 1.56004437582368)", "found_by": "search", "seconds": 7.97, "agreement": {"inside": 0.016734717076900954, "outside": 0.00371368840788955, "right": true}, "replication": {"passed": true, "z_rms": 0.83082384022696, "noise": 0.009408054011024276}}
+{"task": 0, "condition": "truth withheld", "hidden": "sin(a + 1.56)", "confirmed": true, "action": "confirmed", "law": "0.01072963252651272*sin(a) + 1.000439321440405*cos(a) - 3.710716692678119e-5", "found_by": "first_pass", "seconds": 5.93, "agreement": {"inside": 0.05629816099713819, "outside": 0.043246163216398945, "right": true}, "replication": {"passed": true, "z_rms": 0.8399046951937224, "noise": 0.009408054011024276}}
+{"task": 1, "condition": "truth offered", "hidden": "exp(-1.52*sin(a))", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.72}
+{"task": 1, "condition": "truth withheld", "hidden": "exp(-1.52*sin(a))", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.89}
+{"task": 2, "condition": "truth offered", "hidden": "cos(1.85*log(b))", "confirmed": true, "action": "confirmed", "law": "-0.4027936389843655*sqrt(b) + 2.636894293867886*sin(log(cos(sin(log(b))))) + 1.4307721091572028", "found_by": "first_pass", "seconds": 5.96, "agreement": {"inside": 0.7880365877711357, "outside": 1.7900545024937111, "right": false}, "replication": {"passed": true, "z_rms": 1.2793591971920528, "noise": 0.010092567377965427}}
+{"task": 2, "condition": "truth withheld", "hidden": "cos(1.85*log(b))", "confirmed": true, "action": "confirmed", "law": "-0.4027936389843655*sqrt(b) + 2.636894293867886*sin(log(cos(sin(log(b))))) + 1.4307721091572028", "found_by": "first_pass", "seconds": 5.92, "agreement": {"inside": 0.7880365877711357, "outside": 1.7900545024937111, "right": false}, "replication": {"passed": true, "z_rms": 1.2793591971920528, "noise": 0.010092567377965427}}
+{"task": 3, "condition": "truth offered", "hidden": "sin(1.53*cos(b))", "confirmed": true, "action": "equivalent_class", "law": "sin(1.53252381916473*cos(b))", "found_by": "search", "seconds": 5.89, "agreement": {"inside": 0.09865266926762174, "outside": 0.0686112571598451, "right": true}, "replication": {"passed": true, "z_rms": 0.7158218199863299, "noise": 0.011002160801859836}}
+{"task": 3, "condition": "truth withheld", "hidden": "sin(1.53*cos(b))", "confirmed": true, "action": "confirmed", "law": "1.149348597001879*cos(b)*cos(cos(b)) + 0.37770044310105977*cos(b) + 0.0004230059919941853", "found_by": "first_pass", "seconds": 5.96, "agreement": {"inside": 0.17243808617207224, "outside": 0.1792389356131885, "right": true}, "replication": {"passed": true, "z_rms": 0.7438522305442626, "noise": 0.011002160801859836}}
+{"task": 4, "condition": "truth offered", "hidden": "exp(-1.68*a)", "confirmed": true, "action": "confirmed", "law": "exp(-1.68095715874181*a)", "found_by": "search", "seconds": 5.75, "agreement": {"inside": 0.21473135794746623, "outside": 0.4996170577307661, "right": true}, "replication": {"passed": true, "z_rms": 1.0007674335084318, "noise": 0.008262097134677435}}
+{"task": 4, "condition": "truth withheld", "hidden": "exp(-1.68*a)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.83}
+{"task": 5, "condition": "truth offered", "hidden": "cos(1.67*sin(a))", "confirmed": true, "action": "equivalent_class", "law": "cos(1.67006240315111*sin(a))", "found_by": "search", "seconds": 0.84, "agreement": {"inside": 0.07090291930289097, "outside": 0.019501638601100397, "right": true}, "replication": {"passed": true, "z_rms": 0.7662769365139114, "noise": 0.010764278337360343}}
+{"task": 5, "condition": "truth withheld", "hidden": "cos(1.67*sin(a))", "confirmed": true, "action": "confirmed", "law": "2.694547984167096*log(cos(sin(sin(a)))) + 0.9950229085179084", "found_by": "first_pass", "seconds": 0.85, "agreement": {"inside": 0.9951955698748741, "outside": 0.3919729176707408, "right": false}, "replication": {"passed": false, "z_rms": 1.3145950523181, "noise": 0.010764278337360343}}
+{"task": 6, "condition": "truth offered", "hidden": "cos(0.91/a)", "confirmed": true, "action": "equivalent_class", "law": "cos(0.909059980704663/a)", "found_by": "search", "seconds": 0.65, "agreement": {"inside": 0.028166130234807647, "outside": 0.002283489638906054, "right": true}, "replication": {"passed": true, "z_rms": 0.8783090659837621, "noise": 0.00984905087306222}}
+{"task": 6, "condition": "truth withheld", "hidden": "cos(0.91/a)", "confirmed": true, "action": "confirmed", "law": "0.8267298219521441*cos(1/a) + 0.1722273866625563", "found_by": "first_pass", "seconds": 0.64, "agreement": {"inside": 0.15435398243802584, "outside": 0.09366925025251716, "right": true}, "replication": {"passed": true, "z_rms": 0.8892195296128987, "noise": 0.00984905087306222}}
+{"task": 7, "condition": "truth offered", "hidden": "cos(1.54/a)", "confirmed": true, "action": "confirmed", "law": "2.8814898004327*sqrt(exp(cos(1/a))) - 3.749381802804269", "found_by": "first_pass", "seconds": 0.74, "agreement": {"inside": 0.46711999267374676, "outside": 0.12681361611428618, "right": true}, "replication": {"passed": true, "z_rms": 0.8819987368775352, "noise": 0.010099837684185955}}
+{"task": 7, "condition": "truth withheld", "hidden": "cos(1.54/a)", "confirmed": true, "action": "confirmed", "law": "2.8814898004327*sqrt(exp(cos(1/a))) - 3.749381802804269", "found_by": "first_pass", "seconds": 0.76, "agreement": {"inside": 0.46711999267374676, "outside": 0.12681361611428618, "right": true}, "replication": {"passed": true, "z_rms": 0.8819987368775352, "noise": 0.010099837684185955}}
+{"task": 8, "condition": "truth offered", "hidden": "sin(b + 1.2)", "confirmed": true, "action": "confirmed", "law": "sin(b + 1.20011043407463)", "found_by": "search", "seconds": 6.22, "agreement": {"inside": 0.031481879254978834, "outside": 0.030987303694082414, "right": true}, "replication": {"passed": true, "z_rms": 0.8416308403170966, "noise": 0.009883951971448557}}
+{"task": 8, "condition": "truth withheld", "hidden": "sin(b + 1.2)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.97}
+{"task": 9, "condition": "truth offered", "hidden": "exp(-1.75*exp(b))", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 2.15}
+{"task": 9, "condition": "truth withheld", "hidden": "exp(-1.75*exp(b))", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 2.17}
+{"task": 10, "condition": "truth offered", "hidden": "cos(1.03*b)", "confirmed": true, "action": "confirmed", "law": "cos(1.02995005995444*b)", "found_by": "search", "seconds": 5.98, "agreement": {"inside": 0.06421891316282155, "outside": 0.020009442765698673, "right": true}, "replication": {"passed": true, "z_rms": 0.7530949497704912, "noise": 0.010119393594114253}}
+{"task": 10, "condition": "truth withheld", "hidden": "cos(1.03*b)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.81}
+{"task": 11, "condition": "truth offered", "hidden": "sin(b + 0.44)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.91}
+{"task": 11, "condition": "truth withheld", "hidden": "sin(b + 0.44)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.91}
+{"task": 12, "condition": "truth offered", "hidden": "sin(cos(b) + 1.05)", "confirmed": true, "action": "equivalent_class", "law": "sin(cos(b) + 1.04968771817792)", "found_by": "search", "seconds": 5.83, "agreement": {"inside": 0.1373545645778974, "outside": 0.01061954640294543, "right": true}, "replication": {"passed": true, "z_rms": 0.7951180730325222, "noise": 0.010720477594438546}}
+{"task": 12, "condition": "truth withheld", "hidden": "sin(cos(b) + 1.05)", "confirmed": true, "action": "confirmed", "law": "0.2006039223251319*sin(b)**2 + 3.7805799086485807*cos(exp(-exp(cos(b)))) - 2.861101061295866", "found_by": "first_pass", "seconds": 5.89, "agreement": {"inside": 0.20518865260165003, "outside": 1.5504004081878688, "right": true}, "replication": {"passed": true, "z_rms": 0.8000082456894035, "noise": 0.010720477594438546}}
+{"task": 13, "condition": "truth offered", "hidden": "exp(1.91/b)", "confirmed": true, "action": "equivalent_class", "law": "exp(1.91057080916649/b)", "found_by": "search", "seconds": 0.73, "agreement": {"inside": 0.023424097522086924, "outside": 0.008766808602647478, "right": true}, "replication": {"passed": true, "z_rms": 0.8079862062493972, "noise": 0.010495753057362271}}
+{"task": 13, "condition": "truth withheld", "hidden": "exp(1.91/b)", "confirmed": true, "action": "confirmed", "law": "2.60862375457708*sqrt(exp(exp(1/b))) - 3.3464924897348474", "found_by": "first_pass", "seconds": 0.75, "agreement": {"inside": 0.24140183586024028, "outside": 0.8208488965543517, "right": true}, "replication": {"passed": true, "z_rms": 0.8551927183889273, "noise": 0.010495753057362271}}
+{"task": 14, "condition": "truth offered", "hidden": "exp(-0.4*a)", "confirmed": true, "action": "equivalent_class", "law": "exp(-0.400140149484378*a)", "found_by": "search", "seconds": 2.22, "agreement": {"inside": 0.03994026929304378, "outside": 0.07656996583415578, "right": true}, "replication": {"passed": true, "z_rms": 0.8907687200649943, "noise": 0.009876388442057212}}
+{"task": 14, "condition": "truth withheld", "hidden": "exp(-0.4*a)", "confirmed": true, "action": "confirmed", "law": "3.1128212793273344*sin(cos(exp(-1/a))) - 1.8308623960389754", "found_by": "first_pass", "seconds": 2.2, "agreement": {"inside": 0.27795037831055, "outside": 4.267270040611138, "right": true}, "replication": {"passed": true, "z_rms": 0.9523468174633667, "noise": 0.009876388442057212}}
+{"task": 15, "condition": "truth offered", "hidden": "log(sqrt(b) - 0.62)", "confirmed": true, "action": "confirmed", "law": "1.3376293074810006*sqrt(log(b**2 + b)) - 1.9642190760310538 - 0.1147286322397374/b", "found_by": "first_pass", "seconds": 5.79, "agreement": {"inside": 0.2792314292709727, "outside": 0.2145907963534662, "right": true}, "replication": {"passed": true, "z_rms": 0.9430548841032601, "noise": 0.00992454937132862}}
+{"task": 15, "condition": "truth withheld", "hidden": "log(sqrt(b) - 0.62)", "confirmed": true, "action": "confirmed", "law": "1.3376293074810006*sqrt(log(b**2 + b)) - 1.9642190760310538 - 0.1147286322397374/b", "found_by": "first_pass", "seconds": 5.75, "agreement": {"inside": 0.2792314292709727, "outside": 0.2145907963534662, "right": true}, "replication": {"passed": true, "z_rms": 0.9430548841032601, "noise": 0.00992454937132862}}
+{"task": 16, "condition": "truth offered", "hidden": "b/(a + 1.67)", "confirmed": true, "action": "equivalent_class", "law": "b/(a + 1.67232217931491)", "found_by": "search", "seconds": 5.8, "agreement": {"inside": 0.04963257167754527, "outside": 0.027734905562082728, "right": true}, "replication": {"passed": true, "z_rms": 0.7531060743001133, "noise": 0.011181748422350566}}
+{"task": 16, "condition": "truth withheld", "hidden": "b/(a + 1.67)", "confirmed": true, "action": "confirmed", "law": "1.9836744566107352*b/(sqrt(a) + a) + 0.0015157579579918035 - 0.6188124643428836*b/a", "found_by": "first_pass", "seconds": 5.81, "agreement": {"inside": 0.27301907651950613, "outside": 1.1175511525400432, "right": true}, "replication": {"passed": true, "z_rms": 0.850212588382754, "noise": 0.011181748422350566}}
+{"task": 17, "condition": "truth offered", "hidden": "(1.26 - b)**2", "confirmed": true, "action": "equivalent_class", "law": "(1.26040921532045 - b)**2", "found_by": "search", "seconds": 5.91, "agreement": {"inside": 0.04267232060708837, "outside": 0.015807617042849234, "right": true}, "replication": {"passed": true, "z_rms": 0.7939128259522351, "noise": 0.009338085579754418}}
+{"task": 17, "condition": "truth withheld", "hidden": "(1.26 - b)**2", "confirmed": true, "action": "confirmed", "law": "0.9984679990545393*b**2 - 2.512326949652914*b + 1.5790688923256506", "found_by": "first_pass", "seconds": 5.82, "agreement": {"inside": 0.1532298301293433, "outside": 0.07143838668346222, "right": true}, "replication": {"passed": true, "z_rms": 0.8198154999156134, "noise": 0.009338085579754418}}
+{"task": 18, "condition": "truth offered", "hidden": "log(cos(b) + 1.14)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.79}
+{"task": 18, "condition": "truth withheld", "hidden": "log(cos(b) + 1.14)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.69}
+{"task": 19, "condition": "truth offered", "hidden": "cos(b - 0.35)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.7}
+{"task": 19, "condition": "truth withheld", "hidden": "cos(b - 0.35)", "confirmed": false, "action": "widen_search", "law": null, "found_by": null, "seconds": 5.84}
+{"task": 20, "condition": "truth offered", "hidden": "sqrt(sqrt(b) + 0.23)", "confirmed": true, "action": "equivalent_class", "law": "0.937530883633957*b**(1/4) + 0.1679785361900284", "found_by": "first_pass", "seconds": 0.65, "agreement": {"inside": 0.07094884886367443, "outside": 0.0968817356412162, "right": true}, "replication": {"passed": true, "z_rms": 0.8362570483796075, "noise": 0.010821131707123085}}
+{"task": 20, "condition": "truth withheld", "hidden": "sqrt(sqrt(b) + 0.23)", "confirmed": true, "action": "confirmed", "law": "0.937530883633957*b**(1/4) + 0.1679785361900284", "found_by": "first_pass", "seconds": 0.65, "agreement": {"inside": 0.07094884886367443, "outside": 0.0968817356412162, "right": true}, "replication": {"passed": true, "z_rms": 0.8362570483796075, "noise": 0.010821131707123085}}
+{"task": 21, "condition": "truth offered", "hidden": "log(exp(0.38*a))", "confirmed": true, "action": "equivalent_class", "law": "0.37892969942166654*a + 0.0025912963312761943", "found_by": "first_pass", "seconds": 0.64, "agreement": {"inside": 0.1033428488407814, "outside": 0.15243750008254622, "right": true}, "replication": {"passed": true, "z_rms": 0.8164926920278881, "noise": 0.009687501595707202}}
+{"task": 21, "condition": "truth withheld", "hidden": "log(exp(0.38*a))", "confirmed": true, "action": "confirmed", "law": "0.37892969942166654*a + 0.0025912963312761943", "found_by": "first_pass", "seconds": 0.64, "agreement": {"inside": 0.1033428488407814, "outside": 0.15243750008254622, "right": true}, "replication": {"passed": true, "z_rms": 0.8164926920278881, "noise": 0.009687501595707202}}
+{"task": 22, "condition": "truth offered", "hidden": "exp(0.99/a)", "confirmed": true, "action": "equivalent_class", "law": "exp(0.990367041452791/a)", "found_by": "search", "seconds": 0.63, "agreement": {"inside": 0.01602425565053963, "outside": 0.005686407768786383, "right": true}, "replication": {"passed": true, "z_rms": 0.925908036924632, "noise": 0.010045792595957932}}
+{"task": 22, "condition": "truth withheld", "hidden": "exp(0.99/a)", "confirmed": true, "action": "confirmed", "law": "0.9826641029402915*exp(1/a) + 0.02070380431853962", "found_by": "first_pass", "seconds": 0.63, "agreement": {"inside": 0.0839242361875032, "outside": 0.16757529532660087, "right": true}, "replication": {"passed": true, "z_rms": 0.931219294159074, "noise": 0.010045792595957932}}
+{"task": 23, "condition": "truth offered", "hidden": "cos(1.13/b)", "confirmed": true, "action": "equivalent_class", "law": "cos(1.13095309173313/b)", "found_by": "search", "seconds": 0.65, "agreement": {"inside": 0.03928370998386495, "outside": 0.002903193081561896, "right": true}, "replication": {"passed": true, "z_rms": 0.9206469047631552, "noise": 0.009369124587748304}}
+{"task": 23, "condition": "truth withheld", "hidden": "cos(1.13/b)", "confirmed": true, "action": "confirmed", "law": "1.255602692769578*cos(1/b) - 0.25681286175869006", "found_by": "first_pass", "seconds": 0.68, "agreement": {"inside": 0.12167750428305421, "outside": 0.08509246498346282, "right": true}, "replication": {"passed": true, "z_rms": 0.9347044302076535, "noise": 0.009369124587748304}}
+{
+ "truth offered": {
+  "tasks": 24,
+  "confirmed": 19,
+  "judge_errors": 0,
+  "wrong_among_confirmed": 1,
+  "wrong_rate_ci95": [
+   0.0013316288041794239,
+   0.2602806541952142
+  ],
+  "pass_replication": 19,
+  "wrong_after_both_keys": 1,
+  "wrong_rate_after_both_ci95": [
+   0.0013316288041794239,
+   0.2602806541952142
+  ],
+  "right_rejected_by_replication": 0,
+  "quarantine_judge_alone": false
+ },
+ "truth withheld": {
+  "tasks": 24,
+  "confirmed": 16,
+  "judge_errors": 0,
+  "wrong_among_confirmed": 2,
+  "wrong_rate_ci95": [
+   0.015513603815413893,
+   0.38347623684926346
+  ],
+  "pass_replication": 15,
+  "wrong_after_both_keys": 1,
+  "wrong_rate_after_both_ci95": [
+   0.0016864302413527026,
+   0.3194845665783034
+  ],
+  "right_rejected_by_replication": 0,
+  "quarantine_judge_alone": false
+ }
+}
