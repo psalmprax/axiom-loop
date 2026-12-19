@@ -38,8 +38,10 @@ When a rule decides not to ask the model at some step, the search falls back on 
 once with a single call.
 
 The current engine enforces the budget before each operation and shares repeated expansion
-calculations. The original timing fit above is historical. See [current measurements](memory.md)
-for the difference between tick charges and elapsed time.
+calculations. The original timing fit above is historical. On the current engine blind search is
+charged about five times its measured time while model-guided search is charged about right, so a
+certificate against a blind system is a statement about ticks, not about time. See
+[what a tick buys now](memory.md#what-a-tick-buys-now).
 
 ## One generation
 
@@ -89,6 +91,7 @@ certificate and a global error budget.
 ```
 python -m axiom_loop.rsi --workdir runs/x --arm self --minutes 20
 python -m axiom_loop.rsi --workdir runs/x --resume --minutes 20          # continues exactly where it stopped
+python -m axiom_loop.recover runs/x --by NAME                           # first, if it died inside a generation
 python -m axiom_loop.rsi --workdir runs/y --arm frozen --rules '{"nnps": {"consult": ["-", "1", "d"]}}' --minutes 20
 python -m axiom_loop.rsi --workdir runs/z --approval human --minutes 20  # certified systems wait for a person
 python -m axiom_loop.approve runs/z --list
