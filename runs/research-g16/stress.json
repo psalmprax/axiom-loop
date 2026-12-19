@@ -1,0 +1,546 @@
+{
+  "seed": 112,
+  "challenges": [
+    {
+      "domain": "nnps",
+      "planted": 10,
+      "digest": "ec573e2d8d899d30e0251e351f16d03821e311c2220c898b44700ecbc808f148",
+      "tasks": 20,
+      "accepted": 1,
+      "correct": 1,
+      "evolution": []
+    },
+    {
+      "domain": "nnps",
+      "planted": 25,
+      "digest": "9d829da134ab8a49ee03bf211a06298e3f0270443512df4b533158ac4a4633f4",
+      "tasks": 20,
+      "accepted": 0,
+      "correct": 0,
+      "evolution": []
+    },
+    {
+      "domain": "mag",
+      "planted": 15,
+      "digest": "4d24eba05a017551a7cd6233657467ada1502aebec7bc9295d448c370c414ba1",
+      "tasks": 20,
+      "accepted": 9,
+      "correct": 9,
+      "evolution": [
+        {
+          "generations": 8,
+          "tested": 2982,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('*', ('+', ('+', ('/', 'r', '1'), ('/', ('+', 'r', '1'), ('+', 's', '1'))), ('+', ('+', '1', 'r'), 'r')), ('+', '1', '1')), ('*', 's', 'r'))"
+        },
+        {
+          "generations": 1,
+          "tested": 349,
+          "verified": true,
+          "correct": true,
+          "expression": "('/', ('+', '1', '1'), ('*', 'r', 'r'))"
+        },
+        {
+          "generations": 5,
+          "tested": 1768,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('*', ('+', '1', 's'), 'r'), ('*', ('*', ('+', 's', 's'), 'r'), ('+', 's', '1')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2795,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('/', ('/', ('+', '1', 's'), ('+', ('*', 'r', '1'), 's')), ('+', 's', 'r')), ('/', ('/', ('/', '1', '1'), 'r'), ('+', 's', 'r')))"
+        },
+        {
+          "generations": 4,
+          "tested": 1653,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('/', ('*', ('*', 'r', 's'), 's'), ('/', 'r', 'r')), ('*', ('*', 'r', 'r'), 'r'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2426,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('*', ('*', 's', 's'), ('+', '1', 's')), ('+', ('*', ('/', 's', 'r'), ('/', 's', 'r')), ('*', ('+', 's', ('*', 's', 's')), ('*', ('+', 's', 's'), 'r'))))"
+        },
+        {
+          "generations": 5,
+          "tested": 2001,
+          "verified": true,
+          "correct": true,
+          "expression": "('/', ('*', ('*', 'r', 'r'), ('*', 'r', 'r')), ('+', '1', ('*', 's', 'r')))"
+        },
+        {
+          "generations": 2,
+          "tested": 705,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('+', ('+', 's', ('*', 's', 's')), '1'), ('*', 's', 's'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2885,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('*', ('/', ('+', 's', 'r'), ('+', '1', ('+', 's', 's'))), ('+', '1', '1')), ('+', ('/', ('*', '1', 'r'), ('+', '1', 's')), ('/', ('+', 's', 'r'), ('+', '1', 's'))))"
+        },
+        {
+          "generations": 2,
+          "tested": 757,
+          "verified": true,
+          "correct": true,
+          "expression": "('*', ('+', 's', 'r'), ('*', ('*', 'r', 's'), 'r'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2753,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', ('/', ('/', '1', 'r'), 'r'), 'r'), ('+', '1', ('+', ('/', 'r', '1'), 's'))), ('+', ('+', ('/', ('/', '1', 'r'), 'r'), 'r'), ('+', '1', ('+', ('+', 'r', '1'), 's'))))"
+        },
+        {
+          "generations": 6,
+          "tested": 2009,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('/', ('+', 's', '1'), ('*', '1', 'r')), ('*', ('/', ('+', '1', 's'), 'r'), ('*', 's', ('/', '1', 'r'))))"
+        },
+        {
+          "generations": 3,
+          "tested": 1172,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', '1', ('+', ('+', '1', '1'), ('/', '1', 'r')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2910,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('*', 's', 's'), ('+', 'r', 'r')), ('+', ('+', ('*', 'r', '1'), ('*', 's', 's')), ('+', ('*', 's', 'r'), ('+', ('+', 'r', 's'), ('+', 'r', 'r')))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2918,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', 's', '1'), ('+', ('+', 's', '1'), ('/', ('*', ('+', '1', '1'), 'r'), ('+', 'r', '1')))), ('+', ('+', 's', '1'), ('/', ('*', ('+', '1', '1'), 'r'), ('+', 'r', '1'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2833,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', ('*', 'r', '1'), 's'), ('/', 's', '1')), ('+', ('+', 'r', 's'), ('*', ('+', '1', '1'), ('+', ('+', ('+', 's', 'r'), ('*', 's', '1')), ('+', ('+', 'r', 's'), 's')))))"
+        },
+        {
+          "generations": 2,
+          "tested": 795,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('+', 's', ('*', 's', 'r')), ('+', ('+', 'r', '1'), 's'))"
+        },
+        {
+          "generations": 2,
+          "tested": 763,
+          "verified": true,
+          "correct": true,
+          "expression": "('/', ('*', 'r', 'r'), ('+', ('+', 's', '1'), 's'))"
+        },
+        {
+          "generations": 1,
+          "tested": 358,
+          "verified": true,
+          "correct": true,
+          "expression": "('*', ('/', ('/', '1', '1'), 'r'), ('+', ('+', 'r', '1'), 's'))"
+        },
+        {
+          "generations": 3,
+          "tested": 1066,
+          "verified": true,
+          "correct": true,
+          "expression": "('*', ('/', ('/', 's', 'r'), '1'), ('*', ('+', 's', '1'), ('/', 's', 'r')))"
+        }
+      ]
+    },
+    {
+      "domain": "mag",
+      "planted": 31,
+      "digest": "1c6ee03df50df5e338c7e8987792eb5896a91deefdcffe0520c48846f5fc0694",
+      "tasks": 20,
+      "accepted": 1,
+      "correct": 1,
+      "evolution": [
+        {
+          "generations": 8,
+          "tested": 2566,
+          "verified": false,
+          "correct": false,
+          "expression": "('*', ('+', ('*', ('*', ('*', 'r', 's'), 'r'), ('*', ('+', 's', 's'), 'r')), ('*', ('*', ('*', 's', 's'), 's'), ('+', 's', ('*', 'r', 's')))), ('+', '1', '1'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2797,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', 'r', ('+', ('*', ('+', ('+', ('/', 'r', '1'), ('+', ('+', 'r', 's'), ('/', 's', 'r'))), ('+', ('+', '1', 's'), 'r')), ('+', '1', '1')), ('+', 's', ('/', 's', 'r'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2617,
+          "verified": false,
+          "correct": false,
+          "expression": "('*', ('+', '1', '1'), ('+', ('+', ('+', ('*', '1', 'r'), ('/', 's', 'r')), ('+', ('+', 'r', 's'), ('/', 's', 'r'))), ('+', ('+', ('+', 'r', '1'), 's'), ('+', 'r', 's'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2533,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('/', ('+', ('*', 's', '1'), ('*', 's', '1')), ('+', ('+', 's', '1'), ('/', 'r', 'r'))), ('/', ('+', 's', ('/', 's', 'r')), ('+', '1', ('+', 's', 's'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2320,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('*', ('/', ('*', '1', '1'), ('+', 'r', 'r')), ('/', ('+', 'r', '1'), ('*', 'r', 'r'))), ('/', ('*', ('+', 's', ('/', 's', 'r')), ('/', ('/', '1', '1'), 'r')), ('*', 'r', '1')))"
+        },
+        {
+          "generations": 5,
+          "tested": 1729,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('*', ('+', 'r', '1'), 's'), ('/', ('/', 's', 'r'), ('+', 'r', '1'))), ('+', 's', ('+', 's', ('*', 'r', 's'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2872,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', ('+', '1', '1'), ('*', 's', 'r')), ('/', ('*', ('+', '1', 's'), 'r'), ('+', 's', 'r'))), ('*', 's', 'r'))"
+        },
+        {
+          "generations": 3,
+          "tested": 1236,
+          "verified": true,
+          "correct": true,
+          "expression": "('+', ('*', 'r', 's'), ('*', ('+', 'r', 'r'), ('+', 's', 'r')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2439,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('*', ('+', 's', ('/', 's', 'r')), ('/', '1', '1')), ('/', ('+', 's', ('+', 's', 's')), ('+', '1', 'r'))), ('*', 's', 's'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2999,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', ('*', '1', 'r'), ('*', ('+', ('+', 'r', 'r'), ('/', 's', 'r')), ('+', '1', '1'))), ('/', 'r', '1')), ('+', ('+', ('+', 'r', 'r'), ('/', '1', 'r')), ('*', '1', 'r')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2813,
+          "verified": false,
+          "correct": false,
+          "expression": "('/', ('/', ('+', ('/', '1', 'r'), ('/', 'r', 'r')), ('+', ('*', '1', '1'), 's')), ('+', '1', 's'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2739,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('+', ('+', 'r', 's'), ('/', '1', 'r')), ('+', ('*', '1', '1'), ('*', 'r', 's'))), ('*', ('+', 's', ('+', ('+', 'r', 's'), ('/', '1', 'r'))), ('*', '1', '1')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2981,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('/', 's', 'r'), ('/', ('+', ('*', ('+', ('+', 'r', '1'), 's'), ('+', 's', '1')), ('*', ('*', 's', 'r'), ('*', 's', 's'))), '1'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2574,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('*', 's', 'r'), ('*', ('+', '1', '1'), ('*', ('*', 'r', 's'), ('+', '1', 'r')))), ('+', ('*', ('+', 'r', '1'), ('*', 's', 'r')), ('*', 'r', ('*', 's', '1'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2598,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', '1', ('+', ('*', ('*', ('/', 'r', '1'), 's'), ('*', ('+', 's', 's'), 'r')), ('*', ('*', ('*', 'r', 's'), 'r'), ('+', 's', ('/', 's', 'r')))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2823,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('/', ('/', ('/', '1', '1'), ('+', 's', 'r')), ('+', '1', 'r')), ('/', ('/', ('*', '1', '1'), ('+', '1', 'r')), ('+', '1', 'r')))"
+        },
+        {
+          "generations": 8,
+          "tested": 2805,
+          "verified": false,
+          "correct": false,
+          "expression": "('/', ('/', ('+', ('+', 'r', 'r'), ('+', 's', 'r')), ('+', '1', ('+', 's', 's'))), ('+', '1', '1'))"
+        },
+        {
+          "generations": 8,
+          "tested": 2592,
+          "verified": false,
+          "correct": false,
+          "expression": "('*', ('+', ('+', ('*', ('*', ('*', 'r', 's'), 'r'), ('+', 'r', 'r')), ('*', 's', 's')), ('+', ('*', ('*', ('+', 's', 's'), 'r'), ('*', 'r', 'r')), ('/', ('/', '1', '1'), 'r'))), '1')"
+        },
+        {
+          "generations": 8,
+          "tested": 2821,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('/', ('/', '1', 'r'), 'r'), ('+', ('+', ('*', ('+', 'r', 's'), ('+', 's', 'r')), ('+', 's', ('/', 'r', 'r'))), ('+', ('*', ('+', 'r', 's'), ('+', 's', 'r')), ('/', '1', '1'))))"
+        },
+        {
+          "generations": 8,
+          "tested": 2524,
+          "verified": false,
+          "correct": false,
+          "expression": "('+', ('+', ('/', ('*', ('*', 'r', 's'), 'r'), ('+', '1', 's')), ('+', 's', ('*', ('*', 'r', 's'), 'r'))), ('*', ('*', 'r', 's'), 'r'))"
+        }
+      ]
+    }
+  ],
+  "transfer": {
+    "commit": "393cbf5a5c29a33b642e386286bbbdee47cc2ef7",
+    "rows": [
+      {
+        "task": "1103453810d14855e8c542f8b9a9e815c0ce85fadb81b0ec22e7b3fdfe0773f0",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "ee21e75246a650b5e56ae58ca21da01eac0b34361e184d7a34119bbe091f50b0",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "confirmed",
+          "law": "-0.20984117270143976*sin(1/a) - 5.45105301412125*cos(exp(-2/a)) + 4.607290985262323",
+          "keys": {
+            "judge": true,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "confirmed",
+          "law": "-0.20984117270143976*sin(1/a) - 5.45105301412125*cos(exp(-2/a)) + 4.607290985262323",
+          "keys": {
+            "judge": true,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "b763053aad9dd250ced760602e11b09db6bcbc25332a06576b008af80a299835",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "confirmed",
+          "law": "1.1393702469069114 - 0.9339787875011202*sin(sqrt(1/a))",
+          "keys": {
+            "judge": true,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "7b6e4059c7e9acea5ea90a2146f8a572b62adde657d336ceb4e53457536b652c",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "bad605c6d07cb5512cf5f00797ea5725e5d51251dd3972ae727857dce2b0e15f",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "7455ba97687257e9843480b28db71c14db22c6f1e0b8a1946609ed3ea0be4fe4",
+        "transfer": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "widen_search",
+          "law": null,
+          "keys": {
+            "judge": false,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "f153e76741231b7fab3869d68366ead9814bd69fca0d968de11f82e47e2c0cd7",
+        "transfer": {
+          "verified": true,
+          "correct": true,
+          "answer": [
+            141,
+            132,
+            145,
+            143
+          ],
+          "action": "equivalent_class",
+          "law": "(a + 1.46051560652429)**2",
+          "keys": {
+            "judge": true,
+            "replication": true
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "confirmed",
+          "law": "0.7355517234314284*(sqrt(a) + a)**2 + 3.347555108973021",
+          "keys": {
+            "judge": true,
+            "replication": null
+          }
+        },
+        "count": 8
+      },
+      {
+        "task": "452aee51b4d7db075021e5ebcb647c05cc1e855c093b0ec2806e86e51ecbe2fd",
+        "transfer": {
+          "verified": true,
+          "correct": true,
+          "answer": [
+            140,
+            132,
+            145,
+            144
+          ],
+          "action": "equivalent_class",
+          "law": "sqrt(b + 0.502288162423917)",
+          "keys": {
+            "judge": true,
+            "replication": true
+          }
+        },
+        "control": {
+          "verified": false,
+          "correct": false,
+          "answer": null,
+          "action": "confirmed",
+          "law": "0.6487357791452147*exp(b**(1/4)) - 0.5469465560031366",
+          "keys": {
+            "judge": true,
+            "replication": null
+          }
+        },
+        "count": 8
+      }
+    ]
+  }
+}

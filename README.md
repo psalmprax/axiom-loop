@@ -20,6 +20,18 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Research controller
+
+The optional [research controller](docs/research.md) starts from a promoted memory
+snapshot. On 10,000 fresh synthetic tasks, ten continuations passed **9,578 hidden
+checks** against **8,556** for their shared generation-16 parent. The controller adds
+backward search on visible examples and an indexed catalogue of rational expressions.
+Its modeled search cost fell 60.08%. The test does not measure end-to-end speed.
+Only one of 40 uniformly sampled long programs passed the separate stress test.
+
+[Run the experiment or load a checkpoint](docs/research.md#run-it) ·
+[Paired results](runs/research-g16/summary.json) · [Stress probes](runs/research-g16/stress.json)
+
 ## Try the memory model
 
 On the [seed 17 CPU comparison](docs/memory.md), the memory loop solved **179 of 200**
