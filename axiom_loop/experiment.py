@@ -36,6 +36,8 @@ from . import engine, rsi, rules
 from . import model as M
 from .core import Ledger, binom_tail, digest
 
+TICK_SPREAD = 1.5        # two systems are comparable in ticks if their tick rates differ by at most this factor
+
 ARMS = {
     "self": {"arm": "self", "rules": None},
     "neox": {"arm": "self", "rules": None, "backend": "neox"},
@@ -222,23 +224,25 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
                                                                        for g, v in p["rules"][d].items()} for d in p["rules"]},
                                   "genes": p["genes"]})
         costs: dict[str, dict[str, list[float]]] = {}
+        walls: dict[str, dict[str, list[float]]] = {}
         secs: dict[str, float] = {}
         audit = {}
         for name, (s, sc) in systems.items():
             # Never time one system on another system's cached verdicts.
             results = {}
-            elapsed = 0.0
+            walls[name] = {}
             for dom, mod in rsi.DOMAINS.items():
                 results[dom] = []
+                walls[name][dom] = []
                 for t in tasks[dom]:
                     c = mod.context(t)
                     if isinstance(sc, M.Scorer):
                         sc.cache.clear()
                     t0 = time.perf_counter()
                     results[dom].append(solve(s, sc, dom, c, budget[dom]))
-                    elapsed += time.perf_counter() - t0
+                    walls[name][dom].append(time.perf_counter() - t0)
             costs[name] = {d: [r.cost for r in rows] for d, rows in results.items()}
-            secs[name] = elapsed
+            secs[name] = sum(map(sum, walls[name].values()))
             audit[name] = {
                 d: {"correct": sum(r.solved and rsi.DOMAINS[d].truth(t, r.answer)
                                    for t, r in zip(tasks[d], rows)),
@@ -270,6 +274,8 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
             table[name] = {dom: sum(x <= budget[dom] for x in costs[name][dom]) for dom in rsi.DOMAINS}
             table[name]["ticks_s"] = sum(min(x, budget[dom]) for dom in rsi.DOMAINS for x in costs[name][dom]) / 1e6
             table[name]["real_s"] = secs[name]
+            # A tick is meant to be a microsecond. Systems with different rates are not comparable in ticks.
+            table[name]["ticks_per_microsecond"] = table[name]["ticks_s"] / max(secs[name], 1e-9)
         paired = {}
         flips = np.random.default_rng(seed).choice([-1.0, 1.0], size=(20000, n_test * len(rsi.DOMAINS)))
         for other in systems:
@@ -288,6 +294,14 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
                              "saved_by_domain": {dom: float(sum((b - a) / (budget[dom] + 1) for a, b in
                                                                 zip(costs["self"][dom], costs[other][dom])))
                                                  for dom in rsi.DOMAINS}}
+            # The same paired test on the stopwatch. It depends on the host and its load, so it is a
+            # cross-check on the tick result, never the pre-registered test.
+            w = np.array([b - a for dom in rsi.DOMAINS for a, b in zip(walls["self"][dom], walls[other][dom])])
+            rates = sorted(table[n]["ticks_per_microsecond"] for n in ("self", other))
+            paired[other].update({
+                "wall_seconds_saved": float(w.sum()),
+                "p_wall_lower": float((1 + ((flips * w).sum(1) >= w.sum() - 1e-12).sum()) / (len(flips) + 1)),
+                "ticks_comparable": bool(rates[1] <= TICK_SPREAD * rates[0])})
         final_systems = {arm: {"weights": s["weights"], "genes": s.get("genes"),
                                "rules": {d: {g: (rules.render(v) if g != "use" else v) for g, v in s["rules"][d].items()}
                                          for d in s["rules"]}} for arm, (s, _) in systems.items() if "@" not in arm}
