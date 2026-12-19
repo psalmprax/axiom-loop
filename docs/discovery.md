@@ -1,4 +1,4 @@
-# Autonomous discovery and the ten-million-task trial
+# Ten-million-task trial and discovery experiments
 
 The new package is opt-in. The promoted model, original cost certificates and
 default solver stay unchanged. These experiments use extra training data,
@@ -35,6 +35,56 @@ used only 1,864 different correct predicted token sequences. Nearly a million of
 these tasks shared the ten most frequent predictions. The list generator also
 reuses short idioms. Interpret this as performance on the stated mixture.
 
+### What the numbers measure
+
+`python -m axiom_loop.discovery.controls` re-derives every program task from its
+shard seed with the pinned interpreter, rechecks each archived answer on its five
+visible and five hidden examples, and adds three controls. [Results](../runs/discovery/controls.json)
+
+| Control | Result |
+|---|---:|
+| Equation table: expressions of up to nine nodes | 2,096 |
+| Distinct correct answers in 5,000,000 equation tasks | 1,864 |
+| Ranked list: programs, complete up to three operations | 82,338 |
+| First 100,000 program tasks, ranked list and search | 99,098 |
+| Same tasks, ranked list alone | 97,860 |
+| Same tasks, native search alone with an empty list | 98,755 |
+| All 5,000,000 program tasks, five hidden inputs | 4,953,429 |
+| Same answers, also correct on a fixed panel of 200 inputs | 4,921,554 |
+
+**The equation half is a lookup.** The generator draws laws of three to nine
+nodes. The solver tabulates all 2,096 expressions of that size, 1,641 distinct
+training signatures up to scale, and finds each task's exact midpoint ratios in
+the table. The 116 misses are laws that share nine training ratios with another
+law. Nothing is learned in this half.
+
+**The program half is mostly search.** With an empty ranked list the native
+search passes 98,755 of the first 100,000 tasks. The list adds 343 passes
+(444 gained, 101 lost against search alone) and reduces counted work from
+732,615,690 to 214,500,805 steps. The list is ranked from the generator's own
+hidden programs: each of the one million teaching demonstrations is a task
+together with the program that produced it. The loops on `stage` never see such
+labels. They learn only from answers their own search found.
+
+**Most test tasks ask for a function the list already holds.** "The same
+function" means equal outputs on the panel: 200 fixed inputs drawn like the
+generator's, six to nine values each.
+
+| Hidden function | Tasks | Five hidden inputs | Panel as well |
+|---|---:|---:|---:|
+| In the list with the same tokens | 4,822,465 | 4,786,370 | 4,760,565 |
+| In the list under another spelling | 108,146 | 104,653 | 102,305 |
+| Not in the list | 69,389 | 62,406 | 58,684 |
+
+The 1.4% of tasks outside the list are solved by the search, at 84.6% on the
+panel.
+
+**Five hidden inputs overstate agreement.** 31,875 answers pass their five
+hidden inputs and differ from the hidden program somewhere on the panel. On
+the panel the program half scores 98.43%, not 99.07%, and the combined trial
+9,921,438 of 10,000,000. The equation half is scored by symbolic equivalence and
+is not affected.
+
 ### Paired search and timing
 
 On the first 100,000 list tasks the [previous ranking](synthesis.md) passed
@@ -56,7 +106,7 @@ and both visible checks. Compilation, loading models, task generation and
 hidden scoring were excluded. All timed answers, ranks and work counts matched.
 These CPU observations depend on machine load. [Measurements](../runs/discovery/paired.json)
 
-## Does the autonomous campaign generalize?
+## Does the campaign generalize?
 
 | Round | New examples | Excluded source sequences |
 |---|---:|---:|
@@ -78,6 +128,22 @@ partition withholds entire source token sequences from the teaching and gate
 sets. Equivalent programs may cross the partition. Both 3,000-task monitors
 are evaluated only after the search decisions are frozen.
 [Round histories](../runs/discovery/learning.json)
+
+The partition withholds token sequences, not functions. The controls split the
+3,000 withheld-sequence tasks by whether any of the 5,194 teaching programs has
+the same outputs on the 200-input panel.
+
+| Withheld sequences, round 100 | Tasks | Solved | Five hidden inputs | Panel as well |
+|---|---:|---:|---:|---:|
+| Function taught under another spelling | 2,457 | 2,209 | 2,159 | 2,151 |
+| Function never taught | 543 | 11 | 4 | 0 |
+
+The tree returns only programs it was taught, so it cannot be right on a function
+it was never taught. The four passes in the last row are five-input coincidences.
+With shorter lists added to the panel the split is 2,430 and 570, with 17
+five-input passes and again none on the panel. The 72.10% therefore measures
+recognizing a taught function under a new spelling. Before any round, with 1,000
+teaching examples and no tree, the same monitor already scored 1,228.
 
 An optional two-layer NeoX model trained on the verified teaching stream
 reranks the tree using AXIOM-GTC. It tied at 1,529/2,000 and increased
@@ -136,6 +202,7 @@ It remains optional. [Neural comparison](../runs/discovery/neural.json)
 | R13 | Independent exact polynomial identity checks and interpreter-based trace reconstruction | [Algebra](../axiom_loop/discovery/algebra.py), [replay](../axiom_loop/discovery/replay.py) |
 | R14 | Worker-local prefix caches and dynamic work claims sized by measured transition counts | [Parallel solver](../axiom_loop/discovery/parallel.cpp) |
 | R19–R20 | Independent replay, contamination audits, deterministic sharding and exact grid caching | [Audit](../axiom_loop/discovery/audit.py), [grid](../axiom_loop/discovery/grid.py) |
+| Controls | Search without the list, 200-input scoring, taught and untaught functions | [Controls](../axiom_loop/discovery/controls.py) |
 
 ## Use the release
 
@@ -149,6 +216,7 @@ echo '{"ins":[[3,1,3],[2,5,-1,0],[4,4,0,1],[9,4,2],[4,1,-1]],"outs":[[3,1,3],[0,
   python -m axiom_loop.discovery.solve ../ten nnps
 python -m axiom_loop.discovery.replay runs/discovery --campaign-folder ../ten/campaign
 python -m axiom_loop.discovery.audit ../ten --expected runs/discovery/audit.json
+python -m axiom_loop.discovery.controls ../ten new-study/controls.json
 ```
 
 The example returns `rev`. NNPS supports five pairs with at most twelve
@@ -158,7 +226,8 @@ bounded integers per list. Modes are `standard`, `tree`, `gtc` and
 Use `--limit 31` or `--limit 63` for hierarchical MAG. The solver only
 checks supplied observations. No hidden oracle is available for user input.
 
-The last command needs both data archives. Use `--sample 10000` to regenerate
+The last two commands need both data archives. The controls take about 20
+minutes on two cores. For the audit, use `--sample 10000` to regenerate
 every task. Repeating the historical exclusion check also needs
 `--million ../million --retired ../scale50` with both previous campaigns.
 The comparison to published hashes covers the original bytes. Independent

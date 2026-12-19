@@ -20,14 +20,36 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
-## Ten-million-task trial and autonomous discovery
+## Ten-million-task trial
 
-[Run the discovery suite](docs/discovery.md). The latest experimental solver
-passed **9,953,313 of 10,000,000** synthetic cases. The new ranking gained 49
-hidden passes on a matched 100,000-program comparison. A separate 100-round
-campaign reached 72.10% on withheld program sequences with a 64-candidate cap.
-Long programs remain the main weakness. The solver passed 4 of 50 programs
-with 25 planted operations and 47 of 50 equations with 31 planted nodes.
+[What was run and what the numbers measure](docs/discovery.md). The experimental
+solver passed **9,953,313 of 10,000,000** synthetic cases on the five-input hidden
+check. [Controls](runs/discovery/controls.json) on the same archives say what that
+number is made of:
+
+- **The equation half is a table lookup.** The task space holds 2,096 expressions
+  of up to nine nodes. The solver tabulates all of them and looks each task up.
+  The five million tasks have 1,864 distinct answers and otherwise differ only by
+  a random multiplier.
+- **The program half is mostly search.** On the first 100,000 program tasks the
+  native search with an empty ranked list passes 98,755. The ranked list raises
+  that to 99,098 and cuts the counted work 3.4×. The list is ranked from one
+  million labelled samples of the task generator's own hidden programs and holds
+  every program of up to three operations. 98.6% of the five million test tasks
+  ask for a function that is already in it.
+- **The hidden check is short.** Re-scored on 200 inputs as well as the five,
+  4,921,554 of the 4,953,429 program passes remain: 98.43% instead of 99.07%.
+
+A separate 100-round campaign solved 72.10% of tasks whose program token sequence
+was withheld. 2,457 of those 3,000 tasks ask for a function the teaching data
+already held under another spelling. On the other 543 no answer survives the
+200-input check, and none can: the campaign only returns programs it was taught.
+Long tasks remain the open problem: 4 of 50 programs with 25 planted operations,
+none of 24 with 50 or 100, 47 of 50 equations with 31 nodes and 3 of 12 with 63.
+
+Read the trial as fast, verified lookup and search on two small generators. The
+controls give no evidence of finding functions that were neither taught nor
+tabulated.
 
 ## Experimental synthesis and million-task results
 
@@ -54,6 +76,9 @@ checks** against **8,556** for their shared generation-16 parent. The controller
 backward search on visible examples and an indexed catalogue of rational expressions.
 Its modeled search cost fell 60.08%. The test does not measure end-to-end speed.
 Only one of 40 uniformly sampled long programs passed the separate stress test.
+Nearly all of the gain comes from the added search and catalogue: the controller
+as initialized, before its first update, already scores 95.69% on the same tasks
+against 95.78% after its 100 updates ([control](docs/research.md#how-much-did-the-updates-add)).
 
 [Run the experiment or load a checkpoint](docs/research.md#run-it) ·
 [Paired results](runs/research-g16/summary.json) · [Stress probes](runs/research-g16/stress.json)
