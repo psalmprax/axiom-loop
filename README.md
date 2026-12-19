@@ -94,12 +94,23 @@ separate from both loops.
 
 Against the roadmap's targets: all **23 of 23** known invariants of 13 textbook
 systems were recovered and proved, and merging equivalent list programs evaluated
-**54.5% fewer** candidates at four operations with the same program returned. The
-tensor speed target was **not met** on a trained checkpoint: 0.95x to 1.18x
-against the 1.25x asked for, and never with agreement intact. The transfer and
-self-improvement lines are met only on benchmarks constructed for them, and every
-data set is simulated. Nothing in the package gives a route to lift; its physics
-checks say why.
+**54.5% fewer** candidates at four operations with the same program returned. A
+period law fitted on four planets predicts five more bodies within **1.3%**, and
+measured electron speeds fit the relativistic law and reject the classical one;
+both laws were already known.
+
+The speed target is reached by not running the same tokens twice: with the
+engine's cached prompt reused, a search that asks the model at every step runs
+**5.4 times** faster with bit-identical results. That needs a roll-back call
+that is on a local AXIOM-GTC branch, and it gives 1.05x under the rules the loop
+certified for itself, which ask the model 1.5 times per task. No tensor form
+(low rank, 8-bit weights) reaches the target on the trained checkpoint.
+
+Two targets are **not met**, and they are now judged by the self-rewriting loop
+instead of a constructed benchmark. Practice on one project does not lower
+search cost on the other. The self-rewriting arm is not cheaper than hand-written
+rules and ties with a plain enumerator at equal real time. Nothing in the package
+gives a route to lift; its physics checks say why.
 
 [Results](runs/representation/acceptance.json) ·
 [What each workstream became and what is not claimed](docs/representation.md)
@@ -203,6 +214,27 @@ not the loop: a NeoX call is too expensive for tasks a 60 ms enumeration nearly 
 changes most likely to matter are cheaper guidance (a rewind call in axiom-gtc so a search step
 costs one token instead of the whole prompt, or letting the loop train the NNPS project's cheap
 proposers as its model) and harder tasks (longer programs, where enumeration cannot keep up).
+
+### Rescored by the stopwatch, and a transfer test
+
+Ticks charge the engine's blind search 6 to 10 times more per microsecond than model-guided
+search, so [the systems of seeds 0 and 1 were rescored at equal real time](docs/self_rewriting_loop.md#scoring-by-the-stopwatch)
+on 400 fresh tasks (`python -m axiom_loop.equal_time`). Solved: hand-written rules **324**,
+self-rewriting loop **304**, a plain enumerator without engine or model **291**, blind search
+with its best rule **243**, the starting design **111** and with the cached prompt reused **193**.
+
+- With hand-written rules the model earns its cost by the stopwatch: 163 against 146 and 161
+  against 145 over the plain enumerator (p = 0.0015 and 0.0025). This comparison was not one
+  of the two registered ones.
+- The self-rewriting loop does not: 150 against 146 and 154 against 145 (p = 0.60 and 0.11).
+- Results "against blind search" overstate the model, because the plain enumerator beats the
+  engine's blind search by 48 tasks.
+
+[A second experiment](docs/self_rewriting_loop.md#practice-on-one-project-tested-on-the-other)
+asked whether practice on one project lowers search cost on the other
+(`python -m axiom_loop.transfer`). It does not: against a guide that knows nothing, practice on
+the other project solved 0 against 3 and 35 against 35 fresh tasks, while practice on a
+project's own tasks was certified in both projects (18 against 12, 27 against 3).
 
 Other facts from the runs:
 - Generations completed: self-rewriting 18, 18, 12; hand-written design 34, 33; starting design 22.
