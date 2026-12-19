@@ -1,0 +1,32 @@
+{
+ "question": "At equal wall-clock time, does the loop that rewrites its own rules and genes end with a better certified system than the same loop with rules and genes fixed?",
+ "primary": "mean compute cost per task (ticks to a judge-accepted answer, unsolved = the whole budget) of the self arm's system at the deadline vs each control's, on the same fresh test tasks, pooled over projects; one-sided paired sign-flip test on the per-task saving, alpha 0.05, per seed",
+ "also_reported": "tasks solved within the budget (exact McNemar test) and how often each system is the faster one",
+ "note": "two earlier launches were stopped before any final scoring and their ledgers kept. The first (5 min) used a wins-vs-losses test for the loop's certificates, which punished a few milliseconds of model overhead on easy tasks as hard as it rewarded solving a task nothing else solved. The second (14 min) opened up to four tests per generation and capped each at 240 task pairs, so both arms kept just missing a bar that every failed attempt raised; now a generation opens at most one test, only when development tasks look promising, and a promising test may sample up to 480 pairs",
+ "controls": [
+  "frozen: same loop, default rules",
+  "frozen-hand: same loop, hand-written rules",
+  "blind: no model, default rule",
+  "blind-tuned: no model, priority rule tuned for it",
+  "tight enumerator at equal real time"
+ ],
+ "secondary": [
+  "number and kind of certified self-rewrites",
+  "model-proposed vs prior-proposed rules on dev tasks",
+  "real seconds per task vs modelled ticks"
+ ],
+ "stopping": "every arm runs for the same number of minutes; the system at the end is the one scored",
+ "arms": [
+  "self",
+  "frozen"
+ ],
+ "seeds": [
+  2
+ ],
+ "minutes": 12.0,
+ "budget": {
+  "nnps": 60000.0,
+  "mag": 120000.0
+ },
+ "written": 1797640865.8300333
+}

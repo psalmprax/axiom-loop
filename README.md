@@ -1,13 +1,128 @@
 # axiom-loop
 
-One self-improving loop around three projects, with one shared model built and
-run by [axiom-gtc](https://github.com/psalmprax/axiom-gtc):
+Self-improvement loops around three projects, with one shared model built and run by
+[axiom-gtc](https://github.com/psalmprax/axiom-gtc). Two loops live here:
 
-| Project | Task the model gets | Judge (imported from the pinned checkout) |
+| | `axiom_loop.rsi` (self-rewriting loop) | `axiom_loop.loop` (first loop) |
 |---|---|---|
-| non-neural-program-search | 15 discrete I/O features of a list-processing task | the project's DSL executor, inside the project's own best-first `search` |
+| improves | model weights **and its own search procedure and training recipe** | model weights |
+| projects | non-neural-program-search, mag-grav (exact judges) | those two and APEDP-X |
+| compares at | equal compute, the model's own calls included | equal number of candidates |
+| adopts a change when | an anytime-valid certificate on never-reused tasks says so; all certificates share one 5% error budget | a sign test on a frozen holdout passes |
+| details | [docs/self_rewriting_loop.md](docs/self_rewriting_loop.md), results below | second half of this file |
+
+Judges are always the projects' own code, imported from checkouts pinned by commit and file hash:
+
+| Project | Task the model gets | Judge |
+|---|---|---|
+| non-neural-program-search | 15 discrete I/O features of a list-processing task | the project's DSL executor |
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
-| APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`: constant refit, contest against rivals on fresh measurements, adequacy check |
+| APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
+
+## Self-rewriting loop: what it did, and what it is worth
+
+Full description: [docs/self_rewriting_loop.md](docs/self_rewriting_loop.md).
+
+The plan (question, metric, test) was written to `runs/exp*/preregistration.json` before the runs
+started. Every arm ran for the same wall-clock time on one CPU core; the system an arm had
+certified by the deadline was then scored on 100 fresh program tasks and 100 fresh mag-grav
+tasks that no arm of that seed had seen, at the same compute budget per task (60 ms and 120 ms).
+
+Solved, program tasks + mag-grav tasks:
+
+| system | seed 0 (18 min) | seed 1 (18 min) | seed 2 (12 min) |
+|---|---|---|---|
+| **self-rewriting loop** | 72 + 85 | 77 + 78 | 73 + 79 |
+| same loop, rules fixed at a hand-written design | 73 + 85 | 80 + 78 | not run |
+| same loop, rules fixed at the starting design | not run | not run | 44 + 29 |
+| blind search, starting rule | 44 + 21 | 47 + 21 | 44 + 29 |
+| blind search, its best rule | 56 + 75 | 56 + 74 | 59 + 82 |
+| tight enumerator (no search-engine overhead), equal real time | 77 + 76 | 85 + 75 | 79 + 82 |
+| NNPS project's own MLP proposer (program tasks only; not in the plan) | 93 | 99 | 96 |
+
+Pre-registered test (mean compute cost per task, self-rewriting loop against each control, paired
+sign-flip test on the 200 tasks; "budgets saved" is the total saving in units of one task's budget):
+
+| against | budgets saved | p |
+|---|---|---|
+| same loop, starting design (seed 2) | +61.8 | < 0.0001 |
+| blind, best rule (seeds 0, 1, 2) | +20.7, +19.2, +13.2 | < 0.0001 each |
+| same loop, hand-written design (seeds 0, 1) | -4.9, -4.2 | 0.95, 0.98 |
+
+### Reading the numbers
+
+1. **It does rewrite its own procedure, and the rewrites are real.** All three runs started from
+   the same poor procedure (best-first by probability, ask the model at every step), which at
+   equal compute is far worse than blind search. Within the first generation (1.6 minutes) each
+   run had rewritten its search order to rules like `L - (2 * (2 * o))` (test complete answers
+   early) and stopped asking the model at every step: for each project it either switched the
+   young model off or cut it to a few calls per task. By the end every run used the model in
+   both projects, asking it only at the start of a task or along its most likely answers
+   (`U + 2`, `L + 2`), or once for the "bag" answer. Every one of these changes carries a
+   certificate on fresh tasks. Certified systems over time, seed 0: start 44 + 21; minute 1.6:
+   56 + 75; minute 5.5: 71 + 75; minute 10.6: 72 + 85.
+2. **Without the rewriting, the same loop goes nowhere.** Fixed at the starting procedure, the
+   loop trained 22 models in 12 minutes and none was ever promising enough to test: it ended
+   where it started (44 + 29).
+3. **It does not beat a good hand-written procedure.** Given the rules I would write by hand, the
+   fixed loop ended slightly ahead in both seeds (by about 2% of a task's budget per task): it spent no
+   time searching for rules and so trained 33-34 models where the self-rewriting loop trained
+   18. The self-rewriting loop found essentially that same design on its own; it did not find a
+   better one.
+4. **The model learned to propose rules for itself.** From generation 2 on, rules sampled from
+   the model beat the current rule on development tasks 15% of the time (106 of 708), random
+   rules 6% (30 of 539), random edits 7% (36 of 483), and the exhaustive small-step neighbourhood
+   15% (245 of 1597). Model against random: Fisher exact p = 1.7e-5 (seeds 0-1) and 3.1e-4
+   (seed 2). Part of this is repetition: once the model knows a rule that works, it proposes it
+   again each generation until it is certified.
+5. **At this task size the learned model is not worth its cost.** A plain generate-and-test
+   loop with a stopwatch solves as many tasks in the same real time as either learned system
+   (153, 160, 161 of 200 against 157, 155, 152). Inside the same search engine the model's
+   guidance is worth 13-21 task budgets over blind search, while the engine's own overhead
+   costs blind search 20-30 solved tasks against the tight loop. And on the program tasks the NNPS project's own MLP proposer, trained
+   the project's way on 20,000 labelled tasks in about a minute, solves 93-99 of 100 at the
+   same budget, against 72-77 for this loop. It gets labels the loop never sees, and one of
+   its calls costs 32 microseconds where one NeoX call costs about 1,900.
+6. **Most of what the model solves it has seen before.** Test prompts that were already in the
+   training pool: 81% solved (program tasks), 90% (mag-grav). New prompts: 34% and 28%.
+7. **The other self-edits did nothing here.** 16 gene edits or growth steps were tried across
+   the three runs (learning rate, steps, practice-task count and stretch, one more layer); none
+   passed its development screen.
+
+So the mechanics of self-rewriting work and are certified, but the pay-off is "recovers a sensible
+design from a bad one", not "exceeds what a person would write". What limits it here is the model,
+not the loop: a NeoX call is too expensive for tasks a 60 ms enumeration nearly exhausts. The two
+changes most likely to matter are cheaper guidance (a rewind call in axiom-gtc so a search step
+costs one token instead of the whole prompt, or letting the loop train the NNPS project's cheap
+proposers as its model) and harder tasks (longer programs, where enumeration cannot keep up).
+
+Other facts from the runs:
+- Generations completed: self-rewriting 18, 18, 12; hand-written design 34, 33; starting design 22.
+- Certificate attempts / certified: self-rewriting 10/3, 8/4, 6/3; hand-written 6/3, 7/3; starting 0/0.
+- Judge audit during the runs (against hidden answers, never shown to the model): program
+  tasks 77 wrong of 7,801 accepted answers (1.0%), mag-grav 2 of 9,967 (0.02%).
+- Modelled compute tracked real time within about 20% for systems scored with cold caches
+  (e.g. seed 0: 6.6 s modelled, 7.1 s real for the self-rewriting system).
+- Two earlier launches were stopped (after 5 and 14 minutes, before any final scoring) to fix the
+  certificate design; their ledgers are in `runs/exp1-aborted-*` and the reasons are in the plan file.
+  A one-minute toy dry run of the scoring code shared the machine with the seed-1 pair.
+- Reproduce: `python -m axiom_loop.experiment launch OUT --arms self,frozen-hand --seeds 0,1 --minutes 18`,
+  then `final OUT`, `mlp OUT`, and `python scripts/report.py OUT`.
+
+## APEDP-X judge audit
+
+`python -m axiom_loop.audit apedp` judges planted-truth tasks twice, once with the true formula
+structure among the proposals and once without, and compares every confirmed law with the truth
+in units of the measurement noise. Two audits (48 tasks, 96 judgements): 66 laws confirmed, 63
+right to within the noise (wrong-confirmation rate 4.5%, 95% interval 0.9% to 12.7%). The three
+wrong ones were close fits (about one noise unit off inside the data range).
+
+A second key now guards the first loop's training data: a confirmed law must also predict 800
+fresh measurements to within the noise, with the noise estimated by measuring those rows twice
+(no access to the truth). It rejects the 3 wrong laws and none of the 63 right ones. Its
+settings were fixed after the first audit; the second audit had no wrong law to catch.
+
+# The first loop (`axiom_loop.loop`)
 
 ## The loop
 
@@ -63,9 +178,9 @@ project verifiers.
 
 ## The model
 
-A GPT-NeoX built from scratch (128 wide, 4 layers, 160-token vocabulary shared
-by all three projects: ASCII prompt characters plus each project's answer
-tokens). Training is torch autograd on CPU. Every proposal during search and
+A GPT-NeoX built from scratch (128 wide, 4 layers, 192-token vocabulary shared
+by all three projects: ASCII prompt characters, each project's answer tokens,
+and the tokens the self-rewriting loop writes its own rules in). Training is torch autograd on CPU. Every proposal during search and
 every served reply is computed by axiom-gtc's native NeoX engine
 (`NativeNeoX`), at FP32 by default; `tests/test_model_serve.py` checks it
 against torch.
@@ -102,11 +217,13 @@ in the pinned files (the pin refuses uncommitted changes).
 - The served model is the same small model; it answers in each project's task
   format, not free text. A real instruct model needs its weights and more RAM.
 - APEDP-X counts a solution only when its contest confirms the model's
-  formula. A law the project's first pass settles on its own gives the model
-  no credit and no training data.
-- The search code is fixed; the loop improves weights, not its own harness.
-  Letting it edit its own search or adapters needs a model that can write
-  code; the harness pin would then have to become a per-candidate review.
+  formula and the confirmed law then predicts fresh measurements (see "APEDP-X
+  judge audit"). A law the project's first pass settles on its own gives the
+  model no credit and no training data.
+- This first loop compares at an equal number of candidates and ignores what a
+  model call costs. At equal compute its "ask the model at every step" search
+  loses to blind search; the self-rewriting loop measures and fixes that.
+- The search code of this first loop is fixed; it improves weights only.
 - Prefix reuse: `NativeNeoX` has no public rewind, so each expansion re-runs
   its prompt (cached per prefix). A rewind call in axiom-gtc would cut that cost.
 
@@ -128,11 +245,13 @@ candidates 162 vs 406 (41 wins, 0 losses), APEDP 0 vs 0 of 30. NNPS varies a
 lot between 60-task samples: on three more sets the model solved 37, 43, 45
 against uniform's 25, 26, 33.
 
-APEDP-X: no real gain. All 6 APEDP training examples were laws APEDP-X
-confirmed that do not match the hidden law, so the judge's own wrong-law rate
-leaks into the training data there. One `discover()` call raised
-`LinAlgError` inside `contrast_confirmation.fit_candidate` on a model proposal;
-the adapter records that as a judge error with no credit.
+APEDP-X: no real gain. An earlier version of this file said all 6 APEDP
+training examples were wrong laws. That check was too strict: it required a
+correlation above 0.9999 with the true curve and ignored the measurement noise.
+The planted-truth audit below shows APEDP-X's confirmations are right about
+95% of the time. One `discover()` call raised `LinAlgError` inside
+`contrast_confirmation.fit_candidate` on a model proposal; the adapter records
+that as a judge error with no credit.
 
 The same frozen holdout decides every gate, so repeated gates carry some
 selection effect; the fresh-task check above is the unbiased number.

@@ -42,6 +42,7 @@ from .domains import Domain, default
 HOLDOUT_SEED = 10_000_000
 TRAIN_SEED = 1_000
 HARNESS_FILES = ["axiom_loop/core.py", "axiom_loop/loop.py", "axiom_loop/approval.py", "axiom_loop/treesearch.py",
+                 "axiom_loop/engine.py", "axiom_loop/vocab.py",
                  "axiom_loop/domains/__init__.py", "axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py",
                  "axiom_loop/domains/apedp.py"]
 OPERATOR_CARD = {

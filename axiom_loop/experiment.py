@@ -271,7 +271,95 @@ def proposal_quality(out: Path) -> dict[str, Any]:
     summary = {src: {"n": len(v), "beat_incumbent": sum(x > 0.05 for x in v), "mean_saved": float(np.mean(v))}
                for src, v in rows.items()}
     trend = {g: {src: [sum(x > 0.05 for x in v), len(v)] for src, v in d.items()} for g, d in sorted(by_gen.items())}
-    return {"overall": summary, "beat_incumbent_by_generation": trend}
+    # From generation 2 on the model has trained on rules that worked for it. (In generation 1 it has
+    # not, and the starting rule is so costly that almost anything beats it.)
+    later: dict[str, list[int]] = {}
+    for g, d in by_gen.items():
+        if g >= 2:
+            for src, v in d.items():
+                hit = later.setdefault(src, [0, 0])
+                hit[0] += sum(x > 0.05 for x in v)
+                hit[1] += len(v)
+    out = {"overall": summary, "beat_incumbent_by_generation": trend, "from_generation_2": later}
+    if "model" in later and "prior" in later:
+        from scipy.stats import fisher_exact
+        (m_hit, m_n), (p_hit, p_n) = later["model"], later["prior"]
+        out["model_vs_prior_fisher_p"] = float(fisher_exact([[m_hit, m_n - m_hit], [p_hit, p_n - p_hit]],
+                                                            alternative="greater")[1])
+    return out
+
+
+# -- a reference that was not part of the plan: the NNPS project's own learned proposer ---------------
+class ProjectMLP:
+    """proposers.MLPProposer (the NNPS project's neural baseline) behind the engine's scorer interface."""
+    is_model, uid, factor = True, "project-mlp", 1.0
+
+    def __init__(self, prop):
+        self.prop = prop
+
+    def dist(self, ids, allowed):
+        from . import vocab
+        feat = [int(vocab.TOKENS[i]) for i in ids[2:17]]              # the 15 feature digits of the prompt
+        z = self.prop.root(feat)
+        for depth, tok in enumerate(ids[18:]):
+            z = self.prop.child(z, depth, vocab.NNPS_IDS.index(tok))
+        return self.prop.probs(z, len(ids) - 18)[0]                   # 24 primitives then END: the engine's order
+
+
+def _nnps_test_tasks(out: Path, plan: dict, seed: int, n_test: int) -> list[dict]:
+    """The same NNPS test tasks ``final`` draws for this seed (same seeds, same exclusions)."""
+    used: set[str] = set()
+    for arm in plan["arms"]:
+        used |= set(json.loads((out / f"{arm}-s{seed}" / "used.json").read_text())["nnps"])
+    mod, got, i = rsi.DOMAINS["nnps"], [], 0
+    while len(got) < n_test:
+        for t in mod.make_tasks(int(digest(["final", seed, "nnps", i])[:8], 16) % (2 ** 31 - 1), n_test):
+            k = mod.novel_key(t)
+            if k not in used and len(got) < n_test:
+                used.add(k)
+                got.append(t)
+        i += 1
+    return got
+
+
+def mlp_baseline(out: Path, n_test: int = 100, n_train: int = 20000, n_val: int = 2000) -> dict[str, Any]:
+    """The project's MLP proposer, trained the project's way on generator-labelled tasks (information the
+    loop never gets), consulted at every step, and charged its own measured cost per call."""
+    plan = json.loads((out / "preregistration.json").read_text())
+    budget = plan["budget"]["nnps"]
+    mod = rsi.DOMAINS["nnps"]
+    dsl, proposers = mod._import()
+    report = {}
+    for seed in plan["seeds"]:
+        t0 = time.time()
+        prop = proposers.MLPProposer(hidden=(256, 256), seed=seed)
+        epochs = len(prop.fit(dsl.make_dataset(n_train, "idiom", 7001 + 10 * seed),
+                              dsl.make_dataset(n_val, "idiom", 7002 + 10 * seed)))
+        fit_s = time.time() - t0
+        scorer = ProjectMLP(prop)
+        dev = [mod.context(t) for t in mod.make_tasks(910_000 + seed, 30)]
+        rng = random.Random(seed)
+        probe = [dev[0].prompt + [rng.choice(mod.GRAMMAR.ids[:-1]) for _ in range(rng.randrange(5))] for _ in range(3000)]
+        t0 = time.perf_counter()
+        for ids in probe:
+            scorer.dist(ids, mod.GRAMMAR.ids)
+        call_us = (time.perf_counter() - t0) / len(probe) * 1e6
+        costs = {**engine.TICKS, "fwd0": call_us, "fwd_tok": 0.0}
+        best = max(((sum(engine.search(c, scorer, pri, ("1",), budget, costs=costs).solved for c in dev), pri)
+                    for pri in (("L",), ("-", "L", "o"), ("-", "L", "*", "2", "o"), ("-", "L", "*", "2", "*", "2", "o"))),
+                   key=lambda x: x[0])[1]
+        tasks = _nnps_test_tasks(out, plan, seed, n_test)
+        t0 = time.perf_counter()
+        res = [engine.search(mod.context(t), scorer, best, ("1",), budget, costs=costs) for t in tasks]
+        real_s = time.perf_counter() - t0
+        report[str(seed)] = {"n_train": n_train, "epochs": epochs, "fit_seconds": fit_s, "params": prop.n_params(),
+                             "microseconds_per_call": call_us, "priority": rules.render(best),
+                             "solved": sum(r.solved for r in res), "n_test": n_test,
+                             "ticks_s": sum(min(r.cost, budget) for r in res) / 1e6, "real_s": real_s,
+                             "costs": [r.cost for r in res]}
+        print(json.dumps({k: v for k, v in report[str(seed)].items() if k != "costs"}), flush=True)
+    (out / "mlp_baseline.json").write_text(json.dumps(report, indent=1))
+    return report
 
 
 def main() -> None:
@@ -285,7 +373,12 @@ def main() -> None:
     b = sub.add_parser("final")
     b.add_argument("out")
     b.add_argument("--tests", type=int, default=100)
+    c = sub.add_parser("mlp")
+    c.add_argument("out")
     args = ap.parse_args()
+    if args.cmd == "mlp":
+        mlp_baseline(Path(args.out))
+        return
     if args.cmd == "launch":
         launch(Path(args.out), args.arms.split(","), [int(s) for s in args.seeds.split(",")], args.minutes)
     else:

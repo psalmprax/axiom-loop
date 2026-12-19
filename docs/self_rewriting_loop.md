@@ -100,3 +100,18 @@ a network without changing its function (Net2Net), the archive option of the fir
 Specific here: the loop's own procedure is written in a small formula language the model itself
 writes in and that cannot touch the grading; every comparison charges the model's own compute;
 judges are measured rather than trusted; and no task is ever used twice.
+
+## Limits
+
+- The rule language, the gene menu and the proposal sources are designed by a person; the loop
+  chooses within them. Open-ended self-modification needs a model that can write code.
+- The evidence so far is three seeds of 12 to 18 minutes on one machine, 100 test tasks per project.
+- The tasks are synthetic and small: plain enumeration nearly exhausts them within the budget
+  (see the results in the README).
+- Ticks are calibrated to this machine and this Python implementation.
+- APEDP-X is not in this loop: its judge takes seconds per call and has no cost model here. It
+  stays in the first loop, with the replication key.
+- Genes move on development-task evidence without a certificate, because they only shape future
+  candidates. In the runs so far no gene edit or growth step passed even that screen.
+- A certificate is about mean compute cost on tasks from the generator. It says nothing about
+  tasks from anywhere else.

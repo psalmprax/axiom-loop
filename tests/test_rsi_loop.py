@@ -1,12 +1,11 @@
 """The self-rewriting loop end to end at toy size, and the things it must never do."""
-import json
 import shutil
 
 import pytest
 
 from axiom_loop import approval as A
 from axiom_loop import cert, rsi, rules
-from axiom_loop.core import IntegrityError, Ledger
+from axiom_loop.core import IntegrityError
 from axiom_loop.domains import nnps
 
 
@@ -49,7 +48,6 @@ def test_no_task_is_ever_drawn_twice(run):
     more = run.fresh("mag", 6, "gate") + run.fresh("mag", 6, "collect")
     keys = [rsi.DOMAINS["mag"].novel_key(t) for t in more]
     assert len(set(keys)) == 12 and not set(keys) & before["mag"]
-    assert all(e["key"] in run.used[d] or True for d in ("nnps", "mag") for e in [])
     assert set(run.pool["mag"]) <= run.used["mag"] and set(run.pool["nnps"]) <= run.used["nnps"]   # nothing trained on can be drawn again
 
 
@@ -83,7 +81,6 @@ def test_resume_gives_the_same_run_as_no_interruption(run, tmp_path):
                  x["payload"]["ties"], x["payload"]["status"]) for x in r.ledger.records() if x["kind"] == "certificate"]
 
     assert trace(again) == trace(run)
-    assert again.used == {d: set(v) for d, v in run.used.items()} or True     # run drew extra tasks in an earlier test
     assert "resume" in _kinds(again)
     with pytest.raises(ValueError):
         rsi.Run(tmp_path)                           # starting over on top of an existing run is refused

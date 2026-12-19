@@ -1,0 +1,596 @@
+{
+ "plan_sha256": "41b4f34a19d531ff4ac5e04e5c52007257c162a6bb6f5f04d1421eaeeb16ee96",
+ "seeds": {
+  "2": {
+   "n_test": 100,
+   "solved": {
+    "self": {
+     "nnps": 73,
+     "mag": 79,
+     "ticks_s": 6.824375,
+     "real_s": 7.290717551999478
+    },
+    "frozen": {
+     "nnps": 44,
+     "mag": 29,
+     "ticks_s": 12.977381,
+     "real_s": 12.456759493999925
+    },
+    "blind": {
+     "nnps": 44,
+     "mag": 29,
+     "ticks_s": 12.977381,
+     "real_s": 12.301863757999854
+    },
+    "blind-tuned": {
+     "nnps": 59,
+     "mag": 82,
+     "ticks_s": 7.782368,
+     "real_s": 7.384518873999696
+    },
+    "self@g1": {
+     "nnps": 59,
+     "mag": 74,
+     "ticks_s": 8.48638,
+     "real_s": 7.674851962000503
+    },
+    "self@g3": {
+     "nnps": 63,
+     "mag": 78,
+     "ticks_s": 7.910235,
+     "real_s": 7.6999024159995315
+    },
+    "self@g5": {
+     "nnps": 73,
+     "mag": 79,
+     "ticks_s": 6.824375,
+     "real_s": 4.300075764000212
+    }
+   },
+   "tight_enumerator": {
+    "nnps": 79,
+    "mag": 82
+   },
+   "paired_self_vs": {
+    "frozen": {
+     "budgets_saved": 61.784176648808206,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 79,
+     "solved_only_by_other": 0,
+     "p_solves_more": 1.6543612251060553e-24,
+     "faster": 132,
+     "slower": 20,
+     "p_faster_more_often": 9.919922890671066e-22,
+     "saved_by_domain": {
+      "nnps": 21.017966367227213,
+      "mag": 40.76621028158099
+     }
+    },
+    "blind": {
+     "budgets_saved": 61.784176648808206,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 79,
+     "solved_only_by_other": 0,
+     "p_solves_more": 1.6543612251060553e-24,
+     "faster": 132,
+     "slower": 20,
+     "p_faster_more_often": 9.919922890671066e-22,
+     "saved_by_domain": {
+      "nnps": 21.017966367227213,
+      "mag": 40.76621028158099
+     }
+    },
+    "blind-tuned": {
+     "budgets_saved": 13.205411252329053,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 18,
+     "solved_only_by_other": 7,
+     "p_solves_more": 0.021642625331878662,
+     "faster": 73,
+     "slower": 86,
+     "p_faster_more_often": 0.8665873681998392,
+     "saved_by_domain": {
+      "nnps": 10.44430926151231,
+      "mag": 2.7611019908167433
+     }
+    },
+    "self@g1": {
+     "budgets_saved": 19.072195695792026,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 24,
+     "solved_only_by_other": 5,
+     "p_solves_more": 0.0002730563282966614,
+     "faster": 92,
+     "slower": 65,
+     "p_faster_more_often": 0.01882261995821097,
+     "saved_by_domain": {
+      "nnps": 10.44430926151231,
+      "mag": 8.627886434279715
+     }
+    },
+    "self@g3": {
+     "budgets_saved": 12.714391287201932,
+     "p_mean_cost_lower": 4.999750012499375e-05,
+     "solved_only_by_self": 13,
+     "solved_only_by_other": 2,
+     "p_solves_more": 0.003692626953125,
+     "faster": 106,
+     "slower": 43,
+     "p_faster_more_often": 1.2713621660772168e-07,
+     "saved_by_domain": {
+      "nnps": 7.331144480925318,
+      "mag": 5.383246806276614
+     }
+    },
+    "self@g5": {
+     "budgets_saved": 0.0,
+     "p_mean_cost_lower": 1.0,
+     "solved_only_by_self": 0,
+     "solved_only_by_other": 0,
+     "p_solves_more": 1.0,
+     "faster": 0,
+     "slower": 0,
+     "p_faster_more_often": 1.0,
+     "saved_by_domain": {
+      "nnps": 0.0,
+      "mag": 0.0
+     }
+    }
+   },
+   "systems": {
+    "self": {
+     "weights": "g5-c0",
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     },
+     "rules": {
+      "mag": {
+       "consult": "H - 2",
+       "priority": "L - (o * 2)",
+       "use": true
+      },
+      "nnps": {
+       "consult": "L + 2",
+       "priority": "L - (2 * (2 * o))",
+       "use": true
+      }
+     }
+    },
+    "frozen": {
+     "weights": null,
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     },
+     "rules": {
+      "mag": {
+       "consult": "1",
+       "priority": "L",
+       "use": true
+      },
+      "nnps": {
+       "consult": "1",
+       "priority": "L",
+       "use": true
+      }
+     }
+    },
+    "blind": {
+     "weights": null,
+     "genes": null,
+     "rules": {
+      "nnps": {
+       "priority": "L",
+       "consult": "1",
+       "use": true
+      },
+      "mag": {
+       "priority": "L",
+       "consult": "1",
+       "use": true
+      }
+     }
+    },
+    "blind-tuned": {
+     "weights": null,
+     "genes": null,
+     "rules": {
+      "nnps": {
+       "priority": "L - (2 * (2 * o))",
+       "consult": "1",
+       "use": true
+      },
+      "mag": {
+       "priority": "U - (2 * o)",
+       "consult": "1",
+       "use": true
+      }
+     }
+    }
+   },
+   "self_steps": [
+    {
+     "name": "self@g1",
+     "generation": 1,
+     "minutes": 1.5843689362208049,
+     "edit": null,
+     "rules": {
+      "mag": {
+       "consult": "H - 2",
+       "priority": "max(2, L) - (o * 2)",
+       "use": true
+      },
+      "nnps": {
+       "consult": "1",
+       "priority": "L - (2 * (2 * o))",
+       "use": false
+      }
+     },
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     }
+    },
+    {
+     "name": "self@g3",
+     "generation": 3,
+     "minutes": 4.003270343939463,
+     "edit": null,
+     "rules": {
+      "mag": {
+       "consult": "H - 2",
+       "priority": "L - (o * 2)",
+       "use": true
+      },
+      "nnps": {
+       "consult": "L + 2",
+       "priority": "L - (2 * (2 * o))",
+       "use": true
+      }
+     },
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     }
+    },
+    {
+     "name": "self@g5",
+     "generation": 5,
+     "minutes": 6.211813922723135,
+     "edit": null,
+     "rules": {
+      "mag": {
+       "consult": "H - 2",
+       "priority": "L - (o * 2)",
+       "use": true
+      },
+      "nnps": {
+       "consult": "L + 2",
+       "priority": "L - (2 * (2 * o))",
+       "use": true
+      }
+     },
+     "genes": {
+      "dreams": 150,
+      "lr": 0.001,
+      "steps": 150,
+      "stretch": 0.3,
+      "tasks": 40
+     }
+    }
+   ],
+   "generations": {
+    "self": 12,
+    "frozen": 22
+   },
+   "self_solved_by_prompt_novelty": {
+    "nnps": {
+     "prompt_trained_on": [
+      69,
+      83
+     ],
+     "prompt_new": [
+      4,
+      17
+     ]
+    },
+    "mag": {
+     "prompt_trained_on": [
+      77,
+      87
+     ],
+     "prompt_new": [
+      2,
+      13
+     ]
+    }
+   },
+   "certificates": {
+    "self": {
+     "tests": 6,
+     "certified": 3,
+     "promotions": 3
+    },
+    "frozen": {
+     "tests": 0,
+     "certified": 0,
+     "promotions": 0
+    }
+   }
+  }
+ },
+ "proposal_quality": {
+  "overall": {
+   "model": {
+    "n": 192,
+    "beat_incumbent": 30,
+    "mean_saved": -0.7448854166666666
+   },
+   "prior": {
+    "n": 143,
+    "beat_incumbent": 8,
+    "mean_saved": -1.3621888111888112
+   },
+   "step": {
+    "n": 491,
+    "beat_incumbent": 114,
+    "mean_saved": -0.36969857433808556
+   },
+   "mutation": {
+    "n": 134,
+    "beat_incumbent": 13,
+    "mean_saved": -0.9599925373134327
+   }
+  },
+  "beat_incumbent_by_generation": {
+   "1": {
+    "model": [
+     4,
+     16
+    ],
+    "prior": [
+     4,
+     11
+    ],
+    "step": [
+     34,
+     90
+    ],
+    "mutation": [
+     2,
+     8
+    ]
+   },
+   "2": {
+    "model": [
+     3,
+     16
+    ],
+    "prior": [
+     1,
+     12
+    ],
+    "step": [
+     8,
+     28
+    ],
+    "mutation": [
+     0,
+     10
+    ]
+   },
+   "3": {
+    "step": [
+     9,
+     29
+    ],
+    "mutation": [
+     2,
+     11
+    ],
+    "model": [
+     4,
+     16
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "4": {
+    "model": [
+     4,
+     16
+    ],
+    "mutation": [
+     1,
+     12
+    ],
+    "step": [
+     12,
+     38
+    ],
+    "prior": [
+     1,
+     12
+    ]
+   },
+   "5": {
+    "model": [
+     2,
+     16
+    ],
+    "step": [
+     10,
+     42
+    ],
+    "mutation": [
+     0,
+     12
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "6": {
+    "model": [
+     4,
+     16
+    ],
+    "step": [
+     12,
+     34
+    ],
+    "prior": [
+     1,
+     12
+    ],
+    "mutation": [
+     2,
+     12
+    ]
+   },
+   "7": {
+    "model": [
+     2,
+     16
+    ],
+    "step": [
+     6,
+     39
+    ],
+    "mutation": [
+     1,
+     10
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "8": {
+    "mutation": [
+     2,
+     11
+    ],
+    "step": [
+     8,
+     40
+    ],
+    "model": [
+     1,
+     16
+    ],
+    "prior": [
+     1,
+     12
+    ]
+   },
+   "9": {
+    "mutation": [
+     1,
+     12
+    ],
+    "model": [
+     2,
+     16
+    ],
+    "step": [
+     2,
+     40
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "10": {
+    "model": [
+     4,
+     16
+    ],
+    "step": [
+     9,
+     37
+    ],
+    "mutation": [
+     0,
+     12
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "11": {
+    "mutation": [
+     0,
+     12
+    ],
+    "model": [
+     0,
+     16
+    ],
+    "step": [
+     2,
+     36
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   },
+   "12": {
+    "mutation": [
+     2,
+     12
+    ],
+    "step": [
+     2,
+     38
+    ],
+    "model": [
+     0,
+     16
+    ],
+    "prior": [
+     0,
+     12
+    ]
+   }
+  },
+  "from_generation_2": {
+   "model": [
+    26,
+    176
+   ],
+   "prior": [
+    4,
+    132
+   ],
+   "step": [
+    80,
+    401
+   ],
+   "mutation": [
+    11,
+    126
+   ]
+  },
+  "model_vs_prior_fisher_p": 0.0003123265875459619
+ }
+}

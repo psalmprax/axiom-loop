@@ -1,5 +1,4 @@
 """Rule language, equal-compute engine, growth and practice tasks."""
-import math
 import random
 
 import numpy as np
@@ -85,7 +84,7 @@ def test_consult_rule_decides_when_the_model_is_paid_for():
     answer = (*task["hidden"]["prog"], nnps.END)
     always = engine.search(nnps.context(task), o1 := Oracle(ctx, answer), ("L",), ("1",), 10 ** 6)
     never = engine.search(nnps.context(task), o2 := Oracle(ctx, answer), ("L",), ("L",), 10 ** 6)   # L <= 0: never ask
-    root = engine.search(nnps.context(task), o3 := Oracle(ctx, answer), ("L",), ("-", "1", "d"), 10 ** 6)
+    root = engine.search(nnps.context(task), Oracle(ctx, answer), ("L",), ("-", "1", "d"), 10 ** 6)
     assert always.solved and never.solved and root.solved
     assert always.forwards == len(answer) and len(o1.calls) == len(answer)       # one exact call per step
     assert never.forwards == 1 and o2.calls == [len(ctx.bag_prompt)]            # one bag call, nothing else
