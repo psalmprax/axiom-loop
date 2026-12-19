@@ -20,6 +20,15 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Ten-million-task trial and autonomous discovery
+
+[Run the discovery suite](docs/discovery.md). The latest experimental solver
+passed **9,953,313 of 10,000,000** synthetic cases. The new ranking gained 49
+hidden passes on a matched 100,000-program comparison. A separate 100-round
+campaign reached 72.10% on withheld program sequences with a 64-candidate cap.
+Long programs remain the main weakness. The solver passed 4 of 50 programs
+with 25 planted operations and 47 of 50 equations with 31 planted nodes.
+
 ## Experimental synthesis and million-task results
 
 [Run the new solvers and audit the results](docs/synthesis.md). The revised system
