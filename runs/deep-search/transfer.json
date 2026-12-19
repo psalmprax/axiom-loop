@@ -1,0 +1,759 @@
+{
+  "exploratory": true,
+  "promotion_allowed": false,
+  "governance": {
+    "manifest_present": true,
+    "sealed_sha256": "a6d026f303a77cbb2f1dd5f8a74c394dd09f8139d811a9bfe4142c82063f6d47",
+    "disk_sha256": "a8177b252d81bf5a60fb58916dc850f323810c11434536dd2c5ab0f2a8f37329",
+    "drift": true
+  },
+  "hashes": {
+    "apedp_referee/canonical_preregistered_spec_v1.json": "a8177b252d81bf5a60fb58916dc850f323810c11434536dd2c5ab0f2a8f37329",
+    "specifications/governance_manifest.json": "b585203860576fe067f187fde6cb48723bdad631d42dadf2a5e0ae3994f3c021"
+  },
+  "revision": "393cbf5a5c29a33b642e386286bbbdee47cc2ef7",
+  "seed": 71932,
+  "templates": 1999,
+  "rows": [
+    {
+      "task": "19731f8dd0611eba01e19b2e483f2f5c79b303011b48f606143828152b5fd265",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sqrt(b + 1.84056044838735)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          132,
+          145,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "sqrt(b + 1.84056044838735)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "5effa361620d67fe2f951f65020e469da4a4d0fd01cabbc1b985a81cdd838307",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          137,
+          134,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "log(1.17099708320472*a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": [
+          137,
+          134,
+          143,
+          143
+        ],
+        "action": "equivalent_class",
+        "law": "log(2*a)",
+        "keys": {
+          "judge": true,
+          "replication": false
+        }
+      }
+    },
+    {
+      "task": "0b4a69711a72da6bfd588c8840f2056f632a899836a745316898d59b566b087c",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "03a95313d94f62848de7c9ba823341e4a88ed39517677c18827908e9a01227e9",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "5e0a397f3a9d7e8e746b6aa1009ff259d5e4df8f9530fd0c7064b6dc9cfaef1e",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "4b7cfd0e5ea628b19f129eacbf3c7f4e0ff9c1960aded9cf61d1d34ffda57884",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "b8c56066a31c4c3dc5682824b059eb534226e5cef22ccef4e7e881b321df205e",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "1.097800143384462*sqrt(exp(-1/b)) - 1.097448778688516",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "1.097800143384462*sqrt(exp(-1/b)) - 1.097448778688516",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "d13aace0a41c3010fb3736b0aea15b9e4ad4ef2f22d7727c69b7bf99893611f1",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sqrt(b - 0.471214591625512)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          140,
+          132,
+          145,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "sqrt(b - 0.471214591625512)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "f93005a549da68111026b0a1b0e0ef5e328bd15e6da57a9d42f24ad0b5c80d24",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "-0.995724971318173*sin(a) + 0.09113005183155766*cos(a) + 0.0004201945244932676",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "-0.995724971318173*sin(a) + 0.09113005183155766*cos(a) + 0.0004201945244932676",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "47096bec86e1f37d825962bddec668f4633e8783f6d826da086759f83d1f8534",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(b - 0.849959620001859)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          145,
+          144
+        ],
+        "action": "confirmed",
+        "law": "(b - 0.849959620001859)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "b32f2a2778343f2bebcc506e0e22a86506a4b6a868b7c0a5dbab9774bd6632d8",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(b + 1.49947772425146)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          145,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "(b + 1.49947772425146)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "66efd8d376ea78cac1f9d7b30fd21443eb9abef4e0e6e214ff53070cc551dd94",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "equivalent_class",
+        "law": "0.45699035511880176 - 0.4995356517804671*log(a)",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": [
+          137,
+          134,
+          143,
+          143
+        ],
+        "action": "equivalent_class",
+        "law": "log(2*a)",
+        "keys": {
+          "judge": true,
+          "replication": false
+        }
+      }
+    },
+    {
+      "task": "a117df1850b11ca649694ea649d11afa2f2e436ec50e96c57b24439e917f3a68",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          133,
+          138,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(sin(b) - 1.22975159434729)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "0.45653431043280457*sin(sin(b)) + 2.714908884730843*sin(sin(sqrt(exp(sin(b))))) - 1.6938696161242939",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "36be876e401e64bd6e71ea933ab667a18c0581d165b49744a3c5cf3c7820031e",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          133,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(a - 1.62011480361966)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          132,
+          145,
+          143
+        ],
+        "action": "equivalent_class",
+        "law": "cos(a - 1.62011480342256)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "d98ba283d131824a92fed75de924d8415f00997a1f2fca6f7c0ee67e569fd691",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "(b - 0.898505330077806)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          132,
+          145,
+          144
+        ],
+        "action": "confirmed",
+        "law": "(b - 0.898505330077806)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      }
+    },
+    {
+      "task": "6420a32f0156c4099196df1ef1af105ae3ee44a38fb27b1d4df1be551ebe5391",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "240796a2e537b7c5b41a4ba4bb5b6b5281bd125999f7630a23bf9e646a7d05be",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          135,
+          145,
+          144
+        ],
+        "action": "equivalent_class",
+        "law": "cos(1.38913489564982/b)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "3.182049397895294 - 1.2728889440781757*exp(cos(cos(1/b)))",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "5d99c7d6dd68d2e291c9b6f44e5e8a206b152ca2dc5802bc463180a65a27b107",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          136,
+          135,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "exp(-1.8504526292012*a)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "3f422aab5857a3e7ea91a08f12a072c475769b3946a386ffbe26c26a9d435fe8",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          139,
+          134,
+          139,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "cos(1.32892728926992*cos(b))",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "5.589340010285732 - 5.352218751723215*cos(sin(b))**(1/4)",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "d38ea014a0c4fa874228009437c9f461d2e67f29fa3c6fe7b24661d30d10acc2",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          141,
+          137,
+          134,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "log(1.52097289630207*b)**2",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "595f8cceccc6bb9b9a7c628172656594aad18c432e3407d05c6f053040639f80",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          138,
+          132,
+          138,
+          144,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sin(sin(b) + 0.430849135418791)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "-2.2047945254357915*exp(exp(-exp(sin(b)))) - 0.2597621620466217*sin(b) + 3.605033888933142",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "678871d062cd0de8d3b29294033f9a4c715fe306fc2a9daa3ca7f7e516d84fca",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "1.0018726150526798*sin(sin(a)) - 0.018020533807648773*cos(a) - 8.16428874695823e-5",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "1.0018726150526798*sin(sin(a)) - 0.018020533807648773*cos(a) - 8.16428874695823e-5",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "5c7544db6f873cbb88a11d917f793abde5b76d981789181584ad9dce72f111f9",
+      "count": 8,
+      "expanded": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "widen_search",
+        "law": null,
+        "keys": {
+          "judge": false,
+          "replication": null
+        }
+      }
+    },
+    {
+      "task": "44332e59130353813e2c7547c0306ca2f71e07b77b027ce23cb83c9221755dcb",
+      "count": 8,
+      "expanded": {
+        "verified": true,
+        "correct": true,
+        "answer": [
+          138,
+          132,
+          140,
+          143,
+          145
+        ],
+        "action": "equivalent_class",
+        "law": "sin(sqrt(a) - 0.399148935454991)",
+        "keys": {
+          "judge": true,
+          "replication": true
+        }
+      },
+      "previous": {
+        "verified": false,
+        "correct": false,
+        "answer": null,
+        "action": "confirmed",
+        "law": "-0.0001625542331037122*exp(a) - 5.748940488649081*cos(a*exp(-sqrt(a))) + 5.933372592558853",
+        "keys": {
+          "judge": true,
+          "replication": null
+        }
+      }
+    }
+  ]
+}

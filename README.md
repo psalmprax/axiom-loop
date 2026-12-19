@@ -20,6 +20,14 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Optional second pass for difficult tasks
+
+[Deep search](docs/deep.md) retries unsolved tasks with a compiled list-program
+search and a rational expression index. On the original 10,000 synthetic tasks,
+it recovered **321 additional hidden passes**, bringing the total to **9,899**.
+It uses extra computation outside the original cost certificate. Earlier
+controller checkpoints and the default solver remain unchanged.
+
 ## Research controller
 
 The optional [research controller](docs/research.md) starts from a promoted memory
@@ -39,7 +47,7 @@ fresh tasks and passed **176** hidden checks. The NeoX loop solved **140** and p
 **138**. Both had three minutes to earn promotions. These are synthetic tasks from one
 training seed. NeoX remains the default.
 
-On Linux with Python 3.12, start from the repository root in a fresh virtual environment.
+On Linux with Python 3.12 and a C++17 compiler, start from the repository root in a fresh virtual environment.
 The test script fetches the two pinned project judges into `.test-projects`.
 
 ```bash
