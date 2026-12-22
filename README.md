@@ -29,6 +29,11 @@ campaign reached 72.10% on withheld program sequences with a 64-candidate cap.
 Long programs remain the main weakness. The solver passed 4 of 50 programs
 with 25 planted operations and 47 of 50 equations with 31 planted nodes.
 
+[External memory for program search](docs/adviser.md) compares the original
+tree with exact lookup, a fast-weight network and the same network after
+reviewing early practice. Try `--mode tree --advice fast --limit 16` for
+a small candidate budget. The default order and promotion rules are unchanged.
+
 ## Experimental synthesis and million-task results
 
 [Run the new solvers and audit the results](docs/synthesis.md). The revised system

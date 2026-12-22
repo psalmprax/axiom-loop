@@ -27,7 +27,7 @@ def checked(p, examples, limit):
                for x, y in zip(t["ins"], t["outs"], strict=True)) for t in examples)
 
 
-def search(binary, examples, operators, limit=25, budget=600000, width=512, mode=0):
+def search(binary, examples, operators, limit=25, budget=600000, width=512, mode=0, order=None):
     if not 1 <= len(examples) <= 17 or len(operators) > 128:
         raise ValueError("invalid batch")
     macros = [expand(operators, [i+nnps.END]) for i in range(len(operators))]
@@ -41,6 +41,10 @@ def search(binary, examples, operators, limit=25, budget=600000, width=512, mode
                 if len(seq) > 12 or any(type(v) is not int or abs(v) > 10**9 for v in seq):
                     raise ValueError("invalid value")
                 args.extend((len(seq), *seq))
+    if order is not None:
+        if any(type(k) is not int for k in order) or sorted(order) != list(range(nnps.END)):
+            raise ValueError("expected a permutation of all primitives")
+        args.append("".join(chr(97+k) for k in order))
     response = subprocess.run([str(binary)], input=" ".join(map(str, args))+"\n",
                               text=True, timeout=60, capture_output=True, check=True)
     steps, joins, rejected, cut, *p = map(int, response.stdout.split())
@@ -84,7 +88,7 @@ def teach(oracle, candidate, rng, probes=64):
     return {"ins": [x for x, _ in batch], "outs": [y for _, y in batch]}
 
 
-def solve(binary, task, operators, limit=25, prior=None, oracle=None, seed=0, rounds=2, budget=600000):
+def solve(binary, task, operators, limit=25, prior=None, oracle=None, seed=0, rounds=2, budget=600000, order=None):
     if limit not in range(1, 101) or not 0 <= rounds <= 16 or not 100 <= budget <= 6000000:
         raise ValueError("outside supported limits")
     example = {k: task[k] for k in ("ins", "outs")}
@@ -100,7 +104,7 @@ def solve(binary, task, operators, limit=25, prior=None, oracle=None, seed=0, ro
     for iteration in range(1+(rounds if oracle else 0)):
         if not answer:
             for mode in ((2, 0, 1) if iteration else (0, 1, 2)):
-                answer, report = search(binary, tests, operators, limit, budget, mode=mode)
+                answer, report = search(binary, tests, operators, limit, budget, mode=mode, order=order)
                 work.append(report)
                 if answer:
                     break

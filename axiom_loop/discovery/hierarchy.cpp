@@ -165,6 +165,14 @@ int main() {
         if (!read(x)||!read(y)) return 2;
         s.tests.emplace_back(x,y);
     }
+    // An adviser may reorder the existing primitives, never add or remove one.
+    std::string order;
+    if (std::cin >> order) {
+        auto check = order;
+        std::sort(check.begin(), check.end());
+        if (check != "abcdefghijklmnopqrstuvwx") return 2;
+        for (int i=0; i<24; ++i) s.units[i][0] = order[i];
+    }
     s.start=s.tests.back().first;
     s.goal=s.tests.back().second;
     s.run();
