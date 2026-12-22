@@ -20,6 +20,14 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Long-program research
+
+The [16-track research programme](docs/research-programme.md) starts with
+a [paired study of 150 new programs](docs/landmarks.md). With four correct
+intermediate checkpoints supplied by a teacher, 49 programs passed all 69
+hidden checks. The unassisted solver passed none on this draw. Predicting
+those checkpoints from the visible examples remains open.
+
 ## Ten-million-task trial and autonomous discovery
 
 [Run the discovery suite](docs/discovery.md). The latest experimental solver

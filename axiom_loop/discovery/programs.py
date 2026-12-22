@@ -9,13 +9,14 @@ from ..research import verify
 from ..synthesis.evolve import expand, encode
 
 
-def build(path):
+def build(path, *, prune_conflicts=False):
     here = Path(__file__).parent
     original = (here.parent / "deep/frontier.cpp").read_text()
     if original.count("\nint main()") != 1:
         raise IntegrityError("changed frontier entry point")
     unit = original.split("\nint main()")[0] + (here / "hierarchy.cpp").read_text()
-    subprocess.run(["c++", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O3",
+    options = ["-DAXIOM_PRUNE_CONFLICTS"] if prune_conflicts else []
+    subprocess.run(["c++", *options, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O3",
                     "-x", "c++", "-", "-o", str(path)], text=True, input=unit, timeout=90, check=True)
     return path.resolve()
 

@@ -96,6 +96,18 @@ struct Solver {
         }
     }
 
+    // A deterministic suffix cannot separate identical intermediate lists.
+    // Compare full lists. A hash collision alone cannot establish this conflict.
+    bool conflict(const State &state) const {
+        for (int i=0; i<N; ++i) for (int j=0; j<i; ++j) {
+            const Row &a=state[i], &b=state[j];
+            if (a.n != b.n || !std::equal(a.x, a.x+a.n, b.x)) continue;
+            const Row &x=goal[i], &y=goal[j];
+            if (x.n != y.n || !std::equal(x.x, x.x+x.n, y.x)) return true;
+        }
+        return false;
+    }
+
     void run() {
         transforms();
         backwards();
@@ -116,6 +128,9 @@ struct Solver {
                     if (!valid) break;
                 }
                 if (!valid) continue;
+#ifdef AXIOM_PRUNE_CONFLICTS
+                if (conflict(state)) continue;
+#endif
                 Key k=fingerprint(state);
                 if (!seen.insert(k).second) continue;
                 auto found=inverse.find(k);
