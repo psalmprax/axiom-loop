@@ -1,0 +1,109 @@
+{
+  "training_seed": 17,
+  "snapshots": {
+    "self": {
+      "sha256": "5b8557b2154aa5ed1135f22a031714111983509340237a70a2ee49a9e56774f7",
+      "tag": "g3-c0"
+    },
+    "neox": {
+      "config_sha256": "381dd186a38ae39629cc6015abc9cf2ceed52cbcae8b7349cffb555096d76505",
+      "sha256": "7342c62f4973b95bf9214436558876569e3418293f4a6123e9ceb415d9337621",
+      "tag": "g2-c0"
+    }
+  },
+  "tests": {
+    "18": {
+      "tasks_sha256": "c3716e91d63468b5a14a84760758ad6d9385a9c2f649a00633c27448719a7708",
+      "nnps": {
+        "tasks": 100,
+        "new_prompts": 28,
+        "self": {
+          "solved": 82,
+          "correct": 78,
+          "correct_on_new": 17
+        },
+        "neox": {
+          "solved": 59,
+          "correct": 57,
+          "correct_on_new": 9
+        }
+      },
+      "mag": {
+        "tasks": 100,
+        "new_prompts": 41,
+        "self": {
+          "solved": 91,
+          "correct": 91,
+          "correct_on_new": 32
+        },
+        "neox": {
+          "solved": 75,
+          "correct": 75,
+          "correct_on_new": 19
+        }
+      }
+    },
+    "19": {
+      "tasks_sha256": "8286050876a14a2e0da9f37810ea75439fec8e8a1cb5f98be9eea732e1e39e47",
+      "nnps": {
+        "tasks": 100,
+        "new_prompts": 31,
+        "self": {
+          "solved": 80,
+          "correct": 80,
+          "correct_on_new": 19
+        },
+        "neox": {
+          "solved": 61,
+          "correct": 61,
+          "correct_on_new": 13
+        }
+      },
+      "mag": {
+        "tasks": 100,
+        "new_prompts": 38,
+        "self": {
+          "solved": 92,
+          "correct": 92,
+          "correct_on_new": 32
+        },
+        "neox": {
+          "solved": 71,
+          "correct": 71,
+          "correct_on_new": 18
+        }
+      }
+    },
+    "20": {
+      "tasks_sha256": "14d98dadeec66252563fbbb628a7089485dc352116138c8db3efe0f19915944e",
+      "nnps": {
+        "tasks": 100,
+        "new_prompts": 31,
+        "self": {
+          "solved": 74,
+          "correct": 73,
+          "correct_on_new": 17
+        },
+        "neox": {
+          "solved": 60,
+          "correct": 60,
+          "correct_on_new": 12
+        }
+      },
+      "mag": {
+        "tasks": 100,
+        "new_prompts": 41,
+        "self": {
+          "solved": 91,
+          "correct": 91,
+          "correct_on_new": 32
+        },
+        "neox": {
+          "solved": 79,
+          "correct": 79,
+          "correct_on_new": 24
+        }
+      }
+    }
+  }
+}

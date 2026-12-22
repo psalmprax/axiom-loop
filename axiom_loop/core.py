@@ -50,29 +50,36 @@ class Ledger:
         self.head = self.verify() if self.path.exists() else self.GENESIS
 
     def append(self, kind: str, payload: dict[str, Any]) -> str:
-        """Locked append that chains to the file's last record, so a second process
-        (the approval command) can write to a ledger the loop is also writing."""
+        return self.append_many([(kind, payload)])
+
+    def append_many(self, events, *, expected_head=None) -> str:
+        """Serialize decisions and refuse to commit against a stale snapshot."""
         import fcntl
         with open(self.path, "a+") as f:
             fcntl.flock(f, fcntl.LOCK_EX)
-            try:
-                f.seek(0)
-                lines = [line for line in f.read().splitlines() if line.strip()]
-                prev = json.loads(lines[-1])["hash"] if lines else self.GENESIS
+            f.seek(0)
+            last = next((line for line in reversed(f.read().splitlines()) if line.strip()), None)
+            prev = json.loads(last)["hash"] if last else self.GENESIS
+            if expected_head is not None and prev != expected_head:
+                raise IntegrityError("ledger changed during review, refresh the decision")
+            lines = []
+            for kind, payload in events:
                 body = {"kind": kind, "time": time.time(), "prev": prev, "payload": payload}
-                record = {**body, "hash": digest(body)}
-                f.seek(0, 2)
-                f.write(json.dumps(record, sort_keys=True, default=str) + "\n")
-                f.flush()
-            finally:
-                fcntl.flock(f, fcntl.LOCK_UN)
-        self.head = record["hash"]
-        return self.head
+                prev = digest(body)
+                lines.append(json.dumps({**body, "hash": prev}, sort_keys=True, default=str) + "\n")
+            f.seek(0, 2)
+            f.write("".join(lines))
+            f.flush()
+        self.head = prev
+        return prev
 
     def records(self) -> list[dict[str, Any]]:
         if not self.path.exists():
             return []
-        return [json.loads(line) for line in self.path.read_text().splitlines() if line.strip()]
+        import fcntl
+        with self.path.open() as f:
+            fcntl.flock(f, fcntl.LOCK_SH)
+            return [json.loads(line) for line in f if line.strip()]
 
     def verify(self) -> str:
         prev = self.GENESIS

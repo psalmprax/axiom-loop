@@ -18,6 +18,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
+from . import memory
 from .core import IntegrityError, Ledger, digest, file_digest
 
 BASELINE = "uniform"
@@ -71,9 +72,10 @@ def decide(run_dir: str | Path, tag: str, by: str, approve: bool = True, note: s
     if file_digest(run_dir / "models" / tag / "model.safetensors") != sha:
         raise IntegrityError(f"{tag}: weights on disk differ from the gated model")
     record = {"tag": tag, "by": by, "note": note, "model_sha256": sha, "gated_against": waiting[tag]["gated_against"]}
-    led.append("approval" if approve else "rejection", record)
+    events = [("approval" if approve else "rejection", record)]
     if approve:
-        led.append("promote", {**record, "path": str(run_dir / "models" / tag)})
+        events.append(("promote", {**record, "path": str(run_dir / "models" / tag)}))
+    led.append_many(events, expected_head=led.head)
     return incumbent(led.records())
 
 
@@ -108,6 +110,18 @@ def pending2(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             if r["kind"] == "pending" and r["payload"]["tag"] not in done and r["payload"]["gated_against"] == now}
 
 
+def check_model(path: Path, record: dict, backend: str) -> None:
+    """Bind the complete inference artifact to the training or gate record."""
+    name = memory.FILE if backend == "memory" else "model.safetensors"
+    expected = record.get("model_sha256", record.get("sha256"))
+    if not (path / name).is_file() or file_digest(path / name) != expected:
+        raise IntegrityError(f"{path.name}: weights on disk differ from the recorded model")
+    if "config_sha256" in record:
+        cfg = path / "config.json"
+        if not cfg.is_file() or file_digest(cfg) != record["config_sha256"]:
+            raise IntegrityError(f"{path.name}: model configuration changed")
+
+
 def decide2(run_dir: str | Path, tag: str, by: str, approve: bool = True, note: str = "") -> str:
     if not by.strip():
         raise ValueError("a decision needs the name of the person making it")
@@ -121,11 +135,11 @@ def decide2(run_dir: str | Path, tag: str, by: str, approve: bool = True, note: 
             raise ValueError(f"{tag} was certified against an earlier system; it has to be re-certified")
         raise ValueError(f"{tag} is not awaiting a decision")
     p = waiting[tag]
-    if file_digest(run_dir / "models" / p["weights"] / "model.safetensors") != p["model_sha256"]:
-        raise IntegrityError(f"{tag}: weights on disk differ from the certified model")
-    led.append("approval" if approve else "rejection", {"tag": tag, "by": by, "note": note})
+    check_model(run_dir / "models" / p["weights"], p, p.get("backend", "neox"))
+    events = [("approval" if approve else "rejection", {"tag": tag, "by": by, "note": note})]
     if approve:
-        led.append("promote", {**{k: v for k, v in p.items() if k not in ("tag", "review")}, "by": by})
+        events.append(("promote", {**{k: v for k, v in p.items() if k not in ("tag", "review")}, "by": by}))
+    led.append_many(events, expected_head=led.head)
     return system_id(system(led.records()))
 
 

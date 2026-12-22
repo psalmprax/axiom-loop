@@ -1,0 +1,4163 @@
+{
+  "plan": {
+    "seeds": 10,
+    "generations": 100,
+    "tests": 500,
+    "gate": 240,
+    "budget": {
+      "mag": 120000.0,
+      "nnps": 60000.0
+    },
+    "alpha": 0.05,
+    "prior_attempts": 21,
+    "parent": {
+      "weights": "g16-c0",
+      "rules": {
+        "mag": {
+          "consult": [
+            "1"
+          ],
+          "priority": [
+            "-",
+            "L",
+            "*",
+            "2",
+            "*",
+            "2",
+            "o"
+          ],
+          "use": true
+        },
+        "nnps": {
+          "consult": [
+            "-",
+            "H",
+            "1"
+          ],
+          "priority": [
+            "-",
+            "L",
+            "*",
+            "2",
+            "o"
+          ],
+          "use": true
+        }
+      },
+      "genes": {
+        "dreams": 150,
+        "neighbors": 32,
+        "shortlist": 96,
+        "stretch": 0.3,
+        "tasks": 40
+      }
+    },
+    "snapshot": "cfb804fd0f75edea8c30a076909ed91ff7f1375c9ac57721c18e1cc160ad41e1",
+    "ledger": "b8b076a95452d57ff9ea3f6139303f747f600ab9a2db90879b3d003d481a448e",
+    "excluded": {
+      "nnps": "b110309aee811dced0e9a23c575b549753e48727a8f4297ddb49bc4df9f73890",
+      "mag": "ea1f13d240287222d82d1a5890b3fb82747c2c092856880381a89b0c7f34673b"
+    },
+    "primary": "paired judge cost, hidden correctness reported separately"
+  },
+  "certified": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "all_candidates": {
+    "controller": {
+      "nnps": {
+        "n": 5000,
+        "correct": 4585,
+        "solved": 4672,
+        "cost": 727.1362977283712
+      },
+      "mag": {
+        "n": 5000,
+        "correct": 4993,
+        "solved": 5000,
+        "cost": 9.465654452879559
+      }
+    },
+    "baseline": {
+      "nnps": {
+        "n": 5000,
+        "correct": 3966,
+        "solved": 4072,
+        "cost": 1204.8741014316429
+      },
+      "mag": {
+        "n": 5000,
+        "correct": 4590,
+        "solved": 4599,
+        "cost": 640.3075032708061
+      }
+    }
+  },
+  "after_gate": {
+    "controller": {
+      "nnps": {
+        "n": 5000,
+        "correct": 4585,
+        "solved": 4672,
+        "cost": 727.1362977283712
+      },
+      "mag": {
+        "n": 5000,
+        "correct": 4993,
+        "solved": 5000,
+        "cost": 9.465654452879559
+      }
+    },
+    "baseline": {
+      "nnps": {
+        "n": 5000,
+        "correct": 3966,
+        "solved": 4072,
+        "cost": 1204.8741014316429
+      },
+      "mag": {
+        "n": 5000,
+        "correct": 4590,
+        "solved": 4599,
+        "cost": 640.3075032708061
+      }
+    }
+  },
+  "ablations": {
+    "memory": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 456,
+          "solved": 463,
+          "cost": 79.94373427109548
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "failure": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 77.07491541807637
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "composition": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 456,
+          "solved": 463,
+          "cost": 77.51875802069965
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "adaptive": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 459,
+          "solved": 465,
+          "cost": 79.20787986866885
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "neural": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 456,
+          "solved": 461,
+          "cost": 67.2980283661939
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "symbolic": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 446,
+          "solved": 446,
+          "cost": 59.34808876592695
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    },
+    "inverse": {
+      "controller": {
+        "nnps": {
+          "n": 500,
+          "correct": 406,
+          "solved": 412,
+          "cost": 109.12173130447826
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      },
+      "baseline": {
+        "nnps": {
+          "n": 500,
+          "correct": 457,
+          "solved": 463,
+          "cost": 78.06078232029466
+        },
+        "mag": {
+          "n": 500,
+          "correct": 499,
+          "solved": 500,
+          "cost": 0.9499254172881892
+        }
+      }
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-0",
+        "baseline": "g16-c0",
+        "k": 22,
+        "alpha": 9.881422924901186e-05,
+        "needed_log_e": 9.222268942841456,
+        "log_e": 35.884673340686525,
+        "pairs": 480,
+        "saved": 58.75390041555994,
+        "wins": 432,
+        "losses": 36,
+        "ties": 12,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 37.33766801943322,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.247740822027378
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 21.416232396126727,
+            "wins": 192,
+            "losses": 36,
+            "log_e_worse": -5.703883848308989
+          }
+        }
+      },
+      "evaluation_seconds": 2.185445732000062,
+      "architecture": 96,
+      "policy": {
+        "mag": {
+          "after": 4504.0,
+          "before": 4504.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 238126.0,
+          "before": 241695.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2048
+            ],
+            [
+              "repair",
+              8
+            ],
+            [
+              "compose",
+              24
+            ],
+            [
+              "enumerate",
+              128
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "fc1bc2987c236da0354e341410fd38a17140b2b1d8291c5e1f893ed35c3dd32e",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 473,
+            "correct": 464,
+            "cost": 66.86185230246163,
+            "wins": 70,
+            "losses": 2
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 500,
+            "cost": 0.9463254472879393,
+            "wins": 29,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 407,
+            "correct": 396,
+            "cost": 122.97359644005934
+          },
+          "mag": {
+            "n": 500,
+            "solved": 472,
+            "correct": 471,
+            "cost": 51.2744193798385
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "inverse": 61,
+          "net": 130,
+          "lookup": 281,
+          "unsolved": 27,
+          "repair": 1
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 6.3851269145514244,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.383076948717521,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.398593356777387,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.948634189430176,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 4.46520891318478,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 44,
+              "correct": 44,
+              "cost": 6.531212239898001,
+              "wins": 0,
+              "losses": 6
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 44,
+              "correct": 43,
+              "cost": 7.974383760270662,
+              "wins": 0,
+              "losses": 4
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.450709154847419
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09373255222873143
+            }
+          }
+        }
+      },
+      "raw_sha256": "4d914f8382046ac7ab51c1a8d5d95ad1f898882e936c69ea813a2e593020656b"
+    },
+    {
+      "seed": 1,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-1",
+        "baseline": "g16-c0",
+        "k": 23,
+        "alpha": 9.057971014492754e-05,
+        "needed_log_e": 9.309280319831087,
+        "log_e": 46.94111225750461,
+        "pairs": 480,
+        "saved": 78.76028998658363,
+        "wins": 429,
+        "losses": 38,
+        "ties": 13,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 46.79897000858328,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -11.391753806293398
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 31.961319978000347,
+            "wins": 189,
+            "losses": 38,
+            "log_e_worse": -8.060328624252918
+          }
+        }
+      },
+      "evaluation_seconds": 2.091543236999769,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4528.0,
+          "before": 4528.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 147664.0,
+          "before": 165845.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2200
+            ],
+            [
+              "compose",
+              8
+            ],
+            [
+              "repair",
+              8
+            ],
+            [
+              "enumerate",
+              24
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "227c70f8e7bc2fbe608d2e63e52f787ea6745d474df30c66d0fdb2c0b355a330",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 464,
+            "correct": 454,
+            "cost": 72.30229496175063,
+            "wins": 53,
+            "losses": 5
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 499,
+            "cost": 0.9513254056216198,
+            "wins": 42,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 418,
+            "correct": 406,
+            "cost": 109.01207046549224
+          },
+          "mag": {
+            "n": 500,
+            "solved": 458,
+            "correct": 457,
+            "cost": 64.87158773676886
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 289,
+          "net": 122,
+          "inverse": 52,
+          "unsolved": 36,
+          "compose": 1
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 8.135647739204346,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.904251595806737,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.937184380260329,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 45,
+              "cost": 8.091098481691972,
+              "wins": 1,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 45,
+              "cost": 7.239996000066665,
+              "wins": 1,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 44,
+              "correct": 44,
+              "cost": 6.548928758927009,
+              "wins": 0,
+              "losses": 6
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 43,
+              "correct": 42,
+              "cost": 9.102414959750671,
+              "wins": 1,
+              "losses": 3
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 7.954650755820737
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09613253222889809
+            }
+          }
+        }
+      },
+      "raw_sha256": "3295c2d5e7f053921758277d24c8ed5ff4d2db3c3df46b20f00c9e7bf1218886"
+    },
+    {
+      "seed": 2,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-2",
+        "baseline": "g16-c0",
+        "k": 24,
+        "alpha": 8.333333333333334e-05,
+        "needed_log_e": 9.392661928770137,
+        "log_e": 32.480720285815934,
+        "pairs": 480,
+        "saved": 55.36206381083506,
+        "wins": 425,
+        "losses": 38,
+        "ties": 17,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 38.161427821434884,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.439101633191633
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 17.200635989400176,
+            "wins": 185,
+            "losses": 38,
+            "log_e_worse": -4.864667621720408
+          }
+        }
+      },
+      "evaluation_seconds": 2.3712221820001105,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4528.0,
+          "before": 4528.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 164118.0,
+          "before": 166281.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2048
+            ],
+            [
+              "repair",
+              24
+            ],
+            [
+              "compose",
+              8
+            ],
+            [
+              "enumerate",
+              24
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "169a71a6ee4b9c827ad3b7831c29a6d843e8703d55d4e1ece25bc7ce3e4ea225",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 458,
+            "correct": 448,
+            "cost": 84.74575423742938,
+            "wins": 74,
+            "losses": 3
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 499,
+            "cost": 0.9451254572878559,
+            "wins": 38,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 387,
+            "correct": 377,
+            "cost": 142.21316578057034
+          },
+          "mag": {
+            "n": 500,
+            "solved": 463,
+            "correct": 461,
+            "cost": 61.54273631053075
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 257,
+          "inverse": 70,
+          "unsolved": 42,
+          "net": 128,
+          "repair": 3
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.3354277428709525,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.152880785320245,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.111881468642189,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.513874768753854,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 4.843835936067732,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 3.5647786268447765,
+              "wins": 0,
+              "losses": 3
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 43,
+              "correct": 43,
+              "cost": 10.231662805619907,
+              "wins": 0,
+              "losses": 5
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.157680705321578
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09493254222881477
+            }
+          }
+        }
+      },
+      "raw_sha256": "c89d3f4bd698b6b4db42b5b411ec1a7fdae83cd694d2d673abd38319f7d6c5c5"
+    },
+    {
+      "seed": 3,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-3",
+        "baseline": "g16-c0",
+        "k": 25,
+        "alpha": 7.692307692307693e-05,
+        "needed_log_e": 9.472704636443673,
+        "log_e": 28.674698072543432,
+        "pairs": 480,
+        "saved": 46.99864118454006,
+        "wins": 437,
+        "losses": 32,
+        "ties": 11,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 25.839427171440285,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -6.693034492160179
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 21.15921401309978,
+            "wins": 197,
+            "losses": 32,
+            "log_e_worse": -5.6603197674847765
+          }
+        }
+      },
+      "evaluation_seconds": 2.0654684730002373,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4576.0,
+          "before": 4576.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 143308.0,
+          "before": 132852.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2200
+            ],
+            [
+              "enumerate",
+              8
+            ],
+            [
+              "repair",
+              8
+            ],
+            [
+              "compose",
+              8
+            ]
+          ],
+          "taken": false
+        }
+      },
+      "model": "123f4029e981d6078d5fce2a7954eec90930aed4e06287ed60770a92e9bdf27f",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 468,
+            "correct": 461,
+            "cost": 75.71648805853236,
+            "wins": 70,
+            "losses": 3
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 500,
+            "cost": 0.9447254606211615,
+            "wins": 52,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 407,
+            "correct": 394,
+            "cost": 125.45182180296995
+          },
+          "mag": {
+            "n": 500,
+            "solved": 448,
+            "correct": 448,
+            "cost": 73.63438971341905
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 296,
+          "net": 91,
+          "inverse": 59,
+          "compose": 6,
+          "unsolved": 32,
+          "repair": 16
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.012116464725588,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 5.990566823886269,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 5.976550390826819,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.304494925084582,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 6.9517674705421575,
+              "wins": 0,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 43,
+              "correct": 43,
+              "cost": 7.5105624119799,
+              "wins": 0,
+              "losses": 7
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 46,
+              "cost": 6.928817853035783,
+              "wins": 0,
+              "losses": 2
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 6.063815603073282
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09513254056216199
+            }
+          }
+        }
+      },
+      "raw_sha256": "184af70bf9e4d916ccdd3300b11320defccb447cbff7074c331c628cfcf1dcb4"
+    },
+    {
+      "seed": 4,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-4",
+        "baseline": "g16-c0",
+        "k": 26,
+        "alpha": 7.122507122507123e-05,
+        "needed_log_e": 9.549665677579801,
+        "log_e": 31.704738580655693,
+        "pairs": 480,
+        "saved": 55.44980314186736,
+        "wins": 436,
+        "losses": 29,
+        "ties": 15,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 28.256630361413713,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -7.22269660199351
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 27.19317278045365,
+            "wins": 196,
+            "losses": 29,
+            "log_e_worse": -7.08062276226375
+          }
+        }
+      },
+      "evaluation_seconds": 1.962365980999948,
+      "architecture": 96,
+      "policy": {
+        "mag": {
+          "after": 4504.0,
+          "before": 4504.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 140005.0,
+          "before": 152459.0,
+          "proposal": [
+            [
+              "repair",
+              64
+            ],
+            [
+              "lookup",
+              24
+            ],
+            [
+              "compose",
+              128
+            ],
+            [
+              "enumerate",
+              512
+            ],
+            [
+              "net",
+              8
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "6b6c0d9b954f4202f316876b00b9c26b99346c170c115bc535b500fbe413a35a",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 474,
+            "correct": 468,
+            "cost": 59.605139914334764,
+            "wins": 60,
+            "losses": 6
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 499,
+            "cost": 0.946125448954592,
+            "wins": 43,
+            "losses": 1
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 428,
+            "correct": 414,
+            "cost": 100.30139564340594
+          },
+          "mag": {
+            "n": 500,
+            "solved": 457,
+            "correct": 457,
+            "cost": 71.72231981400155
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 239,
+          "repair": 119,
+          "inverse": 89,
+          "compose": 15,
+          "unsolved": 26,
+          "enumerate": 9,
+          "net": 3
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 6.232996116731388,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.566840552657456,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 46,
+              "cost": 6.045782570290495,
+              "wins": 0,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 5.345010916484725,
+              "wins": 1,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.645739237679372,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 46,
+              "correct": 46,
+              "cost": 4.578678511012408,
+              "wins": 0,
+              "losses": 3
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 38,
+              "correct": 38,
+              "cost": 13.03708271528808,
+              "wins": 0,
+              "losses": 9
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 47,
+              "correct": 47,
+              "cost": 5.917851369143848
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 49,
+              "cost": 0.09553253722885643
+            }
+          }
+        }
+      },
+      "raw_sha256": "e023ce8b4c5c9febde27fa18aebfeec093686a3f1ced68f88873f39a468a6afb"
+    },
+    {
+      "seed": 5,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-5",
+        "baseline": "g16-c0",
+        "k": 27,
+        "alpha": 6.613756613756614e-05,
+        "needed_log_e": 9.623773649733524,
+        "log_e": 36.47552758161419,
+        "pairs": 480,
+        "saved": 60.10305484875897,
+        "wins": 444,
+        "losses": 17,
+        "ties": 19,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 39.50796076699364,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.700951481147282
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 20.595094081765332,
+            "wins": 204,
+            "losses": 17,
+            "log_e_worse": -5.54045168249713
+          }
+        }
+      },
+      "evaluation_seconds": 2.3395485350001763,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4504.0,
+          "before": 4504.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 50031.0,
+          "before": 53177.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              3500
+            ],
+            [
+              "compose",
+              8
+            ],
+            [
+              "repair",
+              8
+            ],
+            [
+              "enumerate",
+              8
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "7707158d75bd21b911909f23acf8665b30b5b8d7410f8881b6995d0b549deb33",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 462,
+            "correct": 452,
+            "cost": 72.56744054265762,
+            "wins": 62,
+            "losses": 4
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 498,
+            "cost": 0.9477254356213698,
+            "wins": 44,
+            "losses": 2
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 405,
+            "correct": 394,
+            "cost": 118.8625922901285
+          },
+          "mag": {
+            "n": 500,
+            "solved": 457,
+            "correct": 456,
+            "cost": 65.12537478854343
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 316,
+          "net": 91,
+          "unsolved": 38,
+          "inverse": 55
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.640505991566807,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.356844052599124,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.402743287611873,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 41,
+              "correct": 41,
+              "cost": 11.691971800469993,
+              "wins": 1,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 11.61133981100315,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 46,
+              "correct": 46,
+              "cost": 4.526112282397647,
+              "wins": 0,
+              "losses": 4
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 37,
+              "correct": 37,
+              "cost": 14.339311011483142,
+              "wins": 0,
+              "losses": 3
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 40,
+              "cost": 12.425642905951568
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09453254556212032
+            }
+          }
+        }
+      },
+      "raw_sha256": "b8f041c9bf0ad988512a0cadfc3fc03c29da5ee667e8bd8e8d74b11d6e848f02"
+    },
+    {
+      "seed": 6,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-6",
+        "baseline": "g16-c0",
+        "k": 28,
+        "alpha": 6.157635467980296e-05,
+        "needed_log_e": 9.69523261371567,
+        "log_e": 40.12498297761268,
+        "pairs": 480,
+        "saved": 67.77064329422177,
+        "wins": 450,
+        "losses": 23,
+        "ties": 7,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 37.61659319505677,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.30332928597557
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 30.154050099164998,
+            "wins": 210,
+            "losses": 23,
+            "log_e_worse": -7.664938333915428
+          }
+        }
+      },
+      "evaluation_seconds": 2.63197505800008,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4552.0,
+          "before": 4552.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 235234.0,
+          "before": 256279.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2048
+            ],
+            [
+              "compose",
+              8
+            ],
+            [
+              "enumerate",
+              8
+            ],
+            [
+              "repair",
+              64
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "082aab7adb3fc46ab7b6f3945148626d8a615f4d646bf2c49fa1472f72d63f82",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 470,
+            "correct": 463,
+            "cost": 74.15254745754237,
+            "wins": 68,
+            "losses": 3
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 500,
+            "cost": 0.9463254472879393,
+            "wins": 31,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 407,
+            "correct": 398,
+            "cost": 121.92909718171364
+          },
+          "mag": {
+            "n": 500,
+            "solved": 469,
+            "correct": 469,
+            "cost": 55.14205464954459
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "net": 84,
+          "lookup": 305,
+          "unsolved": 30,
+          "inverse": 77,
+          "repair": 4
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.800019999666672,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.589206846552557,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.659689005183248,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 10.613156447392543,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 44,
+              "correct": 43,
+              "cost": 8.829352844119265,
+              "wins": 0,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 44,
+              "correct": 44,
+              "cost": 6.5120290664244465,
+              "wins": 0,
+              "losses": 6
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 40,
+              "correct": 39,
+              "cost": 12.427159547340878,
+              "wins": 0,
+              "losses": 5
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 45,
+              "correct": 44,
+              "cost": 9.698771687138548
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09693252556228699
+            }
+          }
+        }
+      },
+      "raw_sha256": "fc184dc17fe99f0f6ef642cd11d5f573ad0a83b6eaee3a3900b57c5f863e9443"
+    },
+    {
+      "seed": 7,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-7",
+        "baseline": "g16-c0",
+        "k": 29,
+        "alpha": 5.7471264367816097e-05,
+        "needed_log_e": 9.764225485202621,
+        "log_e": 38.04029731820599,
+        "pairs": 480,
+        "saved": 63.6512536971977,
+        "wins": 427,
+        "losses": 38,
+        "ties": 15,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 38.36617111524074,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.483790875735265
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 25.28508258195696,
+            "wins": 187,
+            "losses": 38,
+            "log_e_worse": -6.597376594477385
+          }
+        }
+      },
+      "evaluation_seconds": 2.520944611000232,
+      "architecture": 160,
+      "policy": {
+        "mag": {
+          "after": 4552.0,
+          "before": 4552.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 67391.0,
+          "before": 73084.0,
+          "proposal": [
+            [
+              "lookup",
+              8
+            ],
+            [
+              "compose",
+              24
+            ],
+            [
+              "repair",
+              128
+            ],
+            [
+              "net",
+              2200
+            ],
+            [
+              "enumerate",
+              128
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "0274a41d07c3deca11951596894450165b18eda1d0d365b2667c58ef02d26f21",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 473,
+            "correct": 464,
+            "cost": 67.38227696205064,
+            "wins": 70,
+            "losses": 6
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 500,
+            "cost": 0.9457254522878976,
+            "wins": 52,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 407,
+            "correct": 400,
+            "cost": 118.86348160863986
+          },
+          "mag": {
+            "n": 500,
+            "solved": 450,
+            "correct": 448,
+            "cost": 74.9907500770827
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 282,
+          "inverse": 50,
+          "net": 94,
+          "unsolved": 27,
+          "repair": 39,
+          "compose": 8
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.120164663922267,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.947584206929885,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 7.911368143864269,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.951717471375478,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 5.699971667138881,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 42,
+              "correct": 42,
+              "cost": 8.525812284897626,
+              "wins": 0,
+              "losses": 8
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 39,
+              "correct": 39,
+              "cost": 13.022866285561907,
+              "wins": 0,
+              "losses": 9
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 48,
+              "cost": 8.054465758904017
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.0943325472287731
+            }
+          }
+        }
+      },
+      "raw_sha256": "a2eb9f72ff5b3cd35012dd3169f5f6db163c7e1538b7ef6521510aada057f48a"
+    },
+    {
+      "seed": 8,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-8",
+        "baseline": "g16-c0",
+        "k": 30,
+        "alpha": 5.3763440860215054e-05,
+        "needed_log_e": 9.830916859701293,
+        "log_e": 38.307030344042914,
+        "pairs": 480,
+        "saved": 64.56245656507166,
+        "wins": 442,
+        "losses": 27,
+        "ties": 11,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 42.292721727318984,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -10.361523801235869
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 22.269734837752676,
+            "wins": 202,
+            "losses": 27,
+            "log_e_worse": -5.937997965997284
+          }
+        }
+      },
+      "evaluation_seconds": 2.648073643999851,
+      "architecture": 96,
+      "policy": {
+        "mag": {
+          "after": 4552.0,
+          "before": 4552.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 238330.0,
+          "before": 261475.0,
+          "proposal": [
+            [
+              "lookup",
+              24
+            ],
+            [
+              "net",
+              2200
+            ],
+            [
+              "compose",
+              8
+            ],
+            [
+              "repair",
+              8
+            ],
+            [
+              "enumerate",
+              24
+            ]
+          ],
+          "taken": true
+        }
+      },
+      "model": "7f42215525600aabf8bb98c95c0a32759a8daddd352a99b05ecdbc7ea859c9c5",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 462,
+            "correct": 448,
+            "cost": 75.51509141514308,
+            "wins": 63,
+            "losses": 3
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 499,
+            "cost": 0.9451254572878559,
+            "wins": 39,
+            "losses": 0
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 399,
+            "correct": 388,
+            "cost": 126.89987366877219
+          },
+          "mag": {
+            "n": 500,
+            "solved": 461,
+            "correct": 460,
+            "cost": 61.31579986833443
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 302,
+          "unsolved": 38,
+          "inverse": 61,
+          "net": 95,
+          "repair": 4
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 44,
+              "cost": 8.387976867052215,
+              "wins": 0,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 44,
+              "cost": 8.382043632606123,
+              "wins": 0,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.331827802869952,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.736654389093514,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 6.241662638956018,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 44,
+              "correct": 44,
+              "cost": 6.519862334480546,
+              "wins": 0,
+              "losses": 6
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 39,
+              "correct": 38,
+              "cost": 12.799470008833186,
+              "wins": 0,
+              "losses": 7
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 46,
+              "correct": 45,
+              "cost": 8.37786036899385
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09473254389546754
+            }
+          }
+        }
+      },
+      "raw_sha256": "d859cd64d79a282dab3e352dc65c259d157e8657ef144653a795a37161f5c91b"
+    },
+    {
+      "seed": 9,
+      "decision": {
+        "test": "portfolio",
+        "candidate": "seed-9",
+        "baseline": "g16-c0",
+        "k": 31,
+        "alpha": 5.040322580645161e-05,
+        "needed_log_e": 9.895455380838865,
+        "log_e": 35.81386910270942,
+        "pairs": 480,
+        "saved": 60.334734300179385,
+        "wins": 437,
+        "losses": 26,
+        "ties": 17,
+        "status": "certified",
+        "by_domain": {
+          "mag": {
+            "pairs": 240,
+            "saved": 37.3854901209157,
+            "wins": 240,
+            "losses": 0,
+            "log_e_worse": -9.271577387718935
+          },
+          "nnps": {
+            "pairs": 240,
+            "saved": 22.949244179263687,
+            "wins": 197,
+            "losses": 26,
+            "log_e_worse": -6.090957992138241
+          }
+        }
+      },
+      "evaluation_seconds": 2.7424143150001328,
+      "architecture": 96,
+      "policy": {
+        "mag": {
+          "after": 4480.0,
+          "before": 4480.0,
+          "proposal": [
+            [
+              "law",
+              24
+            ],
+            [
+              "lookup",
+              48
+            ],
+            [
+              "repair",
+              64
+            ],
+            [
+              "compose",
+              100
+            ],
+            [
+              "enumerate",
+              1500
+            ]
+          ],
+          "taken": false
+        },
+        "nnps": {
+          "after": 299225.0,
+          "before": 242599.0,
+          "proposal": [
+            [
+              "lookup",
+              8
+            ],
+            [
+              "compose",
+              80
+            ],
+            [
+              "net",
+              512
+            ],
+            [
+              "enumerate",
+              8
+            ],
+            [
+              "repair",
+              8
+            ]
+          ],
+          "taken": false
+        }
+      },
+      "model": "f4c8eca898699d1bad02bdcb73c2491b89913b1c8dd30dd169af38830713535b",
+      "cohort": "100904168963a7940a3080a2d60c5218b3266553fb615d4ca41c3c58bc15f301",
+      "paired": {
+        "controller": {
+          "nnps": {
+            "n": 500,
+            "solved": 468,
+            "correct": 463,
+            "cost": 78.28741187646872,
+            "wins": 68,
+            "losses": 4
+          },
+          "mag": {
+            "n": 500,
+            "solved": 500,
+            "correct": 499,
+            "cost": 0.9471254406213282,
+            "wins": 37,
+            "losses": 1
+          }
+        },
+        "baseline": {
+          "nnps": {
+            "n": 500,
+            "solved": 407,
+            "correct": 399,
+            "cost": 118.36700654989083
+          },
+          "mag": {
+            "n": 500,
+            "solved": 464,
+            "correct": 463,
+            "cost": 60.68807093274223
+          }
+        }
+      },
+      "routes": {
+        "nnps": {
+          "lookup": 299,
+          "net": 75,
+          "inverse": 67,
+          "unsolved": 32,
+          "repair": 22,
+          "compose": 5
+        },
+        "mag": {
+          "law": 500
+        }
+      },
+      "ablations": {
+        "memory": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.89375177080382,
+              "wins": 1,
+              "losses": 1
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "failure": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 47,
+              "cost": 6.80161997300045,
+              "wins": 1,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "composition": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.743137614373094,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "adaptive": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 7.0112664788920185,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "neural": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 5.769153847435876,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "symbolic": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145,
+              "wins": 0,
+              "losses": 0
+            },
+            "mag": {
+              "n": 50,
+              "solved": 46,
+              "correct": 46,
+              "cost": 4.530112249064591,
+              "wins": 0,
+              "losses": 4
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        },
+        "inverse": {
+          "controller": {
+            "nnps": {
+              "n": 50,
+              "solved": 43,
+              "correct": 41,
+              "cost": 9.258562357294045,
+              "wins": 0,
+              "losses": 5
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865,
+              "wins": 0,
+              "losses": 0
+            }
+          },
+          "baseline": {
+            "nnps": {
+              "n": 50,
+              "solved": 48,
+              "correct": 46,
+              "cost": 6.9593340110998145
+            },
+            "mag": {
+              "n": 50,
+              "solved": 50,
+              "correct": 50,
+              "cost": 0.09393255056207865
+            }
+          }
+        }
+      },
+      "raw_sha256": "54e9599754865064bc4d940c03d2e0f3e229e7ec38c40feabbb50bb92e0a21fe"
+    }
+  ]
+}

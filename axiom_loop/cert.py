@@ -30,6 +30,8 @@ ALTERNATIVES = (0.6, 0.75, 0.9)      # win rates the test bets on, mixed equally
 
 class AlphaSpender:
     def __init__(self, alpha: float = 0.05, used: int = 0):
+        if not 0 < alpha < 1 or type(used) is not int or used < 0:
+            raise ValueError("invalid error budget or attempt count")
         self.alpha, self.used = alpha, used
 
     def next(self) -> tuple[int, float]:
@@ -45,7 +47,9 @@ class SignE:
     ties: int = 0
 
     def add(self, cand_costs: Iterable[float], base_costs: Iterable[float]) -> None:
-        for c, b in zip(cand_costs, base_costs):
+        for c, b in zip(cand_costs, base_costs, strict=True):
+            if not math.isfinite(c) or not math.isfinite(b):
+                raise ValueError("nonfinite cost")
             if c < b:
                 self.wins += 1
             elif c > b:
@@ -84,7 +88,11 @@ class MeanE:
     worse: list = field(default_factory=lambda: [0.0] * len(LAMBDAS))
 
     def add(self, cand_costs: Iterable[float], base_costs: Iterable[float], scale: float) -> None:
-        for c, b in zip(cand_costs, base_costs):
+        if not math.isfinite(scale) or scale <= 0:
+            raise ValueError("invalid scale")
+        for c, b in zip(cand_costs, base_costs, strict=True):
+            if not math.isfinite(c) or not math.isfinite(b):
+                raise ValueError("nonfinite cost")
             d = max(-1.0, min(1.0, (b - c) / scale))
             self.n += 1
             self.saved += d

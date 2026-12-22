@@ -38,6 +38,7 @@ from .core import Ledger, binom_tail, digest
 
 ARMS = {
     "self": {"arm": "self", "rules": None},
+    "neox": {"arm": "self", "rules": None, "backend": "neox"},
     "frozen": {"arm": "frozen", "rules": None},
     # the best fixed design written down before any run: test complete answers early, ask the model once
     "frozen-hand": {"arm": "frozen", "rules": {d: {"priority": ["-", "L", "*", "2", "*", "2", "o"],
@@ -65,11 +66,22 @@ PLAN = {
 }
 
 
-def launch(out: Path, arms: list[str], seeds: list[int], minutes: float, parallel: int = 2) -> None:
+def launch(out: Path, arms: list[str], seeds: list[int], minutes: float, parallel: int = 2,
+           backend: str = "neox") -> None:
     out.mkdir(parents=True, exist_ok=True)
-    plan = {**PLAN, "arms": arms, "seeds": seeds, "minutes": minutes, "budget": rsi.SCALES["small"]["budget"],
+    if not arms or len(set(arms)) != len(arms) or set(arms) - ARMS.keys() or len(set(seeds)) != len(seeds):
+        raise ValueError("invalid or duplicate experiment arm or seed")
+    if parallel < 1 or not np.isfinite(minutes) or minutes <= 0 or not seeds:
+        raise ValueError("invalid experiment length or parallelism")
+    backends = {a: ARMS[a].get("backend", backend) for a in arms}
+    plan = {**PLAN, "backends": backends, "arms": arms, "seeds": seeds, "minutes": minutes, "budget": rsi.SCALES["small"]["budget"],
             "written": time.time()}
-    (out / "preregistration.json").write_text(json.dumps(plan, indent=1))
+    if "neox" in arms:
+        plan["question"] = "At equal training time, how does the selected self arm compare with self-rewriting NeoX?"
+        plan["controls"] = ["neox: self-rewriting NeoX", *plan["controls"]]
+    with (out / "preregistration.json").open("x") as f:
+        json.dump(plan, f, indent=1)
+    failed = []
     jobs = [(arm, seed) for seed in seeds for arm in arms]
     running: list[tuple[subprocess.Popen, str]] = []
     env = {**os.environ, "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
@@ -78,17 +90,21 @@ def launch(out: Path, arms: list[str], seeds: list[int], minutes: float, paralle
             arm, seed = jobs.pop(0)
             name = f"{arm}-s{seed}"
             cmd = [sys.executable, "-m", "axiom_loop.rsi", "--workdir", str(out / name), "--arm", ARMS[arm]["arm"],
-                   "--seed", str(seed), "--minutes", str(minutes)]
+                   "--seed", str(seed), "--minutes", str(minutes), "--backend", backends[arm]]
             if ARMS[arm]["rules"]:
                 cmd += ["--rules", json.dumps(ARMS[arm]["rules"])]
-            running.append((subprocess.Popen(cmd, stdout=open(out / f"{name}.log", "w"), stderr=subprocess.STDOUT,
-                                             env=env), name))
+            with (out / f"{name}.log").open("x") as log:
+                running.append((subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, env=env), name))
             print("started", name, flush=True)
         time.sleep(5)
         for proc, name in list(running):
             if proc.poll() is not None:
                 print("finished", name, "exit", proc.returncode, flush=True)
                 running.remove((proc, name))
+                if proc.returncode:
+                    failed.append(name)
+    if failed:
+        raise RuntimeError(f"experiment arms failed: {failed}")
 
 
 # -- scoring -----------------------------------------------------------------------------------
@@ -127,14 +143,14 @@ def tight(dom: str, ctx, seconds: float) -> bool:
         for n in range(1, 6):
             for prog in itertools.product(range(24), repeat=n):
                 if ctx.verify((*prog, 24)):
-                    return True
+                    return time.perf_counter() <= end
                 if time.perf_counter() > end:
                     return False
         return False
     mod = rsi.DOMAINS[dom]
     for tree in mod._au().grammar(7):                 # the project's own enumeration, as far as it goes
         if ctx.verify(mod.to_local(mod.from_tree(tree))):
-            return True
+            return time.perf_counter() <= end
         if time.perf_counter() > end:
             return False
     return False
@@ -148,6 +164,8 @@ def system_at(records: list[dict], seconds: float) -> dict:
 
 def final(out: Path, n_test: int = 100) -> dict[str, Any]:
     plan = json.loads((out / "preregistration.json").read_text())
+    if n_test <= 0:
+        raise ValueError("need a positive number of test tasks")
     budget = plan["budget"]
     limit = plan["minutes"] * 60
     report: dict[str, Any] = {"plan_sha256": digest(plan), "seeds": {}}
@@ -155,8 +173,19 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
         runs = {arm: out / f"{arm}-s{seed}" for arm in plan["arms"]}
         ledgers = {arm: Ledger(p / "ledger.jsonl").records() for arm, p in runs.items()}     # verifies each chain
         used = {d: set() for d in rsi.DOMAINS}
-        for p in runs.values():
-            for d, keys in json.loads((p / "used.json").read_text()).items():
+        for arm, p in runs.items():
+            records = ledgers[arm]
+            if not records or records[-1]["kind"] != "done":
+                raise ValueError(f"{arm} did not finish")
+            if "backends" in plan:
+                card = next(r["payload"] for r in records if r["kind"] == "operator_card")
+                if (card["backend"] != plan["backends"][arm] or card["seed"] != seed
+                        or card["budget"] != budget or card["arm"] != ARMS[arm]["arm"]):
+                    raise ValueError(f"{arm} does not match the plan")
+                _, _, drawn = rsi.checkpoint(p, records)
+            else:
+                drawn = json.loads((p / "used.json").read_text())
+            for d, keys in drawn.items():
                 used[d] |= set(keys)
         tasks = {}
         for dom, mod in rsi.DOMAINS.items():
@@ -173,7 +202,7 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
         scorers = []
         for arm, recs in ledgers.items():
             s = system_at(recs, limit)
-            sc = M.Scorer(M.load(runs[arm] / "models" / s["weights"]), uid=f"{arm}/{s['weights']}") if s["weights"] else rsi.UNIFORM
+            sc = (rsi.load_scorer(runs[arm], recs, s["weights"], arm) if s["weights"] else rsi.UNIFORM)
             scorers.append(sc)
             systems[arm] = (s, sc)
         systems["blind"] = ({"weights": None, "rules": rsi.default_rules()}, rsi.UNIFORM)
@@ -185,7 +214,7 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
                 if r["kind"] == "promote" and r["payload"]["elapsed"] <= limit:
                     p = r["payload"]
                     name = f"self@g{p['generation']}"
-                    sc = M.Scorer(M.load(runs["self"] / "models" / p["weights"]), uid=name)
+                    sc = rsi.load_scorer(runs["self"], ledgers["self"], p["weights"], name)
                     scorers.append(sc)
                     systems[name] = ({"weights": p["weights"], "rules": p["rules"]}, sc)
                     steps.append({"name": name, "generation": p["generation"], "minutes": p["elapsed"] / 60,
@@ -194,22 +223,48 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
                                   "genes": p["genes"]})
         costs: dict[str, dict[str, list[float]]] = {}
         secs: dict[str, float] = {}
-        ctxs = {dom: [mod.context(t) for t in tasks[dom]] for dom, mod in rsi.DOMAINS.items()}
+        audit = {}
         for name, (s, sc) in systems.items():
-            t0 = time.perf_counter()
-            costs[name] = {dom: [solve(s, sc, dom, c, budget[dom]).cost for c in ctxs[dom]] for dom in rsi.DOMAINS}
-            secs[name] = time.perf_counter() - t0
+            # Never time one system on another system's cached verdicts.
+            results = {}
+            elapsed = 0.0
+            for dom, mod in rsi.DOMAINS.items():
+                results[dom] = []
+                for t in tasks[dom]:
+                    c = mod.context(t)
+                    if isinstance(sc, M.Scorer):
+                        sc.cache.clear()
+                    t0 = time.perf_counter()
+                    results[dom].append(solve(s, sc, dom, c, budget[dom]))
+                    elapsed += time.perf_counter() - t0
+            costs[name] = {d: [r.cost for r in rows] for d, rows in results.items()}
+            secs[name] = elapsed
+            audit[name] = {
+                d: {"correct": sum(r.solved and rsi.DOMAINS[d].truth(t, r.answer)
+                                   for t, r in zip(tasks[d], rows)),
+                    "retrieved": sum(r.retrieved for r in rows),
+                    "verifies": sum(r.verifies for r in rows), "forwards": sum(r.forwards for r in rows)}
+                for d, rows in results.items()}
         # did the self arm only solve test tasks whose prompt it had already trained on?
         seen_prompt = {}
         if "self" in systems:
-            pool = json.loads((runs["self"] / "pool.json").read_text())
+            sys_self, scorer = systems["self"]
+            if scorer.name == "memory":
+                path = runs["self"] / "models" / sys_self["weights"] / rsi.memory.FILE
+                trained = {d: {row[0] for row in rows} for d, rows in json.loads(path.read_text())["rows"].items()}
+            elif sys_self["weights"]:
+                pool = json.loads((runs["self"] / "pool.json").read_text())
+                trained = {d: {e["prompt"] for e in rows.values()} for d, rows in pool.items()}
+            else:
+                trained = {}
             for dom, mod in rsi.DOMAINS.items():
-                prompts = {e["prompt"] for e in pool[dom].values()}
+                prompts = trained.get(dom, set()) if sys_self["rules"][dom]["use"] else set()
                 old_ = [mod.prompt_text(t) in prompts for t in tasks[dom]]
                 ok = [x <= budget[dom] for x in costs["self"][dom]]
                 seen_prompt[dom] = {"prompt_trained_on": [sum(o and k for o, k in zip(old_, ok)), sum(old_)],
                                     "prompt_new": [sum((not o) and k for o, k in zip(old_, ok)), len(old_) - sum(old_)]}
-        tight_solved = {dom: sum(tight(dom, c, budget[dom] / 1e6) for c in ctxs[dom]) for dom in rsi.DOMAINS}
+        tight_solved = {d: sum(tight(d, m.context(t), budget[d] / 1e6) for t in tasks[d])
+                        for d, m in rsi.DOMAINS.items()}
         table = {}
         for name in systems:
             table[name] = {dom: sum(x <= budget[dom] for x in costs[name][dom]) for dom in rsi.DOMAINS}
@@ -241,7 +296,9 @@ def final(out: Path, n_test: int = 100) -> dict[str, Any]:
         certs = {arm: {"tests": sum(r["kind"] == "certificate" for r in recs),
                        "certified": sum(r["kind"] == "certificate" and r["payload"]["status"] == "certified" for r in recs),
                        "promotions": sum(r["kind"] == "promote" for r in recs)} for arm, recs in ledgers.items()}
-        report["seeds"][str(seed)] = {"n_test": n_test, "solved": table, "tight_enumerator": tight_solved, "paired_self_vs": paired,
+        report["seeds"][str(seed)] = {"n_test": n_test, "audit": audit, "solved": table,
+                                      "tasks_sha256": digest(tasks), "tight_enumerator": tight_solved,
+                                      "paired_self_vs": paired,
                                       "systems": final_systems, "self_steps": steps, "generations": generations,
                                       "self_solved_by_prompt_novelty": seen_prompt,
                                       "certificates": certs}
@@ -367,6 +424,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("launch")
     a.add_argument("out")
+    a.add_argument("--backend", choices=["memory", "neox"], default="neox")
     a.add_argument("--arms", default="self,frozen-hand")
     a.add_argument("--seeds", default="0,1")
     a.add_argument("--minutes", type=float, default=20)
@@ -380,7 +438,7 @@ def main() -> None:
         mlp_baseline(Path(args.out))
         return
     if args.cmd == "launch":
-        launch(Path(args.out), args.arms.split(","), [int(s) for s in args.seeds.split(",")], args.minutes)
+        launch(Path(args.out), args.arms.split(","), [int(s) for s in args.seeds.split(",")], args.minutes, backend=args.backend)
     else:
         report = final(Path(args.out), args.tests)
         report["proposal_quality"] = proposal_quality(Path(args.out))

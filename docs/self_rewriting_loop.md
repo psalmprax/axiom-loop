@@ -7,7 +7,7 @@ This one also rewrites the procedure, and adopts nothing without a statistical c
 
 | part | what it is | who may change it |
 |---|---|---|
-| weights | the shared NeoX model (none at the start: blind search) | the loop, with a certificate |
+| weights | the shared NeoX model or the [memory model](memory.md) (initially blind search) | the loop, with a certificate |
 | rules | per project: a `priority` formula (which candidate next), a `consult` formula (is a model call worth its cost here), and a switch (use the model at all) | the loop, with a certificate |
 | genes | training steps and rate, how many practice tasks it invents, how often it makes them one step harder; also growing the model by a layer or wider MLPs | the loop, on development-task evidence (genes only shape future candidates) |
 | judges, task generators, search engine, cost model, certificate tests, ledger | pinned by commit and file hash | nobody during a run |
@@ -20,13 +20,13 @@ the first step. The language cannot name a judge, an answer, a test set or the l
 rewrite can change how the loop searches and never how it is graded. Every rewrite is short
 enough to read.
 
-The model writes these rules itself. They are one more token family in its vocabulary, so it
+NeoX writes these rules itself. They are one more token family in its vocabulary, so it
 proposes them with the same formula-writing it uses for mag-grav laws. Rules that beat the
 current one on development tasks become its training examples for this family.
 
 ## Equal compute
 
-Every search step is charged in ticks, modelled microseconds calibrated on this machine
+The original engine charged steps in ticks, modelled microseconds calibrated on the original machine
 (`scripts/calibrate.py`, R² = 0.998 against wall-clock over 432 searches): taking a candidate
 from the queue, expanding it, a judge call, and above all a model call (140 + 100 per token for
 the starting model, more for a grown one). A task has a fixed budget (60 ms for the program
@@ -36,6 +36,10 @@ much as 50 to 100 blind candidates, so a model has to earn its calls.
 When a rule decides not to ask the model at some step, the search falls back on the model's
 "bag" answer for the task (which tokens the answer contains, regardless of position), fetched
 once with a single call.
+
+The current engine enforces the budget before each operation and shares repeated expansion
+calculations. The original timing fit above is historical. See [current measurements](memory.md)
+for the difference between tick charges and elapsed time.
 
 ## One generation
 
@@ -58,6 +62,10 @@ once with a single call.
    then approves it with `python -m axiom_loop.approve`).
 
 ## Certificates
+
+The statistical guarantee assumes nonpositive conditional expected savings under the
+null for each successive bet. Fresh task keys alone cannot establish that assumption.
+The procedure does not guarantee improvement for arbitrary task distributions.
 
 A certificate attempt compares candidate and current system on fresh tasks that this run has
 never drawn before for any purpose. Each task gives a saving in [-1, 1]: the compute the
