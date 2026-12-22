@@ -45,14 +45,16 @@ def test_retrieval_never_bypasses_the_judge_or_budget(tmp_path):
                        lambda a: seen.append(a) is None and a == (nnps.END,), 7)
     def search(budget):
         return engine.search(c, sc, ("-", "L", "*", "2", "*", "2", "o"), ("1",), budget)
+    t = engine.TICKS
     setup = sc.setup_ticks("nnps")
-    assert search(setup - 1).spent == 0 and not c.dists[sc.uid]
-    assert not search(setup + 10).solved and not seen
+    assert search(setup - 1).spent == 0 and not c.dists[sc.uid]         # setup is paid whole or not at all
+    assert not search(setup + t["pop"] / 2).solved and not seen
     r = search(10000)
     assert r.solved and seen[0] == (0, 1, nnps.END) and seen[-1] == (nnps.END,)
     assert r.retrieved == 1 and r.forwards and len(seen) == r.verifies
     assert r == search(10000) and len(seen) == r.verifies
-    assert r.spent == pytest.approx(setup + r.pops * 4 + r.expands * 20 + r.verifies * 7 + r.forwards * memory.CALL)
+    assert r.spent == pytest.approx(setup + r.pops * t["pop"] + r.expands * t["expand"]
+                                    + r.templates * t["template"] + r.verifies * 7 + r.forwards * memory.CALL)
 
 
 def test_memory_without_examples_still_searches(tmp_path):

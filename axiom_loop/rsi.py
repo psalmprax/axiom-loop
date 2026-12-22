@@ -46,13 +46,15 @@ from . import audit, cert, dreams, engine, grow, memory, rules, vocab
 from . import model as M
 from .core import FilePin, IntegrityError, Ledger, VerifierPin, digest, file_digest
 from .domains import maggrav, nnps
+from .representation.reuse import ReusingScorer
 
 DOMAINS = {"nnps": nnps, "mag": maggrav}
 UNIFORM = M.UniformScorer()
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS_FILES = [f"axiom_loop/{n}.py" for n in ("core", "cert", "engine", "rules", "rsi", "approval", "audit",
                                                 "dreams", "grow", "vocab", "model", "memory")] + \
-                ["axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py"]
+                ["axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py",
+                 "axiom_loop/representation/reuse.py"]     # the scorer whose real cost the prices describe
 SCALES = {
     "small": dict(budget={"nnps": 60_000.0, "mag": 120_000.0}, dev=12, batch=20, max_batches=12,
                   n_model=4, n_prior=3, n_mut=3, min_gain=0.5, train_batch=32, pool_cap=3000,
@@ -162,7 +164,7 @@ def load_scorer(directory, records, tag, uid):
     A.check_model(path, model_record(records, tag), backend)
     if backend == "memory":
         return memory.Scorer(path, DOMAINS, uid)
-    return M.Scorer(M.load(path), uid=uid)
+    return ReusingScorer(M.load(path), uid=uid)      # model calls are charged for the tokens they have to run
 
 
 class Run:

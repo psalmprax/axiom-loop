@@ -38,10 +38,11 @@ When a rule decides not to ask the model at some step, the search falls back on 
 once with a single call.
 
 The current engine enforces the budget before each operation and shares repeated expansion
-calculations. The original timing fit above is historical. On the current engine blind search is
-charged about five times its measured time while model-guided search is charged about right, so a
-certificate against a blind system is a statement about ticks, not about time. See
-[what a tick buys now](memory.md#what-a-tick-buys-now).
+calculations. The original timing fit above is historical, and with those prices the current
+engine charged blind search about five times its measured time. **This branch is lineage 2: the
+prices were fitted again**, a model call is charged for the tokens it has to run, and every kind
+of search is within about 30% of one tick per microsecond. The numbers in this document were made
+with the earlier prices. See [lineage 2](lineage2.md).
 
 ## One generation
 

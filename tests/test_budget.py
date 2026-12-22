@@ -13,16 +13,27 @@ def leaf(seen):
                           lambda p: seen.append(p) is None, 7)
 
 
-@pytest.mark.parametrize("budget", [0, 19, 20, 23, 24, 30.99, 31, 32])
+T = engine.TICKS
+# What the one-leaf task costs, in the order the engine pays: one expansion, its template, one pop, one check.
+STEPS = [T["expand"]]
+for price in (T["template"], T["pop"], 7):
+    STEPS.append(STEPS[-1] + price)
+FULL = STEPS[-1]
+
+
+@pytest.mark.parametrize("budget", [0, STEPS[0] - 0.01, STEPS[0], STEPS[1] - 0.01, STEPS[1], STEPS[2],
+                                    FULL - 0.01, FULL, FULL + 1])
 def test_no_credit_or_judge_call_beyond_budget(budget):
     seen = []
     c = leaf(seen)
     for _ in range(2):
         r = engine.search(c, rsi.UNIFORM, ("L",), ("1",), budget)
-        assert r.solved == (budget >= 31)
-        assert r.cost == (31 if r.solved else budget + 1)
-        assert r.spent == 20 * r.expands + 4 * r.pops + 7 * r.verifies <= budget
-    assert seen == ([(0,)] if budget >= 31 else [])
+        assert r.solved == (budget >= FULL)
+        assert r.cost == (FULL if r.solved else budget + 1)
+        paid = T["expand"] * r.expands + T["template"] * r.templates + T["pop"] * r.pops + 7 * r.verifies
+        assert r.spent == pytest.approx(paid) and r.spent <= budget
+        assert r.spent in (0, *STEPS)                               # every operation is paid whole or not at all
+    assert seen == ([(0,)] if budget >= FULL else [])
 
 
 @pytest.mark.parametrize("bag", [True, False])
@@ -39,11 +50,20 @@ def test_forward_must_fit_even_if_cached(bag):
     c = leaf([])
     c.bag_prompt = [2, 1]
     spy = Spy()
-    cost = 20 + engine.fwd_ticks(2 if bag else 1, 1)
-    for budget, calls in [(cost - 1, 0), (cost + 11, 1), (cost - 1, 1)]:
+    cost = T["expand"] + engine.fwd_ticks(2 if bag else 1, 1)                  # the whole query is new
+    rest = T["template"] + T["pop"] + 7 + 1e-6
+    for budget, calls in [(cost - 1, 0), (cost + rest, 1), (cost - 1, 1)]:
         r = engine.search(c, spy, ("L",), ("L",) if bag else ("1",), budget)
         assert spy.calls == calls and r.forwards == int(budget >= cost)
-        assert r.solved == (budget >= cost + 11)
+        assert r.solved == (budget >= cost + rest)
+
+
+def test_a_model_call_is_charged_for_the_tokens_the_call_before_did_not_run():
+    assert engine.new_tokens([5, 6, 7], None) == 3
+    assert engine.new_tokens([5, 6, 7, 8], [5, 6, 7]) == 1          # one step further down the same branch
+    assert engine.new_tokens([5, 6, 9], [5, 6, 7, 8]) == 1          # back up two, then one new token
+    assert engine.new_tokens([5, 6], [5, 6, 7]) == 1                # nothing new still runs the last token
+    assert engine.new_tokens([1, 2, 3], [4, 2, 3]) == 3             # only a shared beginning counts
 
 
 def test_uniform_templates_preserve_explicit_order_across_rules():

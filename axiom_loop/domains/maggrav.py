@@ -185,7 +185,7 @@ from ..engine import Grammar, TaskCtx  # noqa: E402
 
 LOCAL = list(OPS.values())               # local index -> symbol, same order as vocab.MAG_IDS
 GRAMMAR = Grammar(ids=tuple(vocab.MAG_IDS), arity=tuple(ARITY[t] for t in vocab.MAG_IDS), max_nodes=MAX_NODES)
-VERIFY_TICKS = 18.0                      # scripts/calibrate.py
+VERIFY_TICKS = 13.6                      # scripts/calibrate.py
 
 
 def _tree_local(prefix):
