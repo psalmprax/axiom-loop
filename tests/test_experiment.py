@@ -28,6 +28,12 @@ def test_tiny_memory_final_report(tmp_path, monkeypatch):
         novelty = results["self_solved_by_prompt_novelty"][d]
         assert sum(pair[1] for pair in novelty.values()) == 2
     assert len(results["tasks_sha256"]) == 64
+    for other, row in results["paired_self_vs"].items():
+        assert type(row["ticks_comparable"]) is bool and 0 < row["p_wall_lower"] <= 1
+        rates = sorted(results["solved"][n]["ticks_per_microsecond"] for n in ("self", other))
+        assert row["ticks_comparable"] == (rates[1] <= experiment.TICK_SPREAD * rates[0])
+        assert abs(row["wall_seconds_saved"]
+                   - (results["solved"][other]["real_s"] - results["solved"]["self"]["real_s"])) < 1e-9
     plan["backends"]["self"] = "neox"
     path.write_text(json.dumps(plan))
     with pytest.raises(ValueError, match="does not match"):

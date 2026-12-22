@@ -25,6 +25,27 @@ Every continuation improved on its own paired final tasks. Accuracy ranged from
 43. All ten passed the cost gate. Passing it gives no statistical guarantee for
 hidden accuracy. The controller had 94 visible successes that failed hidden checks.
 
+### How much did the updates add?
+
+The table compares the controller with its generation-16 parent, which has neither
+the inverse search nor the equation catalogue. A second control isolates the 100
+updates. It scores the same 10,000 final tasks with the controller as initialized
+in `train.train`, before its first update, with the same anchor shuffle, 400
+initial training steps, width, schedules, archive and seeds.
+
+| Metric | At initialization | After 100 updates |
+|---|---:|---:|
+| NNPS hidden checks | 4,576 | 4,585 |
+| MAG hidden checks | 4,993 | 4,993 |
+| Combined hidden accuracy | 95.69% | 95.78% |
+| Normalized search cost per 800 tasks | 65.51 | 58.93 |
+
+The updates recovered 43 correct answers and lost 34. Five seeds improved, three
+tied and two declined. Nearly all of the gain over the parent therefore comes
+from the added search and catalogue, not from the continued training. These
+figures are taken from the description of pull request #1. Their raw scores are
+not in this repository, so the published audit does not cover them.
+
 Each task contributes cost divided by its budget plus one, with a failure scoring
 one full unit. To report per 800, multiply the mean by 800. The 60.08% reduction
 uses fixed charges for strategy setup, proposal steps and judge calls. It excludes

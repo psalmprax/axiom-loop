@@ -34,14 +34,36 @@ intermediate checkpoints supplied by a teacher, 49 programs passed all 69
 hidden checks. The unassisted solver passed none on this draw. Predicting
 those checkpoints from the visible examples remains open.
 
-## Ten-million-task trial and autonomous discovery
+## Ten-million-task trial
 
-[Run the discovery suite](docs/discovery.md). The latest experimental solver
-passed **9,953,313 of 10,000,000** synthetic cases. The new ranking gained 49
-hidden passes on a matched 100,000-program comparison. A separate 100-round
-campaign reached 72.10% on withheld program sequences with a 64-candidate cap.
-Long programs remain the main weakness. The solver passed 4 of 50 programs
-with 25 planted operations and 47 of 50 equations with 31 planted nodes.
+[What was run and what the numbers measure](docs/discovery.md). The experimental
+solver passed **9,953,313 of 10,000,000** synthetic cases on the five-input hidden
+check. [Controls](runs/discovery/controls.json) on the same archives say what that
+number is made of:
+
+- **The equation half is a table lookup.** The task space holds 2,096 expressions
+  of up to nine nodes. The solver tabulates all of them and looks each task up.
+  The five million tasks have 1,864 distinct answers and otherwise differ only by
+  a random multiplier.
+- **The program half is mostly search.** On the first 100,000 program tasks the
+  native search with an empty ranked list passes 98,755. The ranked list raises
+  that to 99,098 and cuts the counted work 3.4×. The list is ranked from one
+  million labelled samples of the task generator's own hidden programs and holds
+  every program of up to three operations. 98.6% of the five million test tasks
+  ask for a function that is already in it.
+- **The hidden check is short.** Re-scored on 200 inputs as well as the five,
+  4,921,554 of the 4,953,429 program passes remain: 98.43% instead of 99.07%.
+
+A separate 100-round campaign solved 72.10% of tasks whose program token sequence
+was withheld. 2,457 of those 3,000 tasks ask for a function the teaching data
+already held under another spelling. On the other 543 no answer survives the
+200-input check, and none can: the campaign only returns programs it was taught.
+Long tasks remain the open problem: 4 of 50 programs with 25 planted operations,
+none of 24 with 50 or 100, 47 of 50 equations with 31 nodes and 3 of 12 with 63.
+
+Read the trial as fast, verified lookup and search on two small generators. The
+controls give no evidence of finding functions that were neither taught nor
+tabulated.
 
 [External memory for program search](docs/adviser.md) compares the original
 tree with exact lookup, a fast-weight network and the same network after
@@ -73,9 +95,44 @@ checks** against **8,556** for their shared generation-16 parent. The controller
 backward search on visible examples and an indexed catalogue of rational expressions.
 Its modeled search cost fell 60.08%. The test does not measure end-to-end speed.
 Only one of 40 uniformly sampled long programs passed the separate stress test.
+Nearly all of the gain comes from the added search and catalogue: the controller
+as initialized, before its first update, already scores 95.69% on the same tasks
+against 95.78% after its 100 updates ([control](docs/research.md#how-much-did-the-updates-add)).
 
 [Run the experiment or load a checkpoint](docs/research.md#run-it) ·
 [Paired results](runs/research-g16/summary.json) · [Stress probes](runs/research-g16/stress.json)
+
+## Representation tools
+
+[Twenty roadmap workstreams as small checked tools](docs/representation.md):
+conserved quantities, symmetries, collective coordinates, momentum and energy
+accounts, cheaper forms of matrices, and equality of computations. Each change of
+description is proposed by one method and accepted only after another has checked
+it, and each result says how strong the check was. The package is opt-in and
+separate from both loops.
+
+Against the roadmap's targets: all **23 of 23** known invariants of 13 textbook
+systems were recovered and proved, and merging equivalent list programs evaluated
+**54.5% fewer** candidates at four operations with the same program returned. A
+period law fitted on four planets predicts five more bodies within **1.3%**, and
+measured electron speeds fit the relativistic law and reject the classical one;
+both laws were already known.
+
+The speed target is reached by not running the same tokens twice: with the
+engine's cached prompt reused, a search that asks the model at every step runs
+**5.4 times** faster with bit-identical results. That needs a roll-back call
+that is on a local AXIOM-GTC branch, and it gives 1.05x under the rules the loop
+certified for itself, which ask the model 1.5 times per task. No tensor form
+(low rank, 8-bit weights) reaches the target on the trained checkpoint.
+
+Two targets are **not met**, and they are now judged by the self-rewriting loop
+instead of a constructed benchmark. Practice on one project does not lower
+search cost on the other. The self-rewriting arm is not cheaper than hand-written
+rules and ties with a plain enumerator at equal real time. Nothing in the package
+gives a route to lift; its physics checks say why.
+
+[Results](runs/representation/acceptance.json) ·
+[What each workstream became and what is not claimed](docs/representation.md)
 
 ## Try the memory model
 
@@ -176,6 +233,32 @@ not the loop: a NeoX call is too expensive for tasks a 60 ms enumeration nearly 
 changes most likely to matter are cheaper guidance (a rewind call in axiom-gtc so a search step
 costs one token instead of the whole prompt, or letting the loop train the NNPS project's cheap
 proposers as its model) and harder tasks (longer programs, where enumeration cannot keep up).
+
+### Rescored by the stopwatch, and a transfer test
+
+The numbers above were made with the engine of that time, for which ticks stayed within 20% of
+real time. The engine has since become about ten times faster at expansions that need no fresh
+model answer, at unchanged prices, so today it charges blind search 6 to 10 times more per
+microsecond than model-guided search. [The systems of seeds 0 and 1 were therefore rescored at
+equal real time on today's engine](docs/self_rewriting_loop.md#scoring-by-the-stopwatch),
+on 400 fresh tasks (`python -m axiom_loop.equal_time`). Solved: hand-written rules **324**,
+self-rewriting loop **304**, a plain enumerator without engine or model **291**, blind search
+with its best rule **243**, the starting design **111** and with the cached prompt reused **193**.
+
+- With hand-written rules the model earns its cost by the stopwatch: 163 against 146 and 161
+  against 145 over the plain enumerator (p = 0.0015 and 0.0025). This comparison was not one
+  of the two registered ones.
+- The self-rewriting loop does not: 150 against 146 and 154 against 145 (p = 0.60 and 0.11).
+- Results "against blind search" overstate the model, because the plain enumerator beats the
+  engine's blind search by 48 tasks.
+- Any comparison in ticks made with today's engine favours the model until the prices are
+  fitted again.
+
+[A second experiment](docs/self_rewriting_loop.md#practice-on-one-project-tested-on-the-other)
+asked whether practice on one project lowers search cost on the other
+(`python -m axiom_loop.transfer`). It does not: against a guide that knows nothing, practice on
+the other project solved 0 against 3 and 35 against 35 fresh tasks, while practice on a
+project's own tasks was certified in both projects (18 against 12, 27 against 3).
 
 Other facts from the runs:
 - Generations completed: self-rewriting 18, 18, 12; hand-written design 34, 33; starting design 22.

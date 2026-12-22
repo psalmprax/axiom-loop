@@ -1,0 +1,75 @@
+{
+ "host": {
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "cpus": 2
+ },
+ "engine": "485c63a528f0d7789e26ef71f57e3c1594409a07d75fd62fcc5b06e8d73e8d8f",
+ "budget": 150000,
+ "charged": {
+  "expand": 24.0,
+  "verify nnps": 11.0,
+  "verify mag": 22.0,
+  "model call": 140.0,
+  "model token": 100.0
+ },
+ "kinds": {
+  "blind": {
+   "runs": 144,
+   "wall_s": 1.704,
+   "charged_s": 8.933,
+   "ticks_per_microsecond": 5.244
+  },
+  "always": {
+   "runs": 96,
+   "wall_s": 14.42,
+   "charged_s": 14.009,
+   "ticks_per_microsecond": 0.971
+  },
+  "root": {
+   "runs": 96,
+   "wall_s": 8.166,
+   "charged_s": 7.266,
+   "ticks_per_microsecond": 0.89
+  },
+  "bag": {
+   "runs": 96,
+   "wall_s": 6.177,
+   "charged_s": 6.439,
+   "ticks_per_microsecond": 1.042
+  },
+  "memory": {
+   "runs": 48,
+   "wall_s": 0.903,
+   "charged_s": 0.899,
+   "ticks_per_microsecond": 0.996
+  }
+ },
+ "fit": {
+  "blind": {
+   "microseconds": {
+    "per search": 886.27,
+    "expand": 2.21,
+    "verify nnps": 4.59,
+    "verify mag": 12.34
+   },
+   "r2": 0.9398,
+   "runs": 144
+  },
+  "model": {
+   "microseconds": {
+    "per search": 1091.17,
+    "expand": 33.68,
+    "verify nnps": 5.38,
+    "verify mag": 3.03,
+    "model call": 12.67,
+    "model token": 105.48
+   },
+   "r2": 0.9163,
+   "runs": 288
+  }
+ },
+ "spread": 5.89,
+ "comparable": false
+}

@@ -31,6 +31,11 @@ for out in map(Path, sys.argv[1:]):
         for other, p in r["paired_self_vs"].items():
             print(f"| {other} | {p['budgets_saved']:+.1f} | {p['p_mean_cost_lower']:.4f} | {p['solved_only_by_self']} / {p['solved_only_by_other']} "
                   f"| {p['p_solves_more']:.4f} | {p['faster']} / {p['slower']} |")
+        if r["paired_self_vs"] and all("wall_seconds_saved" in p for p in r["paired_self_vs"].values()):
+            print("\n| self vs | seconds saved on the stopwatch | p (wall time lower) | comparable in ticks |\n|---|---|---|---|")
+            for other, p in r["paired_self_vs"].items():
+                print(f"| {other} | {p['wall_seconds_saved']:+.2f} | {p['p_wall_lower']:.4f} | "
+                      f"{'yes' if p['ticks_comparable'] else 'no'} |")
         print("\ngenerations:", r["generations"], "| certificate attempts, certified, promotions:",
               {a: [c["tests"], c["certified"], c["promotions"]] for a, c in r["certificates"].items()})
         for arm, s in r["systems"].items():

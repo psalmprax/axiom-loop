@@ -22,6 +22,7 @@ python -m axiom_loop.discovery.audit "$out" --million "$previous" --retired "$pa
     --workers "$workers" > "$out/audit.json"
 python -m axiom_loop.discovery.parallel "$out" "$previous/weighted.json" "$out/paired.json" --workers "$workers"
 python -m axiom_loop.discovery.campaign "$out/campaign"
+python -m axiom_loop.discovery.controls "$out" "$out/controls.json" --workers "$workers"
 python -m axiom_loop.synthesis.challenge "$parent" "$previous/model.json" "$out/base.json" \
     --seed 8540917 --workers "$workers"
 python -m axiom_loop.discovery.hard "$out/base.json" "$out/campaign/library.json" "$out/hard.json" --workers "$workers"

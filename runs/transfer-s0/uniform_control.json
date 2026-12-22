@@ -1,0 +1,60 @@
+{
+ "note": "added after the run; not part of its registered plan",
+ "plan_sha256": "39e855c252534e4b83f84e746930a4f686d3b399c23c52f100bea7d6151bb953",
+ "tests": [
+  {
+   "test": "transfer to mag-grav",
+   "tasks": 240,
+   "solved_by_the_uniform_guide": 10,
+   "solved_as_recorded": {
+    "programs only": 3,
+    "untrained": 3
+   }
+  },
+  {
+   "test": "transfer to programs",
+   "tasks": 240,
+   "solved_by_the_uniform_guide": 42,
+   "solved_as_recorded": {
+    "mag-grav only": 38,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "control on programs",
+   "tasks": 80,
+   "solved_by_the_uniform_guide": 9,
+   "solved_as_recorded": {
+    "programs only": 15,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "control on mag-grav",
+   "tasks": 60,
+   "solved_by_the_uniform_guide": 3,
+   "solved_as_recorded": {
+    "mag-grav only": 22,
+    "untrained": 0
+   }
+  },
+  {
+   "test": "both against own project, programs",
+   "tasks": 80,
+   "solved_by_the_uniform_guide": 17,
+   "solved_as_recorded": {
+    "both": 21,
+    "programs only": 26
+   }
+  },
+  {
+   "test": "both against own project, mag-grav",
+   "tasks": 80,
+   "solved_by_the_uniform_guide": 3,
+   "solved_as_recorded": {
+    "both": 16,
+    "mag-grav only": 32
+   }
+  }
+ ]
+}
