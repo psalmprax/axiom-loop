@@ -22,7 +22,13 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 
 ## Long-program research
 
-The [16-track research programme](docs/research-programme.md) starts with
+The [R1–R32 investigation](docs/investigation.md) compares seven strategies on
+120 new long programs. All passed the same single task under 69 hidden checks.
+On a separate short-program test, one carefully chosen teacher response raised
+success from 148/200 with a random query to 178/200. The report also covers
+online memory writes, verified corrections and exact formula compression.
+
+The [original research programme](docs/research-programme.md) starts with
 a [paired study of 150 new programs](docs/landmarks.md). With four correct
 intermediate checkpoints supplied by a teacher, 49 programs passed all 69
 hidden checks. The unassisted solver passed none on this draw. Predicting

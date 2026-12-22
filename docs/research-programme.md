@@ -8,6 +8,11 @@ improvement should pass on fresh inputs, work within a measured budget and
 preserve existing abilities. A solver may also report that the evidence is
 ambiguous.
 
+The [R1–R32 follow-up](investigation.md) extends the original sixteen tracks
+with sixteen memory and integration questions. It records the results of
+autonomous checkpoint prediction and the limits of the teacher experiment.
+The priorities below preserve the original plan.
+
 ## Evidence behind the priorities
 
 The [memory study](adviser.md) found that reviewing early practice helped

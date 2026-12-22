@@ -7,7 +7,13 @@ struct Route {
     std::string path;
     double score;
 };
+#ifdef AXIOM_STATE_STUDY
+#include "guidance.hpp"
+#endif
 struct Solver {
+#ifdef AXIOM_STATE_STUDY
+    Guidance guidance;
+#endif
     State start{}, goal{};
     std::vector<std::string> units;
     std::vector<std::pair<State,State>> tests;
@@ -110,6 +116,9 @@ struct Solver {
 
     void run() {
         transforms();
+#ifdef AXIOM_STATE_STUDY
+        if (guidance.reverse)
+#endif
         backwards();
         std::vector<Route> beam{{start,"",0}};
         for (int d=1;d<=limit && !beam.empty();d++) {
@@ -151,6 +160,9 @@ struct Solver {
                     }
                     score-=.1*aligned+.22*matches;
                 }
+#ifdef AXIOM_STATE_STUDY
+                if (guidance.enabled) score += guidance.penalty(state, length);
+#endif
                 next.push_back({state,std::move(path),score});
             }
             auto end=next.begin()+std::min(next.size(),std::size_t(width));
@@ -180,6 +192,9 @@ int main() {
         if (!read(x)||!read(y)) return 2;
         s.tests.emplace_back(x,y);
     }
+#ifdef AXIOM_STATE_STUDY
+    if (!s.guidance.read_targets()) return 2;
+#else
     // An adviser may reorder the existing primitives, never add or remove one.
     std::string order;
     if (std::cin >> order) {
@@ -188,6 +203,7 @@ int main() {
         if (check != "abcdefghijklmnopqrstuvwx") return 2;
         for (int i=0; i<24; ++i) s.units[i][0] = order[i];
     }
+#endif
     s.start=s.tests.back().first;
     s.goal=s.tests.back().second;
     s.run();
