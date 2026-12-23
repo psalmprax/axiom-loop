@@ -1,0 +1,252 @@
+{
+  "train_tasks": 1536,
+  "test_tasks": 512,
+  "runs": [
+    {
+      "seed": 131,
+      "results": {
+        "start": {
+          "correct": 475,
+          "exact": 445,
+          "mean_classes": 7.056640625,
+          "executions": 8
+        },
+        "longest": {
+          "correct": 478,
+          "exact": 448,
+          "mean_classes": 7.076171875,
+          "executions": 8
+        },
+        "exhaustive": {
+          "correct": 502,
+          "exact": 468,
+          "mean_classes": 7.40625,
+          "executions": 96
+        },
+        "sft": {
+          "correct": 474,
+          "exact": 444,
+          "mean_classes": 7.052734375,
+          "executions": 8,
+          "steps": 5342,
+          "batches": 5342,
+          "groups": 0,
+          "mixed": 0,
+          "label_lookups": 2051328,
+          "elapsed_ns": 250024624,
+          "budget_ns": 250000000
+        },
+        "rloo": {
+          "correct": 474,
+          "exact": 444,
+          "mean_classes": 7.060546875,
+          "executions": 8,
+          "steps": 1406,
+          "batches": 1406,
+          "groups": 44992,
+          "mixed": 7704,
+          "label_lookups": 359936,
+          "elapsed_ns": 250126790,
+          "budget_ns": 250000000
+        },
+        "group": {
+          "correct": 476,
+          "exact": 446,
+          "mean_classes": 7.0703125,
+          "executions": 8,
+          "steps": 1623,
+          "batches": 541,
+          "groups": 17312,
+          "mixed": 2396,
+          "label_lookups": 138496,
+          "elapsed_ns": 250048380,
+          "budget_ns": 250000000
+        }
+      },
+      "vs_sft": {
+        "rloo": {
+          "wins": 3,
+          "losses": 3,
+          "delta": 0.0,
+          "interval": [
+            -0.009765625,
+            0.009765625
+          ]
+        },
+        "group": {
+          "wins": 4,
+          "losses": 2,
+          "delta": 0.00390625,
+          "interval": [
+            -0.00390625,
+            0.013671875
+          ]
+        }
+      }
+    },
+    {
+      "seed": 132,
+      "results": {
+        "start": {
+          "correct": 472,
+          "exact": 443,
+          "mean_classes": 7.060546875,
+          "executions": 8
+        },
+        "longest": {
+          "correct": 478,
+          "exact": 448,
+          "mean_classes": 7.076171875,
+          "executions": 8
+        },
+        "exhaustive": {
+          "correct": 502,
+          "exact": 468,
+          "mean_classes": 7.40625,
+          "executions": 96
+        },
+        "rloo": {
+          "correct": 472,
+          "exact": 443,
+          "mean_classes": 7.06640625,
+          "executions": 8,
+          "steps": 1253,
+          "batches": 1253,
+          "groups": 40096,
+          "mixed": 6825,
+          "label_lookups": 320768,
+          "elapsed_ns": 250001681,
+          "budget_ns": 250000000
+        },
+        "group": {
+          "correct": 470,
+          "exact": 441,
+          "mean_classes": 7.037109375,
+          "executions": 8,
+          "steps": 1575,
+          "batches": 525,
+          "groups": 16800,
+          "mixed": 2233,
+          "label_lookups": 134400,
+          "elapsed_ns": 251619491,
+          "budget_ns": 250000000
+        },
+        "sft": {
+          "correct": 477,
+          "exact": 447,
+          "mean_classes": 7.060546875,
+          "executions": 8,
+          "steps": 4380,
+          "batches": 4380,
+          "groups": 0,
+          "mixed": 0,
+          "label_lookups": 1681920,
+          "elapsed_ns": 250007205,
+          "budget_ns": 250000000
+        }
+      },
+      "vs_sft": {
+        "rloo": {
+          "wins": 0,
+          "losses": 5,
+          "delta": -0.009765625,
+          "interval": [
+            -0.01953125,
+            -0.001953125
+          ]
+        },
+        "group": {
+          "wins": 0,
+          "losses": 7,
+          "delta": -0.013671875,
+          "interval": [
+            -0.025390625,
+            -0.00390625
+          ]
+        }
+      }
+    },
+    {
+      "seed": 133,
+      "results": {
+        "start": {
+          "correct": 476,
+          "exact": 447,
+          "mean_classes": 7.041015625,
+          "executions": 8
+        },
+        "longest": {
+          "correct": 478,
+          "exact": 448,
+          "mean_classes": 7.076171875,
+          "executions": 8
+        },
+        "exhaustive": {
+          "correct": 502,
+          "exact": 468,
+          "mean_classes": 7.40625,
+          "executions": 96
+        },
+        "group": {
+          "correct": 474,
+          "exact": 445,
+          "mean_classes": 7.044921875,
+          "executions": 8,
+          "steps": 1242,
+          "batches": 414,
+          "groups": 13248,
+          "mixed": 1890,
+          "label_lookups": 105984,
+          "elapsed_ns": 257041479,
+          "budget_ns": 250000000
+        },
+        "sft": {
+          "correct": 476,
+          "exact": 447,
+          "mean_classes": 7.044921875,
+          "executions": 8,
+          "steps": 3560,
+          "batches": 3560,
+          "groups": 0,
+          "mixed": 0,
+          "label_lookups": 1367040,
+          "elapsed_ns": 253204233,
+          "budget_ns": 250000000
+        },
+        "rloo": {
+          "correct": 475,
+          "exact": 446,
+          "mean_classes": 7.037109375,
+          "executions": 8,
+          "steps": 1354,
+          "batches": 1354,
+          "groups": 43328,
+          "mixed": 7362,
+          "label_lookups": 346624,
+          "elapsed_ns": 250033692,
+          "budget_ns": 250000000
+        }
+      },
+      "vs_sft": {
+        "rloo": {
+          "wins": 5,
+          "losses": 6,
+          "delta": -0.001953125,
+          "interval": [
+            -0.015625,
+            0.01171875
+          ]
+        },
+        "group": {
+          "wins": 4,
+          "losses": 6,
+          "delta": -0.00390625,
+          "interval": [
+            -0.015673828124999983,
+            0.0078125
+          ]
+        }
+      }
+    }
+  ]
+}
