@@ -58,6 +58,32 @@ struct Trial {
     std::vector<Word> answers;
     std::vector<std::pair<State,Word>> anchors;
     std::unordered_set<Word> known;
+    // Fixed unlabeled inputs only. Distinguish functions which agree on the
+    // public five rows, and do not spend the answer cap on syntax aliases.
+    std::unordered_map<Key,size_t> behavioral;
+    void retain(const Word &p) {
+        State probes{};
+        const int rows[N][9]={{-9,-6,-3,-1,0,1,2,5,8},{2,-6,2,7,-4,0,8,2,1},
+            {4,4,0,9,-2,-1,-5,6,0},{-1,2,3,-4,-1,2,0,0,0},{6,5,-3,8,-2,7,9,0,0}};
+        for(int i=0;i<N;i++){
+            auto &r=probes[i];
+            r.n=i<3?9:6+i-3;
+            std::copy_n(rows[i],r.n,r.x);
+            for(char c:p)if(!apply(r,c-'a')){
+                // Overflow is distinct from any legal ordinary list.
+                r.n=1;r.x[0]=CAP+1;break;
+            }
+        }
+        Key id=fingerprint(probes);
+        auto it=behavioral.find(id);
+        if(it==behavioral.end()){
+            behavioral.emplace(id,answers.size());
+            answers.push_back(p);
+        }else{
+            Word &prev=answers[it->second];
+            if(p.size()<prev.size() || (p.size()==prev.size() && p<prev))prev=p;
+        }
+    }
     bool lengths(const State &s) const {
         for(int i=0;i<N;i++) if(s[i].n!=goal[i].n) return false;
         return true;
@@ -70,7 +96,7 @@ struct Trial {
             for(auto &item:frontier) {
                 auto k=signature(item.first);
                 index[use_bridge ? k.key : fingerprint(item.first)].push_back({k,item.second});
-                if(mode==3 && d<=2 && anchors.size()<14 &&
+                if(mode>=3 && d<=2 && anchors.size()<14 &&
                     std::none_of(anchors.begin(),anchors.end(),[&](const auto &a){
                         return signature(a.first).key==k.key;
                     })) anchors.push_back(item);
@@ -112,7 +138,8 @@ struct Trial {
             }
             if(ok && same(check,goal)) {
                 if(!word->second.empty()) ++meetings;
-                answers.push_back(candidate);
+                if(mode==4)retain(candidate);
+                else answers.push_back(candidate);
                 if(answers.size()>=64) return;
             }
         }
@@ -161,7 +188,7 @@ struct Trial {
                 for(int family=0;family<3;++family) {
                     for(auto &node:next) {
                         if(family==1) node.score=distance(node.state,goal,depth,true);
-                        if(family==2 && mode==3) {
+                        if(family==2 && mode>=3) {
                             double best=1e9;
                             for(const auto &a:anchors) {
                                 if(node.path.size()+a.second.size()>size_t(limit)) continue;
@@ -179,11 +206,31 @@ struct Trial {
                             node.score=distance(node.state,goal,depth,false)-.4*match+.1*gap;
                         }
                     }
-                    size_t take=(family+1)*count/3;
+                    size_t take=(family+1)*count/(mode==4?4:3);
                     std::sort(next.begin(),next.end(),order);
                     for(auto &node:next) {
                         if(chosen.size()>=take) break;
                         if(selected.insert(node.key).second) chosen.push_back(node);
+                    }
+                }
+                if(mode==4){
+                    // Reserve the last quarter for different intermediate
+                    // length profiles and operators before filling by score.
+                    std::unordered_set<Key> families;
+                    auto profile=[](const Node &v){
+                        Key h=v.path.back();
+                        for(auto &r:v.state)h=10*h+r.n;
+                        return h;
+                    };
+                    for(const auto &v:chosen)families.insert(profile(v));
+                    for(auto &v:next){
+                        if(chosen.size()>=count)break;
+                        if(families.insert(profile(v)).second && selected.insert(v.key).second)
+                            chosen.push_back(v);
+                    }
+                    for(auto &v:next){
+                        if(chosen.size()>=count)break;
+                        if(selected.insert(v.key).second)chosen.push_back(v);
                     }
                 }
                 next=std::move(chosen);
@@ -208,8 +255,10 @@ int main() {
         if(!(std::cin>>t.width>>t.limit>>t.budget>>t.use_bridge>>t.mode)
             || t.width<1 || t.width>4096 || t.limit<1 || t.limit>25
             || t.budget<100 || t.budget>6000000 || t.use_bridge<0 || t.use_bridge>1
-            || t.mode<0 || t.mode>3 || !read(t.start) || !read(t.goal)) return 2;
+            || t.mode<0 || t.mode>4 || !read(t.start) || !read(t.goal)) return 2;
         t.run(words);
+        if(t.mode==4)std::stable_sort(t.answers.begin(),t.answers.end(),
+            [](const Word&a,const Word&b){return a.size()<b.size();});
         std::cout<<t.steps<<' '<<t.attempts<<' '<<t.meetings;
         for(auto &p:t.answers) std::cout<<' '<<p;
         std::cout<<'\n';

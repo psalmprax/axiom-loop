@@ -1,0 +1,468 @@
+{
+  "paired_columns": [
+    "correct",
+    "executions"
+  ],
+  "paired": {
+    "latent-diverse": {
+      "mean": [
+        0.0006510416666666666,
+        -0.052994791666666666
+      ],
+      "paired_95": [
+        [
+          -3.255208333332223e-06,
+          -0.3065104166666667
+        ],
+        [
+          0.0014322916666666666,
+          0.20481770833333332
+        ]
+      ]
+    },
+    "latent-longest": {
+      "mean": [
+        0.00078125,
+        -0.17044270833333333
+      ],
+      "paired_95": [
+        [
+          0.00013020833333333333,
+          -0.416796875
+        ],
+        [
+          0.0015625,
+          0.07881184895833347
+        ]
+      ]
+    },
+    "latent-teacher": {
+      "mean": [
+        0.00013020833333333333,
+        -0.3279947916666667
+      ],
+      "paired_95": [
+        [
+          -0.000390625,
+          -0.4884114583333333
+        ],
+        [
+          0.00078125,
+          -0.16328125
+        ]
+      ]
+    },
+    "rloo-diverse": {
+      "mean": [
+        0.0,
+        -0.022916666666666665
+      ],
+      "paired_95": [
+        [
+          -0.0006510416666666666,
+          -0.2520833333333333
+        ],
+        [
+          0.0005240885416666786,
+          0.20481770833333332
+        ]
+      ]
+    },
+    "rloo-longest": {
+      "mean": [
+        0.00013020833333333333,
+        -0.14036458333333332
+      ],
+      "paired_95": [
+        [
+          -0.0005208333333333333,
+          -0.3809895833333333
+        ],
+        [
+          0.00078125,
+          0.09309895833333333
+        ]
+      ]
+    },
+    "rloo-teacher": {
+      "mean": [
+        -0.0005208333333333333,
+        -0.29791666666666666
+      ],
+      "paired_95": [
+        [
+          -0.0010416666666666667,
+          -0.48128580729166665
+        ],
+        [
+          -0.00013020833333333333,
+          -0.13173502604166654
+        ]
+      ]
+    }
+  },
+  "native_build_seconds": 0.23681746000011117,
+  "training_seconds": 6.52706091999994,
+  "training_episodes": 1792,
+  "sampled_actions_per_arm": 245760,
+  "training_seed": 1901,
+  "tests": [
+    {
+      "seed": 82501,
+      "latent_mse": {
+        "zero": 0.620606149017117,
+        "aligned": 0.4581606721256124,
+        "permuted": 0.6316004167299154
+      },
+      "tasks": 320,
+      "sources_per_task": 8,
+      "results": {
+        "teacher": {
+          "correct": 2556,
+          "executions": 32360,
+          "labels": 2982,
+          "singleton": 2138,
+          "seconds": 0.503934840999591
+        },
+        "rloo": {
+          "correct": 2556,
+          "executions": 31821,
+          "labels": 2961,
+          "singleton": 2159,
+          "seconds": 0.48955439099722753
+        },
+        "native_rloo": {
+          "correct": 2556,
+          "executions": 31821,
+          "labels": 2961,
+          "singleton": 2159,
+          "seconds": 0.16852292000066882
+        },
+        "shuffled": {
+          "correct": 2549,
+          "executions": 126102,
+          "labels": 4178,
+          "singleton": 942,
+          "seconds": 0.8655782359994646
+        },
+        "latent": {
+          "correct": 2557,
+          "executions": 31557,
+          "labels": 2951,
+          "singleton": 2169,
+          "seconds": 0.16187507200083928
+        },
+        "permuted": {
+          "correct": 2551,
+          "executions": 63622,
+          "labels": 3474,
+          "singleton": 1646,
+          "seconds": 0.2615166570008114
+        },
+        "longest": {
+          "correct": 2554,
+          "executions": 32646,
+          "labels": 2970,
+          "singleton": 2150,
+          "seconds": 0.16405255000154284
+        },
+        "diverse": {
+          "correct": 2555,
+          "executions": 32272,
+          "labels": 2966,
+          "singleton": 2154,
+          "seconds": 0.15655832199968245
+        },
+        "balanced": {
+          "correct": 2555,
+          "executions": 32382,
+          "labels": 2980,
+          "singleton": 2140,
+          "seconds": 0.18220910800027923
+        },
+        "fixed": {
+          "correct": 2552,
+          "executions": 70123,
+          "labels": 3561,
+          "singleton": 1559,
+          "seconds": 0.27536183599750075
+        }
+      },
+      "rloo_execution_difference": {
+        "longest": {
+          "mean": -0.322265625,
+          "paired_95": [
+            -0.799326171875,
+            0.12890625
+          ]
+        },
+        "diverse": {
+          "mean": -0.176171875,
+          "paired_95": [
+            -0.597373046875,
+            0.210546875
+          ]
+        },
+        "balanced": {
+          "mean": -0.219140625,
+          "paired_95": [
+            -0.623046875,
+            0.1676855468750004
+          ]
+        },
+        "teacher": {
+          "mean": -0.210546875,
+          "paired_95": [
+            -0.45546875,
+            0.0515625
+          ]
+        },
+        "shuffled": {
+          "mean": -36.828515625,
+          "paired_95": [
+            -40.77755859375,
+            -33.291972656249996
+          ]
+        }
+      }
+    },
+    {
+      "seed": 82502,
+      "latent_mse": {
+        "zero": 0.5910993991150328,
+        "aligned": 0.4290855084195627,
+        "permuted": 0.5988648861839158
+      },
+      "tasks": 320,
+      "sources_per_task": 8,
+      "results": {
+        "teacher": {
+          "correct": 2546,
+          "executions": 33669,
+          "labels": 2997,
+          "singleton": 2123,
+          "seconds": 0.4972522189987103
+        },
+        "rloo": {
+          "correct": 2544,
+          "executions": 32283,
+          "labels": 2971,
+          "singleton": 2149,
+          "seconds": 0.4723860109997986
+        },
+        "native_rloo": {
+          "correct": 2544,
+          "executions": 32283,
+          "labels": 2971,
+          "singleton": 2149,
+          "seconds": 0.16302897300010954
+        },
+        "shuffled": {
+          "correct": 2535,
+          "executions": 129105,
+          "labels": 4179,
+          "singleton": 941,
+          "seconds": 0.8381992140002694
+        },
+        "latent": {
+          "correct": 2545,
+          "executions": 32613,
+          "labels": 2971,
+          "singleton": 2149,
+          "seconds": 0.17051440999966871
+        },
+        "permuted": {
+          "correct": 2541,
+          "executions": 70024,
+          "labels": 3550,
+          "singleton": 1570,
+          "seconds": 0.2968914089994996
+        },
+        "longest": {
+          "correct": 2544,
+          "executions": 32371,
+          "labels": 2967,
+          "singleton": 2153,
+          "seconds": 0.1612946040022507
+        },
+        "diverse": {
+          "correct": 2545,
+          "executions": 32261,
+          "labels": 2961,
+          "singleton": 2159,
+          "seconds": 0.15924380099545488
+        },
+        "balanced": {
+          "correct": 2545,
+          "executions": 33130,
+          "labels": 2982,
+          "singleton": 2138,
+          "seconds": 0.1800020159992073
+        },
+        "fixed": {
+          "correct": 2539,
+          "executions": 71168,
+          "labels": 3584,
+          "singleton": 1536,
+          "seconds": 0.2813048959992557
+        }
+      },
+      "rloo_execution_difference": {
+        "longest": {
+          "mean": -0.034375,
+          "paired_95": [
+            -0.42109375,
+            0.305078125
+          ]
+        },
+        "diverse": {
+          "mean": 0.00859375,
+          "paired_95": [
+            -0.38682617187499996,
+            0.391015625
+          ]
+        },
+        "balanced": {
+          "mean": -0.330859375,
+          "paired_95": [
+            -0.83359375,
+            0.158984375
+          ]
+        },
+        "teacher": {
+          "mean": -0.54140625,
+          "paired_95": [
+            -0.90234375,
+            -0.240625
+          ]
+        },
+        "shuffled": {
+          "mean": -37.82109375,
+          "paired_95": [
+            -41.45646484375,
+            -34.310546875
+          ]
+        }
+      }
+    },
+    {
+      "seed": 82503,
+      "latent_mse": {
+        "zero": 0.5871607308272764,
+        "aligned": 0.42921792232209793,
+        "permuted": 0.5975611038092448
+      },
+      "tasks": 320,
+      "sources_per_task": 8,
+      "results": {
+        "teacher": {
+          "correct": 2549,
+          "executions": 35935,
+          "labels": 3079,
+          "singleton": 2041,
+          "seconds": 0.6147545310016085
+        },
+        "rloo": {
+          "correct": 2547,
+          "executions": 35572,
+          "labels": 3070,
+          "singleton": 2050,
+          "seconds": 0.5619221630004176
+        },
+        "native_rloo": {
+          "correct": 2547,
+          "executions": 35572,
+          "labels": 3070,
+          "singleton": 2050,
+          "seconds": 0.20655534000025
+        },
+        "shuffled": {
+          "correct": 2528,
+          "executions": 133846,
+          "labels": 4260,
+          "singleton": 860,
+          "seconds": 1.0118252170020696
+        },
+        "latent": {
+          "correct": 2550,
+          "executions": 35275,
+          "labels": 3061,
+          "singleton": 2059,
+          "seconds": 0.2088254019993201
+        },
+        "permuted": {
+          "correct": 2541,
+          "executions": 68792,
+          "labels": 3546,
+          "singleton": 1574,
+          "seconds": 0.3319652590012083
+        },
+        "longest": {
+          "correct": 2548,
+          "executions": 35737,
+          "labels": 3065,
+          "singleton": 2055,
+          "seconds": 0.20976305599879197
+        },
+        "diverse": {
+          "correct": 2547,
+          "executions": 35319,
+          "labels": 3057,
+          "singleton": 2063,
+          "seconds": 0.19506435199991756
+        },
+        "balanced": {
+          "correct": 2546,
+          "executions": 35341,
+          "labels": 3053,
+          "singleton": 2067,
+          "seconds": 0.22124901700044575
+        },
+        "fixed": {
+          "correct": 2541,
+          "executions": 77702,
+          "labels": 3670,
+          "singleton": 1450,
+          "seconds": 0.37901292699848455
+        }
+      },
+      "rloo_execution_difference": {
+        "longest": {
+          "mean": -0.064453125,
+          "paired_95": [
+            -0.48984375,
+            0.339453125
+          ]
+        },
+        "diverse": {
+          "mean": 0.098828125,
+          "paired_95": [
+            -0.305078125,
+            0.48984375
+          ]
+        },
+        "balanced": {
+          "mean": 0.090234375,
+          "paired_95": [
+            -0.330859375,
+            0.511328125
+          ]
+        },
+        "teacher": {
+          "mean": -0.141796875,
+          "paired_95": [
+            -0.48125,
+            0.1590917968750004
+          ]
+        },
+        "shuffled": {
+          "mean": -38.38828125,
+          "paired_95": [
+            -42.11861328125,
+            -34.74861328125
+          ]
+        }
+      }
+    }
+  ]
+}

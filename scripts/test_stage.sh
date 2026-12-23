@@ -35,3 +35,10 @@ python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_packed_network.py
 python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_overlap_memory.py
 python -m unittest omega.test_validated_diamond
 python -m omega.validated_design
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_byte_decoder.py
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_continuous_design.py
+python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_transfer_memory.py
+python -m unittest discover -s tests -p test_segments.py
+python -m unittest discover -s tests -p test_query_value.py
+python -m unittest omega.test_joint_diamond
+python scripts/verify_joint_stage.py

@@ -11,7 +11,7 @@ Y = [sorted(x) for x in X]
 class BridgeTests(unittest.TestCase):
     def test_native_consistency(self):
         with engine() as exe:
-            for bridge, mode in ((False,0),(True,0),(True,1),(True,2),(True,3)):
+            for bridge, mode in ((False,0),(True,0),(True,1),(True,2),(True,3),(True,4)):
                 out=propose(exe, [(X,Y)],depth=2,width=48,budget=15000,bridge=bridge,mode=mode)[0]
                 self.assertIn((1,),out['fits'])
                 self.assertLessEqual(out['steps'],15000)
