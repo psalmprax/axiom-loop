@@ -22,7 +22,7 @@ def engine():
 
 
 def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0):
-    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2)
+    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3)
             or not 1 <= len(tasks) <= 10000 or type(width) is not int or not 1 <= width <= 4096
             or type(depth) is not int or not 1 <= depth <= 25
             or type(budget) is not int or not 100 <= budget <= 6000000):

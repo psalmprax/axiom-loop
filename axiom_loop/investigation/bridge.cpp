@@ -56,6 +56,7 @@ struct Trial {
     int steps=0, attempts=0, meetings=0;
     std::unordered_map<Key,std::vector<Ending>> index;
     std::vector<Word> answers;
+    std::vector<std::pair<State,Word>> anchors;
     std::unordered_set<Word> known;
     bool lengths(const State &s) const {
         for(int i=0;i<N;i++) if(s[i].n!=goal[i].n) return false;
@@ -69,6 +70,10 @@ struct Trial {
             for(auto &item:frontier) {
                 auto k=signature(item.first);
                 index[use_bridge ? k.key : fingerprint(item.first)].push_back({k,item.second});
+                if(mode==3 && d<=2 && anchors.size()<14 &&
+                    std::none_of(anchors.begin(),anchors.end(),[&](const auto &a){
+                        return signature(a.first).key==k.key;
+                    })) anchors.push_back(item);
                 if(d==5 || d==limit) continue;
                 for(int op:{0,2,3,4,5,7,8,18,23}) {
                     if(steps>=budget/5) break;
@@ -133,9 +138,9 @@ struct Trial {
                 auto state=prev.state;
                 bool ok=true;
                 for(int i=0;i<N;i++) if(!apply(state[i],op) || state[i].n<goal[i].n) {ok=false;break;}
-                if(!ok || (mode==2 && conflict(state))) continue;
+                if(!ok || (mode>=2 && conflict(state))) continue;
                 Key k=fingerprint(state);
-                if(mode==2) {
+                if(mode>=2) {
                     if(seen.count(k) || !generated.insert(k).second) continue;
                 } else if(!seen.insert(k).second) continue;
                 auto path=prev.path+char(97+op);
@@ -147,7 +152,7 @@ struct Trial {
             auto order=[](const Node&a,const Node&b){
                 return a.score==b.score ? a.path<b.path : a.score<b.score;
             };
-            if(mode==2) {
+            if(mode>=2) {
                 // Three competing distance functions retain different partial
                 // explanations; dropped states can be encountered again.
                 const size_t count=std::min(size_t(width),next.size());
@@ -156,7 +161,15 @@ struct Trial {
                 for(int family=0;family<3;++family) {
                     for(auto &node:next) {
                         if(family==1) node.score=distance(node.state,goal,depth,true);
-                        if(family==2) {
+                        if(family==2 && mode==3) {
+                            double best=1e9;
+                            for(const auto &a:anchors) {
+                                if(node.path.size()+a.second.size()>size_t(limit)) continue;
+                                best=std::min(best,distance(node.state,a.first,depth,true)+0.02*a.second.size());
+                            }
+                            node.score=best;
+                        }
+                        if(family==2 && mode==2) {
                             double match=0, gap=0;
                             for(int i=0;i<N;++i) {
                                 gap+=node.state[i].n-goal[i].n;
@@ -195,7 +208,7 @@ int main() {
         if(!(std::cin>>t.width>>t.limit>>t.budget>>t.use_bridge>>t.mode)
             || t.width<1 || t.width>4096 || t.limit<1 || t.limit>25
             || t.budget<100 || t.budget>6000000 || t.use_bridge<0 || t.use_bridge>1
-            || t.mode<0 || t.mode>2 || !read(t.start) || !read(t.goal)) return 2;
+            || t.mode<0 || t.mode>3 || !read(t.start) || !read(t.goal)) return 2;
         t.run(words);
         std::cout<<t.steps<<' '<<t.attempts<<' '<<t.meetings;
         for(auto &p:t.answers) std::cout<<' '<<p;

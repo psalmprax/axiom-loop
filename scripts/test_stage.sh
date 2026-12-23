@@ -27,3 +27,11 @@ python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_half_decode.py
 python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_resolution.py
 python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_row_memory.py
 python -m unittest omega.test_continuous_energy omega.test_trace_enclosure
+python -m unittest discover -s tests -p test_sequential_probe.py
+python -m unittest discover -s tests -p test_splice.py
+python -m unittest discover -s tests -p test_pool_selection.py
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_optimal_resolution.py
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_packed_network.py
+python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_overlap_memory.py
+python -m unittest omega.test_validated_diamond
+python -m omega.validated_design
