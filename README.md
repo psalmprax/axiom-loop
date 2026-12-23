@@ -39,6 +39,9 @@ intermediate checkpoints supplied by a teacher, 49 programs passed all 69
 hidden checks. The unassisted solver passed none on this draw. Predicting
 those checkpoints from the visible examples remains open.
 
+[Where the search loses the right path](docs/source-path.md) (23 December 2026, 150 new programs): the right intermediate state is almost always
+ranked out within the first five operations. Keeping it raises strict passes from 1 to 48; ten times the computing raises them to 3.
+
 ## Ten-million-task trial
 
 [What was run and what the numbers measure](docs/discovery.md). The experimental

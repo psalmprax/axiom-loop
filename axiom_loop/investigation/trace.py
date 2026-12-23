@@ -59,6 +59,8 @@ def follow(text, width):
     for line in text.splitlines():
         kind, *v = line.split()
         v = [int(k) for k in v]
+        if kind == "N":
+            continue
         if kind == "B":
             end = v
         else:
@@ -170,6 +172,50 @@ def summary(rows):
     return out
 
 
+def ranks(path, dest, workers=2):
+    """After the run, exploratory: with the source's states kept, where does the ordinary score put each next one?
+
+    Levels where the plain search cut the path are bad by construction. This looks at every level instead."""
+    if dest.exists():
+        raise ValueError("new destination required")
+    data, ops = load(path), load(lm.REPORTS / "operators.json")["ops"]
+    tasks = draw(data["seeds"], data["per_seed"])
+    lm.require(digest(tasks) == data["tasks"], "tasks changed")
+    with TemporaryDirectory() as folder, ProcessPoolExecutor(workers) as pool:
+        exe = programs.build(Path(folder) / "trace", trace=True)
+        rows = list(pool.map(natural, [(exe, ops, t, i) for i, t in enumerate(tasks)]))
+    dump(dest, dict(tasks=data["tasks"], note="first search mode, keep100; [level, source state, rank from 0, candidates]", rows=rows))
+    return rows
+
+
+def natural(job):
+    exe, ops, t, salt = job
+    text, _, _ = payload(t, ops, "keep100", 0, salt)
+    r = subprocess.run([str(exe)], input=text, text=True, capture_output=True, timeout=1200, check=True)
+    best = {}
+    for line in r.stderr.splitlines():
+        if line[0] == "N":                            # the source state furthest along at each level
+            d, j, rank, total = map(int, line[2:].split())
+            if d not in best or j > best[d][1]:
+                best[d] = [d, j, rank, total]
+    return [best[d] for d in sorted(best)]
+
+
+def audit(path):
+    """Redraw the tasks, replay every answer, judge it again and recompute the summary. Searches are not repeated."""
+    data = load(path)
+    tasks = draw(data["seeds"], data["per_seed"])
+    lm.require(digest(tasks) == data["tasks"] and digest(data["rows"]) == data["predictions"], "data changed")
+    lm.require({k: list(v) for k, v in ARMS.items()} == {k: list(v) for k, v in data["arms"].items()}, "arms changed")
+    for t, row in zip(tasks, data["rows"], strict=True):
+        for rec in row.values():
+            lm.require(rec["p"] is None or programs.checked(rec["p"], [t], LENGTH), "bad proposal")
+    rows = [{arm: {k: v for k, v in rec.items() if k not in ("hidden5", "strict")} for arm, rec in row.items()} for row in data["rows"]]
+    judge(tasks, rows)
+    lm.require(rows == data["rows"] and summary(rows) == data["summary"], "results changed")
+    return data["summary"]
+
+
 def run(dest, seeds=SEEDS, n=50, workers=2):
     if dest.exists() or not (1 <= n <= 1000 and 1 <= workers <= 32):
         raise ValueError("new destination and valid limits required")
@@ -202,5 +248,12 @@ if __name__ == "__main__":
     parser.add_argument("--practice", action="store_true", help="development tasks instead of the test seeds")
     parser.add_argument("-n", type=int, default=50)
     parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--audit", action="store_true", help="check saved results without searching")
+    parser.add_argument("--ranks", type=Path, help="exploratory: natural ranks for the tasks of this saved run")
     args = parser.parse_args()
-    print(run(args.dest, PRACTICE if args.practice else SEEDS, args.n, args.workers))
+    if args.audit:
+        print(audit(args.dest)["rule"])
+    elif args.ranks:
+        ranks(args.ranks, args.dest, args.workers)
+    else:
+        print(run(args.dest, PRACTICE if args.practice else SEEDS, args.n, args.workers))

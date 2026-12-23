@@ -195,6 +195,11 @@ struct Solver {
                 std::size_t rank=0;
                 for (const auto &o:next) rank+=o.score<r.score || (o.score==r.score && o.path<r.path);
                 std::cerr << "R " << d << ' ' << source << ' ' << rank << ' ' << next.size() << '\n';
+                // The same without any source state's bonus: where the ordinary score alone would put it.
+                auto own=[](const Route &o){ return o.score< -1e5 ? o.score+1e6 : o.score; };
+                std::size_t natural=0;
+                for (const auto &o:next) natural+=own(o)<own(r) || (own(o)==own(r) && o.path<r.path);
+                std::cerr << "N " << d << ' ' << source << ' ' << natural << ' ' << next.size() << '\n';
             }
 #endif
             auto end=next.begin()+std::min(next.size(),std::size_t(width));
