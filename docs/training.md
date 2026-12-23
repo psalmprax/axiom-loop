@@ -119,8 +119,11 @@ RL arms the curriculum reached 11 of 25 steps and stayed there, as in the pilot,
 These are training figures. They say nothing about which arm solves more.
 
 **Second attempt, started 23 December 2026, 11:38 (Berlin).** Same code (`3f62a13`), seeds and card (Tesla T4), on the owner's paid Colab plan.
-All nine models are trained there from the start. Finished parts are copied to Google Drive every two minutes. A Kaggle notebook
-(`notebooks/train_ranker_kaggle.ipynb`) is kept as an untested fallback.
+All nine models are trained there from the start. Finished parts are copied to Google Drive every two minutes.
+
+**Second place, fixed before either run had a test result.** At the owner's request the same study also runs on Kaggle
+(`notebooks/train_ranker_kaggle.ipynb`) with training seeds 4, 5 and 6 and the same 600 test programs and rules. The Colab run decides. The Kaggle
+run is reported beside it as a replication, whatever it shows, and decides only if the Colab run cannot be finished.
 
 **Limits known in advance.** Equal time on one machine is not equal steps between `post` and `rl`. Timed training does not repeat bit for bit.
 Three seeds show only large differences between arms. Test and training come from the same generator, so nothing here speaks about programs
