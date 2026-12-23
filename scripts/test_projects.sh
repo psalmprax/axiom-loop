@@ -42,3 +42,9 @@ if [[ -z "${AXIOM_GTC_SRC:-}" && -z "${AXIOM_GTC_LIB:-}" ]]; then
     export AXIOM_GTC_SRC="$root/axiom-gtc/src" AXIOM_GTC_LIB="$root/build/libaxiom_gtc_native.so"
 fi
 python -m pytest -q "$@"
+
+# Preserve the pinned regression above. Additionally recheck live stage heads
+# on stage CI, or when explicitly requested by a local maintainer.
+if [[ "${AXIOM_TEST_STAGE:-}" == 1 || ( "${GITHUB_ACTIONS:-}" == true && "${GITHUB_REF:-}" == refs/heads/stage ) ]]; then
+    bash scripts/test_stage.sh
+fi
