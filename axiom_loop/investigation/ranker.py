@@ -150,22 +150,25 @@ def draw(count, g, device):
     """Programs [T, 25], inputs, and the state after every step: [T, 26, 5, 9]."""
     parts, have = [], 0
     while have < count:
-        size = 32768 if count > 1000 else 1024
+        size = 131072 if count > 1000 else 1024
         prog = torch.randint(0, OPS, (size, LEN), generator=g, device=device)
-        x, n = inputs((size, ROWS), g, device)
-        xs, ns, good = [x], [n], torch.ones(size, dtype=torch.bool, device=device)
+        x0, n0 = inputs((size, ROWS), g, device)
+        x, n = x0, n0
+        for d in range(LEN):                           # lists never grow back, so hopeless programs go at once
+            x, n, good = apply_each(x, n, prog[:, d])
+            i = (good & ((n > 0).sum(-1) >= 4) & (n.sum(-1) >= 6)).nonzero().squeeze(-1)
+            prog, x0, n0, x, n = (v[i] for v in (prog, x0, n0, x, n))
+        same = (x.unsqueeze(1) == x.unsqueeze(2)).all(-1) & (n.unsqueeze(1) == n.unsqueeze(2))
+        fresh = ~(same & torch.ones(ROWS, ROWS, dtype=torch.bool, device=device).tril(-1)).any(-1)
+        unchanged = ((x == x0).all(-1) & (n == n0)).all(-1)
+        i = ((fresh.sum(-1) >= 3) & (x.abs().amax((-1, -2)) <= 999) & ~unchanged).nonzero().squeeze(-1)
+        prog, x, n = prog[i], x0[i], n0[i]
+        xs, ns = [x], [n]
         for d in range(LEN):
-            x, n, ok = apply_each(x, n, prog[:, d])
-            good &= ok
-            x = x * good[:, None, None]
+            x, n, _ = apply_each(x, n, prog[:, d])
             xs.append(x)
             ns.append(n)
-        same = ((x.unsqueeze(1) == x.unsqueeze(2)).all(-1) & (n.unsqueeze(1) == n.unsqueeze(2)))
-        fresh = ~(same & torch.ones(ROWS, ROWS, dtype=torch.bool, device=device).tril(-1)).any(-1)
-        unchanged = ((x == xs[0]).all(-1) & (n == ns[0])).all(-1)
-        good &= ((n > 0).sum(-1) >= 4) & (n.sum(-1) >= 6) & (fresh.sum(-1) >= 3) & (x.abs().amax((-1, -2)) <= 999) & ~unchanged
-        i = good.nonzero().squeeze(-1)
-        parts.append((prog[i], torch.stack(xs, 1)[i], torch.stack(ns, 1)[i]))
+        parts.append((prog, torch.stack(xs, 1), torch.stack(ns, 1)))
         have += len(i)
     return tuple(torch.cat(p)[:count] for p in zip(*parts))
 
@@ -672,7 +675,7 @@ def train_chooser(net, seconds, ends, g, device, width=256, tasks=16):
 
 
 # ---- one training phase ----
-def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=48, width=128, say=print):
+def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=128, say=print):
     """stage: pre (rivals from untrained beams), post (rivals from the model's own beams), rl (post, with half the time on rewards)."""
     g = torch.Generator(device).manual_seed(seed)
     pool, opt = Pool(g, device), torch.optim.AdamW(net.parameters(), lr, weight_decay=0.01)
