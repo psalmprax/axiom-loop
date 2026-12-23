@@ -1,0 +1,51 @@
+"""CPU batch proposal engine. Neither task sources nor judge labels enter stdin."""
+from contextlib import contextmanager
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from ..research.verify import execute
+
+
+@contextmanager
+def engine():
+    with TemporaryDirectory() as tmp:
+        exe = Path(tmp)/'bridge'
+        root = Path(__file__).resolve().parents[1]
+        source = (root/'deep/frontier.cpp').read_text()
+        prefix, entry, _ = source.partition('\nint main() {')
+        if not entry:
+            raise ValueError('frontier interpreter layout changed')
+        (Path(tmp)/'frontier_impl.hpp').write_text(prefix)
+        subprocess.run(['c++', '-O3', '-std=c++17', '-I', tmp, str(Path(__file__).with_suffix('.cpp')),
+                        '-o', str(exe)], check=True)
+        yield exe
+
+
+def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0):
+    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2)
+            or not 1 <= len(tasks) <= 10000 or type(width) is not int or not 1 <= width <= 4096
+            or type(depth) is not int or not 1 <= depth <= 25
+            or type(budget) is not int or not 100 <= budget <= 6000000):
+        raise ValueError('invalid search settings')
+    stream = [len(tasks)]
+    for xs, ys in tasks:
+        stream.extend([width, depth, budget, int(bridge), mode])
+        for rows in (xs, ys):
+            if len(rows) != 5:
+                raise ValueError('require five examples')
+            for row in rows:
+                if len(row) > 9 or any(type(x) is not int or abs(x) > 10**9 for x in row):
+                    raise ValueError('invalid list')
+                stream.extend([len(row), *row])
+    proc = subprocess.run([str(exe)], input=' '.join(map(str, stream)), capture_output=True,
+                          text=True, timeout=600, check=True)
+    records = []
+    for line, (xs, ys) in zip(proc.stdout.splitlines(), tasks, strict=True):
+        steps, joins, hits, *encoded = line.split()
+        fits = [tuple(ord(c)-97 for c in p) for p in encoded]
+        if (len(fits) > 64 or int(steps) > budget or int(joins) > budget
+                or any(not 1 <= len(p) <= depth or any(execute(p, x) != list(y)
+                       for x, y in zip(xs, ys)) for p in fits)):
+            raise ArithmeticError('invalid native proposal')
+        records.append(dict(steps=int(steps), joins=int(joins), bridges=int(hits), fits=fits))
+    return records

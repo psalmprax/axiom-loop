@@ -22,3 +22,8 @@ python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_guarded_projection
 python -m unittest discover -s "$tmp/axiom-gtc/tests" -p 'test_interval*.py'
 python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_validated_archive.py
 python -m unittest omega.test_joint_calibration metrology.test_blind_pairs
+python -m unittest discover -s tests -p test_bridge_requery.py
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_half_decode.py
+python -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_resolution.py
+python -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_row_memory.py
+python -m unittest omega.test_continuous_energy omega.test_trace_enclosure
