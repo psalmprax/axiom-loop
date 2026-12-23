@@ -92,3 +92,33 @@ def test_a_restart_keeps_finished_parts(tmp_path, monkeypatch):
     for _ in range(2):
         rk.train(tmp_path, [1, 2], 1, 1, 1, CPU, h=8, say=lambda *a, **k: None)
     assert calls == ["pre", "post", "rl"] * 2
+
+
+def test_an_interrupted_trial_continues_where_it_stopped(tmp_path, monkeypatch):
+    from axiom_loop.investigation import ranker_trial as rt
+
+    monkeypatch.setattr(rt, "WIDTH", 12)
+    monkeypatch.setattr(rt, "LARGE", 24)
+    monkeypatch.setattr(rk, "pick_device", lambda: CPU)
+    torch.manual_seed(1)
+    for stage in ("pre", "post", "rl"):
+        torch.save(rk.Ranker(8).state_dict(), tmp_path / f"{stage}-1.pt")
+    torch.save(rk.Chooser().state_dict(), tmp_path / "chooser.pt")
+    real, done = rk.solve, []
+
+    def stops(tasks, kind, *a, **k):
+        if len(done) == 3:
+            raise KeyboardInterrupt
+        done.append(kind)
+        return real(tasks, kind, *a, **k)
+
+    quiet = lambda *a, **k: None  # noqa: E731
+    monkeypatch.setattr(rk, "solve", stops)
+    with pytest.raises(KeyboardInterrupt):
+        rt.run(tmp_path, [1], 2, practice=True, say=quiet)
+    again = []
+    monkeypatch.setattr(rk, "solve", lambda tasks, kind, *a, **k: again.append(kind) or real(tasks, kind, *a, **k))
+    rt.run(tmp_path, [1], 2, practice=True, say=quiet)
+    assert len(again) == 3 and rt.audit(tmp_path / "practice.json")
+    with pytest.raises(ValueError, match="has been run"):
+        rt.run(tmp_path, [1], 2, practice=True, say=quiet)

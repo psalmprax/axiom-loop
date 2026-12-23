@@ -110,6 +110,14 @@ parts are trained again with the same seeds; the test runs once, after all nine 
 everything ran. Speed changes only: hopeless programs are dropped early when tasks are drawn, 144 instead of 48 programs a batch, and training
 beams of 64 instead of 128 states so that the same time covers more programs. The test programs had not been drawn.
 
+**First attempt, 23 December 2026: lost, no result.** Free Colab ended the runtime about 2 h 40 min in (judging by the log), at the start of the third seed's `post` arm, and
+then refused another GPU because of usage limits. Seven of nine models had been trained and existed only in that runtime, a design mistake.
+**The test never started and its programs were never drawn**, so the protocol stands. All parts must be trained again with the same seeds.
+The code now saves each finished part to Google Drive and both training and test continue across sessions; a finished test arm is
+never searched twice. From the log on the page: pre-training saw about 119,000 programs a seed (loss 1.45), and in both finished
+RL arms the curriculum reached 11 of 25 steps and stayed there, as in the pilot, with 22% of fitting samples wrong on hidden examples.
+These are training figures. They say nothing about which arm solves more.
+
 **Limits known in advance.** Equal time on one machine is not equal steps between `post` and `rl`. Timed training does not repeat bit for bit.
 Three seeds show only large differences between arms. Test and training come from the same generator, so nothing here speaks about programs
 people write. Five examples do not determine a 25-step program, which caps every arm.
