@@ -675,7 +675,7 @@ def train_chooser(net, seconds, ends, g, device, width=256, tasks=16):
 
 
 # ---- one training phase ----
-def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=128, say=print):
+def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=64, say=print):
     """stage: pre (rivals from untrained beams), post (rivals from the model's own beams), rl (post, with half the time on rewards)."""
     g = torch.Generator(device).manual_seed(seed)
     pool, opt = Pool(g, device), torch.optim.AdamW(net.parameters(), lr, weight_decay=0.01)
@@ -701,8 +701,8 @@ def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=128
         if time.time() - note > seconds / 8:
             note = time.time()
             extra = f"; RL groups {cur.groups}, mixed {cur.mixed}, steps left {cur.left}, fits {cur.fits} of which wrong {cur.wrong}" if stage == "rl" else ""
-            say(f"  {stage} {note - start:5.0f}s programs {seen} loss {sum(losses[-50:]) / len(losses[-50:]):.3f}{extra}", flush=True)
-    return {"stage": stage, "seconds": round(time.time() - start), "programs": seen, "loss": sum(losses[-50:]) / max(1, len(losses[-50:])),
+            say(f"  {stage} {note - start:5.0f}s programs {seen} loss {sum(losses[-12:]) / len(losses[-12:]):.3f}{extra}", flush=True)
+    return {"stage": stage, "seconds": round(time.time() - start), "programs": seen, "loss": sum(losses[-12:]) / max(1, len(losses[-12:])),
             "rl": vars(cur) if stage == "rl" else None, "spent": {k: round(v) for k, v in spent.items()}}
 
 

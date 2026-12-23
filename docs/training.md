@@ -106,6 +106,10 @@ state by oracle.
 after it, before the registered training starts, and are listed with the results. Durations, seeds, arms and rules stay. If the runtime is lost, missing
 parts are trained again with the same seeds; the test runs once, after all nine models exist.
 
+**After the rehearsal, before the registered training** (free Colab, Tesla T4; two short runs on training seed 9 and 8 practice programs):
+everything ran. Speed changes only: hopeless programs are dropped early when tasks are drawn, 144 instead of 48 programs a batch, and training
+beams of 64 instead of 128 states so that the same time covers more programs. The test programs had not been drawn.
+
 **Limits known in advance.** Equal time on one machine is not equal steps between `post` and `rl`. Timed training does not repeat bit for bit.
 Three seeds show only large differences between arms. Test and training come from the same generator, so nothing here speaks about programs
 people write. Five examples do not determine a 25-step program, which caps every arm.
