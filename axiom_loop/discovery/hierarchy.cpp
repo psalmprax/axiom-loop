@@ -10,9 +10,15 @@ struct Route {
 #ifdef AXIOM_STATE_STUDY
 #include "guidance.hpp"
 #endif
+#ifdef AXIOM_TRACE
+#include "trace.hpp"
+#endif
 struct Solver {
 #ifdef AXIOM_STATE_STUDY
     Guidance guidance;
+#endif
+#ifdef AXIOM_TRACE
+    Trace trace;
 #endif
     State start{}, goal{};
     std::vector<std::string> units;
@@ -123,13 +129,21 @@ struct Solver {
         std::vector<Route> beam{{start,"",0}};
         for (int d=1;d<=limit && !beam.empty();d++) {
             std::vector<Route> next;
+#ifdef AXIOM_TRACE
+            std::vector<std::pair<int,Key>> marked;
+#endif
             for (const auto &node:beam) for (const auto &unit:units) {
                 int length=int(node.path.size()+unit.size());
                 if (length>limit) continue;
                 State state=node.state;
                 bool valid=true;
                 for (char c:unit) {
-                    if (steps>=budget) return;
+                    if (steps>=budget) {
+#ifdef AXIOM_TRACE
+                        std::cerr << "B " << d << ' ' << (&node-beam.data()) << '\n';
+#endif
+                        return;
+                    }
                     ++steps;
                     for (int i=0;i<N;i++) {
                         if (!apply(state[i],c-'a') || state[i].n<goal[i].n) {valid=false;break;}
@@ -141,6 +155,10 @@ struct Solver {
                 if (conflict(state)) continue;
 #endif
                 Key k=fingerprint(state);
+#ifdef AXIOM_TRACE
+                const int source=trace.find(state);
+                if (source) std::cerr << (seen.count(k) ? "D " : "G ") << d << ' ' << source << ' ' << length << '\n';
+#endif
                 if (!seen.insert(k).second) continue;
                 auto found=inverse.find(k);
                 auto path=node.path+unit;
@@ -163,8 +181,22 @@ struct Solver {
 #ifdef AXIOM_STATE_STUDY
                 if (guidance.enabled) score += guidance.penalty(state, length);
 #endif
+#ifdef AXIOM_TRACE
+                if (source) {
+                    if (trace.kept_at(d)) score-=1e6;
+                    marked.emplace_back(source,k);
+                }
+#endif
                 next.push_back({state,std::move(path),score});
             }
+#ifdef AXIOM_TRACE
+            // Rank of each source state among this level's candidates, from 0; kept when below the width.
+            for (const auto &[source,k]:marked) for (const auto &r:next) if (fingerprint(r.state)==k) {
+                std::size_t rank=0;
+                for (const auto &o:next) rank+=o.score<r.score || (o.score==r.score && o.path<r.path);
+                std::cerr << "R " << d << ' ' << source << ' ' << rank << ' ' << next.size() << '\n';
+            }
+#endif
             auto end=next.begin()+std::min(next.size(),std::size_t(width));
             std::partial_sort(next.begin(),end,next.end(),[](const auto &a,const auto &b){
                 return a.score==b.score ? a.path<b.path : a.score<b.score;
@@ -194,6 +226,9 @@ int main() {
     }
 #ifdef AXIOM_STATE_STUDY
     if (!s.guidance.read_targets()) return 2;
+#ifdef AXIOM_TRACE
+    if (!s.trace.read_path()) return 2;
+#endif
 #else
     // An adviser may reorder the existing primitives, never add or remove one.
     std::string order;

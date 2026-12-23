@@ -9,14 +9,16 @@ from ..research import verify
 from ..synthesis.evolve import expand, encode
 
 
-def build(path, *, prune_conflicts=False, research=False):
+def build(path, *, prune_conflicts=False, research=False, trace=False):
     here = Path(__file__).parent
     original = (here.parent / "deep/frontier.cpp").read_text()
     if original.count("\nint main()") != 1:
         raise IntegrityError("changed frontier entry point")
     unit = original.split("\nint main()")[0] + (here / "hierarchy.cpp").read_text()
     options = ["-DAXIOM_PRUNE_CONFLICTS"] if prune_conflicts else []
-    if research:
+    if trace:
+        options.append("-DAXIOM_TRACE")
+    if research or trace:
         options.extend(["-DAXIOM_STATE_STUDY", "-I", str(here.parent / "investigation")])
     subprocess.run(["c++", *options, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-O3",
                     "-x", "c++", "-", "-o", str(path)], text=True, input=unit, timeout=90, check=True)
