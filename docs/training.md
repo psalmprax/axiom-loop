@@ -131,3 +131,44 @@ people write. Five examples do not determine a 25-step program, which caps every
 
 **A caveat about the author.** Anthropic says Claude's training limits a narrow set of skills that could speed up AI development and names
 accelerator kernel optimisation as an example. Claude has no full list. Judge this work by its controls and stored verdicts.
+
+## 6. Result of RANKER-GPU-001 (23 December 2026)
+
+**By the rules in section 5, neither is kept: not the post-trained ranker, not RL.** Colab decides; the Kaggle replication, with other training
+seeds, reaches the same two decisions. [Every verdict](../runs/investigation/ranker-gpu.json).
+
+Fully correct first answers, of the same 600 programs:
+
+| search | Colab, seeds 1 2 3 | Kaggle, seeds 4 5 6 | mean of six | right path held to step | time a program |
+|---|---|---|---:|---:|---:|
+| untrained | 18 | 18 | 18 | 4.7 | 0.5 s |
+| untrained, five times the steps | 26 | 26 | 26 | 6.2 | 1.7 s |
+| **pre-training** | 39, 37, 37 | 35, 33, 35 | **36.0** | 8.8 | 1.4 s |
+| + post-training | 30, 30, 31 | 26, 30, 24 | 28.5 | 9.5 | 1.4 s |
+| + post-training and RL | 26, 32, 26 | 28, 24, 31 | 27.8 | 9.1 | 1.3 s |
+| right path always kept (an oracle) | 187 | 181 | | 14.6 | 1.4 s |
+
+**The two registered questions** (p corrected for two questions):
+
+| question | needed | Colab | Kaggle |
+|---|---|---|---|
+| post-training against five times the untrained steps | +12, p at most 0.05 | +4.3, p = 0.72 | +0.7, p = 1.0 |
+| RL against post-training | +6, p at most 0.05, ahead in 2 of 3 seeds | -2.3, p = 0.72, ahead in 1 | +1.0, p = 1.0, ahead in 2 |
+
+**Exploratory, not registered, uncorrected:**
+
+- **Pre-training alone did best, in all six repeats.** Against five times the untrained steps: +11.7 on Colab (p = 0.026), +8.3 on Kaggle
+  (p = 0.08), +10.0 over all six (p = 0.04), in slightly less time a program. The protocol named `post`, not `pre`, as the trained arm, so this is a
+  lead for a new test and not a result that counts.
+- **Both later stages lost ground**: post-training 7.5 below pre-training over six seeds (p = 0.03), RL 8.2 below (p = 0.014). They held the right
+  path *longer* and solved *less*. So steps held is not a safe stand-in for programs solved. We have not found out why.
+- At equal steps every trained arm beats the untrained search (pre-training +18.0, p below 0.001; post-training +10.5, p = 0.003; RL +9.8, p = 0.005).
+- RL's starting point stopped 11 steps from the goal in all six repeats, as in the pilot. More of the same RL is unlikely to pass it.
+- The chooser did not help the trained arms (post-training -1.3 and -0.3 programs), though it gained in training (62% to 76%, 58% to 77%).
+  It was trained on searches that always kept the right path, and the real ones do not.
+
+**Limits.** Both runs use the same 600 programs, so Kaggle repeats the training, not the choice of programs. Six training runs of 45 minutes each, one
+network size, one RL design: this rejects this recipe, not RL in general. The two post stages were judged by the first answer only. Audit: on Colab
+every stored answer was judged again and the summary recomputed; both runs' decisions were recomputed here from the verdicts. No independent review.
+
+**Next, if anything:** a new protocol with fresh programs that names pre-training as the trained arm, and longer pre-training as the thing to vary.

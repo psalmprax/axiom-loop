@@ -122,3 +122,19 @@ def test_an_interrupted_trial_continues_where_it_stopped(tmp_path, monkeypatch):
     assert len(again) == 3 and rt.audit(tmp_path / "practice.json")
     with pytest.raises(ValueError, match="has been run"):
         rt.run(tmp_path, [1], 2, practice=True, say=quiet)
+
+
+def test_the_recorded_decisions_follow_from_the_verdicts():
+    import json
+    from pathlib import Path
+
+    from axiom_loop.investigation import ranker_trial as rt
+
+    data = json.loads((Path(__file__).parents[1] / "runs/investigation/ranker-gpu.json").read_text())
+    solved = {k: [int(i in set(v)) for i in range(600)] for k, v in data["solved"].items()}
+    for place, seeds in (("colab", (1, 2, 3)), ("kaggle", (4, 5, 6))):
+        arms = {k: {"first": v, "chosen": v, "fits": 0, "held": [0], "seconds": 0} for k, v in solved.items()}
+        got, saved = rt.summary(arms, seeds, 600), data[place]["summary"]
+        assert not got["keep_training"] and not got["keep_rl"] and got["seeds_where_rl_is_ahead"] == saved["seeds_where_rl_is_ahead"]
+        for q in ("training", "reward"):
+            assert got[q]["gain"] == pytest.approx(saved[q]["gain"]) and got[q]["p"] == pytest.approx(saved[q]["p"])
