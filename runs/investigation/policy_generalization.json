@@ -1,0 +1,1752 @@
+{
+  "eligible": [],
+  "selected": "longest",
+  "validation": {
+    "tasks": 256,
+    "excluded": 0,
+    "exact_hits": 252,
+    "baseline_calls": 24576,
+    "predictor": {
+      "mse": 0.38154012850023,
+      "zero_mse": 0.7588997670402127,
+      "effective_rank": 5.575778993714189,
+      "std": [
+        0.9922833981100592,
+        0.7076407175968105,
+        0.6600057860070191,
+        0.7702232075836646,
+        0.7463533041111394,
+        0.626225262640217
+      ]
+    },
+    "shuffled": {
+      "mse": 0.7774869310812041,
+      "zero_mse": 0.7588997670402127,
+      "effective_rank": 5.454623962650572,
+      "std": [
+        0.14041566984168236,
+        0.16053805872015117,
+        0.19991461455292817,
+        0.1708994412104198,
+        0.16897648342756913,
+        0.18813293745957382
+      ]
+    },
+    "single_probe": {
+      "longest": {
+        "correct": 236,
+        "exact": 218,
+        "mean_classes": 6.9921875,
+        "executions": 8
+      },
+      "diverse": {
+        "correct": 234,
+        "exact": 216,
+        "mean_classes": 6.98828125,
+        "executions": 8
+      },
+      "direct": {
+        "correct": 240,
+        "exact": 222,
+        "mean_classes": 7.0078125,
+        "executions": 8
+      },
+      "shuffled": {
+        "correct": 214,
+        "exact": 200,
+        "mean_classes": 6.20703125,
+        "executions": 8
+      },
+      "start": {
+        "correct": 238,
+        "exact": 220,
+        "mean_classes": 6.96875,
+        "executions": 8
+      },
+      "sft": {
+        "correct": 236,
+        "exact": 219,
+        "mean_classes": 6.96484375,
+        "executions": 8
+      },
+      "rloo": {
+        "correct": 238,
+        "exact": 220,
+        "mean_classes": 6.97265625,
+        "executions": 8
+      },
+      "group": {
+        "correct": 238,
+        "exact": 220,
+        "mean_classes": 6.97265625,
+        "executions": 8
+      },
+      "perfect": {
+        "correct": 238,
+        "exact": 220,
+        "mean_classes": 6.984375,
+        "executions": 8
+      }
+    },
+    "vs_supervised": {
+      "rloo": {
+        "wins": 5,
+        "losses": 3,
+        "delta": 0.0078125,
+        "interval": [
+          -0.01171875,
+          0.03125
+        ]
+      },
+      "group": {
+        "wins": 5,
+        "losses": 3,
+        "delta": 0.0078125,
+        "interval": [
+          -0.01171875,
+          0.03125
+        ]
+      },
+      "perfect": {
+        "wins": 5,
+        "losses": 3,
+        "delta": 0.0078125,
+        "interval": [
+          -0.01171875,
+          0.03125
+        ]
+      }
+    },
+    "exact_calls": {
+      "longest": 8909,
+      "diverse": 8936,
+      "direct": 8924,
+      "shuffled": 10111,
+      "start": 9020,
+      "sft": 9018,
+      "rloo": 9020,
+      "group": 9027,
+      "perfect": 8968
+    },
+    "calls_saved_vs_longest": {
+      "longest": {
+        "wins": 0,
+        "losses": 0,
+        "delta": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "diverse": {
+        "wins": 19,
+        "losses": 36,
+        "delta": -0.10546875,
+        "interval": [
+          -0.5040039062499999,
+          0.30859375
+        ]
+      },
+      "direct": {
+        "wins": 25,
+        "losses": 38,
+        "delta": -0.05859375,
+        "interval": [
+          -0.5546875,
+          0.40625
+        ]
+      },
+      "shuffled": {
+        "wins": 29,
+        "losses": 134,
+        "delta": -4.6953125,
+        "interval": [
+          -5.91435546875,
+          -3.433300781249999
+        ]
+      },
+      "start": {
+        "wins": 33,
+        "losses": 59,
+        "delta": -0.43359375,
+        "interval": [
+          -1.10166015625,
+          0.21494140625000036
+        ]
+      },
+      "sft": {
+        "wins": 35,
+        "losses": 60,
+        "delta": -0.42578125,
+        "interval": [
+          -1.15625,
+          0.2890625
+        ]
+      },
+      "rloo": {
+        "wins": 33,
+        "losses": 59,
+        "delta": -0.43359375,
+        "interval": [
+          -1.10947265625,
+          0.22265625
+        ]
+      },
+      "group": {
+        "wins": 32,
+        "losses": 59,
+        "delta": -0.4609375,
+        "interval": [
+          -1.15234375,
+          0.203125
+        ]
+      },
+      "perfect": {
+        "wins": 32,
+        "losses": 56,
+        "delta": -0.23046875,
+        "interval": [
+          -0.8829101562499999,
+          0.41025390625000036
+        ]
+      }
+    },
+    "elapsed_ms": {
+      "longest": [
+        37.737594,
+        41.013458,
+        63.512192
+      ],
+      "diverse": [
+        54.42115,
+        58.568255,
+        53.024399
+      ],
+      "direct": [
+        241.151614,
+        269.65868,
+        276.750869
+      ],
+      "shuffled": [
+        363.638688,
+        251.224376,
+        274.165805
+      ],
+      "start": [
+        284.79123,
+        257.075725,
+        262.05212
+      ],
+      "sft": [
+        232.783762,
+        224.140868,
+        291.937756
+      ],
+      "rloo": [
+        284.432618,
+        275.345133,
+        280.990769
+      ],
+      "group": [
+        241.329337,
+        249.512781,
+        333.876998
+      ],
+      "perfect": [
+        247.813505,
+        255.343452,
+        293.619517
+      ]
+    },
+    "median_ms": {
+      "longest": 41.013458,
+      "diverse": 54.42115,
+      "direct": 269.65868,
+      "shuffled": 274.165805,
+      "start": 262.05212,
+      "sft": 232.783762,
+      "rloo": 280.990769,
+      "group": 249.512781,
+      "perfect": 255.343452
+    }
+  },
+  "training": [
+    {
+      "sft": {
+        "mixed_groups": 1939,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 92160
+      },
+      "rloo": {
+        "mixed_groups": 1751,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 0
+      },
+      "group": {
+        "mixed_groups": 1155,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 720,
+        "teacher_actions": 0
+      }
+    },
+    {
+      "sft": {
+        "mixed_groups": 1855,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 92160
+      },
+      "rloo": {
+        "mixed_groups": 1731,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 0
+      },
+      "group": {
+        "mixed_groups": 1186,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 720,
+        "teacher_actions": 0
+      }
+    },
+    {
+      "sft": {
+        "mixed_groups": 1861,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 92160
+      },
+      "rloo": {
+        "mixed_groups": 1792,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 240,
+        "teacher_actions": 0
+      },
+      "group": {
+        "mixed_groups": 1174,
+        "groups": 7680,
+        "sampled_rewards": 61440,
+        "updates": 720,
+        "teacher_actions": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "sample_seed": 5319212,
+      "studies": [
+        {
+          "seed": 745,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 374,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.4960539749239923,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.309356020086067,
+            "std": [
+              1.0278367726627131,
+              0.7427839648947107,
+              0.6397764439317526,
+              0.72413584805987,
+              0.6544736231211393,
+              0.5803312734632944
+            ]
+          },
+          "shuffled": {
+            "mse": 0.6778888543385329,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.5188536663516405,
+            "std": [
+              0.13372792938351583,
+              0.16495198914132392,
+              0.1844836335344897,
+              0.15302238522335188,
+              0.1652606912167375,
+              0.17867823624496387
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 349,
+              "exact": 326,
+              "mean_classes": 6.872395833333333,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 334,
+              "mean_classes": 6.997395833333333,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 359,
+              "exact": 335,
+              "mean_classes": 6.955729166666667,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 303,
+              "exact": 287,
+              "mean_classes": 5.966145833333333,
+              "executions": 8
+            },
+            "start": {
+              "correct": 359,
+              "exact": 335,
+              "mean_classes": 6.9140625,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 359,
+              "exact": 336,
+              "mean_classes": 6.90625,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 358,
+              "exact": 335,
+              "mean_classes": 6.90625,
+              "executions": 8
+            },
+            "group": {
+              "correct": 357,
+              "exact": 334,
+              "mean_classes": 6.901041666666667,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 360,
+              "exact": 337,
+              "mean_classes": 6.921875,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 2,
+              "losses": 3,
+              "delta": -0.0026041666666666665,
+              "interval": [
+                -0.015625,
+                0.0078125
+              ]
+            },
+            "group": {
+              "wins": 3,
+              "losses": 5,
+              "delta": -0.005208333333333333,
+              "interval": [
+                -0.020833333333333332,
+                0.0078125
+              ]
+            },
+            "perfect": {
+              "wins": 5,
+              "losses": 4,
+              "delta": 0.0026041666666666665,
+              "interval": [
+                -0.013020833333333334,
+                0.018229166666666668
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 13394,
+            "diverse": 13230,
+            "direct": 13332,
+            "shuffled": 15464,
+            "start": 13417,
+            "sft": 13452,
+            "rloo": 13431,
+            "group": 13436,
+            "perfect": 13433
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 55,
+              "losses": 51,
+              "delta": 0.4270833333333333,
+              "interval": [
+                0.12753906250000002,
+                0.7448567708333336
+              ]
+            },
+            "direct": {
+              "wins": 54,
+              "losses": 70,
+              "delta": 0.16145833333333334,
+              "interval": [
+                -0.16927083333333334,
+                0.4973958333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 43,
+              "losses": 208,
+              "delta": -5.390625,
+              "interval": [
+                -6.4716796875,
+                -4.286393229166666
+              ]
+            },
+            "start": {
+              "wins": 58,
+              "losses": 87,
+              "delta": -0.059895833333333336,
+              "interval": [
+                -0.5859375,
+                0.4765625
+              ]
+            },
+            "sft": {
+              "wins": 61,
+              "losses": 85,
+              "delta": -0.15104166666666666,
+              "interval": [
+                -0.6302083333333334,
+                0.3516927083333338
+              ]
+            },
+            "rloo": {
+              "wins": 58,
+              "losses": 90,
+              "delta": -0.09635416666666667,
+              "interval": [
+                -0.5938151041666666,
+                0.4037109375000002
+              ]
+            },
+            "group": {
+              "wins": 60,
+              "losses": 87,
+              "delta": -0.109375,
+              "interval": [
+                -0.5989583333333334,
+                0.3723958333333333
+              ]
+            },
+            "perfect": {
+              "wins": 59,
+              "losses": 83,
+              "delta": -0.1015625,
+              "interval": [
+                -0.578125,
+                0.3619791666666667
+              ]
+            }
+          },
+          "elapsed_ms": {
+            "longest": [
+              83.557093,
+              98.596625,
+              86.659972
+            ],
+            "diverse": [
+              80.822626,
+              104.254947,
+              147.334755
+            ],
+            "direct": [
+              576.871886,
+              328.759024,
+              548.145822
+            ],
+            "shuffled": [
+              465.81603,
+              507.161977,
+              495.133672
+            ],
+            "start": [
+              521.090417,
+              569.597896,
+              382.57889
+            ],
+            "sft": [
+              418.479533,
+              511.268855,
+              411.3455
+            ],
+            "rloo": [
+              542.733297,
+              515.699627,
+              520.102186
+            ],
+            "group": [
+              473.162198,
+              481.139495,
+              538.137304
+            ],
+            "perfect": [
+              610.524575,
+              443.530946,
+              530.859704
+            ]
+          },
+          "median_ms": {
+            "longest": 86.659972,
+            "diverse": 104.254947,
+            "direct": 548.145822,
+            "shuffled": 495.133672,
+            "start": 521.090417,
+            "sft": 418.479533,
+            "rloo": 520.102186,
+            "group": 481.139495,
+            "perfect": 530.859704
+          }
+        },
+        {
+          "seed": 746,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 374,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.5123918386885573,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.514096866440343,
+            "std": [
+              0.9860006001395979,
+              0.6869204594593172,
+              0.7014576580983329,
+              0.7512021263543146,
+              0.6638707543223833,
+              0.6662811160512363
+            ]
+          },
+          "shuffled": {
+            "mse": 0.6803106433307462,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.707127321615656,
+            "std": [
+              0.1602795409184185,
+              0.17264670863964957,
+              0.16631553118864628,
+              0.15490607162890654,
+              0.15903984647374592,
+              0.15240909552337448
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 349,
+              "exact": 326,
+              "mean_classes": 6.872395833333333,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 334,
+              "mean_classes": 6.997395833333333,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 359,
+              "exact": 335,
+              "mean_classes": 6.955729166666667,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 322,
+              "exact": 300,
+              "mean_classes": 6.182291666666667,
+              "executions": 8
+            },
+            "start": {
+              "correct": 351,
+              "exact": 327,
+              "mean_classes": 6.911458333333333,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 348,
+              "exact": 324,
+              "mean_classes": 6.901041666666667,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 350,
+              "exact": 326,
+              "mean_classes": 6.927083333333333,
+              "executions": 8
+            },
+            "group": {
+              "correct": 350,
+              "exact": 326,
+              "mean_classes": 6.927083333333333,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 351,
+              "exact": 328,
+              "mean_classes": 6.903645833333333,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 4,
+              "losses": 2,
+              "delta": 0.005208333333333333,
+              "interval": [
+                -0.0078125,
+                0.018229166666666668
+              ]
+            },
+            "group": {
+              "wins": 5,
+              "losses": 3,
+              "delta": 0.005208333333333333,
+              "interval": [
+                -0.0078125,
+                0.020833333333333332
+              ]
+            },
+            "perfect": {
+              "wins": 6,
+              "losses": 3,
+              "delta": 0.0078125,
+              "interval": [
+                -0.0078125,
+                0.0234375
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 13394,
+            "diverse": 13230,
+            "direct": 13332,
+            "shuffled": 15059,
+            "start": 13408,
+            "sft": 13457,
+            "rloo": 13470,
+            "group": 13481,
+            "perfect": 13539
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 55,
+              "losses": 51,
+              "delta": 0.4270833333333333,
+              "interval": [
+                0.12753906250000002,
+                0.7448567708333336
+              ]
+            },
+            "direct": {
+              "wins": 54,
+              "losses": 70,
+              "delta": 0.16145833333333334,
+              "interval": [
+                -0.16927083333333334,
+                0.4973958333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 42,
+              "losses": 184,
+              "delta": -4.3359375,
+              "interval": [
+                -5.328190104166667,
+                -3.3853515624999995
+              ]
+            },
+            "start": {
+              "wins": 51,
+              "losses": 84,
+              "delta": -0.036458333333333336,
+              "interval": [
+                -0.4427083333333333,
+                0.3828776041666669
+              ]
+            },
+            "sft": {
+              "wins": 50,
+              "losses": 88,
+              "delta": -0.1640625,
+              "interval": [
+                -0.596484375,
+                0.2891276041666669
+              ]
+            },
+            "rloo": {
+              "wins": 46,
+              "losses": 85,
+              "delta": -0.19791666666666666,
+              "interval": [
+                -0.5859375,
+                0.1953125
+              ]
+            },
+            "group": {
+              "wins": 45,
+              "losses": 84,
+              "delta": -0.2265625,
+              "interval": [
+                -0.6095052083333333,
+                0.15885416666666666
+              ]
+            },
+            "perfect": {
+              "wins": 42,
+              "losses": 89,
+              "delta": -0.3776041666666667,
+              "interval": [
+                -0.7708984375,
+                0.03125
+              ]
+            }
+          },
+          "elapsed_ms": {},
+          "median_ms": {}
+        },
+        {
+          "seed": 747,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 374,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.4969481232922451,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.494182163964818,
+            "std": [
+              0.9372986104393333,
+              0.7260244888025161,
+              0.6784890111817234,
+              0.7342639233999126,
+              0.6209403155307758,
+              0.5838201644487183
+            ]
+          },
+          "shuffled": {
+            "mse": 0.689716866383933,
+            "zero_mse": 0.6653034222290957,
+            "effective_rank": 5.763214908852758,
+            "std": [
+              0.16898214198727318,
+              0.1817732369024715,
+              0.16813322451718235,
+              0.1697232227815429,
+              0.16297788295256163,
+              0.17089667864149222
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 349,
+              "exact": 326,
+              "mean_classes": 6.872395833333333,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 334,
+              "mean_classes": 6.997395833333333,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 359,
+              "exact": 335,
+              "mean_classes": 6.955729166666667,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 323,
+              "exact": 302,
+              "mean_classes": 6.278645833333333,
+              "executions": 8
+            },
+            "start": {
+              "correct": 354,
+              "exact": 331,
+              "mean_classes": 6.9140625,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 352,
+              "exact": 330,
+              "mean_classes": 6.869791666666667,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 353,
+              "exact": 330,
+              "mean_classes": 6.908854166666667,
+              "executions": 8
+            },
+            "group": {
+              "correct": 354,
+              "exact": 330,
+              "mean_classes": 6.90625,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 352,
+              "exact": 328,
+              "mean_classes": 6.888020833333333,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 7,
+              "losses": 6,
+              "delta": 0.0026041666666666665,
+              "interval": [
+                -0.015625,
+                0.020833333333333332
+              ]
+            },
+            "group": {
+              "wins": 7,
+              "losses": 5,
+              "delta": 0.005208333333333333,
+              "interval": [
+                -0.013020833333333334,
+                0.020833333333333332
+              ]
+            },
+            "perfect": {
+              "wins": 8,
+              "losses": 8,
+              "delta": 0.0,
+              "interval": [
+                -0.020833333333333332,
+                0.020833333333333332
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 13394,
+            "diverse": 13230,
+            "direct": 13332,
+            "shuffled": 14828,
+            "start": 13422,
+            "sft": 13517,
+            "rloo": 13428,
+            "group": 13437,
+            "perfect": 13443
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 55,
+              "losses": 51,
+              "delta": 0.4270833333333333,
+              "interval": [
+                0.12753906250000002,
+                0.7448567708333336
+              ]
+            },
+            "direct": {
+              "wins": 54,
+              "losses": 70,
+              "delta": 0.16145833333333334,
+              "interval": [
+                -0.16927083333333334,
+                0.4973958333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 49,
+              "losses": 183,
+              "delta": -3.734375,
+              "interval": [
+                -4.6302734375,
+                -2.804622395833333
+              ]
+            },
+            "start": {
+              "wins": 60,
+              "losses": 84,
+              "delta": -0.07291666666666667,
+              "interval": [
+                -0.5338541666666666,
+                0.3828125
+              ]
+            },
+            "sft": {
+              "wins": 59,
+              "losses": 100,
+              "delta": -0.3203125,
+              "interval": [
+                -0.8203125,
+                0.1875651041666669
+              ]
+            },
+            "rloo": {
+              "wins": 56,
+              "losses": 84,
+              "delta": -0.08854166666666667,
+              "interval": [
+                -0.5338541666666666,
+                0.3489583333333333
+              ]
+            },
+            "group": {
+              "wins": 56,
+              "losses": 85,
+              "delta": -0.11197916666666667,
+              "interval": [
+                -0.5442708333333334,
+                0.3229166666666667
+              ]
+            },
+            "perfect": {
+              "wins": 52,
+              "losses": 89,
+              "delta": -0.12760416666666666,
+              "interval": [
+                -0.5416666666666666,
+                0.3098958333333333
+              ]
+            }
+          },
+          "elapsed_ms": {},
+          "median_ms": {}
+        }
+      ]
+    },
+    {
+      "sample_seed": 5319213,
+      "studies": [
+        {
+          "seed": 745,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 375,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.4884147208163596,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.340280761452975,
+            "std": [
+              1.0114668254732924,
+              0.7451532536404412,
+              0.6202529824833347,
+              0.7275580536315217,
+              0.6301830022312731,
+              0.5754036513808632
+            ]
+          },
+          "shuffled": {
+            "mse": 0.6626871556552535,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.449281818863153,
+            "std": [
+              0.14081813644393631,
+              0.16264728710814488,
+              0.2013134289997355,
+              0.1517682693407121,
+              0.16882525584788108,
+              0.17916073529631987
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 356,
+              "exact": 325,
+              "mean_classes": 6.776041666666667,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 327,
+              "mean_classes": 6.84375,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 358,
+              "exact": 329,
+              "mean_classes": 6.848958333333333,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 309,
+              "exact": 282,
+              "mean_classes": 5.981770833333333,
+              "executions": 8
+            },
+            "start": {
+              "correct": 357,
+              "exact": 328,
+              "mean_classes": 6.8359375,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 354,
+              "exact": 326,
+              "mean_classes": 6.828125,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 356,
+              "exact": 327,
+              "mean_classes": 6.833333333333333,
+              "executions": 8
+            },
+            "group": {
+              "correct": 356,
+              "exact": 327,
+              "mean_classes": 6.841145833333333,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 355,
+              "exact": 327,
+              "mean_classes": 6.796875,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 4,
+              "losses": 2,
+              "delta": 0.005208333333333333,
+              "interval": [
+                -0.0078125,
+                0.018229166666666668
+              ]
+            },
+            "group": {
+              "wins": 5,
+              "losses": 3,
+              "delta": 0.005208333333333333,
+              "interval": [
+                -0.0078125,
+                0.020833333333333332
+              ]
+            },
+            "perfect": {
+              "wins": 6,
+              "losses": 5,
+              "delta": 0.0026041666666666665,
+              "interval": [
+                -0.013020833333333334,
+                0.018229166666666668
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 14219,
+            "diverse": 14150,
+            "direct": 14183,
+            "shuffled": 16125,
+            "start": 14312,
+            "sft": 14285,
+            "rloo": 14317,
+            "group": 14336,
+            "perfect": 14389
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 51,
+              "losses": 50,
+              "delta": 0.1796875,
+              "interval": [
+                -0.125,
+                0.484375
+              ]
+            },
+            "direct": {
+              "wins": 52,
+              "losses": 70,
+              "delta": 0.09375,
+              "interval": [
+                -0.23444010416666664,
+                0.4192708333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 53,
+              "losses": 195,
+              "delta": -4.963541666666667,
+              "interval": [
+                -6.119856770833334,
+                -3.869661458333333
+              ]
+            },
+            "start": {
+              "wins": 74,
+              "losses": 80,
+              "delta": -0.2421875,
+              "interval": [
+                -0.6667317708333332,
+                0.18489583333333334
+              ]
+            },
+            "sft": {
+              "wins": 70,
+              "losses": 87,
+              "delta": -0.171875,
+              "interval": [
+                -0.6276692708333332,
+                0.3255208333333333
+              ]
+            },
+            "rloo": {
+              "wins": 70,
+              "losses": 76,
+              "delta": -0.2552083333333333,
+              "interval": [
+                -0.6589192708333332,
+                0.15364583333333334
+              ]
+            },
+            "group": {
+              "wins": 65,
+              "losses": 79,
+              "delta": -0.3046875,
+              "interval": [
+                -0.7395833333333334,
+                0.13027343750000026
+              ]
+            },
+            "perfect": {
+              "wins": 60,
+              "losses": 83,
+              "delta": -0.4427083333333333,
+              "interval": [
+                -0.8932291666666666,
+                -0.015625
+              ]
+            }
+          },
+          "elapsed_ms": {
+            "longest": [
+              87.21286,
+              66.879418,
+              97.475101
+            ],
+            "diverse": [
+              100.651011,
+              81.946532,
+              143.497356
+            ],
+            "direct": [
+              529.027886,
+              425.759834,
+              473.781274
+            ],
+            "shuffled": [
+              532.368742,
+              385.416677,
+              341.436853
+            ],
+            "start": [
+              500.767518,
+              357.400511,
+              379.051229
+            ],
+            "sft": [
+              475.446916,
+              403.576769,
+              354.519548
+            ],
+            "rloo": [
+              410.088907,
+              431.34307,
+              347.608829
+            ],
+            "group": [
+              374.764317,
+              644.329302,
+              505.153217
+            ],
+            "perfect": [
+              390.28131,
+              385.651329,
+              469.739901
+            ]
+          },
+          "median_ms": {
+            "longest": 87.21286,
+            "diverse": 100.651011,
+            "direct": 473.781274,
+            "shuffled": 385.416677,
+            "start": 379.051229,
+            "sft": 403.576769,
+            "rloo": 410.088907,
+            "group": 505.153217,
+            "perfect": 390.28131
+          }
+        },
+        {
+          "seed": 746,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 375,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.4936241194182784,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.462882087212221,
+            "std": [
+              0.9810074847601493,
+              0.6742384597592446,
+              0.6555962802759409,
+              0.7497779494308972,
+              0.6351010838788359,
+              0.6464172791093723
+            ]
+          },
+          "shuffled": {
+            "mse": 0.6590185221097826,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.672836822285719,
+            "std": [
+              0.1713684591864346,
+              0.17322187215538307,
+              0.17502613303547487,
+              0.15544487047820527,
+              0.15472035533549355,
+              0.15677807881623756
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 356,
+              "exact": 325,
+              "mean_classes": 6.776041666666667,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 327,
+              "mean_classes": 6.84375,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 358,
+              "exact": 329,
+              "mean_classes": 6.848958333333333,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 319,
+              "exact": 289,
+              "mean_classes": 6.106770833333333,
+              "executions": 8
+            },
+            "start": {
+              "correct": 353,
+              "exact": 324,
+              "mean_classes": 6.822916666666667,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 356,
+              "exact": 326,
+              "mean_classes": 6.783854166666667,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 355,
+              "exact": 326,
+              "mean_classes": 6.848958333333333,
+              "executions": 8
+            },
+            "group": {
+              "correct": 355,
+              "exact": 326,
+              "mean_classes": 6.8359375,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 355,
+              "exact": 325,
+              "mean_classes": 6.833333333333333,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 3,
+              "losses": 4,
+              "delta": -0.0026041666666666665,
+              "interval": [
+                -0.015625,
+                0.010416666666666666
+              ]
+            },
+            "group": {
+              "wins": 2,
+              "losses": 3,
+              "delta": -0.0026041666666666665,
+              "interval": [
+                -0.015625,
+                0.0078125
+              ]
+            },
+            "perfect": {
+              "wins": 4,
+              "losses": 5,
+              "delta": -0.0026041666666666665,
+              "interval": [
+                -0.018229166666666668,
+                0.013020833333333334
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 14219,
+            "diverse": 14150,
+            "direct": 14183,
+            "shuffled": 15893,
+            "start": 14281,
+            "sft": 14350,
+            "rloo": 14233,
+            "group": 14246,
+            "perfect": 14268
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 51,
+              "losses": 50,
+              "delta": 0.1796875,
+              "interval": [
+                -0.125,
+                0.484375
+              ]
+            },
+            "direct": {
+              "wins": 52,
+              "losses": 70,
+              "delta": 0.09375,
+              "interval": [
+                -0.23444010416666664,
+                0.4192708333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 56,
+              "losses": 184,
+              "delta": -4.359375,
+              "interval": [
+                -5.354296875,
+                -3.3932291666666665
+              ]
+            },
+            "start": {
+              "wins": 67,
+              "losses": 74,
+              "delta": -0.16145833333333334,
+              "interval": [
+                -0.5364583333333334,
+                0.2031901041666669
+              ]
+            },
+            "sft": {
+              "wins": 69,
+              "losses": 89,
+              "delta": -0.3411458333333333,
+              "interval": [
+                -0.7682291666666666,
+                0.0859375
+              ]
+            },
+            "rloo": {
+              "wins": 63,
+              "losses": 72,
+              "delta": -0.036458333333333336,
+              "interval": [
+                -0.40891927083333335,
+                0.3151041666666667
+              ]
+            },
+            "group": {
+              "wins": 63,
+              "losses": 70,
+              "delta": -0.0703125,
+              "interval": [
+                -0.4453125,
+                0.28391927083333357
+              ]
+            },
+            "perfect": {
+              "wins": 57,
+              "losses": 75,
+              "delta": -0.12760416666666666,
+              "interval": [
+                -0.5,
+                0.23177083333333334
+              ]
+            }
+          },
+          "elapsed_ms": {},
+          "median_ms": {}
+        },
+        {
+          "seed": 747,
+          "tasks": 384,
+          "excluded": 0,
+          "exact_hits": 375,
+          "baseline_calls": 36864,
+          "predictor": {
+            "mse": 0.48572317126934184,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.5073840963087655,
+            "std": [
+              0.9270760593449497,
+              0.7103256342155927,
+              0.642771368153352,
+              0.7392162557913408,
+              0.5989556695714368,
+              0.5785401357609861
+            ]
+          },
+          "shuffled": {
+            "mse": 0.6729620282694995,
+            "zero_mse": 0.6458261504856391,
+            "effective_rank": 5.81705250414032,
+            "std": [
+              0.182713133045336,
+              0.17657064005656337,
+              0.17004279063696626,
+              0.1709014950597005,
+              0.17295785092354554,
+              0.17466745418210894
+            ]
+          },
+          "single_probe": {
+            "longest": {
+              "correct": 356,
+              "exact": 325,
+              "mean_classes": 6.776041666666667,
+              "executions": 8
+            },
+            "diverse": {
+              "correct": 358,
+              "exact": 327,
+              "mean_classes": 6.84375,
+              "executions": 8
+            },
+            "direct": {
+              "correct": 358,
+              "exact": 329,
+              "mean_classes": 6.848958333333333,
+              "executions": 8
+            },
+            "shuffled": {
+              "correct": 324,
+              "exact": 297,
+              "mean_classes": 6.203125,
+              "executions": 8
+            },
+            "start": {
+              "correct": 359,
+              "exact": 329,
+              "mean_classes": 6.794270833333333,
+              "executions": 8
+            },
+            "sft": {
+              "correct": 358,
+              "exact": 328,
+              "mean_classes": 6.776041666666667,
+              "executions": 8
+            },
+            "rloo": {
+              "correct": 359,
+              "exact": 329,
+              "mean_classes": 6.794270833333333,
+              "executions": 8
+            },
+            "group": {
+              "correct": 358,
+              "exact": 328,
+              "mean_classes": 6.78125,
+              "executions": 8
+            },
+            "perfect": {
+              "correct": 354,
+              "exact": 324,
+              "mean_classes": 6.770833333333333,
+              "executions": 8
+            }
+          },
+          "vs_supervised": {
+            "rloo": {
+              "wins": 5,
+              "losses": 4,
+              "delta": 0.0026041666666666665,
+              "interval": [
+                -0.013020833333333334,
+                0.018229166666666668
+              ]
+            },
+            "group": {
+              "wins": 5,
+              "losses": 5,
+              "delta": 0.0,
+              "interval": [
+                -0.015625,
+                0.015625
+              ]
+            },
+            "perfect": {
+              "wins": 6,
+              "losses": 10,
+              "delta": -0.010416666666666666,
+              "interval": [
+                -0.03125,
+                0.007877604166666904
+              ]
+            }
+          },
+          "exact_calls": {
+            "longest": 14219,
+            "diverse": 14150,
+            "direct": 14183,
+            "shuffled": 15581,
+            "start": 14345,
+            "sft": 14345,
+            "rloo": 14330,
+            "group": 14330,
+            "perfect": 14405
+          },
+          "calls_saved_vs_longest": {
+            "longest": {
+              "wins": 0,
+              "losses": 0,
+              "delta": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "diverse": {
+              "wins": 51,
+              "losses": 50,
+              "delta": 0.1796875,
+              "interval": [
+                -0.125,
+                0.484375
+              ]
+            },
+            "direct": {
+              "wins": 52,
+              "losses": 70,
+              "delta": 0.09375,
+              "interval": [
+                -0.23444010416666664,
+                0.4192708333333333
+              ]
+            },
+            "shuffled": {
+              "wins": 61,
+              "losses": 172,
+              "delta": -3.546875,
+              "interval": [
+                -4.419270833333333,
+                -2.6744791666666665
+              ]
+            },
+            "start": {
+              "wins": 55,
+              "losses": 90,
+              "delta": -0.328125,
+              "interval": [
+                -0.768359375,
+                0.09375
+              ]
+            },
+            "sft": {
+              "wins": 65,
+              "losses": 90,
+              "delta": -0.328125,
+              "interval": [
+                -0.7422526041666666,
+                0.09114583333333333
+              ]
+            },
+            "rloo": {
+              "wins": 51,
+              "losses": 86,
+              "delta": -0.2890625,
+              "interval": [
+                -0.7188802083333333,
+                0.12760416666666666
+              ]
+            },
+            "group": {
+              "wins": 53,
+              "losses": 84,
+              "delta": -0.2890625,
+              "interval": [
+                -0.7109375,
+                0.11464843750000023
+              ]
+            },
+            "perfect": {
+              "wins": 55,
+              "losses": 89,
+              "delta": -0.484375,
+              "interval": [
+                -0.9505208333333334,
+                -0.0390625
+              ]
+            }
+          },
+          "elapsed_ms": {},
+          "median_ms": {}
+        }
+      ]
+    }
+  ]
+}
