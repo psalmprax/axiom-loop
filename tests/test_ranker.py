@@ -1,0 +1,94 @@
+"""The batched interpreter, search and training stages of the trained-ranker study. Skipped where PyTorch is missing."""
+import random
+
+import pytest
+
+torch = pytest.importorskip("torch")
+
+from axiom_loop.domains import nnps  # noqa: E402
+from axiom_loop.investigation import ranker as rk  # noqa: E402
+
+CPU = torch.device("cpu")
+
+
+@pytest.fixture(scope="module")
+def ends():
+    return rk.Endings(CPU)
+
+
+def rows(x, n):
+    return [[r[:k] for r, k in zip(a, b)] for a, b in zip(x.tolist(), n.tolist())]
+
+
+def test_batched_operations_match_the_project_interpreter():
+    dsl, _ = nnps._import()
+    rng = random.Random(4)
+    lists = [[rng.choice((rng.randint(-9, 9), rng.randint(-5, 5), rng.randint(-40000, 40000))) for _ in range(rng.randint(0, 9))] for _ in range(1500)]
+    x, n = rk.to_tensors([lists[i:i + 5] for i in range(0, 1500, 5)], CPU)
+    for k in range(rk.OPS):
+        a, b, ok = rk.prim(k, x, n)
+        got = [r for item in rows(a, b) for r in item]
+        for want, have, fine in zip((dsl.run([k], v) for v in lists), got, ok.flatten().tolist()):
+            assert fine == (want is not None) and (want is None or want == have), k
+
+
+def test_reversible_steps_come_back():
+    g = torch.Generator().manual_seed(3)
+    start = rk.inputs((400, 5), g, CPU)
+    for k in rk.UNDO:
+        x, n, _ = rk.prim(k, *start)
+        a, b, ok = rk.back(k, x, n)
+        c, d, _ = rk.prim(k, a, b)
+        assert ok.all() and (c[ok] == x[ok]).all() and (d[ok] == n[ok]).all(), k
+
+
+def test_drawn_tasks_follow_the_project_rules():
+    dsl, _ = nnps._import()
+    prog, xs, ns = rk.draw(40, torch.Generator().manual_seed(5), CPU)
+    for p, ins, outs in zip(prog.tolist(), rows(xs[:, 0], ns[:, 0]), rows(xs[:, -1], ns[:, -1])):
+        assert [dsl.run(p, v) for v in ins] == outs and nnps.nondegenerate(ins, outs)
+
+
+def test_every_answer_replays_and_keeping_the_source_helps(ends):
+    dsl, _ = nnps._import()
+    prog, xs, ns = rk.draw(6, torch.Generator().manual_seed(6), CPU)
+    tasks = [{"ins": a, "outs": b, "hidden": {"prog": p}} for p, a, b in zip(prog.tolist(), rows(xs[:, 0], ns[:, 0]), rows(xs[:, -1], ns[:, -1]))]
+    plain, _ = rk.solve(tasks, "hand", None, 40, CPU, ends)
+    kept, _ = rk.solve(tasks, "hand", None, 40, CPU, ends, keep=True)
+    for t, a, b in zip(tasks, plain, kept):
+        for p in a["answers"] + b["answers"]:
+            assert len(p) <= rk.LEN and [dsl.run(p, v) for v in t["ins"]] == t["outs"]
+        assert b["held"] >= a["held"]
+    assert all(r["answers"] for r in kept)
+
+
+def test_order_of_examples_does_not_change_the_score():
+    torch.manual_seed(1)
+    net = rk.Ranker(16)
+    _, xs, ns = rk.draw(8, torch.Generator().manual_seed(7), CPU)
+    x, n, gx, gn = xs[:, 9], ns[:, 9], xs[:, -1], ns[:, -1]
+    d, q = torch.full((8,), 9), torch.tensor([3, 0, 4, 1, 2])
+    a, b = net(*rk.encode(x, n, gx, gn, d)), net(*rk.encode(x[:, q], n[:, q], gx[:, q], gn[:, q], d))
+    assert rk.encode(x, n, gx, gn, d)[0].shape == (8, 5, rk.FE) and torch.allclose(a, b, atol=1e-5)
+
+
+def test_all_three_stages_and_the_chooser_run(ends):
+    torch.manual_seed(1)
+    net, quiet = rk.Ranker(16), lambda *a, **k: None
+    for stage in ("pre", "post", "rl"):
+        old = [p.clone() for p in net.parameters()]
+        log = rk.phase(net, stage, 6, 3, CPU, ends, tasks=2, width=12, say=quiet)
+        assert log["programs"] and any((a != b).any() for a, b in zip(old, net.parameters())), stage
+        assert all(p.isfinite().all() for p in net.parameters())
+    assert log["rl"]["groups"] > 0 and log["rl"]["fits"] >= log["rl"]["wrong"]
+    model, report = rk.train_chooser(net, 8, ends, torch.Generator().manual_seed(2), CPU, width=24, tasks=4)
+    assert report["groups"] > 0
+
+
+def test_a_restart_keeps_finished_parts(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(rk, "phase", lambda net, stage, *a, **k: calls.append(stage) or {"stage": stage})
+    monkeypatch.setattr(rk, "train_chooser", lambda *a: (rk.Chooser(), {}))
+    for _ in range(2):
+        rk.train(tmp_path, [1, 2], 1, 1, 1, CPU, h=8, say=lambda *a, **k: None)
+    assert calls == ["pre", "post", "rl"] * 2

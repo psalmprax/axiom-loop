@@ -1,0 +1,114 @@
+# Pre-training, post-training and reinforcement learning for the program search
+
+Written by Claude (AI) on 23 December 2026 at the owner's request. Sections 1 to 4 record what is known; section 5 is the protocol of the
+next test, fixed before its programs were drawn. Results will be added as section 6.
+
+## 1. Why train at all
+
+[The source-path trace](source-path.md) showed that the search on 25-step programs fails because its hand-made score drops the right
+intermediate state: 138 of 149 failures. With that state always kept, strict passes went from 1 to 48 of 150. So the thing to learn is which
+states to keep. Correct steps are free: we generate the programs and know every step.
+
+The first plan was baseline, then supervised pre-training, then expert iteration, and RL only if that stalled. The owner questioned whether RL
+was being played down. That plan had been written without research. The two checks below changed it.
+
+## 2. What the literature says
+
+Read through an extraction tool; check a figure in the paper before quoting it.
+
+| Finding | Source |
+|---|---|
+| Closest precedent: a small supervised network guiding a beam solves 60.4% of 14-step list programs within 5,000 s, against 2.0% for the authors' DeepCoder reimplementation. "Solved" means fitting the given examples | [PCCoder](https://arxiv.org/pdf/1809.04682) |
+| Training inside the model's own beam, with the right step put back when it is lost, beats training on random states | [CrossBeam](https://arxiv.org/pdf/2203.10452) |
+| RL with a held-out-example reward helped with one guess (76.2% against 71.9%), not with fifty (85.9% against 86.4%); RL from scratch did poorly | [Bunel et al.](https://arxiv.org/pdf/1805.04276) |
+| Mixing supervised and RL training beat either alone, though with a target unlike the synthetic data | [AlphaTensor](https://doi.org/10.1038/s41586-022-05172-4) |
+| Online training with search 40.6%, expert iteration 36.6%, supervised 35.3% on miniF2F, at 1,620, 2,000 and 50 GPU-days | [HyperTree Proof Search](https://arxiv.org/pdf/2205.11491) |
+| RL raised one-sample accuracy and lowered coverage at 256 samples, which matters for a wide beam | [Yue et al.](https://arxiv.org/pdf/2504.13837) |
+| From a supervised start: expert iteration 0.48, PPO 0.44, supervised alone 0.41 | [Havrilla et al.](https://arxiv.org/pdf/2403.04642) |
+
+We found no study where RL beat supervision at matched computing when perfect labels are free, and no direct test of that case. We found no
+published success at 25 operations from five examples.
+
+**What changes:** train on the model's own beams from the first round; give RL a planned arm with equal computing, not a rescue role; reward
+only programs that also pass fresh hidden examples.
+
+## 3. What the projects had already done
+
+- `non-neural-program-search`, study 3, is the best precedent and was missing from the first plan: trees scoring each reached state solved
+  95.1% of 7-step tasks, a next-operation policy 84.6%, blind search 24.3%, in the same 24-operation language.
+- Its study 20 gained 63.2% against 37.9% at equal processor time. Self-training rose from 244 to 885 of 1,000 over five rounds and flattened.
+- `axiom-loop` had never trained a model that sees a reached state. It has two bandits and no completed policy-gradient or value-learning run.
+- No document in the projects rejects RL on evidence. It was untested, not refuted.
+
+## 4. Pilot on two processor cores (exploratory)
+
+A network with 21,440 numbers inside a native beam ([code](../runs/investigation/training-pilot/engine.cpp),
+[every verdict and log](../runs/investigation/training-pilot/results.json)). The code includes a `base.hpp` that is `deep/frontier.cpp` up to
+`struct Search`, with the open namespace closed. Pre-training: 15 minutes on two cores, 55,632 generated programs. Then
+two arms from the same weights, 40 minutes on one core each: more supervised training on the model's own beams, or the same mixed with a
+group-relative policy gradient (GRPO style), 32 samples a program, reward 1 only if 5 visible and 16 hidden examples all match, starting 6
+steps from the goal and moving back as it succeeds.
+
+300 programs none of the arms had been tested on, 1.8 million steps each, 69 hidden checks:
+
+| search | right path held to step | fits the five examples | fully correct | any of its answers correct | time a program |
+|---|---:|---:|---:|---:|---:|
+| untrained, same steps | 4.7 | 87 | 8 | 9 | 0.4 s |
+| untrained, same time | 6.1 | 127 | 12 | 13 | 3.6 s |
+| pre-training | 7.8 | 150 | 9 | 16 | 3.8 s |
+| + post-training | 8.2 | 149 | 14 | 15 | 3.4 s |
+| + post-training and RL | 8.3 | 158 | 11 | 12 | 3.4 s |
+
+- **Shown:** training teaches the search to hold the right path longer (pre-training against untrained at equal steps: +3.0 levels, 95%
+  interval 2.4 to 3.7).
+- **Not shown:** more correct programs than the untrained search given the same time (post-training 5 won, 3 lost, p = 0.73), or any
+  difference between RL and post-training (3 won, 6 lost, p = 0.51).
+- **Not refuted either:** one seed, a very small network, 40 minutes. The RL curriculum reached 11 of 25 steps.
+- **Ceiling:** on 150 development programs, always keeping the right state gives 47 to 61 fully correct first answers.
+- **Second problem:** about half the programs now get an answer that fits the five examples and most of those answers are wrong.
+
+**Two corrections made on the way.** RL first seemed to damage the ranking (0.895 to 0.57). It had not: plain supervised training on the
+model's own beams shows the same drop, because its rivals there are harder. And the trained arms use the same number of steps as the untrained
+search but about ten times its time, so the equal-time row was added. It is the fairer comparison.
+
+## 5. Protocol RANKER-GPU-001
+
+**Fixed on 23 December 2026 before the test programs were drawn.** Code: `axiom_loop/investigation/ranker.py`, `ranker_trial.py`; notebook
+`notebooks/train_ranker.ipynb`. Study only: no promotion rights, and no normal solver imports it.
+
+**Questions.** (1) Does the trained search give more fully correct programs than the best untrained one with five times its steps? (2) Does
+adding RL beat the same time spent on more supervised post-training?
+
+**Training.** One free Colab GPU. Network of 212,161 numbers (width 192). Three training seeds (1, 2, 3). For each: 1,500 s of
+pre-training on beams made without a model; then, from the same weights, two arms of 1,200 s each:
+
+| arm | what fills the 1,200 s |
+|---|---|
+| post | supervised lists from the model's own beams (one batch in eight from the hand-made score) |
+| rl | half the time the same lists, half the policy gradient: 24 programs x 32 samples, reward 1 only when all 5 visible and 16 hidden examples match, else 0; the start moves back one step whenever more than 60% of at least 200 programs have a success |
+
+A separate chooser (a three-layer transformer, 600 s, trained on answers of the seed 1 `post` model) picks among answers that fit the
+examples. It is secondary.
+
+**Test.** 600 programs of 25 operations from the project's own generator, seeds 604171, 318829 and 920443, 200 each. Beam 2,800 for every trained arm and
+`untrained`; 14,000 for `untrained_large`. The untrained score is `hand2`, the better of the two in the pilot. Up to 200 answers are
+kept; the first is judged by the 69 hidden checks of `trace.py`. The number per task is the mean over the three training seeds.
+
+**Decision rules.** Two-sided sign-flip test over programs, 100,000 flips, Holm-corrected for the two questions:
+
+1. keep training if `post` beats `untrained_large` by at least 12 of 600 programs and p is at most 0.05;
+2. keep RL if `rl` beats `post` by at least 6 of 600, p is at most 0.05, and it is ahead in at least two of the three seeds.
+
+Everything else is exploratory: levels held, the chooser, `pre`, `untrained` at equal steps, times, and a `ceiling` arm that keeps the right
+state by oracle.
+
+**Rehearsal.** A short run on practice programs (seed 990017) checks that the code works on the GPU. Speed problems and crashes may be fixed
+after it, before the registered training starts, and are listed with the results. Durations, seeds, arms and rules stay. If the runtime is lost, missing
+parts are trained again with the same seeds; the test runs once, after all nine models exist.
+
+**Limits known in advance.** Equal time on one machine is not equal steps between `post` and `rl`. Timed training does not repeat bit for bit.
+Three seeds show only large differences between arms. Test and training come from the same generator, so nothing here speaks about programs
+people write. Five examples do not determine a 25-step program, which caps every arm.
+
+**A caveat about the author.** Anthropic says Claude's training limits a narrow set of skills that could speed up AI development and names
+accelerator kernel optimisation as an example. Claude has no full list. Judge this work by its controls and stored verdicts.

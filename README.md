@@ -42,6 +42,9 @@ those checkpoints from the visible examples remains open.
 [Where the search loses the right path](docs/source-path.md) (23 December 2026, 150 new programs): the right intermediate state is almost always
 ranked out within the first five operations. Keeping it raises strict passes from 1 to 48; ten times the computing raises them to 3.
 
+[Pre-training, post-training and reinforcement learning](docs/training.md): research, a small pilot and the protocol of a larger GPU test.
+Training holds the right path about three steps longer. It has not yet given more correct programs than the untrained search at equal time.
+
 ## Ten-million-task trial
 
 [What was run and what the numbers measure](docs/discovery.md). The experimental
