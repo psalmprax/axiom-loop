@@ -118,6 +118,10 @@ never searched twice. From the log on the page: pre-training saw about 119,000 p
 RL arms the curriculum reached 11 of 25 steps and stayed there, as in the pilot, with 22% of fitting samples wrong on hidden examples.
 These are training figures. They say nothing about which arm solves more.
 
+**Place of the second attempt.** Either free Colab again, saving to Drive, or a Kaggle notebook (`notebooks/train_ranker_kaggle.ipynb`),
+which offers the same T4 card and runs unattended. All nine models are trained in the same place. Nothing else in the protocol changes.
+Colab's rules do not allow a second account to get around its usage limits, so that is not used.
+
 **Limits known in advance.** Equal time on one machine is not equal steps between `post` and `rl`. Timed training does not repeat bit for bit.
 Three seeds show only large differences between arms. Test and training come from the same generator, so nothing here speaks about programs
 people write. Five examples do not determine a 25-step program, which caps every arm.
