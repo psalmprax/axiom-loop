@@ -21,23 +21,41 @@ def engine():
         yield exe
 
 
-def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0):
-    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4)
+def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0, weights=None):
+    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4, 5, 6)
             or not 1 <= len(tasks) <= 10000 or type(width) is not int or not 1 <= width <= 4096
             or type(depth) is not int or not 1 <= depth <= 25
             or type(budget) is not int or not 100 <= budget <= 6000000):
         raise ValueError('invalid search settings')
-    stream = [len(tasks)]
+    w_tokens = []
+    if mode in (5, 6):
+        if weights is None or len(weights) != 6:
+            raise ValueError('mode 5/6 requires 6-tuple MLP weights (w1, b1, wv, bv, wp, bp)')
+        w1, b1, wv, bv, wp, bp = weights
+        if (len(w1) != 32 or any(len(r) != 16 for r in w1) or len(b1) != 32
+                or len(wv) != 32 or len(wp) != 24 or any(len(r) != 32 for r in wp) or len(bp) != 24):
+            raise ValueError('invalid guided MLP weight shapes')
+        w_tokens = (
+            [f'{float(v):.8g}' for r in w1 for v in r]
+            + [f'{float(v):.8g}' for v in b1]
+            + [f'{float(v):.8g}' for v in wv]
+            + [f'{float(bv):.8g}']
+            + [f'{float(v):.8g}' for r in wp for v in r]
+            + [f'{float(v):.8g}' for v in bp]
+        )
+    stream = [str(len(tasks))]
     for xs, ys in tasks:
-        stream.extend([width, depth, budget, int(bridge), mode])
+        stream.extend(map(str, [width, depth, budget, int(bridge), mode]))
         for rows in (xs, ys):
             if len(rows) != 5:
                 raise ValueError('require five examples')
             for row in rows:
                 if len(row) > 9 or any(type(x) is not int or abs(x) > 10**9 for x in row):
                     raise ValueError('invalid list')
-                stream.extend([len(row), *row])
-    proc = subprocess.run([str(exe)], input=' '.join(map(str, stream)), capture_output=True,
+                stream.extend(map(str, [len(row), *row]))
+        if w_tokens:
+            stream.extend(w_tokens)
+    proc = subprocess.run([str(exe)], input=' '.join(stream), capture_output=True,
                           text=True, timeout=600, check=True)
     records = []
     for line, (xs, ys) in zip(proc.stdout.splitlines(), tasks, strict=True):

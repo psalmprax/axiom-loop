@@ -35,12 +35,49 @@ def features(beam,questions):
     return np.column_stack((a,(counts[ix][None,:,None]*a[:,None,:]).reshape(len(a),-1)))
 
 
+def rich_features(beam,questions):
+    """All-24-op disagreement + first/last-op disagreement features for beam-conditioned ranking."""
+    if (len(beam)!=8 or not 2<=len(questions)<=128 or
+            len(set(map(tuple,questions)))!=len(questions) or
+            any(not 1<=len(p)<=25 or any(type(v) is not int or not 0<=v<24 for v in p) for p in beam)
+            or any(not 1<=len(q)<=9 or any(type(v) is not int or abs(v)>10 for v in q) for q in questions)):
+        raise ValueError('invalid program or probe menu')
+    counts=np.bincount([v for p in beam for v in set(p)],minlength=24)/8.0
+    disagree=4.0*counts*(1.0-counts)
+    first_c=np.bincount([p[0] for p in beam],minlength=24)/8.0
+    first_dis=4.0*first_c*(1.0-first_c)
+    last_c=np.bincount([p[-1] for p in beam],minlength=24)/8.0
+    last_dis=4.0*last_c*(1.0-last_c)
+    rows=[]
+    for q in questions:
+        size=len(q)
+        unique=set(q)
+        pos=sum(x>0 for x in q)
+        neg=sum(x<0 for x in q)
+        odd=sum(x%2 for x in q)
+        even=size-odd
+        groups={(int(x>0)-int(x<0),x%2) for x in unique}
+        dx=[b-a for a,b in zip(q,q[1:])]
+        rows.append([size,len(unique),len(set(map(abs,q))),pos,neg,odd,even,
+            min(pos,neg),min(odd,even),len(groups),max(q)-min(q),len(set(dx)),
+            sum(v<0 for v in dx),int(q[0]!=q[-1]),abs(q[0]),abs(q[-1]),
+            int(0 in unique),int(1 in unique),int(-1 in unique),size-len(unique),
+            int(odd==0),int(even==0),int(neg==0),int(pos==0),
+            sum(abs(x)>1 for x in unique),sum(abs(x)>2 for x in unique)])
+    a=np.asarray(rows,dtype=float)/_DENOM
+    # 24 op-disagreement + 12 first-op + 12 last-op structural interactions -> 26 * 49 = 1274 features.
+    key_ops=[0,1,6,8,9,10,11,12,13,18,20,23]
+    ctx=np.concatenate((disagree,first_dis[key_ops],last_dis[key_ops]))
+    return np.column_stack((a,(ctx[None,:,None]*a[:,None,:]).reshape(len(a),-1)))
+
+
 @dataclass
 class Ranker:
     weights:np.ndarray
+    feature_fn:object=features
 
     def choose(self,beam,questions):
-        score=features(beam,questions)@self.weights
+        score=self.feature_fn(beam,questions)@self.weights
         if not np.isfinite(score).all():
             raise ValueError('invalid ranker')
         return int(score.argmax())
@@ -192,6 +229,7 @@ class LatentPolicy:
     projection: np.ndarray
     encoder: np.ndarray
     head: np.ndarray
+    feature_fn: object = features
 
     def predict(self,x):
         return (x-x.mean(axis=1,keepdims=True))@self.encoder
@@ -202,10 +240,10 @@ class LatentPolicy:
 
     def deploy(self):
         # Centering subtracts a menu-wide constant, preserving argmax.
-        return Ranker(self.encoder@self.head)
+        return Ranker(self.encoder@self.head,self.feature_fn)
 
 
-def fit_latent(x,observations,reward,*,rank=6,shuffle_seed=None):
+def fit_latent(x,observations,reward,*,rank=6,shuffle_seed=None,reg=10.0,feature_fn=features):
     """Predict an execution representation, then fit a cost head on frozen features."""
     from .predictive_queries import fit_target
     if (x.ndim!=3 or observations.ndim!=3 or x.shape[:2]!=observations.shape[:2]
@@ -220,8 +258,8 @@ def fit_latent(x,observations,reward,*,rank=6,shuffle_seed=None):
     def rows(a):
         return (a-a.mean(axis=1,keepdims=True)).reshape(-1,a.shape[-1])
     a=rows(x)
-    encoder=np.linalg.solve(a.T@a+10*np.eye(a.shape[1]),a.T@rows(targets))
+    encoder=np.linalg.solve(a.T@a+float(reg)*np.eye(a.shape[1]),a.T@rows(targets))
     z=a@encoder
     y=(reward-reward.mean(axis=1,keepdims=True)).ravel()
     head=np.linalg.solve(z.T@z+np.eye(rank),z.T@y)
-    return LatentPolicy(center,projection,encoder,head)
+    return LatentPolicy(center,projection,encoder,head,feature_fn)

@@ -58,6 +58,37 @@ struct Trial {
     std::vector<Word> answers;
     std::vector<std::pair<State,Word>> anchors;
     std::unordered_set<Word> known;
+    // 2-layer ReLU MLP (16 -> 32 -> 1 value + 24 op-policy logits).
+    std::array<std::array<double,16>,32> mlp_w1{};
+    std::array<double,32> mlp_b1{};
+    std::array<double,32> mlp_wv{};
+    double mlp_bv = 0.0;
+    std::array<std::array<double,32>,24> mlp_wp{};
+    std::array<double,24> mlp_bp{};
+    std::array<double,32> mlp_hidden(const std::array<double,16> &f) const {
+        std::array<double,32> h{};
+        for(int i=0;i<32;i++) {
+            double z = mlp_b1[i];
+            for(int k=0;k<16;k++) z += mlp_w1[i][k] * f[k];
+            h[i] = z > 0.0 ? z : 0.0;
+        }
+        return h;
+    }
+    double mlp_value(const State &s, const State &target, int depth, int lim) const {
+        auto h = mlp_hidden(state_features(s, target, depth, lim));
+        double v = mlp_bv;
+        for(int i=0;i<32;i++) v += mlp_wv[i] * h[i];
+        return v;
+    }
+    double mlp_anchor_value(const State &s, int depth) const {
+        double best = mlp_value(s, goal, depth, limit);
+        for(const auto &a:anchors) {
+            if(depth + int(a.second.size()) > limit) continue;
+            double v = mlp_value(s, a.first, depth, limit) + 0.04 * double(a.second.size());
+            if(v < best) best = v;
+        }
+        return best;
+    }
     // Fixed unlabeled inputs only. Distinguish functions which agree on the
     // public five rows, and do not spend the answer cap on syntax aliases.
     std::unordered_map<Key,size_t> behavioral;
@@ -138,7 +169,7 @@ struct Trial {
             }
             if(ok && same(check,goal)) {
                 if(!word->second.empty()) ++meetings;
-                if(mode==4)retain(candidate);
+                if(mode>=4)retain(candidate);
                 else answers.push_back(candidate);
                 if(answers.size()>=64) return;
             }
@@ -151,71 +182,205 @@ struct Trial {
                 return true;
         return false;
     }
+    static std::array<double,16> state_features(const State &s, const State &goal, int depth, int limit) {
+        double gap_sum=0, exact_len=0, pref_mm=0, suff_mm=0, rev_mm=0, elem_tot=0;
+        double ms_hit=0, lcs_hit=0, scorr_sum=0, scorr_n=0, sign_ok=0, par_ok=0;
+        double sorted_both=0, mag_diff=0, exact_row=0, non_empty=0;
+        for (int i=0;i<N;i++) {
+            const auto &a=s[i], &b=goal[i];
+            gap_sum += (a.n - b.n);
+            if (a.n == b.n) exact_len += 1.0;
+            if (a.n > 0) non_empty += 1.0;
+            if (a.n == b.n && std::equal(a.x, a.x+a.n, b.x)) exact_row += 1.0;
+            int ma=0, mb=0;
+            bool sa_ord=true, sb_ord=true;
+            int a_sign=0, b_sign=0, a_par=0, b_par=0;
+            for (int j=0;j<a.n;j++) {
+                ma = std::max(ma, std::abs(a.x[j]));
+                if (j && a.x[j] < a.x[j-1]) sa_ord=false;
+                a_sign |= (a.x[j]>0 ? 1 : (a.x[j]<0 ? 2 : 4));
+                a_par |= ((std::abs(a.x[j])%2)==0 ? 1 : 2);
+            }
+            for (int j=0;j<b.n;j++) {
+                mb = std::max(mb, std::abs(b.x[j]));
+                if (j && b.x[j] < b.x[j-1]) sb_ord=false;
+                b_sign |= (b.x[j]>0 ? 1 : (b.x[j]<0 ? 2 : 4));
+                b_par |= ((std::abs(b.x[j])%2)==0 ? 1 : 2);
+            }
+            if ((a_sign & b_sign) == b_sign) sign_ok += 1.0;
+            if ((a_par & b_par) == b_par) par_ok += 1.0;
+            if (sa_ord && sb_ord) sorted_both += 1.0;
+            mag_diff += std::abs(std::log1p(double(ma)) - std::log1p(double(mb)));
+            if (b.n == 0) continue;
+            elem_tot += b.n;
+            int off = a.n - b.n;
+            for (int j=0;j<b.n;j++) {
+                if (j >= a.n || a.x[j] != b.x[j]) pref_mm += 1.0;
+                if (off+j < 0 || off+j >= a.n || a.x[off+j] != b.x[j]) suff_mm += 1.0;
+                int rj = a.n - 1 - j;
+                if (rj < 0 || rj >= a.n || a.x[rj] != b.x[j]) rev_mm += 1.0;
+            }
+            // Multiset intersection count (exact for bounded length <= 12).
+            bool used[L]{};
+            for (int j=0;j<b.n;j++) {
+                for (int k=0;k<a.n;k++) {
+                    if (!used[k] && a.x[k] == b.x[j]) { used[k]=true; ms_hit += 1.0; break; }
+                }
+            }
+            // Exact LCS length (O(a.n * b.n) <= 81 ops).
+            int dp[L+1]{};
+            for (int k=0;k<a.n;k++) {
+                int prev_diag=0;
+                for (int j=0;j<b.n;j++) {
+                    int tmp=dp[j+1];
+                    if (a.x[k]==b.x[j]) dp[j+1]=prev_diag+1;
+                    else dp[j+1]=std::max(dp[j+1], dp[j]);
+                    prev_diag=tmp;
+                }
+            }
+            lcs_hit += dp[b.n];
+            if (a.n == b.n && b.n >= 2) {
+                int sa[L], sb[L];
+                std::copy_n(a.x, a.n, sa); std::sort(sa, sa+a.n);
+                std::copy_n(b.x, b.n, sb); std::sort(sb, sb+b.n);
+                double sx=0, sy=0, xx=0, yy=0, xy=0;
+                for (int j=0;j<b.n;j++) {
+                    double vx=sa[j], vy=sb[j];
+                    sx+=vx; sy+=vy; xx+=vx*vx; yy+=vy*vy; xy+=vx*vy;
+                }
+                double cov=b.n*xy - sx*sy;
+                double sc=(b.n*xx - sx*sx)*(b.n*yy - sy*sy);
+                scorr_sum += sc>0 ? (1.0 - std::min(1.0, std::abs(cov)/std::sqrt(sc))) : 1.0;
+                scorr_n += 1.0;
+            }
+        }
+        double denom = std::max(1.0, elem_tot);
+        double mg = gap_sum / double(N);
+        return {
+            mg / 9.0,
+            exact_len / double(N),
+            mg / double(std::max(1, limit - depth + 1)),
+            pref_mm / denom,
+            suff_mm / denom,
+            rev_mm / denom,
+            ms_hit / denom,
+            lcs_hit / denom,
+            scorr_n > 0 ? (scorr_sum / scorr_n) : 1.0,
+            sign_ok / double(N),
+            par_ok / double(N),
+            sorted_both / double(N),
+            std::min(10.0, mag_diff / double(N)) / 10.0,
+            exact_row / double(N),
+            non_empty / double(N),
+            1.0
+        };
+    }
     void run(const std::map<Affine,Word> &words) {
         backwards();
         std::unordered_set<Key> seen;
         std::vector<Node> beam{{start,"",0,fingerprint(start)}};
         for(int depth=1;depth<=limit && !beam.empty();depth++) {
             std::vector<Node> next;
+            std::vector<double> guided_scores;
             std::unordered_set<Key> generated;
             next.reserve(beam.size()*12);
-            for(const Node &prev:beam) for(int op=0;op<24;op++) {
-                if(steps>=budget || attempts>=budget || answers.size()>=64) return;
-                ++steps;
-                auto state=prev.state;
-                bool ok=true;
-                for(int i=0;i<N;i++) if(!apply(state[i],op) || state[i].n<goal[i].n) {ok=false;break;}
-                if(!ok || (mode>=2 && conflict(state))) continue;
-                Key k=fingerprint(state);
-                if(mode>=2) {
-                    if(seen.count(k) || !generated.insert(k).second) continue;
-                } else if(!seen.insert(k).second) continue;
-                auto path=prev.path+char(97+op);
-                join(state,path,words);
-                if(depth==limit) continue;
-                double score=distance(state,goal,depth,mode==1);
-                next.push_back({state,path,score,k});
+            if(mode>=5) guided_scores.reserve(beam.size()*12);
+            for(const Node &prev:beam) {
+                std::array<double,24> logp{};
+                if(mode>=5) {
+                    auto h = mlp_hidden(state_features(prev.state, goal, depth-1, limit));
+                    double mx = -1e30;
+                    for(int op=0;op<24;op++) {
+                        double z = mlp_bp[op];
+                        for(int i=0;i<32;i++) z += mlp_wp[op][i]*h[i];
+                        logp[op]=z;
+                        if(z>mx) mx=z;
+                    }
+                    double esum=0;
+                    for(int op=0;op<24;op++) esum += std::exp(logp[op]-mx);
+                    double lse = mx + std::log(std::max(1e-30, esum));
+                    for(int op=0;op<24;op++) logp[op] -= lse;
+                }
+                for(int op=0;op<24;op++) {
+                    if(steps>=budget || attempts>=budget || answers.size()>=64) return;
+                    ++steps;
+                    auto state=prev.state;
+                    bool ok=true;
+                    for(int i=0;i<N;i++) if(!apply(state[i],op) || state[i].n<goal[i].n) {ok=false;break;}
+                    if(!ok || (mode>=2 && conflict(state))) continue;
+                    Key k=fingerprint(state);
+                    if(mode>=2) {
+                        if(seen.count(k) || !generated.insert(k).second) continue;
+                    } else if(!seen.insert(k).second) continue;
+                    auto path=prev.path+char(97+op);
+                    join(state,path,words);
+                    if(depth==limit) continue;
+                    double score=distance(state,goal,depth,mode==1);
+                    next.push_back({state,path,score,k});
+                    if(mode>=5) {
+                        double gv = mlp_anchor_value(state, depth);
+                        // Lower score is better: predicted remaining distance minus policy log-prob bonus.
+                        guided_scores.push_back(gv - 0.12 * logp[op]);
+                    }
+                }
             }
             auto order=[](const Node&a,const Node&b){
                 return a.score==b.score ? a.path<b.path : a.score<b.score;
             };
-            if(mode>=2) {
-                // Three competing distance functions retain different partial
-                // explanations; dropped states can be encountered again.
+            if(mode==6) {
+                // Pure learned execution-guided beam (ablation).
+                for(size_t i=0;i<next.size();i++) next[i].score = guided_scores[i];
+                const size_t count=std::min(size_t(width),next.size());
+                auto end=next.begin()+count;
+                std::partial_sort(next.begin(),end,next.end(),order);
+                next.erase(end,next.end());
+                for(auto &node:next) seen.insert(node.key);
+            } else if(mode>=2) {
+                // Competing distance families + optional learned execution-guided slice (mode 5).
                 const size_t count=std::min(size_t(width),next.size());
                 std::vector<Node> chosen;
                 std::unordered_set<Key> selected;
-                for(int family=0;family<3;++family) {
-                    for(auto &node:next) {
-                        if(family==1) node.score=distance(node.state,goal,depth,true);
-                        if(family==2 && mode>=3) {
+                const int n_slices = (mode==5) ? 5 : (mode==4 ? 4 : 3);
+                const int n_fams = (mode==5) ? 4 : 3;
+                // Preserve guided_scores aligned with original next index before sorting.
+                std::vector<size_t> orig_idx(next.size());
+                std::iota(orig_idx.begin(), orig_idx.end(), 0);
+                std::vector<double> cur_score(next.size());
+                for(int family=0;family<n_fams;++family) {
+                    for(size_t i=0;i<next.size();i++) {
+                        const auto &node = next[i];
+                        if(family==0) cur_score[i] = node.score;
+                        else if(family==1) cur_score[i] = distance(node.state,goal,depth,true);
+                        else if(family==2 && mode>=3) {
                             double best=1e9;
                             for(const auto &a:anchors) {
                                 if(node.path.size()+a.second.size()>size_t(limit)) continue;
                                 best=std::min(best,distance(node.state,a.first,depth,true)+0.02*a.second.size());
                             }
-                            node.score=best;
-                        }
-                        if(family==2 && mode==2) {
+                            cur_score[i] = best;
+                        } else if(family==2 && mode==2) {
                             double match=0, gap=0;
-                            for(int i=0;i<N;++i) {
-                                gap+=node.state[i].n-goal[i].n;
-                                if(node.state[i].n==goal[i].n &&
-                                    std::equal(node.state[i].x,node.state[i].x+node.state[i].n,goal[i].x)) ++match;
+                            for(int r=0;r<N;++r) {
+                                gap+=node.state[r].n-goal[r].n;
+                                if(node.state[r].n==goal[r].n &&
+                                    std::equal(node.state[r].x,node.state[r].x+node.state[r].n,goal[r].x)) ++match;
                             }
-                            node.score=distance(node.state,goal,depth,false)-.4*match+.1*gap;
+                            cur_score[i] = distance(node.state,goal,depth,false)-.4*match+.1*gap;
+                        } else if(family==3 && mode==5) {
+                            cur_score[i] = guided_scores[i];
                         }
                     }
-                    size_t take=(family+1)*count/(mode==4?4:3);
-                    std::sort(next.begin(),next.end(),order);
-                    for(auto &node:next) {
+                    size_t take=(family+1)*count/n_slices;
+                    std::sort(orig_idx.begin(), orig_idx.end(), [&](size_t a, size_t b){
+                        return cur_score[a]==cur_score[b] ? next[a].path<next[b].path : cur_score[a]<cur_score[b];
+                    });
+                    for(size_t idx:orig_idx) {
                         if(chosen.size()>=take) break;
-                        if(selected.insert(node.key).second) chosen.push_back(node);
+                        if(selected.insert(next[idx].key).second) chosen.push_back(next[idx]);
                     }
                 }
-                if(mode==4){
-                    // Reserve the last quarter for different intermediate
-                    // length profiles and operators before filling by score.
+                if(mode==4 || mode==5){
+                    // Reserve the last slice for different intermediate length profiles and operators.
                     std::unordered_set<Key> families;
                     auto profile=[](const Node &v){
                         Key h=v.path.back();
@@ -223,14 +388,14 @@ struct Trial {
                         return h;
                     };
                     for(const auto &v:chosen)families.insert(profile(v));
-                    for(auto &v:next){
+                    for(size_t idx:orig_idx){
                         if(chosen.size()>=count)break;
-                        if(families.insert(profile(v)).second && selected.insert(v.key).second)
-                            chosen.push_back(v);
+                        if(families.insert(profile(next[idx])).second && selected.insert(next[idx].key).second)
+                            chosen.push_back(next[idx]);
                     }
-                    for(auto &v:next){
+                    for(size_t idx:orig_idx){
                         if(chosen.size()>=count)break;
-                        if(selected.insert(v.key).second)chosen.push_back(v);
+                        if(selected.insert(next[idx].key).second)chosen.push_back(next[idx]);
                     }
                 }
                 next=std::move(chosen);
@@ -255,9 +420,19 @@ int main() {
         if(!(std::cin>>t.width>>t.limit>>t.budget>>t.use_bridge>>t.mode)
             || t.width<1 || t.width>4096 || t.limit<1 || t.limit>25
             || t.budget<100 || t.budget>6000000 || t.use_bridge<0 || t.use_bridge>1
-            || t.mode<0 || t.mode>4 || !read(t.start) || !read(t.goal)) return 2;
+            || t.mode<0 || t.mode>6 || !read(t.start) || !read(t.goal)) return 2;
+        if(t.mode>=5) {
+            for(int i=0;i<32;i++) for(int k=0;k<16;k++)
+                if(!(std::cin>>t.mlp_w1[i][k]) || !std::isfinite(t.mlp_w1[i][k])) return 2;
+            for(int i=0;i<32;i++) if(!(std::cin>>t.mlp_b1[i]) || !std::isfinite(t.mlp_b1[i])) return 2;
+            for(int i=0;i<32;i++) if(!(std::cin>>t.mlp_wv[i]) || !std::isfinite(t.mlp_wv[i])) return 2;
+            if(!(std::cin>>t.mlp_bv) || !std::isfinite(t.mlp_bv)) return 2;
+            for(int op=0;op<24;op++) for(int i=0;i<32;i++)
+                if(!(std::cin>>t.mlp_wp[op][i]) || !std::isfinite(t.mlp_wp[op][i])) return 2;
+            for(int op=0;op<24;op++) if(!(std::cin>>t.mlp_bp[op]) || !std::isfinite(t.mlp_bp[op])) return 2;
+        }
         t.run(words);
-        if(t.mode==4)std::stable_sort(t.answers.begin(),t.answers.end(),
+        if(t.mode>=4)std::stable_sort(t.answers.begin(),t.answers.end(),
             [](const Word&a,const Word&b){return a.size()<b.size();});
         std::cout<<t.steps<<' '<<t.attempts<<' '<<t.meetings;
         for(auto &p:t.answers) std::cout<<' '<<p;
