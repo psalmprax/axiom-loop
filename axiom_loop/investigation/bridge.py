@@ -21,8 +21,8 @@ def engine():
         yield exe
 
 
-def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0, weights=None):
-    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4, 5, 6)
+def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0, weights=None, macros=None):
+    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4, 5, 6, 7)
             or not 1 <= len(tasks) <= 10000 or type(width) is not int or not 1 <= width <= 4096
             or type(depth) is not int or not 1 <= depth <= 25
             or type(budget) is not int or not 100 <= budget <= 6000000):
@@ -43,6 +43,16 @@ def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode
             + [f'{float(v):.8g}' for r in wp for v in r]
             + [f'{float(v):.8g}' for v in bp]
         )
+    if mode == 7:
+        mac_list = list(macros) if macros is not None else []
+        if len(mac_list) > 32:
+            raise ValueError('at most 32 macros supported')
+        encoded_macs = []
+        for m in mac_list:
+            if not 2 <= len(m) <= 4 or any(type(op) is not int or not 0 <= op < 24 for op in m):
+                raise ValueError('each macro must be 2..4 valid op indices')
+            encoded_macs.append(''.join(chr(97 + op) for op in m))
+        w_tokens = [str(len(encoded_macs)), *encoded_macs]
     stream = [str(len(tasks))]
     for xs, ys in tasks:
         stream.extend(map(str, [width, depth, budget, int(bridge), mode]))

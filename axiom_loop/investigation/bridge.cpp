@@ -55,9 +55,13 @@ struct Trial {
     int width=0, limit=0, budget=0, use_bridge=0, mode=0;
     int steps=0, attempts=0, meetings=0;
     std::unordered_map<Key,std::vector<Ending>> index;
+    std::unordered_map<Key,std::vector<Ending>> diff_index;
+    std::unordered_map<Key,std::vector<Ending>> sorted_index;
+    std::unordered_map<Key,std::vector<Ending>> nonneg_index;
     std::vector<Word> answers;
     std::vector<std::pair<State,Word>> anchors;
     std::unordered_set<Word> known;
+    std::vector<Word> macros;
     // 2-layer ReLU MLP (16 -> 32 -> 1 value + 24 op-policy logits).
     std::array<std::array<double,16>,32> mlp_w1{};
     std::array<double,32> mlp_b1{};
@@ -119,14 +123,52 @@ struct Trial {
         for(int i=0;i<N;i++) if(s[i].n!=goal[i].n) return false;
         return true;
     }
+    static bool undo_diff(Row &r) {
+        if (r.n + 1 > L) return false;
+        int out[L]{};
+        out[0] = 0;
+        for (int j = 0; j < r.n; j++) {
+            std::int64_t nxt = std::int64_t(out[j]) + r.x[j];
+            if (nxt > CAP || nxt < -CAP) return false;
+            out[j + 1] = int(nxt);
+        }
+        r.n += 1;
+        std::copy_n(out, r.n, r.x);
+        return true;
+    }
+    static bool is_all_sorted(const State &s) {
+        for (const auto &r : s)
+            for (int j = 1; j < r.n; j++)
+                if (r.x[j] < r.x[j - 1]) return false;
+        return true;
+    }
+    static bool is_all_nonneg(const State &s) {
+        for (const auto &r : s)
+            for (int j = 0; j < r.n; j++)
+                if (r.x[j] < 0) return false;
+        return true;
+    }
+    static bool has_dup(const State &s) {
+        for (const auto &r : s)
+            for (int i = 0; i < r.n; i++)
+                for (int j = i + 1; j < r.n; j++)
+                    if (r.x[i] == r.x[j]) return true;
+        return false;
+    }
     void backwards() {
         std::vector<std::pair<State,Word>> frontier{{goal,""}};
         std::unordered_set<Key> seen{fingerprint(goal)};
+        std::vector<std::pair<State,Word>> diff_seeds;
         for(int d=0;d<=std::min(5,limit);d++) {
             std::vector<std::pair<State,Word>> next;
             for(auto &item:frontier) {
                 auto k=signature(item.first);
                 index[use_bridge ? k.key : fingerprint(item.first)].push_back({k,item.second});
+                if(mode==7 && use_bridge) {
+                    if(is_all_sorted(item.first)) sorted_index[k.key].push_back({k,item.second});
+                    if(is_all_nonneg(item.first)) nonneg_index[k.key].push_back({k,item.second});
+                    if(d<=2 && diff_seeds.size()<256) diff_seeds.push_back(item);
+                }
                 if(mode>=3 && d<=2 && anchors.size()<14 &&
                     std::none_of(anchors.begin(),anchors.end(),[&](const auto &a){
                         return signature(a.first).key==k.key;
@@ -143,35 +185,125 @@ struct Trial {
             }
             frontier.swap(next);
         }
+        // In mode 7, add exact translation-invariant undo_diff (op 21) endings in a separate
+        // diff_index AFTER the core backward pass so mode-4 anchors & index are untouched.
+        if(mode==7 && use_bridge) {
+            int diff_cap = steps + budget / 25;
+            for(const auto &item : diff_seeds) {
+                if(steps >= diff_cap || steps >= budget / 4) break;
+                if(item.second.size() + 1 > size_t(limit)) continue;
+                ++steps;
+                State prev = item.first;
+                if(std::all_of(prev.begin(), prev.end(), [&](Row &r){ return undo_diff(r); })) {
+                    auto kd = signature(prev);
+                    diff_index[kd.key].push_back({kd, char(97+21) + item.second});
+                }
+            }
+        }
+    }
+    void try_candidate(const Word &candidate, const Word &bridge_word) {
+        if(candidate.empty() || candidate.size()>size_t(limit) || !known.insert(candidate).second) return;
+        State check=start;
+        bool ok=true;
+        for(char ch:candidate) {
+            for(auto &r:check) if(!apply(r,ch-'a')) {ok=false;break;}
+            if(!ok) break;
+        }
+        if(ok && same(check,goal)) {
+            if(!bridge_word.empty()) ++meetings;
+            if(mode>=4)retain(candidate);
+            else answers.push_back(candidate);
+        }
     }
     void join(const State &s,const Word &prefix,const std::map<Affine,Word> &words) {
-        if(!lengths(s)) return;
         auto k=signature(s);
-        auto it=index.find(use_bridge ? k.key : fingerprint(s));
-        if(it==index.end()) return;
-        for(const Ending &end:it->second) {
-            if(prefix.size()+end.path.size()>size_t(limit)) continue;
-            if(attempts==budget) return;
-            ++attempts;
-            if(end.sig.unit%k.unit) continue;
-            int m=end.sig.unit/k.unit;
-            auto b=std::int64_t(end.sig.origin)-std::int64_t(m)*k.origin;
-            if(std::abs(b)>60000 || (!use_bridge && (m!=1 || b))) continue;
-            auto word=words.find({m,int(b)});
-            if(word==words.end()) continue;
-            auto candidate=prefix+word->second+end.path;
-            if(candidate.empty() || candidate.size()>size_t(limit) || !known.insert(candidate).second) continue;
-            State check=start;
-            bool ok=true;
-            for(char ch:candidate) {
-                for(auto &r:check) if(!apply(r,ch-'a')) {ok=false;break;}
-                if(!ok) break;
+        if(lengths(s)) {
+            auto it=index.find(use_bridge ? k.key : fingerprint(s));
+            if(it!=index.end()) {
+                for(const Ending &end:it->second) {
+                    if(prefix.size()+end.path.size()>size_t(limit)) continue;
+                    if(attempts==budget) return;
+                    ++attempts;
+                    if(end.sig.unit%k.unit) continue;
+                    int m=end.sig.unit/k.unit;
+                    auto b=std::int64_t(end.sig.origin)-std::int64_t(m)*k.origin;
+                    if(std::abs(b)>60000 || (!use_bridge && (m!=1 || b))) continue;
+                    auto word=words.find({m,int(b)});
+                    if(word==words.end()) continue;
+                    try_candidate(prefix+word->second+end.path, word->second);
+                    if(answers.size()>=64) return;
+                }
             }
-            if(ok && same(check,goal)) {
-                if(!word->second.empty()) ++meetings;
-                if(mode>=4)retain(candidate);
-                else answers.push_back(candidate);
-                if(answers.size()>=64) return;
+        }
+        // In mode 7, exact translation-invariant diff bridge + zero-branching one-step non-invertible
+        // bridges into backward indices, guarded so extra bridges never starve core mode-4 attempts
+        // or prematurely fill the 64-answer buffer before deeper paths are explored.
+        if(mode==7 && use_bridge && answers.size()<48 && attempts < (budget * 3) / 4) {
+            if(!diff_index.empty()) {
+                auto dit=diff_index.find(k.key);
+                if(dit!=diff_index.end()) {
+                    for(const Ending &end:dit->second) {
+                        if(prefix.size()+end.path.size()>size_t(limit)) continue;
+                        if(attempts >= (budget * 3) / 4 || answers.size()>=48) break;
+                        ++attempts;
+                        if(end.sig.unit%k.unit) continue;
+                        int m=end.sig.unit/k.unit;
+                        auto w_scale=words.find({m,0});
+                        if(w_scale!=words.end()) {
+                            try_candidate(prefix+w_scale->second+end.path, w_scale->second);
+                        }
+                    }
+                }
+            }
+            if(prefix.size()+1<=size_t(limit)) {
+                auto try_bridge_op = [&](int op, const std::unordered_map<Key,std::vector<Ending>> &tbl) {
+                    if(tbl.empty() || answers.size()>=48 || attempts >= (budget * 3) / 4) return;
+                    State ss=s;
+                    for(auto &r:ss) if(!apply(r, op)) return;
+                    if(!lengths(ss)) return;
+                    auto ks=signature(ss);
+                    auto sit=tbl.find(ks.key);
+                    if(sit==tbl.end()) return;
+                    for(const Ending &end:sit->second) {
+                        if(prefix.size()+1+end.path.size()>size_t(limit)) continue;
+                        if(attempts >= (budget * 3) / 4 || answers.size()>=48) return;
+                        ++attempts;
+                        if(end.sig.unit%ks.unit) continue;
+                        int m=end.sig.unit/ks.unit;
+                        auto b=std::int64_t(end.sig.origin)-std::int64_t(m)*ks.origin;
+                        if(std::abs(b)>60000) continue;
+                        auto word=words.find({m,int(b)});
+                        if(word==words.end()) continue;
+                        try_candidate(prefix+char(97+op)+word->second+end.path, word->second);
+                    }
+                };
+                if(lengths(s)) {
+                    if(!sorted_index.empty() && !is_all_sorted(s)) {
+                        try_bridge_op(1, sorted_index);   // sort
+                        try_bridge_op(19, sorted_index);  // scan_max
+                    }
+                    if(!nonneg_index.empty() && !is_all_nonneg(s)) {
+                        try_bridge_op(9, nonneg_index);   // abs
+                    }
+                    try_bridge_op(6, index);              // floor-div2
+                } else {
+                    bool plus1=true, plus2=true, max2=true, max3=true;
+                    for(int i=0;i<N;i++) {
+                        if(s[i].n != goal[i].n + 1) plus1=false;
+                        if(s[i].n != goal[i].n + 2) plus2=false;
+                        if(goal[i].n > 2 || s[i].n < goal[i].n) max2=false;
+                        if(goal[i].n > 3 || s[i].n < goal[i].n) max3=false;
+                    }
+                    if(plus1) {
+                        try_bridge_op(16, index);         // drop_first
+                        try_bridge_op(22, index);         // drop_last
+                    }
+                    if(plus2) try_bridge_op(17, index);   // drop_2
+                    if(max2)  try_bridge_op(14, index);   // take_2
+                    if(max3)  try_bridge_op(15, index);   // take_3
+                    if(has_dup(s)) try_bridge_op(20, index); // dedup
+                    for(int fop:{10,11,12,13}) try_bridge_op(fop, index); // even/odd/pos/neg filters
+                }
             }
         }
     }
@@ -287,7 +419,7 @@ struct Trial {
             if(mode>=5) guided_scores.reserve(beam.size()*12);
             for(const Node &prev:beam) {
                 std::array<double,24> logp{};
-                if(mode>=5) {
+                if(mode==5 || mode==6) {
                     auto h = mlp_hidden(state_features(prev.state, goal, depth-1, limit));
                     double mx = -1e30;
                     for(int op=0;op<24;op++) {
@@ -313,14 +445,37 @@ struct Trial {
                         if(seen.count(k) || !generated.insert(k).second) continue;
                     } else if(!seen.insert(k).second) continue;
                     auto path=prev.path+char(97+op);
+                    if(path.size()>size_t(limit)) continue;
                     join(state,path,words);
-                    if(depth==limit) continue;
-                    double score=distance(state,goal,depth,mode==1);
+                    if(int(path.size())>=limit) continue;
+                    double score=distance(state,goal,int(path.size()),mode==1);
                     next.push_back({state,path,score,k});
-                    if(mode>=5) {
-                        double gv = mlp_anchor_value(state, depth);
+                    if(mode==5 || mode==6) {
+                        double gv = mlp_anchor_value(state, int(path.size()));
                         // Lower score is better: predicted remaining distance minus policy log-prob bonus.
                         guided_scores.push_back(gv - 0.12 * logp[op]);
+                    }
+                }
+                if(mode==7) {
+                    // Wake-sleep macro expansions (length 2..3 compressed idioms), strictly bounded by limit & budget.
+                    for(const Word &mac:macros) {
+                        if(prev.path.size()+mac.size()>size_t(limit)) continue;
+                        if(steps>=budget || attempts>=budget || answers.size()>=64) return;
+                        ++steps;
+                        auto state=prev.state;
+                        bool ok=true;
+                        for(char ch:mac) {
+                            for(int i=0;i<N;i++) if(!apply(state[i],ch-'a') || state[i].n<goal[i].n) {ok=false;break;}
+                            if(!ok) break;
+                        }
+                        if(!ok || conflict(state)) continue;
+                        Key k=fingerprint(state);
+                        if(seen.count(k) || !generated.insert(k).second) continue;
+                        auto path=prev.path+mac;
+                        join(state,path,words);
+                        if(int(path.size())>=limit) continue;
+                        double score=distance(state,goal,int(path.size()),false);
+                        next.push_back({state,path,score,k});
                     }
                 }
             }
@@ -340,7 +495,7 @@ struct Trial {
                 const size_t count=std::min(size_t(width),next.size());
                 std::vector<Node> chosen;
                 std::unordered_set<Key> selected;
-                const int n_slices = (mode==5) ? 5 : (mode==4 ? 4 : 3);
+                const int n_slices = (mode==5) ? 5 : ((mode==4 || mode==7) ? 4 : 3);
                 const int n_fams = (mode==5) ? 4 : 3;
                 // Preserve guided_scores aligned with original next index before sorting.
                 std::vector<size_t> orig_idx(next.size());
@@ -379,7 +534,7 @@ struct Trial {
                         if(selected.insert(next[idx].key).second) chosen.push_back(next[idx]);
                     }
                 }
-                if(mode==4 || mode==5){
+                if(mode==4 || mode==5 || mode==7){
                     // Reserve the last slice for different intermediate length profiles and operators.
                     std::unordered_set<Key> families;
                     auto profile=[](const Node &v){
@@ -420,8 +575,8 @@ int main() {
         if(!(std::cin>>t.width>>t.limit>>t.budget>>t.use_bridge>>t.mode)
             || t.width<1 || t.width>4096 || t.limit<1 || t.limit>25
             || t.budget<100 || t.budget>6000000 || t.use_bridge<0 || t.use_bridge>1
-            || t.mode<0 || t.mode>6 || !read(t.start) || !read(t.goal)) return 2;
-        if(t.mode>=5) {
+            || t.mode<0 || t.mode>7 || !read(t.start) || !read(t.goal)) return 2;
+        if(t.mode==5 || t.mode==6) {
             for(int i=0;i<32;i++) for(int k=0;k<16;k++)
                 if(!(std::cin>>t.mlp_w1[i][k]) || !std::isfinite(t.mlp_w1[i][k])) return 2;
             for(int i=0;i<32;i++) if(!(std::cin>>t.mlp_b1[i]) || !std::isfinite(t.mlp_b1[i])) return 2;
@@ -430,6 +585,15 @@ int main() {
             for(int op=0;op<24;op++) for(int i=0;i<32;i++)
                 if(!(std::cin>>t.mlp_wp[op][i]) || !std::isfinite(t.mlp_wp[op][i])) return 2;
             for(int op=0;op<24;op++) if(!(std::cin>>t.mlp_bp[op]) || !std::isfinite(t.mlp_bp[op])) return 2;
+        }
+        if(t.mode==7) {
+            int nm=0;
+            if(!(std::cin>>nm) || nm<0 || nm>32) return 2;
+            t.macros.resize(nm);
+            for(int j=0;j<nm;j++) {
+                if(!(std::cin>>t.macros[j]) || t.macros[j].size()<2 || t.macros[j].size()>4) return 2;
+                for(char ch:t.macros[j]) if(ch<'a' || ch>'x') return 2;
+            }
         }
         t.run(words);
         if(t.mode>=4)std::stable_sort(t.answers.begin(),t.answers.end(),
