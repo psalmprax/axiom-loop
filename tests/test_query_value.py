@@ -19,6 +19,9 @@ class QueryTests(unittest.TestCase):
                 self.assertEqual(len(set(asked)),len(asked))
                 self.assertLessEqual(len(asked),2)
                 self.assertEqual(ans['executions'],8+(len(q)-1)*ans['first_size']*(len(asked)==2))
+                ans_es=acquire(b,q,lambda a:execute(target,a),policy,early_stop=True)
+                self.assertEqual(b[ans_es['pick']],target)
+                self.assertLessEqual(ans_es['executions'],ans['executions'])
         self.assertIsNone(acquire(b,q,lambda a:[1000],rl)['pick'])
         with self.assertRaises(ValueError):features(b,q*2)
 

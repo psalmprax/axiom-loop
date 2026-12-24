@@ -72,10 +72,17 @@ def learn(x,rewards,seed,*,shuffled=False,steps=480):
     return Ranker(teacher),Ranker(w)
 
 
-def acquire(beam,questions,observe,policy):
+def acquire(beam,questions,observe,policy,*,early_stop=False):
     """At most two oracle labels. Stop at a singleton or an inconsistent label."""
+    order=None
     if isinstance(policy,Ranker):
         first=policy.choose(beam,questions)
+        if early_stop and isinstance(policy,NativeRanker):
+            sc=policy.score(beam,questions,policy.weights)
+            order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:-sc[j])
+        elif early_stop:
+            sc=features(beam,questions)@policy.weights
+            order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:-float(sc[j]))
     else:
         if policy not in ('longest','diverse','fixed','balanced'):
             raise ValueError('unknown first-action policy')
@@ -86,6 +93,8 @@ def acquire(beam,questions,observe,policy):
                 return len({(int(v>0)-int(v<0),v%2) for v in q}),len(set(q)),len(q)
             return 0
         first=max(range(len(questions)),key=lambda i:key(questions[i]))
+        if early_stop:
+            order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:key(questions[j]),reverse=True)
     table=[[None]*len(beam) for _ in questions]
     table[first]=[output(p,questions[first]) for p in beam]
     used=len(beam)
@@ -97,18 +106,32 @@ def acquire(beam,questions,observe,policy):
     initial=len(live)
     actions=[first]
     if len(live)>1:
-        for j,q in enumerate(questions):
-            if j==first:continue
+        perfect=None
+        scan=order if early_stop and order is not None else [j for j in range(len(questions)) if j!=first]
+        for j in scan:
+            q=questions[j]
+            vals=set()
             for i in live:
-                table[j][i]=output(beam[i],q)
+                v=output(beam[i],q)
+                table[j][i]=v
+                vals.add(v)
                 used+=1
-        j=second(table,first,live)
+            if early_stop and len(vals)==len(live):
+                perfect=j
+                break
+        j=perfect if perfect is not None else second(table,first,live)
         live=ask(j,live)
         actions.append(j)
     return dict(pick=live[0] if live else None,actions=actions,executions=used,first_size=initial)
 
 
-def _build():
+_NATIVE_CACHE=None
+
+
+def _build_module():
+    global _NATIVE_CACHE
+    if _NATIVE_CACHE is not None:
+        return _NATIVE_CACHE
     import importlib.util
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -122,7 +145,15 @@ def _build():
         spec=importlib.util.spec_from_file_location('_query_kernel',path)
         native=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(native)
-        return native.score
+        _NATIVE_CACHE=native
+        return native
+
+
+def _build():
+    return _build_module().score
+
+
+_DENOM=np.array([9,9,9,9,9,9,9,4,4,5,20,8,8,1,10,10,1,1,1,9,1,1,1,1,9,9],dtype=np.float64)
 
 
 class NativeRanker(Ranker):
@@ -133,9 +164,20 @@ class NativeRanker(Ranker):
             raise ValueError('invalid weights')
         w.flags.writeable=False
         super().__init__(w)
-        self.score=_build() if score is None else score
+        mod=_build_module() if score is None else None
+        self.score=mod.score if score is None else score
+        self._choose=mod.choose if mod is not None else (_NATIVE_CACHE.choose if _NATIVE_CACHE is not None and score is _NATIVE_CACHE.score else None)
+        scaled=w.reshape(13,26).copy()
+        scaled[0]/=_DENOM
+        scaled[1:]/=(_DENOM*8.0)
+        scaled=np.ascontiguousarray(scaled.ravel(),dtype=np.float64)
+        scaled.flags.writeable=False
+        self._scaled=scaled
 
     def choose(self,beam,questions):
+        if self._choose is not None:
+            idx=self._choose(beam,questions,self._scaled)
+            return super().choose(beam,questions) if idx<0 else idx
         scores=self.score(beam,questions,self.weights)
         best=max(scores)
         # Match the reference evaluation order on numerically ambiguous ties.
