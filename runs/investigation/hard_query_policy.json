@@ -1,0 +1,191 @@
+{
+  "train_menus": 1200,
+  "test_menus": 960,
+  "episodes": 7680,
+  "train_seconds": 5.709,
+  "summary": {
+    "rich_latent": {
+      "correct": 7322,
+      "total": 7680,
+      "rate": 0.95339
+    },
+    "old_latent": {
+      "correct": 7315,
+      "total": 7680,
+      "rate": 0.95247
+    },
+    "permuted": {
+      "correct": 7007,
+      "total": 7680,
+      "rate": 0.91237
+    },
+    "diverse": {
+      "correct": 7038,
+      "total": 7680,
+      "rate": 0.91641
+    },
+    "longest": {
+      "correct": 7038,
+      "total": 7680,
+      "rate": 0.91641
+    },
+    "balanced": {
+      "correct": 7004,
+      "total": 7680,
+      "rate": 0.91198
+    },
+    "oracle_1step": {
+      "correct": 7646,
+      "total": 7680,
+      "rate": 0.99557
+    },
+    "rich_probe_1": {
+      "correct": 7322,
+      "total": 7680,
+      "rate": 0.95339
+    },
+    "rich_probe_4": {
+      "correct": 7602,
+      "total": 7680,
+      "rate": 0.98984
+    },
+    "rich_probe_12": {
+      "correct": 7646,
+      "total": 7680,
+      "rate": 0.99557
+    },
+    "old_probe_1": {
+      "correct": 7315,
+      "total": 7680,
+      "rate": 0.95247
+    },
+    "old_probe_4": {
+      "correct": 7604,
+      "total": 7680,
+      "rate": 0.9901
+    },
+    "old_probe_12": {
+      "correct": 7646,
+      "total": 7680,
+      "rate": 0.99557
+    },
+    "fixed_probe_1": {
+      "correct": 7038,
+      "total": 7680,
+      "rate": 0.91641
+    },
+    "fixed_probe_4": {
+      "correct": 7562,
+      "total": 7680,
+      "rate": 0.98464
+    },
+    "fixed_probe_12": {
+      "correct": 7646,
+      "total": 7680,
+      "rate": 0.99557
+    }
+  },
+  "paired": {
+    "rich_latent_vs_diverse": {
+      "mean": 0.03697916666666667,
+      "ci95": [
+        0.029036458333333334,
+        0.04479166666666667
+      ]
+    },
+    "rich_latent_vs_longest": {
+      "mean": 0.03697916666666667,
+      "ci95": [
+        0.029036458333333334,
+        0.04479166666666667
+      ]
+    },
+    "rich_latent_vs_balanced": {
+      "mean": 0.04140625,
+      "ci95": [
+        0.033203125,
+        0.04986979166666667
+      ]
+    },
+    "rich_latent_vs_permuted": {
+      "mean": 0.041015625,
+      "ci95": [
+        0.032942708333333334,
+        0.04948242187500001
+      ]
+    },
+    "rich_latent_vs_old_latent": {
+      "mean": 0.0009114583333333333,
+      "ci95": [
+        -0.004169921874999999,
+        0.006119791666666667
+      ]
+    },
+    "rich_probe_4_vs_rich_probe_1": {
+      "mean": 0.036458333333333336,
+      "ci95": [
+        0.03177083333333333,
+        0.04153645833333333
+      ]
+    },
+    "rich_probe_4_vs_old_probe_4": {
+      "mean": -0.00026041666666666666,
+      "ci95": [
+        -0.0022135416666666666,
+        0.0016927083333333334
+      ]
+    },
+    "rich_probe_4_vs_fixed_probe_4": {
+      "mean": 0.005208333333333333,
+      "ci95": [
+        0.0026041666666666665,
+        0.0078125
+      ]
+    },
+    "rich_probe_4_vs_rich_probe_12": {
+      "mean": -0.005729166666666666,
+      "ci95": [
+        -0.007552083333333333,
+        -0.004036458333333334
+      ]
+    }
+  },
+  "first_action_candidate_executions": {
+    "rich_probe_1": {
+      "mean": 8.0,
+      "maximum": 8
+    },
+    "rich_probe_4": {
+      "mean": 12.266666666666667,
+      "maximum": 32
+    },
+    "rich_probe_12": {
+      "mean": 15.383333333333333,
+      "maximum": 96
+    },
+    "old_probe_1": {
+      "mean": 8.0,
+      "maximum": 8
+    },
+    "old_probe_4": {
+      "mean": 12.166666666666666,
+      "maximum": 32
+    },
+    "old_probe_12": {
+      "mean": 15.091666666666667,
+      "maximum": 96
+    },
+    "fixed_probe_1": {
+      "mean": 8.0,
+      "maximum": 8
+    },
+    "fixed_probe_4": {
+      "mean": 14.408333333333333,
+      "maximum": 32
+    },
+    "fixed_probe_12": {
+      "mean": 18.566666666666666,
+      "maximum": 96
+    }
+  }
+}

@@ -76,11 +76,14 @@ class Ranker:
     weights:np.ndarray
     feature_fn:object=features
 
-    def choose(self,beam,questions):
+    def scores(self,beam,questions):
         score=self.feature_fn(beam,questions)@self.weights
-        if not np.isfinite(score).all():
+        if score.shape != (len(questions),) or not np.isfinite(score).all():
             raise ValueError('invalid ranker')
-        return int(score.argmax())
+        return score
+
+    def choose(self,beam,questions):
+        return int(self.scores(beam,questions).argmax())
 
 
 def learn(x,rewards,seed,*,shuffled=False,steps=480):
@@ -109,17 +112,44 @@ def learn(x,rewards,seed,*,shuffled=False,steps=480):
     return Ranker(teacher),Ranker(w)
 
 
-def acquire(beam,questions,observe,policy,*,early_stop=False):
+def ranked_probe(beam,questions,policy,*,max_probes=1):
+    """Spend candidate executions, never source labels, to refine the first choice.
+
+    With a uniform source and one label, the number of distinct outputs
+    counts the identifiable representatives. Eight outputs attain the bound.
+    """
+    if (not isinstance(policy,Ranker) or type(max_probes) is not int
+            or not 1<=max_probes<=len(questions)):
+        raise ValueError('invalid ranker or candidate probe budget')
+    scores=policy.scores(beam,questions)
+    order=sorted(range(len(questions)),key=lambda j:-float(scores[j]))
+    best=-1
+    columns={}
+    executions=0
+    for j in order[:max_probes]:
+        column=[output(p,questions[j]) for p in beam]
+        columns[j]=column
+        executions+=len(column)
+        distinct=len(set(column))
+        if distinct>best:
+            best,first=distinct,j
+        if best==len(beam):
+            break
+    return first,columns,executions,[j for j in order if j!=first]
+
+
+def acquire(beam,questions,observe,policy,*,early_stop=False,max_probes=1):
     """At most two oracle labels. Stop at a singleton or an inconsistent label."""
     order=None
+    columns={}
+    used=0
+    if type(max_probes) is not int or (max_probes!=1 and not isinstance(policy,Ranker)):
+        raise ValueError('candidate probe budgets require a ranker')
     if isinstance(policy,Ranker):
-        first=policy.choose(beam,questions)
-        if early_stop and isinstance(policy,NativeRanker):
-            sc=policy.score(beam,questions,policy.weights)
-            order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:-sc[j])
-        elif early_stop:
-            sc=features(beam,questions)@policy.weights
-            order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:-float(sc[j]))
+        if early_stop or max_probes!=1:
+            first,columns,used,order=ranked_probe(beam,questions,policy,max_probes=max_probes)
+        else:
+            first=policy.choose(beam,questions)
     else:
         if policy not in ('longest','diverse','fixed','balanced'):
             raise ValueError('unknown first-action policy')
@@ -133,8 +163,11 @@ def acquire(beam,questions,observe,policy,*,early_stop=False):
         if early_stop:
             order=sorted((j for j in range(len(questions)) if j!=first),key=lambda j:key(questions[j]),reverse=True)
     table=[[None]*len(beam) for _ in questions]
-    table[first]=[output(p,questions[first]) for p in beam]
-    used=len(beam)
+    if first not in columns:
+        columns[first]=[output(p,questions[first]) for p in beam]
+        used=len(beam)
+    for j,column in columns.items():
+        table[j]=column
     def ask(j,live):
         value=observe(questions[j])
         value=None if value is None else tuple(value)
@@ -149,10 +182,11 @@ def acquire(beam,questions,observe,policy,*,early_stop=False):
             q=questions[j]
             vals=set()
             for i in live:
-                v=output(beam[i],q)
-                table[j][i]=v
+                if j not in columns:
+                    table[j][i]=output(beam[i],q)
+                    used+=1
+                v=table[j][i]
                 vals.add(v)
-                used+=1
             if early_stop and len(vals)==len(live):
                 perfect=j
                 break
@@ -211,16 +245,22 @@ class NativeRanker(Ranker):
         scaled.flags.writeable=False
         self._scaled=scaled
 
+    def scores(self,beam,questions):
+        scores=np.asarray(self.score(beam,questions,self.weights),dtype=float)
+        if scores.shape != (len(questions),) or not np.isfinite(scores).all():
+            raise ValueError('invalid native scores')
+        # Early stopping needs the order of the whole menu. Resolve any
+        # numerically ambiguous pair with the reference feature map.
+        ordered=np.sort(scores)
+        if np.any(np.diff(ordered)<=1e-11*(1+np.abs(ordered[1:]))):
+            return super().scores(beam,questions)
+        return scores
+
     def choose(self,beam,questions):
         if self._choose is not None:
             idx=self._choose(beam,questions,self._scaled)
-            return super().choose(beam,questions) if idx<0 else idx
-        scores=self.score(beam,questions,self.weights)
-        best=max(scores)
-        # Match the reference evaluation order on numerically ambiguous ties.
-        if sum(abs(v-best)<=1e-11*(1+abs(best)) for v in scores)>1:
-            return super().choose(beam,questions)
-        return scores.index(best)
+            return int(super().scores(beam,questions).argmax()) if idx<0 else idx
+        return super().choose(beam,questions)
 
 
 @dataclass

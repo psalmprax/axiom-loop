@@ -140,18 +140,28 @@ struct Trial {
         int r5 = v % 5;
         return r5 == 0 || r5 == 1 || r5 == 4;
     }
-    static bool undo_diff(Row &r) {
-        if (r.n + 1 > L) return false;
-        int out[L]{};
-        out[0] = 0;
-        for (int j = 0; j < r.n; j++) {
-            std::int64_t nxt = std::int64_t(out[j]) + r.x[j];
-            if (nxt > CAP || nxt < -CAP) return false;
-            out[j + 1] = int(nxt);
+    // D(m*x+b) = m*D(x). Compare adjacent differences directly. Each
+    // example loses its own offset, but all examples share one scale.
+    // Empty and singleton inputs both yield an empty difference row.
+    static Signature diff_signature(const State &s, bool prefix) {
+        int g=0, sign=1;
+        auto value = [prefix](const Row &r, int j) {
+            return prefix ? r.x[j+1]-r.x[j] : r.x[j];
+        };
+        for(const auto &r:s) for(int j=0;j<r.n-int(prefix);++j) {
+            const int d=value(r,j); // bounded by 2*CAP, within int
+            if(!g && d) sign=d<0 ? -1 : 1;
+            g=std::gcd(g,d);
         }
-        r.n += 1;
-        std::copy_n(out, r.n, r.x);
-        return true;
+        const int unit=g ? sign*g : 1;
+        Key h=14695981039346656037ULL;
+        for(const auto &r:s) {
+            int n=std::max(0,r.n-int(prefix));
+            h=(h^n)*1099511628211ULL;
+            for(int j=0;j<n;++j)
+                h=(h^std::uint32_t(value(r,j)/unit))*1099511628211ULL;
+        }
+        return {h,0,unit};
     }
     static bool is_all_sorted(const State &s) {
         for (const auto &r : s)
@@ -209,7 +219,7 @@ struct Trial {
             }
             frontier.swap(next);
         }
-        // In mode 7, add exact translation-invariant undo_diff (op 21) endings in a separate
+        // In mode 7, add translation-invariant difference (op 21) endings in a separate
         // diff_index AFTER the core backward pass so mode-4 anchors & index are untouched.
         if(mode==7 && use_bridge) {
             int diff_cap = steps + budget / 25;
@@ -217,11 +227,8 @@ struct Trial {
                 if(steps >= diff_cap || steps >= budget / 4) break;
                 if(item.second.size() + 1 > size_t(limit)) continue;
                 ++steps;
-                State prev = item.first;
-                if(std::all_of(prev.begin(), prev.end(), [&](Row &r){ return undo_diff(r); })) {
-                    auto kd = signature(prev);
-                    diff_index[kd.key].push_back({kd, char(97+21) + item.second});
-                }
+                auto kd = diff_signature(item.first,false);
+                diff_index[kd.key].push_back({kd, char(97+21) + item.second});
             }
         }
     }
@@ -267,15 +274,20 @@ struct Trial {
         // bridges into backward indices, guarded so extra bridges never starve core mode-4 attempts
         // or prematurely fill the 64-answer buffer before deeper paths are explored.
         if(mode==7 && use_bridge && answers.size()<48 && attempts < (budget * 3) / 4) {
-            if(!diff_index.empty()) {
-                auto dit=diff_index.find(k.key);
+            // All suffixes in diff_index preserve length after D.
+            bool diff_lengths=!diff_index.empty();
+            for(int i=0;i<N && diff_lengths;++i)
+                diff_lengths=std::max(0,s[i].n-1)==goal[i].n;
+            if(diff_lengths) {
+                auto ks=diff_signature(s,true);
+                auto dit=diff_index.find(ks.key);
                 if(dit!=diff_index.end()) {
                     for(const Ending &end:dit->second) {
                         if(prefix.size()+end.path.size()>size_t(limit)) continue;
                         if(attempts >= (budget * 3) / 4 || answers.size()>=48) break;
                         ++attempts;
-                        if(end.sig.unit%k.unit) continue;
-                        int m=end.sig.unit/k.unit;
+                        if(end.sig.unit%ks.unit) continue;
+                        int m=end.sig.unit/ks.unit;
                         int m_ops=smooth3_min_ops(m);
                         if(m_ops<0 || prefix.size()+size_t(m_ops)+end.path.size()>size_t(limit)) continue;
                         auto w_scale=words.find({m,0});
@@ -506,14 +518,15 @@ struct Trial {
                     }
                 }
                 if(mode==7) {
-                    // Wake-sleep macro expansions (length 2..3 compressed idioms), strictly bounded by limit & budget.
+                    // Charge each attempted primitive, including a failed macro prefix.
                     for(const Word &mac:macros) {
                         if(prev.path.size()+mac.size()>size_t(limit)) continue;
                         if(steps>=budget || attempts>=budget || answers.size()>=64) return;
-                        ++steps;
                         auto state=prev.state;
                         bool ok=true;
                         for(char ch:mac) {
+                            if(steps>=budget) return;
+                            ++steps;
                             for(int i=0;i<N;i++) if(!apply(state[i],ch-'a') || state[i].n<goal[i].n) {ok=false;break;}
                             if(!ok) break;
                         }

@@ -39,7 +39,11 @@ export PYTHONPATH="$PWD:$tmp/non-neural-program-search/src:$tmp/mag-grav:$tmp/ax
 "$PYTHON" -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_byte_decoder.py
 "$PYTHON" -m unittest discover -s "$tmp/axiom-gtc/tests" -p test_continuous_design.py
 "$PYTHON" -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_transfer_memory.py
+"$PYTHON" -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_modular_algebra.py
+"$PYTHON" -m unittest discover -s "$tmp/non-neural-program-search/src" -p test_witness_audit.py
 "$PYTHON" -m unittest discover -s tests -p test_segments.py
 "$PYTHON" -m unittest discover -s tests -p test_query_value.py
+"$PYTHON" -m unittest discover -s tests -p test_library_search.py
+"$PYTHON" -m unittest discover -s tests -p test_hard_query_policy.py
 "$PYTHON" -m unittest omega.test_joint_diamond
 "$PYTHON" scripts/verify_joint_stage.py

@@ -6,7 +6,7 @@ from time import perf_counter
 import numpy as np
 import dsl
 from axiom_loop.investigation.predictive_queries import observation
-from axiom_loop.investigation.query_value import features, fit_latent, rich_features
+from axiom_loop.investigation.query_value import Ranker, features, fit_latent, rich_features, ranked_probe
 from axiom_loop.research.verify import execute
 
 
@@ -155,14 +155,35 @@ def run():
         "oracle_1step": lambda b, m, a: max(range(len(m)), key=lambda i: len(set(a[i]))),
     }
     res = {k: _eval_one_query(test_tasks, fn) for k, fn in arms.items()}
+    # One source label throughout. Charge all public candidate evaluations
+    # separately, even though all eight sources share the same first action.
+    costs = {}
+    for name, policy in (("rich", rich_lat), ("old", old_lat), ("fixed", Ranker(np.zeros(338)))):
+        for budget in (1, 4, 12):
+            key = f"{name}_probe_{budget}"
+            executions = []
+            def choose(beam, menu, _unused):
+                j, _, work, _ = ranked_probe(beam, menu, policy, max_probes=budget)
+                executions.append(work)
+                return j
+            res[key] = _eval_one_query(test_tasks, choose)
+            costs[key] = dict(mean=float(np.mean(executions)), maximum=max(executions))
+        baseline = "longest" if name=="fixed" else name+"_latent"
+        if not np.array_equal(res[name+"_probe_1"], res[baseline]):
+            raise ArithmeticError("one-probe regression")
+        if not np.array_equal(res[name+"_probe_12"], res["oracle_1step"]):
+            raise ArithmeticError("exhaustive probe disagreement")
     total = len(test_tasks) * 8
     summary = {k: dict(correct=int(v.sum()), total=total, rate=round(float(v.sum() / total), 5)) for k, v in res.items()}
     paired = {
         f"rich_latent_vs_{other}": _paired_ci(res["rich_latent"], res[other])
         for other in ("diverse", "longest", "balanced", "permuted", "old_latent")
     }
+    for other in ("rich_probe_1", "old_probe_4", "fixed_probe_4", "rich_probe_12"):
+        paired["rich_probe_4_vs_"+other] = _paired_ci(res["rich_probe_4"],res[other])
     return dict(train_menus=len(train_tasks), test_menus=len(test_tasks), episodes=total,
-                train_seconds=round(train_s, 3), summary=summary, paired=paired)
+                train_seconds=round(train_s, 3), summary=summary, paired=paired,
+                first_action_candidate_executions=costs)
 
 
 if __name__ == "__main__":
