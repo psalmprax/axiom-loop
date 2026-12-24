@@ -123,6 +123,23 @@ struct Trial {
         for(int i=0;i<N;i++) if(s[i].n!=goal[i].n) return false;
         return true;
     }
+    static inline int smooth3_min_ops(int m) {
+        if (m == 0) return -1;
+        unsigned int u = m < 0 ? unsigned(-m) : unsigned(m);
+        int ops = 0;
+        while ((u & 1u) == 0u) { u >>= 1u; ++ops; }
+        while (u % 3u == 0u) { u /= 3u; ++ops; }
+        if (u != 1u || ops > 10) return -1;
+        return ops;
+    }
+    static inline bool is_qr_candidate(int v) {
+        if (v < 0) return false;
+        // Exact quadratic residue filter mod 8 ({0,1,4}), mod 3 ({0,1}), mod 5 ({0,1,4}).
+        if (((0x13u >> (unsigned(v) & 7u)) & 1u) == 0u) return false;
+        if (v % 3 == 2) return false;
+        int r5 = v % 5;
+        return r5 == 0 || r5 == 1 || r5 == 4;
+    }
     static bool undo_diff(Row &r) {
         if (r.n + 1 > L) return false;
         int out[L]{};
@@ -177,6 +194,13 @@ struct Trial {
                 for(int op:{0,2,3,4,5,7,8,18,23}) {
                     if(steps>=budget/5) break;
                     ++steps;
+                    if(mode==7 && op==8) {
+                        bool qr_ok=true;
+                        for(const auto &r : item.first)
+                            for(int j=0;j<r.n;j++)
+                                if(!is_qr_candidate(r.x[j])) { qr_ok=false; break; }
+                        if(!qr_ok) continue;
+                    }
                     State prev=item.first;
                     if(!std::all_of(prev.begin(),prev.end(),[&](Row &r){return undo(r,op);})) continue;
                     if(seen.insert(fingerprint(prev)).second)
@@ -226,6 +250,10 @@ struct Trial {
                     ++attempts;
                     if(end.sig.unit%k.unit) continue;
                     int m=end.sig.unit/k.unit;
+                    if(mode==7) {
+                        int m_ops=smooth3_min_ops(m);
+                        if(m_ops<0 || prefix.size()+size_t(m_ops)+end.path.size()>size_t(limit)) continue;
+                    }
                     auto b=std::int64_t(end.sig.origin)-std::int64_t(m)*k.origin;
                     if(std::abs(b)>60000 || (!use_bridge && (m!=1 || b))) continue;
                     auto word=words.find({m,int(b)});
@@ -248,6 +276,8 @@ struct Trial {
                         ++attempts;
                         if(end.sig.unit%k.unit) continue;
                         int m=end.sig.unit/k.unit;
+                        int m_ops=smooth3_min_ops(m);
+                        if(m_ops<0 || prefix.size()+size_t(m_ops)+end.path.size()>size_t(limit)) continue;
                         auto w_scale=words.find({m,0});
                         if(w_scale!=words.end()) {
                             try_candidate(prefix+w_scale->second+end.path, w_scale->second);
@@ -270,6 +300,8 @@ struct Trial {
                         ++attempts;
                         if(end.sig.unit%ks.unit) continue;
                         int m=end.sig.unit/ks.unit;
+                        int m_ops=smooth3_min_ops(m);
+                        if(m_ops<0 || prefix.size()+1+size_t(m_ops)+end.path.size()>size_t(limit)) continue;
                         auto b=std::int64_t(end.sig.origin)-std::int64_t(m)*ks.origin;
                         if(std::abs(b)>60000) continue;
                         auto word=words.find({m,int(b)});
@@ -302,7 +334,24 @@ struct Trial {
                     if(max2)  try_bridge_op(14, index);   // take_2
                     if(max3)  try_bridge_op(15, index);   // take_3
                     if(has_dup(s)) try_bridge_op(20, index); // dedup
-                    for(int fop:{10,11,12,13}) try_bridge_op(fop, index); // even/odd/pos/neg filters
+                    // Exact 2-adic parity & sign-count pre-screen before filter bridges (zero false negatives).
+                    bool ok_even=true, ok_odd=true, ok_pos=true, ok_neg=true;
+                    for(int i=0;i<N;i++) {
+                        int ce=0, co=0, cp=0, cn=0;
+                        for(int j=0;j<s[i].n;j++) {
+                            int v=s[i].x[j];
+                            if((v & 1)==0) ++ce; else ++co;
+                            if(v > 0) ++cp; else if(v < 0) ++cn;
+                        }
+                        if(ce != goal[i].n) ok_even=false;
+                        if(co != goal[i].n) ok_odd=false;
+                        if(cp != goal[i].n) ok_pos=false;
+                        if(cn != goal[i].n) ok_neg=false;
+                    }
+                    if(ok_even) try_bridge_op(10, index);
+                    if(ok_odd)  try_bridge_op(11, index);
+                    if(ok_pos)  try_bridge_op(12, index);
+                    if(ok_neg)  try_bridge_op(13, index);
                 }
             }
         }
