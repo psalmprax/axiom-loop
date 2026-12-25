@@ -109,3 +109,7 @@ Next report must list each workstream status separately: proposed / implemented 
 - Huang et al., [Equivalence Checking of Quantum Circuits via Path-Sum and Weighted Model Counting](https://arxiv.org/abs/2604.24504) (2026 preprint). Candidate independent verifier for small supported unitary fragments. Measurements and classical guards must additionally be modeled; not a turnkey proof of this decoder.
 
 The charter deliberately excludes unverified claims about Bohmian mechanics providing a computational shortcut, state discrimination yielding deterministic decoding, or gravity manipulation. Such ideas can inspire exact mathematical transformations only when the original task contract and independent validation are preserved.
+
+## R5 checkpoint (2026-12-25)
+
+See [AXIOM_OMEGA_R5.md](AXIOM_OMEGA_R5.md) and its pinned `docs/evidence/omega-r5-*` receipts. Nested tower-field inverse/division and a second in-place compact iteration passed independently checked arithmetic and the unmodified official verifier on reduced DQI instances (306 vs 339 qubits, 45.28% lower raw score, two 102,400-shot seeds). Full-size incumbent remains 900 qubits; no Kaggle promotion. Next target is projective bilinear map recognition and in-situ synthesis within the optimized incumbent, not the much wider generic reference decoder. Read the R5 negative results before starting new work.
