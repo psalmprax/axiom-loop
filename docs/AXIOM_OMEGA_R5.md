@@ -46,7 +46,7 @@ For m=63,n=6, seed 4813: raw score 19,818,255,429.02 -> 10,996,696,279.87 -> 10,
 | R5-09 | Griesmer rank bounds, exact three-wire permutation graph (40,320 states, 604,800 edge inequalities), independent fixed-DAG 0–1 BFS, mutation rejection | these are restricted-model lower bounds |
 | R5-10 | exact value tables for 15 chemistry loaders (2,048 selections each), six inverse-sqrt approximation designs exhaustively evaluated on 3,133,452 positive integers | best chemistry total 33,168 AND vs 3,217 existing Toffoli-like (different models; no improvement); no phase certification or compiled inverse-sqrt replacement |
 | R5-11 | evidence-gated recursive portfolio comparing actual standard and compact decoder receipts | research admission only |
-| R5-12 | 195 concrete Lean declarations including all 193 tensor basis entries, pivot involution, actual GF8 circuit; fail-closed kernel script and pinned CI | Lean unavailable locally; generated proofs must not be called kernel-checked until CI passes |
+| R5-12 | 195 concrete Lean declarations including all 193 tensor basis entries, pivot involution, actual GF8 circuit; fail-closed kernel script and pinned CI | Lean unavailable locally; hosted workflow 51802539303 failed, job log unavailable (404); generated proofs must not be called kernel-checked until CI passes |
 | R5-13 | MAG-GRAV minimum-cost experiment design for prediction-interval discrimination, APEDP independent exhaustive checker | exact finite synthetic panels and real arithmetic mutation hypotheses; not a new physical force or measured physical discovery |
 
 Inverse-sqrt 8-bin degree-5 Q30 approximation: maximum relative error 1.04285e-8, zero violations of 2^-24 across the positive integer panel. More precise 32-bin degree-4 variant: 2.31926e-9. Analytic unrounded Taylor tails separated from fixed-point error. Full reversible arithmetic and competition tolerance contract still required. The chemistry extraction explicitly uses zero-initialized payload; arbitrary-payload affine checker rejects nonlinear payload dependence on these inputs. Never silently claim a stronger input domain.
@@ -59,8 +59,12 @@ Use matching R5 checkouts of axiom-loop, axiom-gtc, non-neural-program-search, s
 - `python scripts/research/omega_tower_dqi.py --m 63 --n 6 --out standard --seeds 4813 91241` followed by the same command with `--compact --inplace --out compact`. Default 102,400 shots. Receipts in `docs/evidence/omega-r5-dqi-*.json`.
 - `python scripts/research/omega_projective_study.py projective.json`; `python scripts/research/omega_cross_benchmark.py /path/to/quantum-lower-qubit cross-benchmark.json` (R2 chemistry fixtures, public verifier and authorized data).
 - Native tensor flip search and guard scanner under `scripts/native`; R4 source-window/entry tooling used by R5 block and packet screens. Local chart evidence references R4 fixture provenance rather than assuming independent arbitrary inputs.
-- `python proofs/check_omega_r5_lean.py` from science with Lean v4.24.0 installed. Kernel check explicitly fails without Lean.
+- `python proofs/check_omega_r5_lean.py` from science with Lean v4.24.0 installed. Kernel check explicitly fails without Lean. Hosted R5 run 51802539303 failed; job 160148843130 supplied no steps and log retrieval returned 404 BlobNotFound. Root cause unverified.
 - `docs/evidence/omega-r5-provenance.json` pins official DQI verifier and source; receipts retain circuit hashes, seeds, exact verifier-reported shot counts, errors and scores.
+
+## Regression and delivery
+
+Nine new R5 tests and 34 previous R2–R4 regression tests passed locally. Code and evidence were committed on the five existing research branches; no stage merge or Kaggle upload was made.
 
 ## Continue from here
 
