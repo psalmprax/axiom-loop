@@ -1,0 +1,41 @@
+{
+  "round": "R21",
+  "status": "NO_COMPETITION_IMPROVEMENT",
+  "promotion": false,
+  "submission": false,
+  "baseline_invsqrt_sha256": "69a8493e6f021068aa0fba4fab69aa22ab7febd6acc89fa243be605296913075",
+  "invsqrt": {
+    "qubits": 36,
+    "prior_two_salt_scores": [58597.48737672987,58597.45874179208],
+    "global_affine_windows": 2454,
+    "global_affine_toffoli_savings": 0,
+    "controlled_affine_toffoli_savings": 0,
+    "guarded_symbolic_toffoli_savings": 0,
+    "single_rotation_replacement_sample_trials": 288,
+    "pair_rotation_replacement_sample_trials": 240,
+    "extra_rotation_sample_trials": 100,
+    "phase_search_status": "SAMPLE_ONLY_NO_PROMOTION"
+  },
+  "dqi": {
+    "baseline_qubits": 900,
+    "r20_core_qubits_not_complete": 888,
+    "static_unchanged_ccz_pair_candidates": 0,
+    "static_ccz_scanned": 6473,
+    "nonlinear_gates_fingerprint_screen": 317271,
+    "fingerprint_candidates": 0
+  },
+  "chemistry": {
+    "prior_two_salt_score": 243995920.2960325,
+    "fixed_W_lambda_H2": 268.5424996261191,
+    "projected_gradient_norm": 3.550509600077874e-16,
+    "strictly_feasible_improving_refits": 0
+  },
+  "new_primitive": {
+    "name": "controlled-affine exact fixed-space expansion",
+    "random_permutations_exhaustive": 250,
+    "example_toffoli_before": 2,
+    "example_toffoli_after": 1,
+    "tests": "3 unittest methods pass",
+    "note": "The example is synthetic; it does not represent a scored competition improvement."
+  }
+}
