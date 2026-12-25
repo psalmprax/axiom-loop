@@ -26,7 +26,7 @@ Official score-component checkpoint runner uses unmodified official input distri
 | 09 | Independent basis-pair and irreducibility proofs, exact conditional matrices, GF24 Griesmer rank lower bound 66, certified null results | bound not optimum |
 | 10 | Transfer to recovered 12/24-bit arithmetic and Chien constant-linear schedule | previous chemistry/inverse-sqrt stronger candidates unchanged; no new compiled improvement there |
 | 11 | Measured recursion via exact block-variant selection, 655 instructions better than R7 | local instruction count only; no competition promotion |
-| 12 | 578 new Lean declarations: 576 actual degree-24 basis products and 2 zero identities, fail-closed kernel script and pinned CI | local Lean executable unavailable, kernel not checked |
+| 12 | 578 new Lean declarations: 576 actual degree-24 basis products and 2 zero identities, fail-closed kernel script and pinned CI | local Lean executable unavailable; hosted run 51808262575 failed, logs unavailable (404); kernel not checked |
 | 13 | Transfer MAG experiment-design optimization to 576 actual field basis probes for five distinguishable hypotheses plus alias; 6 distinct distinguish masks; one optimal probe (3,5) | independently checked finite discrimination panel, alias reported unseparable; no physical discovery |
 
 Five new tests and all 43 previous R2–R5 regressions passed. Correctness is not a license to promote an equal-scoring candidate.
