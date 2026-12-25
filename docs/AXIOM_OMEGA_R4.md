@@ -38,3 +38,6 @@ The research screens are under scripts/research and scripts/native; they use pri
 
 ## Remaining acceptance
 Global physical allocation must cover all 900-width boundaries without full-width reconstruction. Dynamic multi-chart carry and measurement reservoir synthesis are implemented locally, but no complete below-900 candidate has been constructed; no measured full DQI score reduction. Extend mathematical quotient to nonunit nonlinear pivots and multiple charts across previously unhandled measurement/guard cuts. Seek a genuine whole-circuit cost reduction before spending full official budget or submitting. Preserve incumbent.
+
+## Future continuation
+The [R4 closeout and R5+ research charter](AXIOM_OMEGA_CONTINUATION.md) is the authoritative handoff: pinned repository commits, exact residual peak ranges, reproduced score receipts, archived reference readers, and measurable acceptance criteria for all 13 proposed research workstreams. It does not promote R4 or imply a new measured result.
