@@ -1,0 +1,259 @@
+{
+  "scope": "Parameterized official reference circuit comparison; not competition-sized unless m=4095,n=70,degree=12",
+  "m": 31,
+  "n": 4,
+  "degree": 12,
+  "shots_per_seed": 4096,
+  "primitives": {
+    "inverse": {
+      "official": {
+        "width": 72,
+        "bits": 13,
+        "ops": 5368,
+        "costed": 315
+      },
+      "tower": {
+        "width": 42,
+        "bits": 93,
+        "ops": 2136,
+        "costed": 66
+      },
+      "exact_proof": {
+        "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+        "degree": 12,
+        "kind": "inverse",
+        "inputs": 4096,
+        "width": 42,
+        "compute_costed": 66,
+        "cleanup_costed": 0,
+        "hmr_outcomes": 30,
+        "zero_inverse": 0,
+        "ops": 2004
+      }
+    },
+    "division": {
+      "official": {
+        "width": 96,
+        "bits": 13,
+        "ops": 6238,
+        "costed": 378
+      },
+      "tower": {
+        "width": 66,
+        "bits": 147,
+        "ops": 4865,
+        "costed": 108
+      },
+      "exact_proof": {
+        "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+        "degree": 12,
+        "kind": "division",
+        "inputs": 16777216,
+        "width": 66,
+        "compute_costed": 108,
+        "cleanup_costed": 0,
+        "hmr_outcomes": 42,
+        "zero_inverse": 0,
+        "ops": 4649
+      }
+    }
+  },
+  "circuits": {
+    "reference": {
+      "width": 286,
+      "bits": 386,
+      "ops": 1174230,
+      "costed": 96109,
+      "sha256": "b9e700d9f97c4173e9655069710a4000be1cf2e90d65d16d2956986e1d916c9b"
+    },
+    "tower": {
+      "width": 256,
+      "bits": 532,
+      "ops": 942103,
+      "costed": 62470,
+      "sha256": "d41ef8093f75510751533316b2af36d1caffc561e460175493adbefd75291468"
+    }
+  },
+  "paired": [
+    {
+      "seed": 4813,
+      "reference": {
+        "status": "PASS",
+        "score": 23463641741.9464,
+        "m": 31,
+        "n": 4,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 4096,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "empirical_error_rate": 0.0,
+        "effective_error_rate": 0.021427937912299865,
+        "log2_delta": -128.0,
+        "repetition_factor": 2.9847755992784792,
+        "mean_error_weight": 1.1623627845079256,
+        "toffoli_count": 96106.2578125,
+        "max_toffoli_count": 96109,
+        "reaction_depth": 3357,
+        "num_ops": 1174230,
+        "shot_operation_counts": {
+          "NEG": 212595,
+          "BIT_INVERT": 232956076,
+          "BIT_STORE0": 49412032,
+          "BIT_STORE1": 760564,
+          "X": 81631744,
+          "Z": 2921690,
+          "R": 100627072,
+          "HMR": 100627072,
+          "CX": 2595386016,
+          "CZ": 343738596,
+          "SWAP": 140675072,
+          "CSWAP": 48857088,
+          "CCX": 344794144,
+          "INFO_TAG": 173498368,
+          "POP_CONDITION": 6344704,
+          "PUSH_CONDITION": 6344704
+        },
+        "num_qubits": 286,
+        "num_bits": 386,
+        "circuit_sha256": "b9e700d9f97c4173e9655069710a4000be1cf2e90d65d16d2956986e1d916c9b",
+        "elapsed_s": 0.43410446600000796
+      },
+      "tower": {
+        "status": "PASS",
+        "score": 12219616670.113525,
+        "m": 31,
+        "n": 4,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 4096,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "empirical_error_rate": 0.0,
+        "effective_error_rate": 0.021427937912299865,
+        "log2_delta": -128.0,
+        "repetition_factor": 2.9847755992784792,
+        "mean_error_weight": 1.1623627845079256,
+        "toffoli_count": 62469.203125,
+        "max_toffoli_count": 62470,
+        "reaction_depth": 3264,
+        "num_ops": 942103,
+        "shot_operation_counts": {
+          "NEG": 212894,
+          "BIT_INVERT": 168032384,
+          "BIT_STORE0": 115048160,
+          "BIT_STORE1": 760564,
+          "X": 81631744,
+          "Z": 14617849,
+          "R": 58456960,
+          "HMR": 78780352,
+          "CX": 2359750112,
+          "CZ": 153584867,
+          "SWAP": 54393536,
+          "CSWAP": 48857088,
+          "CCX": 207016768,
+          "INFO_TAG": 66011136,
+          "POP_CONDITION": 57192448,
+          "PUSH_CONDITION": 57192448
+        },
+        "num_qubits": 256,
+        "num_bits": 532,
+        "circuit_sha256": "d41ef8093f75510751533316b2af36d1caffc561e460175493adbefd75291468",
+        "elapsed_s": 0.30638248800005385
+      },
+      "score_reduction": 0.47921056737461676
+    },
+    {
+      "seed": 91241,
+      "reference": {
+        "status": "PASS",
+        "score": 23463641741.9464,
+        "m": 31,
+        "n": 4,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 4096,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "empirical_error_rate": 0.0,
+        "effective_error_rate": 0.021427937912299865,
+        "log2_delta": -128.0,
+        "repetition_factor": 2.9847755992784792,
+        "mean_error_weight": 1.1623627845079256,
+        "toffoli_count": 96106.2578125,
+        "max_toffoli_count": 96109,
+        "reaction_depth": 3357,
+        "num_ops": 1174230,
+        "shot_operation_counts": {
+          "NEG": 213327,
+          "BIT_INVERT": 232972442,
+          "BIT_STORE0": 49412032,
+          "BIT_STORE1": 761508,
+          "X": 81631744,
+          "Z": 2921322,
+          "R": 100627072,
+          "HMR": 100627072,
+          "CX": 2595386016,
+          "CZ": 343683874,
+          "SWAP": 140675072,
+          "CSWAP": 48857088,
+          "CCX": 344794144,
+          "INFO_TAG": 173498368,
+          "POP_CONDITION": 6344704,
+          "PUSH_CONDITION": 6344704
+        },
+        "num_qubits": 286,
+        "num_bits": 386,
+        "circuit_sha256": "b9e700d9f97c4173e9655069710a4000be1cf2e90d65d16d2956986e1d916c9b",
+        "elapsed_s": 0.3667304499999773
+      },
+      "tower": {
+        "status": "PASS",
+        "score": 12219616670.113525,
+        "m": 31,
+        "n": 4,
+        "degree": 12,
+        "r": 2016,
+        "verified_shots": 4096,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "empirical_error_rate": 0.0,
+        "effective_error_rate": 0.021427937912299865,
+        "log2_delta": -128.0,
+        "repetition_factor": 2.9847755992784792,
+        "mean_error_weight": 1.1623627845079256,
+        "toffoli_count": 62469.203125,
+        "max_toffoli_count": 62470,
+        "reaction_depth": 3264,
+        "num_ops": 942103,
+        "shot_operation_counts": {
+          "NEG": 212796,
+          "BIT_INVERT": 167998314,
+          "BIT_STORE0": 115048160,
+          "BIT_STORE1": 761508,
+          "X": 81631744,
+          "Z": 14619508,
+          "R": 58456960,
+          "HMR": 78780352,
+          "CX": 2359750112,
+          "CZ": 153534304,
+          "SWAP": 54393536,
+          "CSWAP": 48857088,
+          "CCX": 207016768,
+          "INFO_TAG": 66011136,
+          "POP_CONDITION": 57192448,
+          "PUSH_CONDITION": 57192448
+        },
+        "num_qubits": 256,
+        "num_bits": 532,
+        "circuit_sha256": "d41ef8093f75510751533316b2af36d1caffc561e460175493adbefd75291468",
+        "elapsed_s": 0.2988176639998983
+      },
+      "score_reduction": 0.47921056737461676
+    }
+  ],
+  "calls": {
+    "inverse": 31,
+    "division": 96
+  }
+}
