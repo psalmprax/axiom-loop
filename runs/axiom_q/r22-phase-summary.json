@@ -1,0 +1,673 @@
+{
+  "round": "R22",
+  "status": "NO_COMPETITION_IMPROVEMENT",
+  "promotion": false,
+  "leaderboard_user_reported": 33.94667,
+  "leaderboard_independently_rechecked": false,
+  "invsqrt": {
+    "23": {
+      "compiler": {
+        "verified_inputs": 3133452,
+        "min_margin_units": 238112103,
+        "worst_error_over_tolerance": 0.6498259785120274,
+        "worst_x": 12288,
+        "status": "EXACT_INTEGER_SPECTRAL_CERTIFICATE_NOT_OFFICIAL_SCORE",
+        "qubits": 23,
+        "measurement_free": true,
+        "rotations": 28635,
+        "t_gates": 0,
+        "ccx": 27424,
+        "instructions": 140601,
+        "estimated_cost": 6051578.420592475,
+        "relative_to_incumbent": 103.27368444462803,
+        "sha256": "32ce6a64937b3eed15c84426e908dbe306727da43581d5d4fae351d35fe18bc3"
+      },
+      "simulation": {
+        "status": "PASS_ACTUAL_SIMULATION_ALL_DISTINCT_X",
+        "qubits": 23,
+        "measurement_free": true,
+        "verified_inputs": 3133452,
+        "input_restored": true,
+        "scratch_clean": true,
+        "worst_error_over_tolerance": 0.6498259785120274,
+        "min_margin_units": 238112103,
+        "seconds": 152.21785712242126,
+        "sha256": "32ce6a64937b3eed15c84426e908dbe306727da43581d5d4fae351d35fe18bc3"
+      }
+    },
+    "24": {
+      "compiler": {
+        "verified_inputs": 3133452,
+        "min_margin_units": 238112103,
+        "worst_error_over_tolerance": 0.6498259785120274,
+        "worst_x": 12288,
+        "status": "EXACT_INTEGER_SPECTRAL_CERTIFICATE_NOT_OFFICIAL_SCORE",
+        "qubits": 24,
+        "measurement_free": true,
+        "rotations": 14353,
+        "t_gates": 1,
+        "ccx": 60232,
+        "instructions": 130738,
+        "estimated_cost": 4232790.096973941,
+        "relative_to_incumbent": 72.23501017647489,
+        "sha256": "6b1a9098a1f13d89fb65af2f99a28f30fef8496f47a0e175afdd79cf011a560d"
+      },
+      "simulation": {
+        "status": "PASS_ACTUAL_SIMULATION_ALL_DISTINCT_X",
+        "qubits": 24,
+        "measurement_free": true,
+        "verified_inputs": 3133452,
+        "input_restored": true,
+        "scratch_clean": true,
+        "worst_error_over_tolerance": 0.6498259785120274,
+        "min_margin_units": 238112103,
+        "seconds": 51.27977800369263,
+        "sha256": "6b1a9098a1f13d89fb65af2f99a28f30fef8496f47a0e175afdd79cf011a560d"
+      }
+    }
+  },
+  "dqi_full": {
+    "status": "CLASSICAL_PHASE_FUNCTIONAL_VERIFIED_NOT_QUANTUM_CIRCUIT",
+    "exhaustive_gf8_mask_basis_cases": 1029,
+    "official_distribution_samples": [
+      {
+        "seed": 21123,
+        "shots": 64,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91127,
+        "shots": 64,
+        "phase_errors": 0
+      }
+    ],
+    "weight_stress_shots": 72,
+    "fft_direct_coefficients_checked": 96,
+    "fft_round_trip_vectors": 3,
+    "root_search": false,
+    "error_value_reconstruction": false,
+    "horner_product_schedule": 143325,
+    "rank42_multiplier_toffoli_proxy": 6019650,
+    "baseline_mean_toffoli": 315398.42765625,
+    "seconds": 6.776574373245239
+  },
+  "dqi_toy": {
+    "n2": {
+      "direct": [
+        {
+          "status": "PASS",
+          "score": 6918.840779625675,
+          "m": 7,
+          "n": 2,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 0.5485642931178631,
+          "toffoli_count": 48.0,
+          "max_toffoli_count": 48,
+          "reaction_depth": 5,
+          "num_ops": 374,
+          "shot_operation_counts": {
+            "X": 10035200,
+            "Z": 4302672,
+            "HMR": 4915200,
+            "CX": 4915200,
+            "CZ": 2457348,
+            "CCX": 4915200
+          },
+          "num_qubits": 11,
+          "num_bits": 26,
+          "circuit_sha256": "e8a0f0ebb7f9ae6610202ddad49b266742400ddb82718cd3a62ea64aabae70ca"
+        },
+        {
+          "status": "PASS",
+          "score": 6918.840779625675,
+          "m": 7,
+          "n": 2,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 0.5485642931178631,
+          "toffoli_count": 48.0,
+          "max_toffoli_count": 48,
+          "reaction_depth": 5,
+          "num_ops": 374,
+          "shot_operation_counts": {
+            "X": 10035200,
+            "Z": 4299008,
+            "HMR": 4915200,
+            "CX": 4915200,
+            "CZ": 2457927,
+            "CCX": 4915200
+          },
+          "num_qubits": 11,
+          "num_bits": 26,
+          "circuit_sha256": "e8a0f0ebb7f9ae6610202ddad49b266742400ddb82718cd3a62ea64aabae70ca"
+        }
+      ],
+      "reference": [
+        {
+          "status": "PASS",
+          "score": 108001340.5682126,
+          "m": 7,
+          "n": 2,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 0.5485642931178631,
+          "toffoli_count": 11977.9890625,
+          "max_toffoli_count": 11992,
+          "reaction_depth": 1494,
+          "num_ops": 91689,
+          "shot_operation_counts": {
+            "NEG": 3787284,
+            "BIT_INVERT": 136447484,
+            "BIT_STORE0": 68658920,
+            "BIT_STORE1": 1074911,
+            "X": 1208472760,
+            "Z": 52542967,
+            "R": 721496550,
+            "HMR": 721496550,
+            "CX": 2058850480,
+            "CZ": 455010550,
+            "SWAP": 307198880,
+            "CSWAP": 182476800,
+            "CCX": 1044069280,
+            "INFO_TAG": 1532108800,
+            "POP_CONDITION": 116019200,
+            "PUSH_CONDITION": 116019200
+          },
+          "num_qubits": 87,
+          "num_bits": 26,
+          "circuit_sha256": "856e0d79641187d8a9c3f0d89001d0b64b838720fdeb492393b82e1e8777fca7"
+        },
+        {
+          "status": "PASS",
+          "score": 108001761.81485118,
+          "m": 7,
+          "n": 2,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 0.5485642931178631,
+          "toffoli_count": 11978.03578125,
+          "max_toffoli_count": 11992,
+          "reaction_depth": 1494,
+          "num_ops": 91689,
+          "shot_operation_counts": {
+            "NEG": 3789058,
+            "BIT_INVERT": 136441234,
+            "BIT_STORE0": 68660116,
+            "BIT_STORE1": 1075911,
+            "X": 1208476348,
+            "Z": 52546058,
+            "R": 721501035,
+            "HMR": 721501035,
+            "CX": 2058867224,
+            "CZ": 455027821,
+            "SWAP": 307203664,
+            "CSWAP": 182476800,
+            "CCX": 1044074064,
+            "INFO_TAG": 1532108800,
+            "POP_CONDITION": 116019200,
+            "PUSH_CONDITION": 116019200
+          },
+          "num_qubits": 87,
+          "num_bits": 26,
+          "circuit_sha256": "856e0d79641187d8a9c3f0d89001d0b64b838720fdeb492393b82e1e8777fca7"
+        }
+      ]
+    },
+    "n4": {
+      "direct": [
+        {
+          "status": "PASS",
+          "score": 620965.9599714044,
+          "m": 7,
+          "n": 4,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 1.2384037321845751,
+          "toffoli_count": 1077.0,
+          "max_toffoli_count": 1077,
+          "reaction_depth": 10,
+          "num_ops": 10076,
+          "shot_operation_counts": {
+            "X": 220774400,
+            "Z": 184946268,
+            "HMR": 110284800,
+            "CX": 110284800,
+            "CZ": 55137985,
+            "CCX": 110284800
+          },
+          "num_qubits": 22,
+          "num_bits": 31,
+          "circuit_sha256": "21492e3e268596555cb0cac93156d5ba11a7d0ec9d8d9931b05f9d100f077ffc"
+        },
+        {
+          "status": "PASS",
+          "score": 620965.9599714044,
+          "m": 7,
+          "n": 4,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 1.2384037321845751,
+          "toffoli_count": 1077.0,
+          "max_toffoli_count": 1077,
+          "reaction_depth": 10,
+          "num_ops": 10076,
+          "shot_operation_counts": {
+            "X": 220774400,
+            "Z": 185095736,
+            "HMR": 110284800,
+            "CX": 110284800,
+            "CZ": 55132259,
+            "CCX": 110284800
+          },
+          "num_qubits": 22,
+          "num_bits": 31,
+          "circuit_sha256": "21492e3e268596555cb0cac93156d5ba11a7d0ec9d8d9931b05f9d100f077ffc"
+        }
+      ],
+      "reference": [
+        {
+          "status": "PASS",
+          "score": 214386372.02845812,
+          "m": 7,
+          "n": 4,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 1.2384037321845751,
+          "toffoli_count": 18362.003125,
+          "max_toffoli_count": 18376,
+          "reaction_depth": 2040,
+          "num_ops": 137398,
+          "shot_operation_counts": {
+            "NEG": 5325221,
+            "BIT_INVERT": 220002066,
+            "BIT_STORE0": 110438480,
+            "BIT_STORE1": 1075352,
+            "X": 1707981040,
+            "Z": 70461596,
+            "R": 1045081900,
+            "HMR": 1045081900,
+            "CX": 3149978960,
+            "CZ": 676588488,
+            "SWAP": 477696320,
+            "CSWAP": 334848000,
+            "CCX": 1545421120,
+            "INFO_TAG": 2378342400,
+            "POP_CONDITION": 156160000,
+            "PUSH_CONDITION": 156160000
+          },
+          "num_qubits": 99,
+          "num_bits": 26,
+          "circuit_sha256": "7d72566299f8deae46568e6714770af0e086cfd55e462cb900a7cd2dd602d6df"
+        },
+        {
+          "status": "PASS",
+          "score": 214385622.23962873,
+          "m": 7,
+          "n": 4,
+          "degree": 3,
+          "r": 3,
+          "verified_shots": 102400,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "empirical_error_rate": 0.0,
+          "effective_error_rate": 0.0008660587301657926,
+          "log2_delta": -128.0,
+          "repetition_factor": 1.1912604648115832,
+          "mean_error_weight": 1.2384037321845751,
+          "toffoli_count": 18361.93890625,
+          "max_toffoli_count": 18376,
+          "reaction_depth": 2040,
+          "num_ops": 137398,
+          "shot_operation_counts": {
+            "NEG": 5322771,
+            "BIT_INVERT": 220014394,
+            "BIT_STORE0": 110436836,
+            "BIT_STORE1": 1074914,
+            "X": 1707976108,
+            "Z": 70456966,
+            "R": 1045075735,
+            "HMR": 1045075735,
+            "CX": 3149951012,
+            "CZ": 676599973,
+            "SWAP": 477689744,
+            "CSWAP": 334848000,
+            "CCX": 1545414544,
+            "INFO_TAG": 2378342400,
+            "POP_CONDITION": 156160000,
+            "PUSH_CONDITION": 156160000
+          },
+          "num_qubits": 99,
+          "num_bits": 26,
+          "circuit_sha256": "7d72566299f8deae46568e6714770af0e086cfd55e462cb900a7cd2dd602d6df"
+        }
+      ]
+    }
+  },
+  "chemistry": {
+    "gauge": {
+      "status": "EXACT_VECTOR_GAUGE_WITH_NUMERICAL_CONFIRMATION_UNCOMPILED_COST_SCREEN",
+      "rows": 1219,
+      "angles": 75,
+      "tests": [
+        {
+          "name": "incumbent",
+          "delta_bit_ones": 320325,
+          "best_rank_product_cost": 4180,
+          "best_batch": 2,
+          "best_modeled_qubits": 384,
+          "optimistic_score": 266002733.8775046
+        },
+        {
+          "name": "minimum_hamming",
+          "max_vector_gauge_residual": 7.771561172376096e-16,
+          "changed_words": 54385,
+          "global_sign_flips": 436,
+          "delta_bit_ones": 279624,
+          "best_rank_product_cost": 4779,
+          "best_batch": 2,
+          "best_modeled_qubits": 384,
+          "optimistic_score": 287560796.0602438
+        },
+        {
+          "name": "top_planes",
+          "max_vector_gauge_residual": 7.771561172376096e-16,
+          "changed_words": 53225,
+          "global_sign_flips": 546,
+          "delta_bit_ones": 279708,
+          "best_rank_product_cost": 4779,
+          "best_batch": 2,
+          "best_modeled_qubits": 384,
+          "optimistic_score": 287560796.0602438
+        },
+        {
+          "name": "affine_predictor",
+          "max_vector_gauge_residual": 8.326672684688674e-16,
+          "changed_words": 51673,
+          "global_sign_flips": 442,
+          "delta_bit_ones": 319117,
+          "best_rank_product_cost": 4780,
+          "best_batch": 2,
+          "best_modeled_qubits": 384,
+          "optimistic_score": 287596786.1473602
+        },
+        {
+          "name": "batch_similarity",
+          "max_vector_gauge_residual": 7.771561172376096e-16,
+          "changed_words": 52945,
+          "global_sign_flips": 418,
+          "delta_bit_ones": 295925,
+          "best_rank_product_cost": 4779,
+          "best_batch": 2,
+          "best_modeled_qubits": 384,
+          "optimistic_score": 287560796.0602438
+        }
+      ],
+      "incumbent_official_cost": 243995920.2960325
+    },
+    "verifiers": [
+      {
+        "status": "PASS",
+        "score": 814812760.5903288,
+        "lambda_eff": 46.862092599513026,
+        "toffoli_count": 42932.0,
+        "num_qubits": 405,
+        "brot": 7,
+        "batch_size": 5,
+        "num_circuits": 15,
+        "reaction_depth": 150,
+        "num_ops": 407439,
+        "verified_shots": 78016,
+        "submission_sha256": "19f8b98fb0a4ced4c86ed4312cf4e01d959642b3f5f3a1a6168091463fc220e7",
+        "resources": {
+          "brot": 7,
+          "keep_bits": 10,
+          "angles_toffoli_per_pass": 18255.0,
+          "angles_toffoli": 36510.0,
+          "angles_qubits": 56,
+          "angles_selection_qubits": 11,
+          "angles_persistent_qubits": 35,
+          "angles_temporary_qubits": 10,
+          "outer_state_prep_toffoli": 335,
+          "inner_state_prep_toffoli": 4137,
+          "givens_rotations_toffoli": 1950,
+          "outer_state_prep_persistent_qubits": 40,
+          "outer_state_prep_temporary_qubits": 90,
+          "outer_state_prep_qubits": 130,
+          "inner_state_prep_persistent_qubits": 43,
+          "inner_state_prep_temporary_qubits": 287,
+          "inner_state_prep_qubits": 330,
+          "heuristic_persistent_qubits": 83,
+          "heuristic_temporary_qubits": 287,
+          "heuristic_toffoli": 6422,
+          "heuristic_qubits": 370,
+          "persistent_qubits": 118,
+          "temporary_qubits": 287,
+          "toffoli": 42932.0,
+          "qubits": 405,
+          "angles_within_cap": true
+        },
+        "metrics": {
+          "error_1": 0.019999998999999363,
+          "error_2": 0.019999999000017674,
+          "Lambda": 282.4316429954199,
+          "E_SOS": -22144.188248001,
+          "E_gap": 3.9148980009995284,
+          "lambda_eff": 46.862092599513026,
+          "gap_in_domain": true
+        }
+      },
+      {
+        "status": "PASS",
+        "score": 814812760.5903288,
+        "lambda_eff": 46.862092599513026,
+        "toffoli_count": 42932.0,
+        "num_qubits": 405,
+        "brot": 7,
+        "batch_size": 5,
+        "num_circuits": 15,
+        "reaction_depth": 150,
+        "num_ops": 407439,
+        "verified_shots": 78016,
+        "submission_sha256": "19f8b98fb0a4ced4c86ed4312cf4e01d959642b3f5f3a1a6168091463fc220e7",
+        "resources": {
+          "brot": 7,
+          "keep_bits": 10,
+          "angles_toffoli_per_pass": 18255.0,
+          "angles_toffoli": 36510.0,
+          "angles_qubits": 56,
+          "angles_selection_qubits": 11,
+          "angles_persistent_qubits": 35,
+          "angles_temporary_qubits": 10,
+          "outer_state_prep_toffoli": 335,
+          "inner_state_prep_toffoli": 4137,
+          "givens_rotations_toffoli": 1950,
+          "outer_state_prep_persistent_qubits": 40,
+          "outer_state_prep_temporary_qubits": 90,
+          "outer_state_prep_qubits": 130,
+          "inner_state_prep_persistent_qubits": 43,
+          "inner_state_prep_temporary_qubits": 287,
+          "inner_state_prep_qubits": 330,
+          "heuristic_persistent_qubits": 83,
+          "heuristic_temporary_qubits": 287,
+          "heuristic_toffoli": 6422,
+          "heuristic_qubits": 370,
+          "persistent_qubits": 118,
+          "temporary_qubits": 287,
+          "toffoli": 42932.0,
+          "qubits": 405,
+          "angles_within_cap": true
+        },
+        "metrics": {
+          "error_1": 0.019999998999999363,
+          "error_2": 0.019999999000017674,
+          "Lambda": 282.4316429954199,
+          "E_SOS": -22144.188248001,
+          "E_gap": 3.9148980009995284,
+          "lambda_eff": 46.862092599513026,
+          "gap_in_domain": true
+        }
+      }
+    ]
+  },
+  "polar_tensor": {
+    "status": "NUMERICAL_DIAGNOSTICS_NOT_COMPILED_CIRCUIT",
+    "free_gaussian": [
+      {
+        "grid": 257,
+        "reconstruction_error": 1.1443916996305594e-16,
+        "hj_max": 0.005376275435043709,
+        "continuity_max": 0.0003038397035013407,
+        "schrodinger_max": 7.615335999643983e-05,
+        "valid": 255,
+        "excluded_nodes": 0
+      },
+      {
+        "grid": 513,
+        "reconstruction_error": 2.237726045655905e-16,
+        "hj_max": 0.0013598428020893394,
+        "continuity_max": 7.601575096491398e-05,
+        "schrodinger_max": 1.904033069985011e-05,
+        "valid": 511,
+        "excluded_nodes": 0
+      },
+      {
+        "grid": 1025,
+        "reconstruction_error": 2.237726045655905e-16,
+        "hj_max": 0.0003421980400801772,
+        "continuity_max": 1.9007412469629337e-05,
+        "schrodinger_max": 4.760195047488393e-06,
+        "valid": 1023,
+        "excluded_nodes": 0
+      },
+      {
+        "grid": 2049,
+        "reconstruction_error": 2.237726045655905e-16,
+        "hj_max": 8.584761191787749e-05,
+        "continuity_max": 4.7520538701828485e-06,
+        "schrodinger_max": 1.1900408617443382e-06,
+        "valid": 2047,
+        "excluded_nodes": 0
+      }
+    ],
+    "nodal_harmonic": {
+      "hj_max": 0.0002788055318188043,
+      "continuity_max": 7.660775998881186e-12,
+      "schrodinger_max": 1.562238807273273e-05,
+      "valid": 1020,
+      "excluded_nodes": 3
+    },
+    "configuration_space": [
+      {
+        "amplitude_correlation": 0,
+        "phase_correlation": 0,
+        "numerical_rank_1e_10": 1,
+        "rank4_state_norm_error": 7.385137607401109e-17
+      },
+      {
+        "amplitude_correlation": 0.5,
+        "phase_correlation": 0,
+        "numerical_rank_1e_10": 13,
+        "rank4_state_norm_error": 0.004369799697370582
+      },
+      {
+        "amplitude_correlation": 0.5,
+        "phase_correlation": 0.8,
+        "numerical_rank_1e_10": 17,
+        "rank4_state_norm_error": 0.035073949314580584
+      },
+      {
+        "amplitude_correlation": 0.85,
+        "phase_correlation": 1.2,
+        "numerical_rank_1e_10": 21,
+        "rank4_state_norm_error": 0.18544702089055878
+      }
+    ],
+    "normalized_phase": [
+      {
+        "max_rank": 1,
+        "parameters": 40,
+        "dense_parameters": 1048576,
+        "max_relative_error": 0.02167674878545494,
+        "passes_24bit_phase_tolerance": false
+      },
+      {
+        "max_rank": 2,
+        "parameters": 152,
+        "dense_parameters": 1048576,
+        "max_relative_error": 8.014490148428578e-05,
+        "passes_24bit_phase_tolerance": false
+      },
+      {
+        "max_rank": 3,
+        "parameters": 320,
+        "dense_parameters": 1048576,
+        "max_relative_error": 3.958420892502109e-07,
+        "passes_24bit_phase_tolerance": false
+      },
+      {
+        "max_rank": 4,
+        "parameters": 552,
+        "dense_parameters": 1048576,
+        "max_relative_error": 2.4390310832318243e-10,
+        "passes_24bit_phase_tolerance": true
+      }
+    ]
+  },
+  "transcript_assessment": "Pusey interview: prioritize conjecture formulation, explicit assumptions, formal proof certificates, adversarial counterexamples and generalization. No proven circuit savings from PBR or quantum lost property.",
+  "stage_code_commits": {
+    "science": "5a9379456ae9713af71a742de5fd6b5fbf1cc4e4",
+    "non-neural-program-search": "1b03665dd12fc3d6182a53219b4db729ebc5f0cb",
+    "axiom-gtc": "49462645981adeb79527c977cebd6e25d42dd970",
+    "axiom-loop": "13a696ba954e0102f4012a5d7d054dae45afa336"
+  }
+}
