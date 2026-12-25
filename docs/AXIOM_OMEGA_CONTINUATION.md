@@ -113,3 +113,7 @@ The charter deliberately excludes unverified claims about Bohmian mechanics prov
 ## R5 checkpoint (2026-12-25)
 
 See [AXIOM_OMEGA_R5.md](AXIOM_OMEGA_R5.md) and its pinned `docs/evidence/omega-r5-*` receipts. Nested tower-field inverse/division and a second in-place compact iteration passed independently checked arithmetic and the unmodified official verifier on reduced DQI instances (306 vs 339 qubits, 45.28% lower raw score, two 102,400-shot seeds). Full-size incumbent remains 900 qubits; no Kaggle promotion. Next target is projective bilinear map recognition and in-situ synthesis within the optimized incumbent, not the much wider generic reference decoder. Read the R5 negative results before starting new work.
+
+## R6 checkpoint (2026-12-25)
+
+See [AXIOM_OMEGA_R6.md](AXIOM_OMEGA_R6.md) and `docs/evidence/omega-r6-*`. Recovered exact actual source field isotopies for 208 GF(2^24) and 75 GF(4096) regions, directly integrated tower arithmetic into 230 disjoint actual regions, and selected a 260-block hybrid with 495,772 fewer instructions than the 900Q incumbent (655 above R7 instruction savings). Matched full-parameter reduced-budget official score components tie; no full-budget/leaderboard improvement or 889Q decoder. New triple-coordinate pivots and Chien reference support future work but no global allocation. Continue with recovered field tensor interfaces and independent nonlinear cost/width proof; preserve incumbent.
