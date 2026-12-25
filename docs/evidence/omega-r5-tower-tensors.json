@@ -1,0 +1,67 @@
+{
+  "2": {
+    "tensor": {
+      "status": "EXACT_BILINEAR_TENSOR",
+      "basis_pairs": 4,
+      "rank_upper": 3,
+      "rank_lower_griesmer": 3
+    }
+  },
+  "3": {
+    "tensor": {
+      "status": "EXACT_BILINEAR_TENSOR",
+      "basis_pairs": 9,
+      "rank_upper": 6,
+      "rank_lower_griesmer": 6
+    },
+    "inverse": {
+      "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+      "degree": 3,
+      "inputs": 8,
+      "width": 6,
+      "compute_costed": 3,
+      "cleanup_costed": 0,
+      "hmr_outcomes": 3,
+      "zero_inverse": 0,
+      "ops": 21
+    }
+  },
+  "6": {
+    "tensor": {
+      "status": "EXACT_BILINEAR_TENSOR",
+      "basis_pairs": 36,
+      "rank_upper": 15,
+      "rank_lower_griesmer": 14
+    },
+    "inverse": {
+      "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+      "degree": 6,
+      "inputs": 64,
+      "width": 18,
+      "compute_costed": 21,
+      "cleanup_costed": 0,
+      "hmr_outcomes": 12,
+      "zero_inverse": 0,
+      "ops": 390
+    }
+  },
+  "12": {
+    "tensor": {
+      "status": "EXACT_BILINEAR_TENSOR",
+      "basis_pairs": 144,
+      "rank_upper": 42,
+      "rank_lower_griesmer": 31
+    },
+    "inverse": {
+      "status": "EXACT_ALL_INPUTS_AND_ALL_HMR_OUTCOMES",
+      "degree": 12,
+      "inputs": 4096,
+      "width": 42,
+      "compute_costed": 66,
+      "cleanup_costed": 0,
+      "hmr_outcomes": 30,
+      "zero_inverse": 0,
+      "ops": 2004
+    }
+  }
+}
