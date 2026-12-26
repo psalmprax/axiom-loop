@@ -1,0 +1,604 @@
+{
+  "schema": "axiom.omega.discovery-ledger/v1",
+  "records": [
+    {
+      "id": "D01",
+      "scope": "exact",
+      "evidence": {
+        "laws": 48,
+        "generated_extrapolations": 432,
+        "wrong_laws_rejected": 48,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "30e7c7aabbe4f58cb1542c61737f6fcfe053201e9ed3a9b833a7a656526be482"
+    },
+    {
+      "id": "D02",
+      "scope": "exact",
+      "evidence": {
+        "dag_ops": {
+          "expanded": 513,
+          "greedy": 385,
+          "search": 381
+        },
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "30e7c7aabbe4f58cb1542c61737f6fcfe053201e9ed3a9b833a7a656526be482",
+      "hash": "e7b7ae14fedce03452cba38d0ae3676424fa390e5e4a1840ae85359aabad03b9"
+    },
+    {
+      "id": "D03",
+      "scope": "exact",
+      "evidence": {
+        "kernel_exit": 0,
+        "mutated_exit": 1,
+        "theorems": 2,
+        "proof_sha256": "f3ed6a7264be8ba3af9ec6f1acae0762549ce14290cffe6409d6b12f8f8becde",
+        "lean_version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "e7b7ae14fedce03452cba38d0ae3676424fa390e5e4a1840ae85359aabad03b9",
+      "hash": "7f9cbdd6e79e9eb51a9993e4c6872ae772410d97dccb81d419920d02a9eddc80"
+    },
+    {
+      "id": "D04",
+      "scope": "exact",
+      "evidence": {
+        "actual_regions": 283,
+        "unique_tensors": 243,
+        "source_blocks_verified": 170,
+        "local_instructions_saved_vs_historical_r8": 8170,
+        "full_decoder_spliced": false,
+        "receipts": {
+          "omega-r10-tensors.json": "2cbd7a24af82582c172ea092649ee6a7268b03995bc99ab0e488cfd46448e2e0",
+          "omega-r10-charts.json": "ffc93a48ef6ef737317fa96d4588868c16c1a8789a06186a1176b4efbec149a3",
+          "omega-r10-source-audit.json": "d8b121eb873bfdb4d9a31791c3c51966c26fdd2271004051f49103f326c9fd09"
+        }
+      },
+      "promotion": false,
+      "previous": "7f9cbdd6e79e9eb51a9993e4c6872ae772410d97dccb81d419920d02a9eddc80",
+      "hash": "b2a2f7d22e3d57570d75ef6dc0657eed79dd4024ff0073f173e5f5cab1db5fdc"
+    },
+    {
+      "id": "D05",
+      "scope": "exact",
+      "evidence": {
+        "basis_pairs_by_region": 130608,
+        "accepted_pair_moves": 0,
+        "rank_reduction": 0,
+        "receipts": {
+          "omega-r10-tensors.json": "2cbd7a24af82582c172ea092649ee6a7268b03995bc99ab0e488cfd46448e2e0",
+          "omega-r10-charts.json": "ffc93a48ef6ef737317fa96d4588868c16c1a8789a06186a1176b4efbec149a3"
+        }
+      },
+      "promotion": false,
+      "previous": "b2a2f7d22e3d57570d75ef6dc0657eed79dd4024ff0073f173e5f5cab1db5fdc",
+      "hash": "4dd3ae1af50facee88671d1e5c90c79e4e811a749db515a04b603f43846e4f64"
+    },
+    {
+      "id": "D06",
+      "scope": "exact",
+      "evidence": {
+        "generated_nonlinear_equations": 48,
+        "out_of_range_samples": 432,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "4dd3ae1af50facee88671d1e5c90c79e4e811a749db515a04b603f43846e4f64",
+      "hash": "921f9e4e840f387cc79e4e6fc5fd29a9ba1e9a05a3e49dab51c970dc06e5e3a5"
+    },
+    {
+      "id": "D07",
+      "scope": "offline_replay",
+      "evidence": {
+        "adaptive": {
+          "fixed": [
+            "infinity"
+          ],
+          "context": {
+            "12": [
+              "infinity"
+            ],
+            "24": [
+              "infinity"
+            ]
+          },
+          "train": 201,
+          "evaluation": 42,
+          "budget_per_case": 1,
+          "fixed_total": 353173925,
+          "context_total": 353173925,
+          "oracle_total": 353172535,
+          "wins": 0,
+          "losses": 0,
+          "ties": 42,
+          "promotion": false
+        },
+        "train_only_revision": {
+          "baseline": "base_original",
+          "selected": "infinity",
+          "train": 201,
+          "evaluation": 42,
+          "revisions": [
+            {
+              "candidate": "base_greedy",
+              "previous": "base_original",
+              "train_before": 1756572882,
+              "train_candidate": 1756609259,
+              "accepted_training": false
+            },
+            {
+              "candidate": "refined_original",
+              "previous": "base_original",
+              "train_before": 1756572882,
+              "train_candidate": 1756746494,
+              "accepted_training": false
+            },
+            {
+              "candidate": "refined_greedy",
+              "previous": "base_original",
+              "train_before": 1756572882,
+              "train_candidate": 1756606536,
+              "accepted_training": false
+            },
+            {
+              "candidate": "infinity",
+              "previous": "base_original",
+              "train_before": 1756572882,
+              "train_candidate": 1756570252,
+              "accepted_training": true
+            },
+            {
+              "candidate": "shifted_infinity",
+              "previous": "infinity",
+              "train_before": 1756570252,
+              "train_candidate": 1756571790,
+              "accepted_training": false
+            }
+          ],
+          "evaluation_baseline": 353174179,
+          "evaluation_selected": 353173925,
+          "promotion": false
+        },
+        "receipts": {
+          "omega-r10-tensors.json": "2cbd7a24af82582c172ea092649ee6a7268b03995bc99ab0e488cfd46448e2e0",
+          "omega-r10-charts.json": "ffc93a48ef6ef737317fa96d4588868c16c1a8789a06186a1176b4efbec149a3",
+          "omega-r10-revisions.json": "7c98100bcc3c42f18d2241622aeab9354bdf5e04b9a6902897dfad8835021b76"
+        }
+      },
+      "promotion": false,
+      "previous": "921f9e4e840f387cc79e4e6fc5fd29a9ba1e9a05a3e49dab51c970dc06e5e3a5",
+      "hash": "61d2007e1ab205f024702b16956db40e910f62e1351a62f91630d04e499938de"
+    },
+    {
+      "id": "D08",
+      "scope": "exact",
+      "evidence": {
+        "scientific_revisions": 36,
+        "escalated_after_training_failure": 24,
+        "nonfamily_control": [
+          "INCONSISTENT",
+          "INCONSISTENT",
+          "INCONSISTENT"
+        ],
+        "receipts": {
+          "omega-r10-revisions.json": "7c98100bcc3c42f18d2241622aeab9354bdf5e04b9a6902897dfad8835021b76"
+        }
+      },
+      "promotion": false,
+      "previous": "61d2007e1ab205f024702b16956db40e910f62e1351a62f91630d04e499938de",
+      "hash": "3ad4240256f439ce36f15e7c34ee208a8ddc667193d2a4aba50a1c82c580f9c0"
+    },
+    {
+      "id": "D09",
+      "scope": "exact",
+      "evidence": {
+        "transfer": 40,
+        "no_prior": 0,
+        "wrong_prior": 0,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "3ad4240256f439ce36f15e7c34ee208a8ddc667193d2a4aba50a1c82c580f9c0",
+      "hash": "3b3c9c53752c2e9f6d3a8e7ffd7becebf8abfa9c5c96002a9f7ce361c44c60a4"
+    },
+    {
+      "id": "D10",
+      "scope": "measured_cpu",
+      "evidence": {
+        "benchmarks": [
+          {
+            "degree": 24,
+            "batch": 32,
+            "dense_ns": 42405,
+            "packed_ns": 111280,
+            "speedup": 0.38106578001437813,
+            "dense_main_tensor_bytes": 73728,
+            "packed_main_tensor_bytes": 12672,
+            "exact_outputs": 32,
+            "repetitions": 9
+          },
+          {
+            "degree": 24,
+            "batch": 512,
+            "dense_ns": 768332,
+            "packed_ns": 367862,
+            "speedup": 2.0886419363783157,
+            "dense_main_tensor_bytes": 1179648,
+            "packed_main_tensor_bytes": 202752,
+            "exact_outputs": 512,
+            "repetitions": 9
+          },
+          {
+            "degree": 24,
+            "batch": 2048,
+            "dense_ns": 3682307,
+            "packed_ns": 1605579,
+            "speedup": 2.2934449192471997,
+            "dense_main_tensor_bytes": 4718592,
+            "packed_main_tensor_bytes": 811008,
+            "exact_outputs": 2048,
+            "repetitions": 9
+          },
+          {
+            "degree": 12,
+            "batch": 32,
+            "dense_ns": 43305,
+            "packed_ns": 104579,
+            "speedup": 0.41408887061455935,
+            "dense_main_tensor_bytes": 18432,
+            "packed_main_tensor_bytes": 5376,
+            "exact_outputs": 32,
+            "repetitions": 9
+          },
+          {
+            "degree": 12,
+            "batch": 512,
+            "dense_ns": 331703,
+            "packed_ns": 254355,
+            "speedup": 1.3040946708340706,
+            "dense_main_tensor_bytes": 294912,
+            "packed_main_tensor_bytes": 86016,
+            "exact_outputs": 512,
+            "repetitions": 9
+          },
+          {
+            "degree": 12,
+            "batch": 2048,
+            "dense_ns": 1385207,
+            "packed_ns": 781363,
+            "speedup": 1.7728085409726337,
+            "dense_main_tensor_bytes": 1179648,
+            "packed_main_tensor_bytes": 344064,
+            "exact_outputs": 2048,
+            "repetitions": 9
+          }
+        ],
+        "actual_tensors_timed": 2,
+        "accelerator_hardware_tested": false,
+        "receipts": {
+          "omega-r10-tensors.json": "2cbd7a24af82582c172ea092649ee6a7268b03995bc99ab0e488cfd46448e2e0"
+        }
+      },
+      "promotion": false,
+      "previous": "3b3c9c53752c2e9f6d3a8e7ffd7becebf8abfa9c5c96002a9f7ce361c44c60a4",
+      "hash": "da996e0d6aa728d1285b75fc02dee3970065c961a0a61378dbb8c9202da8be30"
+    },
+    {
+      "id": "D11",
+      "scope": "exact",
+      "evidence": {
+        "certified": 1024,
+        "known_steane": {
+          "status": "EXACT_CSS_DISTANCE",
+          "n": 7,
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "distance": 3,
+          "check_weight": 24,
+          "logical_x_witness": 22,
+          "logical_z_witness": 22,
+          "enumerated_words_per_axis": 127
+        },
+        "rows": [
+          {
+            "n": 7,
+            "strategy": "orthogonal",
+            "attempts": 256,
+            "certified": 256,
+            "distance_histogram": {
+              "1": 179,
+              "2": 77
+            },
+            "best": {
+              "status": "EXACT_CSS_DISTANCE",
+              "n": 7,
+              "k": 1,
+              "dx": 2,
+              "dz": 2,
+              "distance": 2,
+              "check_weight": 15,
+              "logical_x_witness": 66,
+              "logical_z_witness": 6,
+              "enumerated_words_per_axis": 127
+            },
+            "checks": [
+              [
+                6,
+                120,
+                1
+              ],
+              [
+                48,
+                78,
+                40
+              ]
+            ]
+          },
+          {
+            "n": 7,
+            "strategy": "self_orthogonal",
+            "attempts": 256,
+            "certified": 256,
+            "distance_histogram": {
+              "1": 206,
+              "3": 50
+            },
+            "best": {
+              "status": "EXACT_CSS_DISTANCE",
+              "n": 7,
+              "k": 1,
+              "dx": 3,
+              "dz": 3,
+              "distance": 3,
+              "check_weight": 24,
+              "logical_x_witness": 13,
+              "logical_z_witness": 13,
+              "enumerated_words_per_axis": 127
+            },
+            "checks": [
+              [
+                78,
+                60,
+                101
+              ],
+              [
+                78,
+                60,
+                101
+              ]
+            ]
+          },
+          {
+            "n": 9,
+            "strategy": "orthogonal",
+            "attempts": 256,
+            "certified": 256,
+            "distance_histogram": {
+              "2": 138,
+              "1": 118
+            },
+            "best": {
+              "status": "EXACT_CSS_DISTANCE",
+              "n": 9,
+              "k": 1,
+              "dx": 2,
+              "dz": 2,
+              "distance": 2,
+              "check_weight": 28,
+              "logical_x_witness": 3,
+              "logical_z_witness": 6,
+              "enumerated_words_per_axis": 511
+            },
+            "checks": [
+              [
+                128,
+                351,
+                432,
+                33
+              ],
+              [
+                59,
+                272,
+                12,
+                115
+              ]
+            ]
+          },
+          {
+            "n": 9,
+            "strategy": "self_orthogonal",
+            "attempts": 256,
+            "certified": 256,
+            "distance_histogram": {
+              "1": 125,
+              "3": 131
+            },
+            "best": {
+              "status": "EXACT_CSS_DISTANCE",
+              "n": 9,
+              "k": 1,
+              "dx": 3,
+              "dz": 3,
+              "distance": 3,
+              "check_weight": 28,
+              "logical_x_witness": 13,
+              "logical_z_witness": 13,
+              "enumerated_words_per_axis": 511
+            },
+            "checks": [
+              [
+                105,
+                18,
+                204,
+                393
+              ],
+              [
+                105,
+                18,
+                204,
+                393
+              ]
+            ]
+          }
+        ],
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "da996e0d6aa728d1285b75fc02dee3970065c961a0a61378dbb8c9202da8be30",
+      "hash": "79bc7292988e95e2c04321906b9dd8b94bd5a2ad035457ffa05999519f2cce19"
+    },
+    {
+      "id": "D12",
+      "scope": "simulation",
+      "evidence": {
+        "molecular_train": 3654,
+        "molecular_evaluation": 372,
+        "computed_target_rmse": 1.90366545769788e-12,
+        "emt": [
+          {
+            "material": "Cu",
+            "training": 9,
+            "evaluation": 8,
+            "linear_rmse_ev_atom": 0.08489696334797471,
+            "quadratic_rmse_ev_atom": 0.01834816229121115,
+            "quadratic_coefficients": [
+              -0.005044063948065253,
+              -0.2643878641922969,
+              4.827440300217232
+            ]
+          },
+          {
+            "material": "Al",
+            "training": 9,
+            "evaluation": 8,
+            "linear_rmse_ev_atom": 0.029920769400298208,
+            "quadratic_rmse_ev_atom": 0.001739096769078608,
+            "quadratic_coefficients": [
+              -0.0012494455770694437,
+              0.11748993730678815,
+              1.7667959162533566
+            ]
+          },
+          {
+            "material": "Ni",
+            "training": 9,
+            "evaluation": 8,
+            "linear_rmse_ev_atom": 0.09744076404772661,
+            "quadratic_rmse_ev_atom": 0.021739240532756013,
+            "quadratic_coefficients": [
+              -0.007642100241098594,
+              -0.07550799595409184,
+              5.551361288661849
+            ]
+          }
+        ],
+        "experimental_labels": false,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "79bc7292988e95e2c04321906b9dd8b94bd5a2ad035457ffa05999519f2cce19",
+      "hash": "6f6f5c3af571207ec1e08517bbab8a395e51b9c8a72565822a770e8b5af850ab"
+    },
+    {
+      "id": "D13",
+      "scope": "simulation",
+      "evidence": {
+        "train": 40,
+        "evaluation": 40,
+        "simulations": 480,
+        "gain": 4.0,
+        "baseline_gain": 1.0,
+        "mean_harvest_fraction": 0.8571303530373904,
+        "fixed_fraction": 0.6871563517801519,
+        "max_residual": 6.765421556309548e-16,
+        "max_balance_error": 5.995204332975845e-14,
+        "wins": 39,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "6f6f5c3af571207ec1e08517bbab8a395e51b9c8a72565822a770e8b5af850ab",
+      "hash": "41200ff6c367ded195f7b3d2b47a9100d003261a730eb15f63872e06909294be"
+    },
+    {
+      "id": "D14",
+      "scope": "simulation",
+      "evidence": {
+        "fits": [
+          [
+            "0",
+            2,
+            "12"
+          ],
+          [
+            "35935658092430/77851109186379",
+            3,
+            "220658409513360/8650123242931"
+          ],
+          [
+            "4456677698873482690/3947862596748973121",
+            4,
+            "201416389686999748800/3947862596748973121"
+          ],
+          [
+            "2466118247/1990696050",
+            1,
+            "14314329/3159835"
+          ],
+          [
+            "1414601521/259308000",
+            0,
+            "90281/88200"
+          ]
+        ],
+        "exact_extrapolations": 13,
+        "nonfamily_best_loss": "264693077/1990696050",
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "41200ff6c367ded195f7b3d2b47a9100d003261a730eb15f63872e06909294be",
+      "hash": "9d790435b7152b499ebbecbf05bcb40e6edba1aa2f6e31e38ff7042c044726ea"
+    },
+    {
+      "id": "D15",
+      "scope": "simulation",
+      "evidence": {
+        "trials": 200,
+        "active_isolated": 200,
+        "uniform_isolated": 200,
+        "true_retained": true,
+        "receipts": {
+          "omega-r10-science.json": "fa48b9303bfb6e3d33aaab7eb8a4229c2b55733b60b60f79b6294231c1e029a9"
+        }
+      },
+      "promotion": false,
+      "previous": "9d790435b7152b499ebbecbf05bcb40e6edba1aa2f6e31e38ff7042c044726ea",
+      "hash": "977e42135bafeab379d8916851229eafc42ab30fd2ede92b0937a29103fea03e"
+    }
+  ],
+  "tail": "977e42135bafeab379d8916851229eafc42ab30fd2ede92b0937a29103fea03e",
+  "production_promotion": false
+}
