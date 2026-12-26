@@ -1,0 +1,25 @@
+{
+  "lean_version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "files": {
+    "audit1/cross-verified-proofs.lean": {
+      "sha256": "88ae447dca8b36728768ac27622110bfcf0d6b9187db799d8fe589e50c5408bc",
+      "declarations": 862,
+      "exit_code": 0,
+      "axiom_free": 862,
+      "seconds": 11.074648625000009,
+      "errors": ""
+    }
+  },
+  "negative_controls": {
+    "bad_proof": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpagxdgv_3/Negative.lean:3:49: error: type mismatch\n  h\nhas type\n  P : Prop\nbut is expected to have type\n  Q : Prop\n"
+    },
+    "sorry": {
+      "exit_code": 1,
+      "rejected": true,
+      "diagnostic": "/tmp/tmpagxdgv_3/Negative.lean:2:8: error: declaration uses 'sorry'\n"
+    }
+  }
+}

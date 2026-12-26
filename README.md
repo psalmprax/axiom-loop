@@ -25,6 +25,10 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Cross-project verified research pilot
+
+[AXIOM-LOOP × AXIOM-GTC × AXIOM-Q](docs/CROSS_VERIFIED_RESEARCH_WORKFLOW.md): bounded shared experiment ledger with independent proof and circuit gates, pinned APEDP certificate checks, and explicit holdout confirmation. Research only; no default or competition promotion.
+
 ## Long-program research
 
 The [R1–R32 investigation](docs/investigation.md) compares seven strategies on
