@@ -1,0 +1,327 @@
+[
+  {
+    "workflow": {
+      "r": "axiom-loop",
+      "sha": "0665a90e4b8e6ba4765df0ec1ce656aee3a56bf5",
+      "isError": false,
+      "runs": [
+        {
+          "name": "CPU regression",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027922531
+        }
+      ]
+    },
+    "jobs": {
+      "r": "axiom-loop",
+      "run": 52027922531,
+      "error": null,
+      "jobs": [
+        {
+          "id": 160867161150,
+          "name": "current-research",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160867161367,
+          "name": "test",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "log": {
+      "r": "axiom-loop",
+      "job": 160867161150,
+      "error": true,
+      "log": "[{\"type\":\"text\",\"text\":\"GitHub API error 404: \ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\\nRequestId:bf25ebd7-a01e-003c-1b94-95dba8000000\\nTime:2026-12-26T23:55:54.4947062Z</Message></Error>\"}]"
+    }
+  },
+  {
+    "workflow": {
+      "r": "axiom-gtc",
+      "sha": "63b7339d0f32ffa64c6f692c3ebe4b921da8aa14",
+      "isError": false,
+      "runs": [
+        {
+          "name": "Reference and native core",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027605846
+        }
+      ]
+    },
+    "jobs": {
+      "r": "axiom-gtc",
+      "run": 52027605846,
+      "error": null,
+      "jobs": [
+        {
+          "id": 160866140069,
+          "name": "rust-interop",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140286,
+          "name": "test (3.12)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140296,
+          "name": "test (3.10)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140297,
+          "name": "pretrained-hybrid-smoke",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140298,
+          "name": "hybrid-neural-evidence",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140313,
+          "name": "billion-joint-vocabulary",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140332,
+          "name": "competitive-cpu-evidence",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140338,
+          "name": "native-mpi-smoke",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140339,
+          "name": "neural-framework-evidence",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140378,
+          "name": "pretrained-mixed-evidence (smol)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140381,
+          "name": "billion-sharded-evidence",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140459,
+          "name": "test (3.11)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140536,
+          "name": "test (3.13)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140544,
+          "name": "scalar-evidence",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140547,
+          "name": "pretrained-mixed-evidence (pythia)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866140616,
+          "name": "billion-parameter-pilot",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "log": {
+      "r": "axiom-gtc",
+      "job": 160866140069,
+      "error": true,
+      "log": "[{\"type\":\"text\",\"text\":\"GitHub API error 404: \ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\\nRequestId:e73dc8a0-d01e-0027-4894-95a01a000000\\nTime:2026-12-26T23:55:54.4467837Z</Message></Error>\"}]"
+    }
+  },
+  {
+    "workflow": {
+      "r": "non-neural-program-search",
+      "sha": "04d8152d222f1bdfcf2373809e1a7fa593dfe929",
+      "isError": false,
+      "runs": [
+        {
+          "name": "Engineering characterization",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027598006
+        },
+        {
+          "name": "Geometric and residual reasoning validation",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027598063
+        },
+        {
+          "name": "Pinned APEDP wave bridge",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027597924
+        },
+        {
+          "name": "Full test suite with fork-worker isolation",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027597927
+        },
+        {
+          "name": "Sparse and scientific discovery",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027597919
+        },
+        {
+          "name": "Core engine tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027597923
+        }
+      ]
+    },
+    "jobs": {
+      "r": "non-neural-program-search",
+      "run": 52027598006,
+      "error": null,
+      "jobs": [
+        {
+          "id": 160866114517,
+          "name": "characterize",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "log": {
+      "r": "non-neural-program-search",
+      "job": 160866114517,
+      "error": true,
+      "log": "[{\"type\":\"text\",\"text\":\"GitHub API error 404: \ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\\nRequestId:5135296f-601e-0027-4394-958c2e000000\\nTime:2026-12-26T23:55:54.5395054Z</Message></Error>\"}]"
+    }
+  },
+  {
+    "workflow": {
+      "r": "science",
+      "sha": "cd92853be6d4282ad496f48d40546e6239ea3ad1",
+      "isError": false,
+      "runs": [
+        {
+          "name": "AXIOM-OMEGA Lean kernel",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622070
+        },
+        {
+          "name": "QEC discovery duel",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622073
+        },
+        {
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622082
+        },
+        {
+          "name": "Docker image builds",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622150
+        },
+        {
+          "name": "APEDP CI/CD",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622069
+        },
+        {
+          "name": "Workflow files are valid",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027622102
+        }
+      ]
+    },
+    "jobs": {
+      "r": "science",
+      "run": 52027622070,
+      "error": null,
+      "jobs": [
+        {
+          "id": 160866190172,
+          "name": "kernel",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "log": {
+      "r": "science",
+      "job": 160866190172,
+      "error": true,
+      "log": "[{\"type\":\"text\",\"text\":\"GitHub API error 404: \ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\\nRequestId:40d1cc04-d01e-00a4-3194-95c11b000000\\nTime:2026-12-26T23:55:54.5497630Z</Message></Error>\"}]"
+    }
+  },
+  {
+    "workflow": {
+      "r": "mag-grav",
+      "sha": "8f359271bc462c8af77d935a7cbe1591e64bd7da",
+      "isError": false,
+      "runs": [
+        {
+          "name": "Research regression",
+          "status": "completed",
+          "conclusion": "failure",
+          "id": 52027598715
+        }
+      ]
+    },
+    "jobs": {
+      "r": "mag-grav",
+      "run": 52027598715,
+      "error": null,
+      "jobs": [
+        {
+          "id": 160866116619,
+          "name": "spectral",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866116862,
+          "name": "unified (3.11)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866116922,
+          "name": "unified (3.10)",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866116948,
+          "name": "receipts",
+          "conclusion": "failure"
+        },
+        {
+          "id": 160866116963,
+          "name": "unified (3.12)",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "log": {
+      "r": "mag-grav",
+      "job": 160866116619,
+      "error": true,
+      "log": "[{\"type\":\"text\",\"text\":\"GitHub API error 404: \ufeff<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\\nRequestId:a2633a88-b01e-0025-0194-95450c000000\\nTime:2026-12-26T23:55:54.4422589Z</Message></Error>\"}]"
+    }
+  }
+]
