@@ -1,0 +1,1338 @@
+{
+  "scope": "actual_DQI_tensor fault injection and exact cache",
+  "single_faults": 48,
+  "double_faults": 16,
+  "arms": {
+    "1": {
+      "single_fault_recovered": 18,
+      "double_fault_accepted": 0
+    },
+    "8": {
+      "single_fault_recovered": 47,
+      "double_fault_accepted": 0
+    }
+  },
+  "evidence_cache": {
+    "interfaces": 283,
+    "cache_hits": 40,
+    "basis_checks": 117504,
+    "uncached_basis_checks": 130608,
+    "elapsed_s": 0.8854753430000528
+  },
+  "rows": [
+    {
+      "id": 167069038,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b60e9d1d6f762c2fcd3ada8b76d10815324b0d06b69241a73025ffb7ec673d9d"
+    },
+    {
+      "id": 167069038,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "b60e9d1d6f762c2fcd3ada8b76d10815324b0d06b69241a73025ffb7ec673d9d"
+    },
+    {
+      "id": 158462957,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 158463971,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 158460929,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 158460929,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 158469041,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "f470f9a884fd0ccd1585e0f650308f8a711e35fa5c0cc66269ba7818a8c408a3"
+    },
+    {
+      "id": 161683937,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "7198798579829935494a88b21845f71df8dc0db3730b0372ea3c02f5b414d845"
+    },
+    {
+      "id": 158451803,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 158451803,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 162053515,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "c2464c4a0e4a412a3e58bc796b95176f8686d2b248e96d3c980fd1f876a735dd"
+    },
+    {
+      "id": 161675480,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "7198798579829935494a88b21845f71df8dc0db3730b0372ea3c02f5b414d845"
+    },
+    {
+      "id": 158456873,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 158456873,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 158457887,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 118048030,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "fea84d303a850e1ec0bfb7d28e948da765cc8379e5e79ec9ed24d37da8017d92"
+    },
+    {
+      "id": 165733795,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "314d06ccd6733b751ff7e2d73da323cdc5509b6da2bce48ec90ae33ce721f1ee"
+    },
+    {
+      "id": 165733795,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "314d06ccd6733b751ff7e2d73da323cdc5509b6da2bce48ec90ae33ce721f1ee"
+    },
+    {
+      "id": 165247402,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "c5000cf4f2005545db7b1c54d7b113757bcbf35efe5f53c7986677745f25e167"
+    },
+    {
+      "id": 158453831,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 150695242,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "11b3f048a233b3b693c5bfe1fd119e8057f7948a4b0a3a9129a183705406b43d"
+    },
+    {
+      "id": 150695242,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "11b3f048a233b3b693c5bfe1fd119e8057f7948a4b0a3a9129a183705406b43d"
+    },
+    {
+      "id": 158447747,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 158465999,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 158471069,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "c4e1f090e72139ada74927d0d293ffa000fac9bfae386795ca2854394ffc02b7"
+    },
+    {
+      "id": 158471069,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "c4e1f090e72139ada74927d0d293ffa000fac9bfae386795ca2854394ffc02b7"
+    },
+    {
+      "id": 158445719,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "225672eb08c3e57711e344a263088c9502e8a2539afe6f6f778d3bc816a9e9d5"
+    },
+    {
+      "id": 159035370,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "490375d56956e414681565c59a48adcfa630edd78bdadbf22e9641a164574541"
+    },
+    {
+      "id": 164485696,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "a6b5cadef2e8de72f1ac43f969b4369c31f1aae667e22b4b8963462ef9fbf375"
+    },
+    {
+      "id": 164485696,
+      "degree": 12,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "a6b5cadef2e8de72f1ac43f969b4369c31f1aae667e22b4b8963462ef9fbf375"
+    },
+    {
+      "id": 158468027,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b7f99f596722a54034948aa9ff3d7ee69864fc3bbd3ee4a4cb0df04bc36246f7"
+    },
+    {
+      "id": 158467013,
+      "degree": 12,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "1bac0e42b25e7546e9e7c2bd76d4ceb0822c4d52e0514788163caa84499ef6de"
+    },
+    {
+      "id": 168687673,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "165ec8394c371984ce39ec08ff28f61b7f7e63f8aa7c1a25defd767e183addac"
+    },
+    {
+      "id": 168687673,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "165ec8394c371984ce39ec08ff28f61b7f7e63f8aa7c1a25defd767e183addac"
+    },
+    {
+      "id": 148510506,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b0ce4bb9ee855fae31db14cfbdd554fcbd51f02ab81ea6f733403c5d843fe256"
+    },
+    {
+      "id": 153885522,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "a2ee4e92387ec2a7002bed956c8f1dc94fca773cfe59d3afd5ae8d919bdca7a7"
+    },
+    {
+      "id": 151859785,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "5fd02f0b34a796e38c090d93e299c29f17bda72cef481bca5896cd13c462e9df"
+    },
+    {
+      "id": 151859785,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "5fd02f0b34a796e38c090d93e299c29f17bda72cef481bca5896cd13c462e9df"
+    },
+    {
+      "id": 151279348,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "542af2ab944deff9046ba2391dbd4832336387f119e25476762d0f1e561e31df"
+    },
+    {
+      "id": 117916438,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "c07237bdc444ed4a17b8fffc5ca24638bc0952c9a282b9ad8467b46fc1681006"
+    },
+    {
+      "id": 123094145,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b45a2a7e01f47e1bbcc6d83da867b1d24bbe220934750fcc91ecbd70b5100935"
+    },
+    {
+      "id": 123094145,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "b45a2a7e01f47e1bbcc6d83da867b1d24bbe220934750fcc91ecbd70b5100935"
+    },
+    {
+      "id": 118118095,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "ceb128a4307c7d48860a9a502e3545a35f43e164618d0ec21d309eaefdbe29df"
+    },
+    {
+      "id": 122309982,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "4df6453676c700f09f856c9aff895b7b1feb42bcfc8ec4bf8ab2d1c9bcb255e9"
+    },
+    {
+      "id": 115235138,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "de89b29f75754122f449a53a0c1353c9988184ed6cefc061ce764848011bf8e7"
+    },
+    {
+      "id": 115235138,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "de89b29f75754122f449a53a0c1353c9988184ed6cefc061ce764848011bf8e7"
+    },
+    {
+      "id": 150287789,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "c7538a55859c4dacddcbab0b8681cd0856dd4bbf8bbef531ce3f8c88d6ecba58"
+    },
+    {
+      "id": 148129024,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "b68ba4517d384c5d11a491054960c983dbf4c15de04fff1eac02e54107ddee03"
+    },
+    {
+      "id": 112859326,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "fa5bb23b5135f6218d5561eb8349066098f01726cbb86d41116dad77a59d40c7"
+    },
+    {
+      "id": 112859326,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "fa5bb23b5135f6218d5561eb8349066098f01726cbb86d41116dad77a59d40c7"
+    },
+    {
+      "id": 121996923,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "bbf799879a2c98e071c0023c58e9afd6feeebcf7a7fc64d4f6bc2a0c2df3d6f1"
+    },
+    {
+      "id": 115547905,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "01d79a3354a2856749a6ddc10c41556785568b5a0f1dce1a670dd6b03f0ee700"
+    },
+    {
+      "id": 123088538,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 6,
+        "candidate_edits": 1
+      },
+      "tensor_key": "fd3e7da523f2bc5c66d418d4823bce3c072fa0fa6eda200db3bfc0092d014654"
+    },
+    {
+      "id": 123088538,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "fd3e7da523f2bc5c66d418d4823bce3c072fa0fa6eda200db3bfc0092d014654"
+    },
+    {
+      "id": 115250976,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 5,
+        "candidate_edits": 1
+      },
+      "tensor_key": "0aac005b099635715868ed26229ccb90be0accddf09fb0682c9f57b27dc2e14e"
+    },
+    {
+      "id": 112907182,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "NO_HYPOTHESIS",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "e43207a294180428d3750ac315a2f6b197582df8ed90de0a88cb5d0293013878"
+    },
+    {
+      "id": 121734280,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "9d3b996f09c0cf40788bd781f172c270d070ebd13c9958ee6e0e6e8160ac7022"
+    },
+    {
+      "id": 121734280,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "9d3b996f09c0cf40788bd781f172c270d070ebd13c9958ee6e0e6e8160ac7022"
+    },
+    {
+      "id": 122096687,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "5c80ac7996683c5903456151011f6bc089bd2fbfe117e89ed45c80abd32ec33d"
+    },
+    {
+      "id": 154607543,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 4,
+        "candidate_edits": 1
+      },
+      "tensor_key": "0a9f9b046ed91c2c2af43d248e33f73bc7ab66775d727d99b2aceb3153d4e942"
+    },
+    {
+      "id": 117464421,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "5032da1aff7ed172f1ca8e718980caf39166443942dccc0e1959bf6f82ea793e"
+    },
+    {
+      "id": 117464421,
+      "degree": 24,
+      "faults": 2,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "tensor_key": "5032da1aff7ed172f1ca8e718980caf39166443942dccc0e1959bf6f82ea793e"
+    },
+    {
+      "id": 121157936,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 1,
+        "candidate_edits": 1
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 7,
+        "candidate_edits": 1
+      },
+      "tensor_key": "20cca6b1dda05ab7cc240b8490e58873480a9015b2454521e8e5d4d11e156e69"
+    },
+    {
+      "id": 149879292,
+      "degree": 24,
+      "faults": 1,
+      "1": {
+        "valid": false,
+        "recovered_original": false,
+        "status": "REJECTED",
+        "votes": 0,
+        "candidate_edits": 0
+      },
+      "8": {
+        "valid": true,
+        "recovered_original": true,
+        "status": "CANDIDATE_REPAIR",
+        "votes": 3,
+        "candidate_edits": 1
+      },
+      "tensor_key": "622a72f4ab56943559c2cf0871b7afdc60bbe9abdc645fbe28f29a7e5e370aba"
+    }
+  ],
+  "calibration": {
+    "train": 41,
+    "holdout": 23,
+    "raw_vote_brier": 0.11956521739130435,
+    "constant_brier": 0.2140757636325158,
+    "calibrated_brier": 0.004553633047421867,
+    "bins": {
+      "2": [
+        12,
+        12
+      ],
+      "0": [
+        0,
+        10
+      ],
+      "1": [
+        19,
+        19
+      ]
+    },
+    "scope": "fault-injection replay; confidence not admission"
+  },
+  "subgroup_audit": {
+    "12": {
+      "recovered": 24,
+      "total": 24,
+      "fraction": 1.0
+    },
+    "24": {
+      "recovered": 23,
+      "total": 24,
+      "fraction": 0.9583333333333334
+    }
+  }
+}

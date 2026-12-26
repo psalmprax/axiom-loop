@@ -1,0 +1,4 @@
+# Historical reference reader/simulator for R4
+These are source-identical copies of the reference tools used by the R4 complete-file recipe. Restore them in a writable root with the same r2/ and r25/ layout. Supply your authorized r2/dqi-optimized.kmb (SHA-256 a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3). The benchmark circuit is not included. NumPy is required. The R4 splicer changes cwd to this root and imports reader/window/sim functions only. Executing unrelated historical R25 CLI modes requires earlier research assets and is not supported by this snapshot alone.
+
+See docs/AXIOM_OMEGA_CONTINUATION.md, docs/AXIOM_OMEGA_R4.md, docs/evidence/omega-r4-whole-recipe.json. Do not mistake a byte-exact reconstruction of the 900-qubit file for a superior verified submission.

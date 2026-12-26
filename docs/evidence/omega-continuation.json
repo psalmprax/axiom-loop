@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "status": "DOCUMENTED_NOT_PROMOTED",
+  "branch": "research/axiom-omega-r1-20261225",
+  "base_branch": "stage",
+  "r4_checkpoint_commits": {
+    "non-neural-program-search": "82043d4ae25e4678ce07e0d49b2041e5725575eb",
+    "axiom-gtc": "0483cc77110c34772459ae882e0085b8c22029f6",
+    "axiom-loop": "ea7a5d5b2dccd87bfa6238ed6a1906aa883a2566",
+    "science": "ffd46a19fce7cc1cc663a15b92099dd7f0d488dd",
+    "mag-grav": "556873c83f2bcbf0a1f0b1bce30dc3a663fdffe3"
+  },
+  "promotion": {
+    "promote_as_local_candidate": false,
+    "leaderboard_record_verified": false,
+    "reasons": [
+      "whole physical width above target",
+      "full official shot-budget score components missing",
+      "strict matched-score improvement not established on every candidate seed"
+    ],
+    "paired_comparisons": [
+      {
+        "candidate_salt": "omega-r4-a",
+        "candidate_score": 762541097070.2734,
+        "baseline_score": 762541097070.2734,
+        "strictly_better": false
+      }
+    ]
+  },
+  "whole": {
+    "source_sha256": "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+    "candidate_sha256": "d5cb5f64f0bdffd14e34f5957ac15605b3229320500095aec15d241c65fc1f88",
+    "num_qubits": 900,
+    "local_min_width": 892,
+    "source_ops": 170659752,
+    "candidate_ops": 170661968,
+    "windows": 64,
+    "pivots": 57,
+    "source_implied_entry_equations": 317,
+    "legal_entry_paired_trials": 16384,
+    "default_budget_certified": false,
+    "lean_kernel_certified": false,
+    "reported_combined_incumbent_score": 33.94667,
+    "leaderboard_improvement_verified": false
+  },
+  "score_receipts": {
+    "candidate_a": {
+      "identity": {
+        "circuit_sha256": "d5cb5f64f0bdffd14e34f5957ac15605b3229320500095aec15d241c65fc1f88",
+        "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+        "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+        "salt": "omega-r4-a",
+        "seed": null,
+        "batch_size": 2048,
+        "num_shots": 4096,
+        "max_workers": 1
+      },
+      "status": "PASS_OFFICIAL_SCORE_COMPONENTS",
+      "score": 762541097070.2734,
+      "verified_shots": 4096,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "effective_error_rate": 0.021427937912299865,
+      "empirical_error_rate": 0.0,
+      "num_qubits": 900,
+      "num_bits": 106028,
+      "num_ops": 170661968,
+      "toffoli_count": 315403.5305175781,
+      "shot_operation_counts": {
+        "NEG": 99981,
+        "BIT_INVERT": 21183639393,
+        "BIT_STORE0": 987216906,
+        "BIT_STORE1": 5589022525,
+        "X": 581477990,
+        "Z": 123907682,
+        "HMR": 366043988,
+        "CX": 188550275134,
+        "CZ": 2621823510,
+        "SWAP": 6570482685,
+        "CCX": 1265704790,
+        "CCZ": 26188071,
+        "POP_CONDITION": 129759494144,
+        "PUSH_CONDITION": 129759494144
+      },
+      "default_shot_budget": false,
+      "unmodified_cli_pass": false,
+      "reaction_depth": null,
+      "scope": "Official verifier batch callbacks and exact score formula; serial checkpoint executor; unscored reaction depth not requested; local task score, not leaderboard"
+    },
+    "candidate_b": {
+      "identity": {
+        "circuit_sha256": "d5cb5f64f0bdffd14e34f5957ac15605b3229320500095aec15d241c65fc1f88",
+        "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+        "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+        "salt": "omega-r4-b",
+        "seed": null,
+        "batch_size": 2048,
+        "num_shots": 4096,
+        "max_workers": 1
+      },
+      "status": "PASS_OFFICIAL_SCORE_COMPONENTS",
+      "score": 762527325333.1472,
+      "verified_shots": 4096,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "effective_error_rate": 0.021427937912299865,
+      "empirical_error_rate": 0.0,
+      "num_qubits": 900,
+      "num_bits": 106028,
+      "num_ops": 170661968,
+      "toffoli_count": 315397.8342285156,
+      "shot_operation_counts": {
+        "NEG": 100128,
+        "BIT_INVERT": 21187888404,
+        "BIT_STORE0": 987202368,
+        "BIT_STORE1": 5589007273,
+        "X": 581564996,
+        "Z": 123899831,
+        "HMR": 366042726,
+        "CX": 188546898733,
+        "CZ": 2620320337,
+        "SWAP": 6570491426,
+        "CCX": 1265681346,
+        "CCZ": 26188183,
+        "POP_CONDITION": 129759494144,
+        "PUSH_CONDITION": 129759494144
+      },
+      "default_shot_budget": false,
+      "unmodified_cli_pass": false,
+      "reaction_depth": null,
+      "scope": "Official verifier batch callbacks and exact score formula; serial checkpoint executor; unscored reaction depth not requested; local task score, not leaderboard"
+    },
+    "paired_source_a": {
+      "identity": {
+        "circuit_sha256": "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+        "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+        "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+        "salt": "omega-r4-a-paired-source",
+        "seed": 18866377238105979158735641718719141634863052623718615372694191932702687446761,
+        "batch_size": 2048,
+        "num_shots": 4096,
+        "max_workers": 1
+      },
+      "status": "PASS_OFFICIAL_SCORE_COMPONENTS",
+      "score": 762541097070.2734,
+      "verified_shots": 4096,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "effective_error_rate": 0.021427937912299865,
+      "empirical_error_rate": 0.0,
+      "num_qubits": 900,
+      "num_bits": 106028,
+      "num_ops": 170659752,
+      "toffoli_count": 315403.5305175781,
+      "shot_operation_counts": {
+        "NEG": 99981,
+        "BIT_INVERT": 21183639393,
+        "BIT_STORE0": 987216906,
+        "BIT_STORE1": 5589022525,
+        "X": 581477990,
+        "Z": 123907682,
+        "HMR": 366043988,
+        "CX": 188541583422,
+        "CZ": 2621823510,
+        "SWAP": 6570097661,
+        "CCX": 1265704790,
+        "CCZ": 26188071,
+        "POP_CONDITION": 129759494144,
+        "PUSH_CONDITION": 129759494144
+      },
+      "default_shot_budget": false,
+      "unmodified_cli_pass": false,
+      "reaction_depth": null,
+      "scope": "Official verifier batch callbacks and exact score formula; serial checkpoint executor; unscored reaction depth not requested; local task score, not leaderboard"
+    }
+  },
+  "projected_not_compiled": {
+    "r3_residual_900_steps": 1197696,
+    "r3_residual_ranges": 3274,
+    "r4_additional_projected_peak_steps": 2686,
+    "r27_residual_above_889": 4879750
+  },
+  "artifact_sha256": {
+    "docs/evidence/omega-gf12-rank42-baseline.json": "6fedaab3f915f5dd4a166d19cd7f185b7b875f486f90fd660bbce2217440e914",
+    "docs/evidence/omega-r3-residual900.json": "489d2945618f3c7d250318ae8174e6a073e70b1d76d66177bfc34ec753b10e37",
+    "research/omega/reference-tools/r2/dqi_audit.py": "a2205d817665106d1239e1d9f2e3e6b4c70f1937564cebeef1436839dfc62159",
+    "research/omega/reference-tools/r25/compile_checkpoints.py": "c7a930f1e5722c891915d0aa6833534fe5fee492e97f52d209b519cebcd2931b",
+    "research/omega/reference-tools/r25/verify_checkpoints.py": "1ba8d8510e543ac555ae19e31dcbf830862d6da4e6903a6c58bd0b3fa7240828"
+  },
+  "workstreams": [
+    {
+      "id": "R5-01",
+      "priority": "P0",
+      "topic": "Conditional simultaneous nonlinear pivoting",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-gtc",
+        "science",
+        "non-neural-program-search"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Enumerate 2\u20133-coordinate dependent-output permutations for invariant controls. Prove a bijection for every legal control assignment; compile in place; independently check symbolic inverse and arbitrary signed-phase states. Screen the 74 real R3/R4 frames, compare against single-coordinate pivoting including transition cost."
+    },
+    {
+      "id": "R5-02",
+      "priority": "P0",
+      "topic": "Persistent global chart allocation",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-gtc",
+        "axiom-loop",
+        "science"
+      ],
+      "depends_on": [
+        "R5-01"
+      ],
+      "first_experiment_and_acceptance": "Extend the chart state with logical-to-physical allocation, clean/borrowed slots, outstanding phase/guard effects and live outputs; advance through full entry/exit boundaries without free wrapper qubits. First compile the longest residual peak region, then all source ranges; certify operand bounds and physical width <=899, stretch <=889."
+    },
+    {
+      "id": "R5-03",
+      "priority": "P0",
+      "topic": "Measurement-aware reversible scheduling",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-gtc",
+        "non-neural-program-search",
+        "science"
+      ],
+      "depends_on": [
+        "R5-01"
+      ],
+      "first_experiment_and_acceptance": "Use a dependency graph of versioned values and legal HMR/phase corrections. Compare a bounded-space reversible pebbling baseline, adaptive recharting, and hybrid recomputation on held-out real regions under identical gate/space budgets. Any fresh random bit must be independently generated, costed, and included in a valid whole-circuit channel certificate."
+    },
+    {
+      "id": "R5-04",
+      "priority": "P0",
+      "topic": "Algorithm-level Reed\u2013Solomon decoder redesign",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "non-neural-program-search",
+        "axiom-gtc",
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Reconstruct the exact official function. Compare implicit Bezout/in-place incumbent, inversionless projective BM, and displacement/structured syndrome recurrence as competing candidates (prior naive projective root-scan failed). Exhaustive small-field + adversarial GF(4096) tests including singular denominators, all supported weights and restoration. Only compile a measured Pareto improvement."
+    },
+    {
+      "id": "R5-05",
+      "priority": "P0",
+      "topic": "Algebraic tensor discovery for shared field operations",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "non-neural-program-search",
+        "axiom-gtc",
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Start from verified 42-term GF(4096) multiplication certificate, not naive 144 products. Search rank <42 or joint multi-output product/quotient/phase fusion at lower realized cost. Include linear basis changes, inverse cleanup, scratch and conditional execution. Check all 144 tensor basis pairs and independent random/all-zero boundary cases. Rank alone is not final gate cost."
+    },
+    {
+      "id": "R5-06",
+      "priority": "P0",
+      "topic": "Exact phase-function / XAG synthesis",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "non-neural-program-search",
+        "axiom-gtc",
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Analyze complete required syndrome-to-phase map on legal subspaces; synthesize shared XOR-AND graphs with phase-aware uncomputation; compare SAT/SMT-certified minimum small-cut complexity against existing ANF/polar decomposition. Never substitute phase-only equivalence when the official task requires nontrivial output values or restoration."
+    },
+    {
+      "id": "R5-07",
+      "priority": "P0",
+      "topic": "Whole-circuit compositional certification",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "science",
+        "axiom-loop"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Add an independent streaming proof consumer for chart transitions, register/operand accounting, guarded classical effects, HMR outcome distributions/conditional phase, and final restoration. Reject corrupted proofs, missing inverse, output mutation, altered guards and correlated fake randomness. Full serialized KMB checks and differential tests must pass before official runs."
+    },
+    {
+      "id": "R5-08",
+      "priority": "P0",
+      "topic": "Score-gated benchmark campaign",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-loop",
+        "science"
+      ],
+      "depends_on": [
+        "R5-02",
+        "R5-07"
+      ],
+      "first_experiment_and_acceptance": "Generate complete physically allocated candidates. Fix source, verifier, RNG seeds, batch and shots. Paired score-component screening, then default-budget official verification across >=2 independently predeclared salts against the incumbent. Require actual strict raw score superiority, no unacceptable error, and unchanged or better other tasks. Confirm combined leaderboard score only from actual Kaggle result."
+    },
+    {
+      "id": "R5-09",
+      "priority": "P1",
+      "topic": "Synthesis lower bounds and counterexample-guided search",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "non-neural-program-search",
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Exact bounded SAT/SMT enumeration over small subcircuits; produce checkable UNSAT/proof receipts when declaring an optimum. Use bounds to stop futile search and CEGIS to repair singular cases. No extrapolation of small-cut optimality to the full decoder."
+    },
+    {
+      "id": "R5-10",
+      "priority": "P1",
+      "topic": "Cross-benchmark arithmetic discovery",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-gtc",
+        "axiom-loop",
+        "science"
+      ],
+      "depends_on": [
+        "R5-05",
+        "R5-06",
+        "R5-07"
+      ],
+      "first_experiment_and_acceptance": "Inverse-square-root: fixed-point approximant and reversible rounding/carry redesign, full legal-domain grid and default shots. DFTHCSOS: structured shared angle table/phase-function representation with exact supported output and phase semantics, all required instances. Compare official cost, not raw gate reductions."
+    },
+    {
+      "id": "R5-11",
+      "priority": "P1",
+      "topic": "Self-improving scientific compiler with evidence memory",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "axiom-loop",
+        "non-neural-program-search",
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Collect typed obligations, negative results, exact rules, counterexamples and resource receipts. Learn/rank proposals from prior experiments; never let a proposer certify its own output. Compare held-out families, equal wall-time/search-node budgets, deterministic strongest baseline and leave-one-repository-out ablation. Quarantine regressions."
+    },
+    {
+      "id": "R5-12",
+      "priority": "P1",
+      "topic": "Kernel-checked generalized mathematics and reproduction",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "science"
+      ],
+      "depends_on": [],
+      "first_experiment_and_acceptance": "Run pinned Lean 4.24.0 verification of existing proofs plus general pivot/permutation lemmas, channel assumptions, finite-field tensor equality and composition lemmas. Require actual kernel return code 0, no sorry/admit or new unexplained axioms, checked theorem statements and artifact hashes. Keep independent executable verifier active."
+    },
+    {
+      "id": "R5-13",
+      "priority": "P2",
+      "topic": "Scientific discovery transfer beyond VQCC",
+      "status": "PROPOSED_OPEN",
+      "owners": [
+        "mag-grav",
+        "science",
+        "axiom-loop"
+      ],
+      "depends_on": [
+        "R5-11"
+      ],
+      "first_experiment_and_acceptance": "Explore proof-carrying algebra, symbolic tensor contraction and resource-constrained experiment design on separate public benchmark families (not AI accelerator performance claims or speculative gravity). MAG-GRAV may provide experimentally testable distinguishability/identifiability criteria, not quantum-circuit correctness. Require blind holdouts and measurable improvement over baselines."
+    }
+  ]
+}

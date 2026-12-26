@@ -1,0 +1,59 @@
+{
+  "mode": "measured_local_digits",
+  "width": 128,
+  "batch": 32,
+  "regularization": 1.0,
+  "studies": [
+    {
+      "seed": 2512,
+      "train_rows": 1347,
+      "test_rows": 450,
+      "updates": 43,
+      "first_accuracy": 0.7044444444444444,
+      "last_accuracy": 0.9533333333333334,
+      "max_logit_error": 4.2954528822747307e-13,
+      "matching_predictions": 19350,
+      "total_predictions": 19350,
+      "online_rows_read": 1347,
+      "batch_rows_read": 30243,
+      "online_update_solve_ms": 11.571882,
+      "batch_refit_solve_ms": 33.088445,
+      "statistics_bytes": 141312,
+      "stored_training_feature_label_bytes": 1390104
+    },
+    {
+      "seed": 2513,
+      "train_rows": 1347,
+      "test_rows": 450,
+      "updates": 43,
+      "first_accuracy": 0.7044444444444444,
+      "last_accuracy": 0.9844444444444445,
+      "max_logit_error": 3.6952385595867554e-13,
+      "matching_predictions": 19350,
+      "total_predictions": 19350,
+      "online_rows_read": 1347,
+      "batch_rows_read": 30243,
+      "online_update_solve_ms": 10.918293,
+      "batch_refit_solve_ms": 31.795723,
+      "statistics_bytes": 141312,
+      "stored_training_feature_label_bytes": 1390104
+    },
+    {
+      "seed": 2514,
+      "train_rows": 1347,
+      "test_rows": 450,
+      "updates": 43,
+      "first_accuracy": 0.7355555555555555,
+      "last_accuracy": 0.9422222222222222,
+      "max_logit_error": 2.7355895326763857e-13,
+      "matching_predictions": 19350,
+      "total_predictions": 19350,
+      "online_rows_read": 1347,
+      "batch_rows_read": 30243,
+      "online_update_solve_ms": 10.712944,
+      "batch_refit_solve_ms": 31.80471,
+      "statistics_bytes": 141312,
+      "stored_training_feature_label_bytes": 1390104
+    }
+  ]
+}

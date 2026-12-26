@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "circuit_sha256": "a09c7289acd119a4d3832e0ae4a79a65904a2b798942966f1cbf2a56bd21f6b3",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "salt": "omega-r4-a-paired-source",
+    "seed": 18866377238105979158735641718719141634863052623718615372694191932702687446761,
+    "batch_size": 2048,
+    "num_shots": 4096,
+    "max_workers": 1
+  },
+  "status": "PASS_OFFICIAL_SCORE_COMPONENTS",
+  "score": 762541097070.2734,
+  "verified_shots": 4096,
+  "value_errors": 0,
+  "phase_errors": 0,
+  "effective_error_rate": 0.021427937912299865,
+  "empirical_error_rate": 0.0,
+  "num_qubits": 900,
+  "num_bits": 106028,
+  "num_ops": 170659752,
+  "toffoli_count": 315403.5305175781,
+  "shot_operation_counts": {
+    "NEG": 99981,
+    "BIT_INVERT": 21183639393,
+    "BIT_STORE0": 987216906,
+    "BIT_STORE1": 5589022525,
+    "X": 581477990,
+    "Z": 123907682,
+    "HMR": 366043988,
+    "CX": 188541583422,
+    "CZ": 2621823510,
+    "SWAP": 6570097661,
+    "CCX": 1265704790,
+    "CCZ": 26188071,
+    "POP_CONDITION": 129759494144,
+    "PUSH_CONDITION": 129759494144
+  },
+  "default_shot_budget": false,
+  "unmodified_cli_pass": false,
+  "reaction_depth": null,
+  "scope": "Official verifier batch callbacks and exact score formula; serial checkpoint executor; unscored reaction depth not requested; local task score, not leaderboard"
+}

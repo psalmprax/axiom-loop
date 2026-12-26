@@ -1,0 +1,245 @@
+{
+  "pilot_rounds": [
+    {
+      "round": 1,
+      "decisions": {
+        "proof": {
+          "domain": "proof",
+          "parent": "forward_then_classical",
+          "candidate": "forward",
+          "research_accepted": false,
+          "holdout_seal": "b38e5576e1437afca2300ce154a20288fa37d5aa6550a28395626907f97e72ca",
+          "gate": {
+            "eligible": false,
+            "lost": 2,
+            "added": 0,
+            "speedup": 2.5511591118165757,
+            "rank": [
+              -142,
+              0.03871813699993254,
+              3946
+            ]
+          },
+          "production_promotion": false,
+          "base": {
+            "proved": 144,
+            "nodes": 5394,
+            "median_seconds": 0.0987761279999404,
+            "runs_seconds": [
+              0.0987761279999404,
+              0.09412996799994744,
+              0.16785727399997086
+            ]
+          },
+          "candidate_result": {
+            "proved": 142,
+            "nodes": 3946,
+            "median_seconds": 0.03871813699993254,
+            "runs_seconds": [
+              0.04088466799998969,
+              0.037580003000016404,
+              0.03871813699993254
+            ]
+          }
+        },
+        "circuit": {
+          "domain": "circuit",
+          "parent": "current_portfolio",
+          "candidate": "pre_cancel_union",
+          "research_accepted": true,
+          "holdout_seal": "fb30ddd49c7db8f9e441fa12630b37df3aef8c5206e4edfb142f791fe58d2ac8",
+          "gate": {
+            "eligible": true,
+            "regressed": 0,
+            "improved_cases": 8,
+            "rank": [
+              142,
+              676,
+              350,
+              1.0518073609999874
+            ]
+          },
+          "production_promotion": false,
+          "base": {
+            "operations": 685,
+            "toffoli_like": 144,
+            "local_width": 352,
+            "basis_assignments": 1094,
+            "seconds": 0.3961161849999826
+          },
+          "candidate_result": {
+            "operations": 676,
+            "toffoli_like": 142,
+            "local_width": 350,
+            "basis_assignments": 1094,
+            "seconds": 1.0518073609999874
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "decisions": {
+        "proof": {
+          "domain": "proof",
+          "parent": "forward_then_classical",
+          "candidate": "forward_then_hybrid",
+          "research_accepted": true,
+          "holdout_seal": "87acfa712b2c610cba69571b0030ad93709d80c76ad9bd9f11260f2857741bbc",
+          "gate": {
+            "eligible": true,
+            "lost": 0,
+            "added": 0,
+            "speedup": 1.223937126259607,
+            "rank": [
+              -144,
+              0.10620523000000048,
+              5686
+            ]
+          },
+          "production_promotion": false,
+          "base": {
+            "proved": 144,
+            "nodes": 5686,
+            "median_seconds": 0.1299885239999412,
+            "runs_seconds": [
+              0.1401471679999986,
+              0.1274421609999763,
+              0.1299885239999412
+            ]
+          },
+          "candidate_result": {
+            "proved": 144,
+            "nodes": 5686,
+            "median_seconds": 0.10620523000000048,
+            "runs_seconds": [
+              0.11387537500002054,
+              0.10534910999990643,
+              0.10620523000000048
+            ]
+          }
+        },
+        "circuit": {
+          "domain": "circuit",
+          "parent": "pre_cancel_union",
+          "candidate": "pre_cancel_union",
+          "research_accepted": false,
+          "holdout_seal": "af53c98d8d7ca520727ac395ced7b096bcc8545ad82b4e6f7221eba3e8170ac4",
+          "gate": {
+            "eligible": false,
+            "regressed": 0,
+            "improved_cases": 0,
+            "rank": [
+              183,
+              720,
+              335,
+              1.1253342979999843
+            ]
+          },
+          "production_promotion": false,
+          "base": {
+            "operations": 720,
+            "toffoli_like": 183,
+            "local_width": 335,
+            "basis_assignments": 1236,
+            "seconds": 1.1253342979999843
+          },
+          "candidate_result": {
+            "operations": 720,
+            "toffoli_like": 183,
+            "local_width": 335,
+            "basis_assignments": 1236,
+            "seconds": 1.1253342979999843
+          }
+        }
+      }
+    }
+  ],
+  "audit": {
+    "ledger_head": "70476d516cd33f81391d475f3167e75872263c08eece21692d9aecd51542c7f9",
+    "replayed": {
+      "proof_declarations": 574,
+      "countermodels": 144,
+      "basis_assignments": 4660,
+      "circuit_candidates": 320
+    },
+    "confirmation_panel_sha256": "e31a1fdc64fa082c3bd538adb369d43a68743043970e0b072cf10e24c5bb2759",
+    "lean_declarations": 862,
+    "production_promotion": false
+  },
+  "confirmation": {
+    "forward_then_classical": {
+      "proved": 144,
+      "nodes": 5982,
+      "quantum_rows": 0,
+      "median_seconds": 0.08929104999992887
+    },
+    "forward_then_hybrid": {
+      "proved": 144,
+      "nodes": 5982,
+      "quantum_rows": 424,
+      "median_seconds": 0.0961894529999654
+    }
+  },
+  "disposition": {
+    "proof_confirmation": {
+      "eligible": false,
+      "retained_research_recipe": "forward_then_classical",
+      "baseline_median_seconds": 0.08929104999992887,
+      "candidate_median_seconds": 0.0961894529999654,
+      "no_forgotten": true
+    },
+    "circuit_confirmation": {
+      "cases": 80,
+      "improved_cases": 7,
+      "regressing_cases": 0,
+      "prior": {
+        "operations": 730,
+        "toffoli_like": 184,
+        "local_width": 336
+      },
+      "pre_cancel_union": {
+        "operations": 720,
+        "toffoli_like": 183,
+        "local_width": 335
+      },
+      "old_portfolio_replay_seconds": 0.405791661999956
+    },
+    "circuit_research_recipe": "pre_cancel_union",
+    "production_promotion": false,
+    "note": "Offline confirmation; no changes to project defaults, competition candidate or release ledger."
+  },
+  "ledger_head": "70476d516cd33f81391d475f3167e75872263c08eece21692d9aecd51542c7f9",
+  "source_pins": {
+    "gtc": {
+      "commit": "8002303893c8d3fafc5f124a7fcdad2ff363562a",
+      "tree": "cc933680eba50aeaac7442b2bf660c70231ec81e",
+      "files": 617
+    },
+    "science": {
+      "commit": "359b6dfef0b02d2e93dd5a4de5863679dff2274b",
+      "tree": "720daac1a3d1bae6f2643d99339311bc4a480f14",
+      "files": 5
+    },
+    "loop": {
+      "commit": "b2d0b5f7e6c136f53ee7dd4b3250297a5e4b5cc7",
+      "tree": "d0084b6ed898fc731a8e5d8cbf28e6d8f4693114",
+      "files": 6
+    }
+  },
+  "implementation_pin": {
+    "axiom_loop/research/cross_verified_workflow.py": "44ef3a63581c91a024c39b975dccf8d8b13fa4dc237c7b8cf19b6b85bc1aff36",
+    "docs/cross-verified-pins.json": "afd3c650fb3c81f0f78195060eded15e630ccc81e7adfbeeba952b3a3257188b",
+    "scripts/cross_verified_study.py": "28c94c466ce0185b7ec12dae5c37bce9d3c9e1eaccbbb711da42b6a3c3cfc7ef"
+  },
+  "sha256": {
+    "report.json.gz": "d071d756b558a7251a12bda8d0bee361822ae381eec0032522d27cb49e758395",
+    "ledger.jsonl": "6f30c10762f8891ecd5c618f71ec85344900d1070772ee09675b4d4a410b6a00",
+    "audit.json.gz": "607ef140850773218ce09cd7dd84084705a1723d6062b67d80f26fa7d8a1678e",
+    "proof-panels.json.gz": "8ad828e53b963ac7a493c64613b66bbdcf545a01f0e910146938e7e8f524195d",
+    "cross-verified-proofs.lean.gz": "95fe327e377a870dbfc33f04cbdc7f23993dc6738d97c2e8d2a173aae2436d0d",
+    "confirmation-panel.json.gz": "55892ac670243f26ac8c3c5ae3d72670701253cea2ab4474a386021bedd653ca",
+    "lean-check.json": "c04f4b62479772d81ba0439b7dde4e6b51efa48876cde3b06fec693f407989db",
+    "disposition.json": "36839640a5a757c5cf746e794db9f2b8770612ba51775507fd2b086ce0637bce"
+  }
+}

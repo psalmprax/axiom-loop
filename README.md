@@ -25,6 +25,10 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 | mag-grav (OMEGA) | scale-free fingerprint of exact rational observations | the project's `propose` interval rule and `replay` held-out rule, in exact `Fraction` arithmetic |
 | APEDP-X | statistical fingerprint of noisy rows y = f(a, b) | `main_search.discover`, plus a replication check on fresh measurements |
 
+## Cross-project verified research pilot
+
+[AXIOM-LOOP × AXIOM-GTC × AXIOM-Q](docs/CROSS_VERIFIED_RESEARCH_WORKFLOW.md): bounded shared experiment ledger with independent proof and circuit gates, pinned APEDP certificate checks, and explicit holdout confirmation. Research only; no default or competition promotion.
+
 ## Long-program research
 
 The [R1–R32 investigation](docs/investigation.md) compares seven strategies on
@@ -42,8 +46,9 @@ those checkpoints from the visible examples remains open.
 [Where the search loses the right path](docs/source-path.md) (23 December 2026, 150 new programs): the right intermediate state is almost always
 ranked out within the first five operations. Keeping it raises strict passes from 1 to 48; ten times the computing raises them to 3.
 
-[Pre-training, post-training and reinforcement learning](docs/training.md): research, a small pilot and the protocol of a larger GPU test.
-Training holds the right path about three steps longer. It has not yet given more correct programs than the untrained search at equal time.
+[Pre-training, post-training and reinforcement learning](docs/training.md): research, a pilot and a registered GPU test, repeated on a second
+service. Post-training did not beat an untrained search with five times the steps, and RL did not beat post-training. Pre-training alone did best in all
+six repeats (36 of 600 programs against 26), a lead that needs its own test.
 
 ## Ten-million-task trial
 

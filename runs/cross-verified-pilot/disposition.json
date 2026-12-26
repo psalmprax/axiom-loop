@@ -1,0 +1,28 @@
+{
+  "proof_confirmation": {
+    "eligible": false,
+    "retained_research_recipe": "forward_then_classical",
+    "baseline_median_seconds": 0.08929104999992887,
+    "candidate_median_seconds": 0.0961894529999654,
+    "no_forgotten": true
+  },
+  "circuit_confirmation": {
+    "cases": 80,
+    "improved_cases": 7,
+    "regressing_cases": 0,
+    "prior": {
+      "operations": 730,
+      "toffoli_like": 184,
+      "local_width": 336
+    },
+    "pre_cancel_union": {
+      "operations": 720,
+      "toffoli_like": 183,
+      "local_width": 335
+    },
+    "old_portfolio_replay_seconds": 0.405791661999956
+  },
+  "circuit_research_recipe": "pre_cancel_union",
+  "production_promotion": false,
+  "note": "Offline confirmation; no changes to project defaults, competition candidate or release ledger."
+}
