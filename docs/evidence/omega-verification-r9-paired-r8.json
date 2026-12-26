@@ -1,0 +1,61 @@
+{
+  "scope": "matched diagnostic task, not independent holdout or official CLI",
+  "candidate_identity": {
+    "candidate_sha256": "89efa9261e0775b3f4bce98d02355d9ae969ff29ae28795a08735f47680e5f70",
+    "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+    "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "salt": "omega-verification-20261226",
+    "shots": 102400,
+    "batch": 2048,
+    "log2_delta": -128
+  },
+  "matched_task": [
+    0,
+    95367392961281696969746534490811863298822425697861951288185022283807816262834,
+    109517478190608629739508684552857174299716702693200544725940466563514469476475
+  ],
+  "candidate_result": [
+    1,
+    0,
+    645950835,
+    {
+      "NEG": 50255,
+      "BIT_INVERT": 10600874845,
+      "BIT_STORE0": 493615024,
+      "BIT_STORE1": 2794484656,
+      "X": 290782756,
+      "Z": 61923129,
+      "HMR": 183024584,
+      "CX": 93160354875,
+      "CZ": 1310675657,
+      "SWAP": 3275777154,
+      "CCX": 632856751,
+      "CCZ": 13094084,
+      "POP_CONDITION": 64879747072,
+      "PUSH_CONDITION": 64879747072
+    }
+  ],
+  "baseline_sha256": "26b3b8ab12238d81b27d46716ccdf80542445362e0fd02022b116726e48769e4",
+  "baseline_result": [
+    1,
+    0,
+    645950835,
+    {
+      "NEG": 50255,
+      "BIT_INVERT": 10600874845,
+      "BIT_STORE0": 493615024,
+      "BIT_STORE1": 2794484656,
+      "X": 290782756,
+      "Z": 61923129,
+      "HMR": 183024584,
+      "CX": 93244515387,
+      "CZ": 1310675657,
+      "SWAP": 3277431938,
+      "CCX": 632856751,
+      "CCZ": 13094084,
+      "POP_CONDITION": 64879747072,
+      "PUSH_CONDITION": 64879747072
+    }
+  ],
+  "same_shot_and_simulator_seed": true
+}

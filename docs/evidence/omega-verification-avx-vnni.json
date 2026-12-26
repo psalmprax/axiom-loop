@@ -1,0 +1,416 @@
+{
+  "library_sha256": "d124a01588affee9d7e9b518c00be1cdce901810ffa1d60c856a28eea8eeca51",
+  "torch": "2.8.0+cpu",
+  "amx_available": false,
+  "gpu_available": false,
+  "cases": [
+    {
+      "shape": [
+        1,
+        256,
+        256
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.00020742336466571829,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 256
+      },
+      "median_ns": {
+        "native": 209738,
+        "packed": 52039,
+        "reference": 83056,
+        "original_dense": 22965
+      },
+      "p95_ns": {
+        "native": 297320,
+        "packed": 71659,
+        "reference": 104959,
+        "original_dense": 52560
+      },
+      "max_abs_error_vs_quantized": 2.1398067474365234e-05,
+      "max_abs_error_vs_original": 0.0136905238032341,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 68608
+    },
+    {
+      "shape": [
+        16,
+        256,
+        256
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.0002724115210488051,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 256
+      },
+      "median_ns": {
+        "native": 468970,
+        "packed": 226934,
+        "reference": 173893,
+        "original_dense": 63586
+      },
+      "p95_ns": {
+        "native": 1648956,
+        "packed": 943949,
+        "reference": 1883782,
+        "original_dense": 338762
+      },
+      "max_abs_error_vs_quantized": 3.71783971786499e-05,
+      "max_abs_error_vs_original": 0.009562194347381592,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 68608
+    },
+    {
+      "shape": [
+        32,
+        256,
+        256
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.00028238116844437656,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 256
+      },
+      "median_ns": {
+        "native": 723385,
+        "packed": 263979,
+        "reference": 171229,
+        "original_dense": 108094
+      },
+      "p95_ns": {
+        "native": 1740816,
+        "packed": 1311566,
+        "reference": 874835,
+        "original_dense": 251792
+      },
+      "max_abs_error_vs_quantized": 3.9249658584594727e-05,
+      "max_abs_error_vs_original": 0.010145679116249084,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 68608
+    },
+    {
+      "shape": [
+        63,
+        256,
+        256
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.0002814152217019558,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 256
+      },
+      "median_ns": {
+        "native": 1077732,
+        "packed": 390101,
+        "reference": 316059,
+        "original_dense": 153262
+      },
+      "p95_ns": {
+        "native": 3788777,
+        "packed": 2588119,
+        "reference": 2119970,
+        "original_dense": 539767
+      },
+      "max_abs_error_vs_quantized": 3.860890865325928e-05,
+      "max_abs_error_vs_original": 0.009599804878234863,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 68608
+    },
+    {
+      "shape": [
+        1,
+        1024,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.0010196716333396357,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 367296,
+        "packed": 144599,
+        "reference": 772179,
+        "original_dense": 332193
+      },
+      "p95_ns": {
+        "native": 1077391,
+        "packed": 337541,
+        "reference": 1250534,
+        "original_dense": 657195
+      },
+      "max_abs_error_vs_quantized": 6.80387020111084e-05,
+      "max_abs_error_vs_original": 0.01873539388179779,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 1060864
+    },
+    {
+      "shape": [
+        16,
+        1024,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.001037361204652261,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 2068702,
+        "packed": 1706784,
+        "reference": 2158779,
+        "original_dense": 944990
+      },
+      "p95_ns": {
+        "native": 8406398,
+        "packed": 6067156,
+        "reference": 7773138,
+        "original_dense": 3802187
+      },
+      "max_abs_error_vs_quantized": 8.94889235496521e-05,
+      "max_abs_error_vs_original": 0.02328796684741974,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 1060864
+    },
+    {
+      "shape": [
+        32,
+        1024,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.0013159794031219142,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 3226666,
+        "packed": 2244318,
+        "reference": 2629872,
+        "original_dense": 1456315
+      },
+      "p95_ns": {
+        "native": 4374723,
+        "packed": 3965724,
+        "reference": 4240881,
+        "original_dense": 2617273
+      },
+      "max_abs_error_vs_quantized": 0.00010502338409423828,
+      "max_abs_error_vs_original": 0.028486251831054688,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 1060864
+    },
+    {
+      "shape": [
+        63,
+        1024,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.001288151777563634,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 5580199,
+        "packed": 3321569,
+        "reference": 3436834,
+        "original_dense": 2350359
+      },
+      "p95_ns": {
+        "native": 7963447,
+        "packed": 11065534,
+        "reference": 9828942,
+        "original_dense": 5114634
+      },
+      "max_abs_error_vs_quantized": 9.429454803466797e-05,
+      "max_abs_error_vs_original": 0.03146575391292572,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 1060864
+    },
+    {
+      "shape": [
+        1,
+        2048,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.002145887906966824,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 667701,
+        "packed": 289759,
+        "reference": 2476139,
+        "original_dense": 704457
+      },
+      "p95_ns": {
+        "native": 831348,
+        "packed": 510313,
+        "reference": 2890286,
+        "original_dense": 819201
+      },
+      "max_abs_error_vs_quantized": 0.00010228157043457031,
+      "max_abs_error_vs_original": 0.026697009801864624,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 2109440
+    },
+    {
+      "shape": [
+        16,
+        2048,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.002167311126117188,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 2933992,
+        "packed": 2716523,
+        "reference": 3393838,
+        "original_dense": 1792544
+      },
+      "p95_ns": {
+        "native": 3499829,
+        "packed": 3321869,
+        "reference": 3903049,
+        "original_dense": 1948210
+      },
+      "max_abs_error_vs_quantized": 0.0001157522201538086,
+      "max_abs_error_vs_original": 0.031930193305015564,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 2109440
+    },
+    {
+      "shape": [
+        32,
+        2048,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.002499260437811501,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 5248173,
+        "packed": 3875285,
+        "reference": 4778622,
+        "original_dense": 2759166
+      },
+      "p95_ns": {
+        "native": 5963615,
+        "packed": 4620045,
+        "reference": 6238054,
+        "original_dense": 3328637
+      },
+      "max_abs_error_vs_quantized": 0.00012576580047607422,
+      "max_abs_error_vs_original": 0.0319366455078125,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 2109440
+    },
+    {
+      "shape": [
+        63,
+        2048,
+        1024
+      ],
+      "route": {
+        "route": "residual_int8",
+        "reason": null,
+        "real_residual_bound": 0.0026940372196454965,
+        "backend": "native",
+        "isa": "avx512vnni"
+      },
+      "precision_rows": {
+        "4": 0,
+        "8": 1024
+      },
+      "median_ns": {
+        "native": 8858998,
+        "packed": 5947495,
+        "reference": 6515515,
+        "original_dense": 4559160
+      },
+      "p95_ns": {
+        "native": 10592692,
+        "packed": 7318105,
+        "reference": 7601495,
+        "original_dense": 6024431
+      },
+      "max_abs_error_vs_quantized": 0.00015676021575927734,
+      "max_abs_error_vs_original": 0.03380608558654785,
+      "samples_per_route": 31,
+      "logical_weight_bytes": 2109440
+    }
+  ]
+}
