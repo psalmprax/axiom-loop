@@ -1,0 +1,87 @@
+{
+  "schema": "axiom.omega.scientia-regression-inventory/v1",
+  "source_commit": "920b2392e5843e41d00d8633d6e55ae8bd5b8842",
+  "fork_isolated": {
+    "unique_tests": 100,
+    "passed": 100,
+    "skipped": 0,
+    "failed": 0,
+    "groups": 11
+  },
+  "resource_isolated": {
+    "unique_tests": 26,
+    "passed": 19,
+    "skipped": 7,
+    "failed": 0,
+    "groups": 1,
+    "previous_mixed_failure_recheck_passed": true,
+    "frozen_solver_budget_unchanged": true
+  },
+  "supplementary_sharded": {
+    "unique_tests": 2781,
+    "passed": 2742,
+    "skipped": 38,
+    "failed": 1,
+    "passed_subtests": 31,
+    "workers": 4,
+    "distribution": "loadfile",
+    "duration_seconds": 282.04,
+    "failure": {
+      "classname": "tests.test_native_packaging.NativePackagingTests",
+      "name": "test_sdist_round_trip_wheel_and_installed_native_source",
+      "message": "AssertionError: 'FAIL' != 'PASS'\n- FAIL\n+ PASS\n : /workspace/scratch/e64893d3eac0/verification/py313/bin/python: No module named pip"
+    },
+    "junit_sha256": "4349785a6ecf1c8068c4899d1942aa871c966eec7aa1246b51ed9495f500de05"
+  },
+  "packaging_recheck": {
+    "passed": 1,
+    "failed": 0,
+    "duration_seconds": 3.4,
+    "pip_version": "26.3.1",
+    "root_cause": "pip not installed in restored local Python 3.13 environment"
+  },
+  "unique_inventory": {
+    "total": 2907,
+    "passed_across_runs_after_targeted_recheck": 2862,
+    "skipped": 45,
+    "unresolved_observed_test_failures": 0,
+    "passed_subtests": 31
+  },
+  "final_prescribed_single_process_remainder_completed": false,
+  "single_uninterrupted_clean_sharded_run": false,
+  "skip_details": [
+    "SKIPPED [1] src/test_skeleton_canon.py:306: T-BS4 runs where SKELETON_CANON_RUST names the axiom-gtc build (the umsd-skeleton CI job)",
+    "SKIPPED [1] src/test_skeleton_canon.py:343: no Rust build given (SKELETON_CANON_RUST)",
+    "SKIPPED [1] src/test_scientia_x_lean_identity.py:31: requires Lean 4",
+    "SKIPPED [1] src/test_scientia_x_lean_identity.py:42: requires Lean 4",
+    "SKIPPED [1] src/test_scientia_x_lean_identity.py:55: requires Lean 4",
+    "SKIPPED [6] src/test_scientia_x_lean_operator.py:13: requires Lean 4",
+    "SKIPPED [1] src/test_scientia_x_lean_operator.py:29: requires Lean 4",
+    "SKIPPED [1] src/test_witness_search.py:230: requires CuPy and GPU",
+    "SKIPPED [1] src/test_xe.py:204: study 28 test tasks are kept outside the repository: no tasks28_bv_test28.pkl in NNPS_CACHE20",
+    "SKIPPED [1] src/test_xe.py:204: study 28 test tasks are kept outside the repository: no tasks28_il_test28.pkl in NNPS_CACHE20",
+    "SKIPPED [1] src/test_xe.py:204: study 28 test tasks are kept outside the repository: no tasks28_st_test28.pkl in NNPS_CACHE20",
+    "SKIPPED [1] src/test_strings.py:27: study 30 development files not here",
+    "SKIPPED [1] src/test_strings.py:94: no study 30 scorer here",
+    "SKIPPED [1] src/test_strings.py:106: no clang, wasm-ld or node",
+    "SKIPPED [1] src/test_umsd_studies.py:79: needs the Equational Theories Project's files: ETP_DATA (folder) and ETP_TABLE (packed table)",
+    "SKIPPED [1] src/test_magma_finder.py:61: src/symsearch/symsearch is not built",
+    "SKIPPED [1] src/test_magma_finder.py:75: src/symsearch/symsearch is not built",
+    "SKIPPED [1] src/test_magma_finder.py:102: src/symsearch/symsearch is not built",
+    "SKIPPED [1] src/test_magma_finder.py:112: src/symsearch/symsearch is not built",
+    "SKIPPED [1] src/test_magma_finder.py:131: src/symsearch/symsearch is not built",
+    "SKIPPED [1] src/test_magma_finder.py:139: set LEAN to a Lean 4 binary",
+    "SKIPPED [1] src/test_scientia_x_gico.py:102: Lean required",
+    "SKIPPED [1] src/test_cmx.py:162: no clang, wasm-ld or node",
+    "SKIPPED [1] src/test_axiom_x_scientia_bridge.py:121: AXIOM_X_ORACLE not available",
+    "SKIPPED [1] src/test_scientia_x_operator_baselines.py:64: could not import 'gplearn': No module named 'gplearn'",
+    "SKIPPED [1] src/test_scientia_x_operator_learning.py:29: requires Lean 4",
+    "SKIPPED [1] src/test_scientia_x_inverse_evolution.py:15: requires Lean 4",
+    "SKIPPED [1] src/test_scientia_x_vtx.py:66: external APEDP checkout required",
+    "SKIPPED [1] src/test_nnps.py:100: study 28's trained string scorer is kept outside the repository: no scorer28_st_32_gen.txt in NNPS_CACHE20",
+    "SKIPPED [1] src/test_axiom_proposer_v3.py:35: src/adversary_gen/advgen is not built",
+    "SKIPPED [1] src/test_axiom_x_inheritance_benchmark.py:45: native binary unavailable",
+    "SKIPPED [1] src/test_axiom_x_continuous_bridge.py:71: AXIOM_X_ORACLE not available",
+    "SKIPPED [1] src/test_axiom_x_benchmark.py:16: native binary unavailable"
+  ]
+}

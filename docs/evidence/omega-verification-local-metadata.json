@@ -164,7 +164,16 @@
       "failed": 0
     },
     "single_process_status": "interrupted after one mixed-process failure; failure passed on independent rerun and full module separately",
-    "supplemental_sharded_status": "running at checkpoint"
+    "supplemental_sharded_status": "complete inventory executed; one local environment failure passed on unchanged targeted recheck",
+    "inventory_receipt": "omega-verification-scientia-inventory.json",
+    "unique_inventory": {
+      "total": 2907,
+      "passed_across_runs_after_targeted_recheck": 2862,
+      "skipped": 45,
+      "unresolved_observed_test_failures": 0,
+      "passed_subtests": 31
+    },
+    "final_prescribed_single_process_remainder_completed": false
   },
   "gtc": {
     "cpu": "AMD EPYC 9V74 80-Core Processor",
@@ -926,7 +935,10 @@
     "r9-official-core-resume.log": "e45a019ed5b4101cb5983bb01006d55eddc2a8fe9f6ceca99ed0c6d2c47ba357",
     "r9-paired-r8-serial.log": "a1847d1d0d7881ec18cd754e0f396ab718f39037e96894c7dccd178a7e69540d",
     "r9-paired-r8-second.log": "45bec30cbef589104b0b962bf316180c7853570bfc4ba9edbc82805c0850f7a0",
-    "r9-reaction-depth.log": "ee548f18b9b1bb797f1f52cc942d2d0c2f2f7837b46930fe5b985ec96b1dc4f0"
+    "r9-reaction-depth.log": "ee548f18b9b1bb797f1f52cc942d2d0c2f2f7837b46930fe5b985ec96b1dc4f0",
+    "scientia-sharded-complete.log": "51efc85a21d20cbc7ea2c5c98dd47ec419b051fdd669167c101505dd08871210",
+    "scientia-pip-restoration.log": "c71bd88a616142ad16d0fecef4ca75085fbdd404b1d0f7d879c48fdda5921ae6",
+    "scientia-packaging-recheck.log": "009704c852a24f718c6210cf0200912bc521db4ade20943927bdee60c2449462"
   },
   "historical": {
     "collected": 327,
