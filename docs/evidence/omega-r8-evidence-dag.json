@@ -1,0 +1,94 @@
+{
+  "nodes": {
+    "pinned_source": {
+      "status": "verified"
+    },
+    "field_basis": {
+      "status": "verified",
+      "requires": [
+        "pinned_source"
+      ]
+    },
+    "local_shared_frames": {
+      "status": "verified",
+      "requires": [
+        "field_basis"
+      ]
+    },
+    "full_same_interface_splice": {
+      "status": "verified",
+      "requires": [
+        "local_shared_frames"
+      ]
+    },
+    "projected_consumer_equivalence": {
+      "status": "planned",
+      "requires": [
+        "field_basis"
+      ]
+    },
+    "fixed_lifetime_color": {
+      "status": "verified",
+      "requires": [
+        "pinned_source"
+      ]
+    },
+    "global_889_qubits": {
+      "status": "rejected",
+      "requires": [
+        "fixed_lifetime_color",
+        "projected_consumer_equivalence"
+      ]
+    },
+    "official_score": {
+      "status": "blocked",
+      "requires": [
+        "full_same_interface_splice",
+        "global_889_qubits"
+      ]
+    },
+    "promotion": {
+      "status": "planned",
+      "requires": [
+        "official_score"
+      ]
+    },
+    "synthetic_physical_metrology": {
+      "status": "proxy"
+    },
+    "hardware_measurement": {
+      "status": "blocked",
+      "requires": [
+        "synthetic_physical_metrology"
+      ]
+    }
+  },
+  "audit": {
+    "topological_order": [
+      "pinned_source",
+      "synthetic_physical_metrology",
+      "field_basis",
+      "fixed_lifetime_color",
+      "hardware_measurement",
+      "local_shared_frames",
+      "projected_consumer_equivalence",
+      "full_same_interface_splice",
+      "global_889_qubits",
+      "official_score",
+      "promotion"
+    ],
+    "admitted": {
+      "pinned_source": true,
+      "synthetic_physical_metrology": false,
+      "field_basis": true,
+      "fixed_lifetime_color": true,
+      "hardware_measurement": false,
+      "local_shared_frames": true,
+      "projected_consumer_equivalence": false,
+      "full_same_interface_splice": true,
+      "global_889_qubits": false,
+      "official_score": false,
+      "promotion": false
+    }
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "panel": [
+    {
+      "baseline_seconds": 0.11444724300008602,
+      "cases": 96,
+      "memory_rules": 1436,
+      "metrics": {
+        "baseline_costed": 295,
+        "baseline_gates": 1161,
+        "basis_checks": 768,
+        "r2_costed": 181,
+        "r2_gates": 638,
+        "source_costed": 303,
+        "source_gates": 1191,
+        "strict_costed_wins": 45,
+        "strict_lex_wins": 94
+      },
+      "r2_seconds": 6.33604132200162,
+      "search": {
+        "candidate_basis_checks": 11528,
+        "memory_hits": 72,
+        "new_searches": 4057,
+        "rule_exact_permutation_phase": 1418,
+        "rule_original_path_phase": 18
+      },
+      "seed": 65019,
+      "width": 3
+    },
+    {
+      "baseline_seconds": 0.16933886100105155,
+      "cases": 96,
+      "memory_rules": 347,
+      "metrics": {
+        "baseline_costed": 485,
+        "baseline_gates": 1149,
+        "basis_checks": 1536,
+        "r2_costed": 398,
+        "r2_gates": 1381,
+        "source_costed": 485,
+        "source_gates": 1149,
+        "strict_costed_wins": 53,
+        "strict_lex_wins": 64
+      },
+      "r2_seconds": 5.176616817999047,
+      "search": {
+        "candidate_basis_checks": 5880,
+        "memory_hits": 17,
+        "new_searches": 7690,
+        "rule_affine_product": 251,
+        "rule_exact_permutation_phase": 48,
+        "rule_original_path_phase": 1,
+        "rule_quadratic_shear": 47
+      },
+      "seed": 89173,
+      "width": 4
+    }
+  ],
+  "inverse_square_root": {
+    "candidate_sha256": "eb6bf51fe0725ee6533d1fc6f6c8cceb574a7bb75076e755c4575e2aec513df1",
+    "elapsed_seconds": 14.040108804000056,
+    "full_official_verification": false,
+    "graphs": [
+      {
+        "edge_checks": 2,
+        "maximum_lexicographic_cost": [
+          0,
+          1
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 2
+      },
+      {
+        "edge_checks": 120,
+        "maximum_lexicographic_cost": [
+          0,
+          3
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 24
+      },
+      {
+        "edge_checks": 604800,
+        "maximum_lexicographic_cost": [
+          3,
+          8
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 40320
+      }
+    ],
+    "rules": 103,
+    "scope": "all supported barrier-delimited blocks; exact local equivalence; unchanged width",
+    "search": {
+      "candidate_basis_checks": 1120,
+      "memory_hits": 474,
+      "new_searches": 15657,
+      "rule_affine_product": 5,
+      "rule_exact_permutation_phase": 66,
+      "rule_quadratic_shear": 32
+    },
+    "source_sha256": "d2578f707629b8e145bb7cac85ed7d4c86129871335a6bedfc0ad27dbd00d26a",
+    "stats": {
+      "barriers": 7217,
+      "blocks": 3678,
+      "candidate_costed": 1460,
+      "candidate_supported": 21370,
+      "commuting_cancel_pairs": 980,
+      "commuting_saved_costed": 0,
+      "improving_block_passes": 263,
+      "selected_windows": 177,
+      "source_costed": 1460,
+      "source_supported": 23668
+    },
+    "width": 36
+  },
+  "dqi_terminal": {
+    "candidate_sha256": "f14f817174bd9b5652906b9c1aea3b7c9aaa7da8f150c0b7c4183f5cdbd16eee",
+    "elapsed_seconds": 95.48108330700006,
+    "full_official_verification": false,
+    "graphs": [
+      {
+        "edge_checks": 2,
+        "maximum_lexicographic_cost": [
+          0,
+          1
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 2
+      },
+      {
+        "edge_checks": 120,
+        "maximum_lexicographic_cost": [
+          0,
+          3
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 24
+      },
+      {
+        "edge_checks": 604800,
+        "maximum_lexicographic_cost": [
+          3,
+          8
+        ],
+        "proved": "optimal permutation Toffoli then primitive gate count in declared graph",
+        "states": 40320
+      }
+    ],
+    "rules": 1,
+    "scope": "all supported barrier-delimited blocks; exact local equivalence; unchanged width",
+    "search": {
+      "candidate_basis_checks": 16,
+      "new_searches": 1351,
+      "rule_quadratic_shear": 1
+    },
+    "source_sha256": "fa5637e9303532022add2a863d1771e1fe50251c9b198b0b207bcf5a4a4a1c94",
+    "stats": {
+      "barriers": 409,
+      "blocks": 185,
+      "candidate_costed": 1680,
+      "candidate_supported": 681703,
+      "commuting_cancel_pairs": 239,
+      "commuting_saved_costed": 0,
+      "improving_block_passes": 2,
+      "selected_windows": 1,
+      "source_costed": 1680,
+      "source_supported": 682182
+    },
+    "width": 892
+  },
+  "official_one_shot_candidate_salt_a": {
+    "status": "PASS",
+    "score": 58597.50162187688,
+    "toffoli_equivalent": 1627.708378385469,
+    "toffoli_count": 1388.6571863874092,
+    "max_toffoli_count": 1543,
+    "t_count": 5.500741993175578,
+    "rotation_count": 33.0,
+    "rotation_eps": 2.304298946563805e-13,
+    "num_qubits": 36,
+    "reaction_depth": 2198,
+    "num_ops": 28564,
+    "verified_shots": 3133452,
+    "worst_error_over_tolerance": 0.9987437422238269,
+    "worst_x": 957,
+    "circuit_sha256": "3a9eaff33b01de0610819edb9ea1599ea7b7adf7a138279a1c77e4377321f5a6"
+  },
+  "official_one_shot_candidate_salt_b": {
+    "status": "PASS",
+    "score": 58597.634781408284,
+    "toffoli_equivalent": 1627.7120772613412,
+    "toffoli_count": 1388.661274211317,
+    "max_toffoli_count": 1543,
+    "t_count": 5.499186201033237,
+    "rotation_count": 33.0,
+    "rotation_eps": 2.304298946563805e-13,
+    "num_qubits": 36,
+    "reaction_depth": 2198,
+    "num_ops": 28564,
+    "verified_shots": 3133452,
+    "worst_error_over_tolerance": 0.9987437422238269,
+    "worst_x": 957,
+    "circuit_sha256": "3a9eaff33b01de0610819edb9ea1599ea7b7adf7a138279a1c77e4377321f5a6"
+  },
+  "official_one_shot_source_salt_a": {
+    "status": "PASS",
+    "score": 58597.6111314529,
+    "toffoli_equivalent": 1627.711420318136,
+    "toffoli_count": 1388.6605909393218,
+    "max_toffoli_count": 1543,
+    "t_count": 5.499291516193642,
+    "rotation_count": 33.0,
+    "rotation_eps": 2.304298946563805e-13,
+    "num_qubits": 36,
+    "reaction_depth": 2200,
+    "num_ops": 33447,
+    "verified_shots": 3133452,
+    "worst_error_over_tolerance": 0.9987437422238269,
+    "worst_x": 957,
+    "circuit_sha256": "064a11bfb481ac0cfb3edc58b718b83d3b5194c1b5b1aaff5d2207570f2d6beb"
+  },
+  "official_scope": "Unmodified local verifier implementation, one shot per all 3,133,452 legal x per salt (not default 64 shots). Task-level cost, not public leaderboard. Candidate/source differences are sampling noise; no record claim.",
+  "dqi_paired": {
+    "source_sha256": "fa5637e9303532022add2a863d1771e1fe50251c9b198b0b207bcf5a4a4a1c94",
+    "candidate_sha256": "f14f817174bd9b5652906b9c1aea3b7c9aaa7da8f150c0b7c4183f5cdbd16eee",
+    "records": [
+      {
+        "seed": 4813,
+        "shots": 64,
+        "phase_value_classical_cost_equal": true,
+        "executed_toffoli_per_shot": 1680.0
+      },
+      {
+        "seed": 91241,
+        "shots": 64,
+        "phase_value_classical_cost_equal": true,
+        "executed_toffoli_per_shot": 1680.0
+      },
+      {
+        "seed": 145721,
+        "shots": 64,
+        "phase_value_classical_cost_equal": true,
+        "executed_toffoli_per_shot": 1680.0
+      },
+      {
+        "seed": 89123,
+        "shots": 64,
+        "phase_value_classical_cost_equal": true,
+        "executed_toffoli_per_shot": 1680.0
+      }
+    ],
+    "scope": "arbitrary module states, paired bit-sliced simulation, not full decoder"
+  }
+}

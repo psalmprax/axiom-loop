@@ -72,8 +72,14 @@ def run(folder, seeds, n, practice=False, say=print):
     plan = [("untrained", "hand2", None, WIDTH, False), ("untrained_large", "hand2", None, LARGE, False)]
     plan += [(f"{s}-{k}", "model", f"{s}-{k}", WIDTH, False) for k in seeds for s in ("pre", "post", "rl")]
     plan += [("ceiling", "model", f"post-{seeds[0]}", WIDTH, True)]
-    arms = {}
+    saved, mark = folder / (dest.stem + ".partial.json"), [trace.digest(tasks), WIDTH, LARGE]
+    before = json.loads(saved.read_text()) if saved.exists() else {"mark": mark, "arms": {}}
+    if before["mark"] != mark:
+        raise ValueError("the saved part belongs to another test")
+    arms = before["arms"]                              # finished arms are kept, never searched twice
     for name, kind, weights, width, keep in plan:
+        if name in arms:
+            continue
         net = None
         if weights:
             state = torch.load(folder / f"{weights}.pt", map_location=device, weights_only=True)
@@ -89,10 +95,10 @@ def run(folder, seeds, n, practice=False, say=print):
         a = arms[name]
         say(f"{time.strftime('%H:%M')} {name:16s} fits {a['fits']:4d} fully right {sum(a['first']):4d} with the chooser {sum(a['chosen']):4d} "
             f"held {sum(a['held']) / len(tasks):5.2f}  {seconds / len(tasks):.2f}s a task", flush=True)
-        (folder / (dest.stem + ".partial.json")).write_text(json.dumps(arms))
+        rk.put(saved, lambda f: f.write_text(json.dumps(before)))
     result = {"practice": practice, "seeds": list(PRACTICE if practice else TEST), "per_seed": n, "training_seeds": list(seeds), "tasks": trace.digest(tasks),
               "device": torch.cuda.get_device_name() if device.type == "cuda" else "cpu", "arms": arms, "summary": summary(arms, seeds, len(tasks))}
-    dest.write_text(json.dumps(result))
+    rk.put(dest, lambda f: f.write_text(json.dumps(result)))
     return result
 
 

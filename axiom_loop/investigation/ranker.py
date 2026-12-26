@@ -748,6 +748,13 @@ def choose(model, tasks, rows, device):
     return picks
 
 
+def put(path, write):
+    """Write beside the target, then rename, so a lost runtime never leaves half a file."""
+    part = path.with_suffix(".part")
+    write(part)
+    part.replace(path)
+
+
 def train(folder, seeds, pre, post, choose_seconds, device, h=192, say=print):
     """For every seed: pre-train once, then two arms from the same weights with the same time. Finished parts are kept."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -764,16 +771,16 @@ def train(folder, seeds, pre, post, choose_seconds, device, h=192, say=print):
                 net.load_state_dict(torch.load(folder / f"pre-{seed}.pt", map_location=device, weights_only=True))
             say(f"{name}: {seconds}s", flush=True)
             log[name] = phase(net, stage, seconds, seed * 10 + ("pre", "post", "rl").index(stage), device, ends, 1e-3 if stage == "pre" else 5e-4, say=say)
-            torch.save(net.state_dict(), folder / f"{name}.pt")
-            (folder / "train.json").write_text(json.dumps(log))
+            put(folder / f"{name}.pt", lambda f: torch.save(net.state_dict(), f))
+            put(folder / "train.json", lambda f: f.write_text(json.dumps(log)))
     if not (folder / "chooser.pt").exists():
         net = Ranker(h).to(device)
         net.load_state_dict(torch.load(folder / f"post-{seeds[0]}.pt", map_location=device, weights_only=True))
         torch.manual_seed(77)
         model, log["chooser"] = train_chooser(net, choose_seconds, ends, torch.Generator(device).manual_seed(77), device)
         say("chooser", log["chooser"], flush=True)
-        torch.save(model.state_dict(), folder / "chooser.pt")
-        (folder / "train.json").write_text(json.dumps(log))
+        put(folder / "chooser.pt", lambda f: torch.save(model.state_dict(), f))
+        put(folder / "train.json", lambda f: f.write_text(json.dumps(log)))
     return log
 
 

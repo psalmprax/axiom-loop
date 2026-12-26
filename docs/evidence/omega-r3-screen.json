@@ -1,0 +1,212 @@
+{
+  "attempts": 7839,
+  "selected_groups": 92,
+  "failures": {
+    "singular target in substituted control": 3416,
+    "not a bounded reversible transvection": 2,
+    "virtual swap": 74,
+    "polynomial term cap": 2398,
+    "measurement loses virtual data": 242
+  },
+  "full_circuit_verified": false,
+  "results": 74,
+  "positive_local_savings": 49,
+  "net_wins_after_explicit_exit": 0,
+  "minimum_exit_overhead": 1,
+  "scope": "Exact local symbolic acceptance only on entry relation, not full-circuit compilation. Excludes exit decode in local cost; no net wins after explicit reconstruction. 92 groups sampled.",
+  "affine_exit_screen": {
+    "attempts": 8225,
+    "selected_groups": 92,
+    "results": [],
+    "failures": {
+      "nonaffine exit": 1146,
+      "singular target in substituted control": 3416,
+      "not a bounded reversible transvection": 2,
+      "virtual swap": 74,
+      "polynomial term cap": 2398,
+      "measurement loses virtual data": 242
+    },
+    "full_circuit_verified": false
+  },
+  "rank1_screen": {
+    "projected_segments": 10626,
+    "covered_source_ops": 573437,
+    "covered_900_width_steps": 560780,
+    "source_900_width_steps": 1197696,
+    "residual_after_projection": 636916,
+    "scope": "Sound affine abstraction; projections, not complete compiled circuit"
+  },
+  "chemistry": {
+    "files": 15,
+    "source_toffoli": 3217,
+    "candidate_toffoli": 3217,
+    "scope": "Arbitrary formal payload and all 2048 addresses; exact history and free-slot screening, no accepted rewrite",
+    "files_receipt": [
+      {
+        "file": "angle_k_0.kmb",
+        "source_toffoli": 243,
+        "candidate_toffoli": 243,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "0459d43b0262f6fc42af2879f8abc93ecfdac7bf1acd58abe14775c949900544",
+        "candidate_sha256": "0459d43b0262f6fc42af2879f8abc93ecfdac7bf1acd58abe14775c949900544",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_1.kmb",
+        "source_toffoli": 238,
+        "candidate_toffoli": 238,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "b43987f83c10afeb03b58d8cb4af978286bf42cd88abe0dc0105b7944f36cadf",
+        "candidate_sha256": "b43987f83c10afeb03b58d8cb4af978286bf42cd88abe0dc0105b7944f36cadf",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_2.kmb",
+        "source_toffoli": 205,
+        "candidate_toffoli": 205,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "c6d42df980b95575a203b608c9efed6bf6469932d9b6cf6fa7c07deb2c46090b",
+        "candidate_sha256": "c6d42df980b95575a203b608c9efed6bf6469932d9b6cf6fa7c07deb2c46090b",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_3.kmb",
+        "source_toffoli": 200,
+        "candidate_toffoli": 200,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "d2933bbfec175a508a2ec6f461b88923a2f8927065842740b70a64479e5aa11d",
+        "candidate_sha256": "d2933bbfec175a508a2ec6f461b88923a2f8927065842740b70a64479e5aa11d",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_4.kmb",
+        "source_toffoli": 205,
+        "candidate_toffoli": 205,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "b3f9e788798936c56c5742d6ece415f99f61e90ed25117cab32267e9b6a47057",
+        "candidate_sha256": "b3f9e788798936c56c5742d6ece415f99f61e90ed25117cab32267e9b6a47057",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_5.kmb",
+        "source_toffoli": 239,
+        "candidate_toffoli": 239,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "70d86583c53e0f93f9377c23e079c5f32abe7488d11b36ae59a64106668a36f1",
+        "candidate_sha256": "70d86583c53e0f93f9377c23e079c5f32abe7488d11b36ae59a64106668a36f1",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_6.kmb",
+        "source_toffoli": 205,
+        "candidate_toffoli": 205,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "fe43761ba1c4f49decfdd1078c144b7bc079bbc75472f33ac883c37a2fab8fdf",
+        "candidate_sha256": "fe43761ba1c4f49decfdd1078c144b7bc079bbc75472f33ac883c37a2fab8fdf",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_7.kmb",
+        "source_toffoli": 238,
+        "candidate_toffoli": 238,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "76fca3521113b4246d4330a119d39eace8560e360538795ed2e554b3fc2887b6",
+        "candidate_sha256": "76fca3521113b4246d4330a119d39eace8560e360538795ed2e554b3fc2887b6",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_8.kmb",
+        "source_toffoli": 205,
+        "candidate_toffoli": 205,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "30f93614eb4572fa71eab044b395eddd632dff88c0f8cb1c1faf93a58810aee1",
+        "candidate_sha256": "30f93614eb4572fa71eab044b395eddd632dff88c0f8cb1c1faf93a58810aee1",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_9.kmb",
+        "source_toffoli": 199,
+        "candidate_toffoli": 199,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "6425db503fb84c68766d4bcd66dfe66da8eac0153f6bd54cbd34d09a4b946aab",
+        "candidate_sha256": "6425db503fb84c68766d4bcd66dfe66da8eac0153f6bd54cbd34d09a4b946aab",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_10.kmb",
+        "source_toffoli": 199,
+        "candidate_toffoli": 199,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "c7f00a531205691615673a79a1245a4216e5b32fb29449423ce11dc6c2d3238b",
+        "candidate_sha256": "c7f00a531205691615673a79a1245a4216e5b32fb29449423ce11dc6c2d3238b",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_11.kmb",
+        "source_toffoli": 238,
+        "candidate_toffoli": 238,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "a1b018831f8aa03c6b5b0c4dcec351f5d9a7f3224cd846b9c84d4511979bd6c9",
+        "candidate_sha256": "a1b018831f8aa03c6b5b0c4dcec351f5d9a7f3224cd846b9c84d4511979bd6c9",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_12.kmb",
+        "source_toffoli": 205,
+        "candidate_toffoli": 205,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "26d45f87f62455f71b2a9541fd65da19b261dc4c704ca5e88946dc34b944f12f",
+        "candidate_sha256": "26d45f87f62455f71b2a9541fd65da19b261dc4c704ca5e88946dc34b944f12f",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_13.kmb",
+        "source_toffoli": 199,
+        "candidate_toffoli": 199,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "c36d87c3dd101de16ae5adf4efe322aad51e908d496b5fa078409154286df373",
+        "candidate_sha256": "c36d87c3dd101de16ae5adf4efe322aad51e908d496b5fa078409154286df373",
+        "symbolic_phase_value_exact": true
+      },
+      {
+        "file": "angle_k_14.kmb",
+        "source_toffoli": 199,
+        "candidate_toffoli": 199,
+        "width": 128,
+        "possible": 0,
+        "chosen": [],
+        "source_sha256": "381bac96ffaf0a53dfdd36f4c86a6dae0f8a69f37e47488d5062986a39491d5b",
+        "candidate_sha256": "381bac96ffaf0a53dfdd36f4c86a6dae0f8a69f37e47488d5062986a39491d5b",
+        "symbolic_phase_value_exact": true
+      }
+    ]
+  }
+}
