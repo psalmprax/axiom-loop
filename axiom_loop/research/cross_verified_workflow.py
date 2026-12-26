@@ -4,6 +4,7 @@ The same hash-chained AXIOM-LOOP ledger coordinates two distinct domains.
 Candidates are only allowlisted recipe names, not code, weights or permissions.
 """
 from __future__ import annotations
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import Callable
 from axiom_loop.core import Ledger, FrozenHoldout, IntegrityError, digest
@@ -31,6 +32,8 @@ def run_review(domains,development,holdout_factory,ledger,check_pins,*,rounds=2,
     names=[d.name for d in domains]
     if len(set(names))!=len(names) or set(development)!=set(names):raise ValueError("invalid domain configuration")
     for d in domains:d.validate()
+    development={name:tuple(deepcopy(tuple(rows))) for name,rows in development.items()}
+    if any(not rows for rows in development.values()):raise ValueError("empty development panel")
     current={d.name:d.initial for d in domains}
     seen={d.name:set(d.key(task) for task in development[d.name]) for d in domains}
     archive=[];check_pins()
@@ -39,7 +42,7 @@ def run_review(domains,development,holdout_factory,ledger,check_pins,*,rounds=2,
         check_pins();chosen={};dev_receipts={};dev_choices={}
         for d in domains:
             rows=development[d.name];baseline=current[d.name]
-            results={recipe:d.evaluate(recipe,rows) for recipe in d.recipes}
+            results={recipe:d.evaluate(recipe,deepcopy(rows)) for recipe in d.recipes}
             scores={r:d.compare(results[baseline],v) for r,v in results.items()}
             eligible=[r for r in d.recipes if r!=baseline and scores[r]["eligible"]]
             # compare() provides a domain-specific deterministic lexicographic
@@ -49,13 +52,14 @@ def run_review(domains,development,holdout_factory,ledger,check_pins,*,rounds=2,
         ledger.append("development_selection",{"round":step+1,"parent":current,"selected":chosen,"scores":dev_choices})
         decisions={}
         for d in domains:
-            rows=holdout_factory(d.name,step,seen[d.name])
+            rows=tuple(deepcopy(tuple(holdout_factory(d.name,step,frozenset(seen[d.name])))))
+            if not rows:raise IntegrityError("empty holdout panel")
             sealed=FrozenHoldout.freeze(d.name,rows,d.key);sealed.assert_disjoint(seen[d.name]);sealed.check()
             seen[d.name].update(sealed.keys);check_pins()
             ledger.append("sealed_holdout",{"round":step+1,"domain":d.name,"seal":sealed.seal,"cases":len(rows)})
             parent=current[d.name];candidate=chosen[d.name]
-            base=d.evaluate(parent,rows)
-            result=base if candidate==parent else d.evaluate(candidate,rows)
+            base=d.evaluate(parent,deepcopy(rows))
+            result=base if candidate==parent else d.evaluate(candidate,deepcopy(rows))
             sealed.check();check_pins()
             score=d.compare(base,result)
             accepted=candidate!=parent and score["eligible"]

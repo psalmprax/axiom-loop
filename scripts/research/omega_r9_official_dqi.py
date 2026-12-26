@@ -69,7 +69,7 @@ def main():
     eps=v.clopper_pearson_upper_bound(value+phase,a.shots,log2_delta=-128)
     mean=sum(r[2] for r in results)/a.shots
     ok=eps<1/16
-    receipt={"status":"PASS_OFFICIAL_CORE" if ok else "FAIL_OFFICIAL_CORE",**identity,
+    receipt={"schema":"axiom.dqi.receipt/v1","scope_version":"simulator_core","status":"PASS_OFFICIAL_CORE" if ok else "FAIL_OFFICIAL_CORE",**identity,
              "verified_shots":a.shots,"value_errors":value,"phase_errors":phase,
              "effective_error_rate":eps,"toffoli_count":mean,"static_toffoli_like":static,
              "qubits":circuit.num_qubits,"num_ops":len(circuit),"shot_operation_counts":dict(counts),

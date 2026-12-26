@@ -96,12 +96,12 @@ class R4Tests(unittest.TestCase):
 class AdmissionTests(unittest.TestCase):
     def test_equal_score_rejected(self):
         from axiom_loop.research.omega_whole_admission import admission
-        a={'all_sections_verified':True,'all_registers_preserved':True,'entry_audit':'PASS x','width':899,'candidate_hash':'a','source_hash':'b'}
+        a={'all_sections_verified':True,'all_registers_preserved':True,'entry_audit':'PASS x','width':899,'candidate_hash':'a'*64,'source_hash':'b'*64}
         def receipt(h,seed,score):
-            return {'identity':{'circuit_sha256':h,'salt':str(seed),'seed':seed,'verifier_sha256':'v','kickmix_sha256':'k','batch_size':2048,'num_shots':102400},'num_qubits':899,'status':'PASS_OFFICIAL_SCORE_COMPONENTS','verified_shots':102400,'score':score}
+            return {'identity':{'circuit_sha256':h*64,'salt':str(seed),'seed':seed,'verifier_sha256':'c'*64,'kickmix_sha256':'d'*64,'batch_size':2048,'num_shots':102400},'num_qubits':899,'status':'PASS_OFFICIAL_SCORE_COMPONENTS','verified_shots':102400,'value_errors':0,'phase_errors':0,'effective_error_rate':0.001,'score':score}
         c=[receipt('a',1,20),receipt('a',2,19)];b=[receipt('b',1,20),receipt('b',2,20)]
-        self.assertFalse(admission(a,c,b)['promote_as_local_candidate'])
+        self.assertFalse(admission(a,c,b,require_width=899)['promote_as_local_candidate'])
         c[0]['score']=19
-        self.assertTrue(admission(a,c,b)['promote_as_local_candidate'])
+        self.assertTrue(admission(a,c,b,require_width=899)['promote_as_local_candidate'])
 
 if __name__=='__main__':unittest.main()

@@ -54,7 +54,7 @@ def main():
     stats={}
     for x in r:
         for k,n in x[3].items():stats[k]=stats.get(k,0)+n
-    result=dict(identity=identity,status='PASS_OFFICIAL_SCORE_COMPONENTS' if passed else 'FAIL_OFFICIAL_ERROR_BOUND',score=official.repetition_overhead(ep)*q*q*t if passed else None,verified_shots=spec.num_shots,
+    result=dict(schema="axiom.dqi.receipt/v1",scope_version="score_components",identity=identity,status='PASS_OFFICIAL_SCORE_COMPONENTS' if passed else 'FAIL_OFFICIAL_ERROR_BOUND',score=official.repetition_overhead(ep)*q*q*t if passed else None,verified_shots=spec.num_shots,
                 value_errors=v,phase_errors=p,effective_error_rate=ep,empirical_error_rate=(v+p)/spec.num_shots,num_qubits=q,num_bits=bits,num_ops=ops,toffoli_count=t,shot_operation_counts=stats,
                 default_shot_budget=spec.num_shots==official.DEFAULT_NUM_SHOTS,unmodified_cli_pass=False,reaction_depth=None,
                 scope='Official verifier batch callbacks and exact score formula; serial checkpoint executor; unscored reaction depth not requested; local task score, not leaderboard')
