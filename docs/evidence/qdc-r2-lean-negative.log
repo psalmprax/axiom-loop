@@ -1,0 +1,3 @@
+verification/qdc2/MutatedQdcR2.lean:28:75: error: Tactic `decide` proved that the proposition
+  ∀ (k : Fin 8) (minus : Bool), (if minus = true then 0 else ↑k) = (↑k + (7 - ↑k) * bit minus) % 8
+is false

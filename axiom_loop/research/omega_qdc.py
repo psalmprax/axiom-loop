@@ -221,3 +221,21 @@ def main():
     if r['status']!='CERTIFIED':raise SystemExit(2)
     if p.qasm:p.qasm.write_text(openqasm3(r['selected']))
 if __name__=='__main__':main()
+
+
+def compile_architecture(spec,**options):
+    """Versioned dispatch; the original reversible compiler remains unchanged."""
+    if not isinstance(spec,dict):raise ValueError('problem specification')
+    if spec.get('schema')=='axiom.qdc.unitary/v1':
+        from .omega_qdc_unitary import compile_unitary
+        return compile_unitary(spec,**options)
+    if spec.get('schema')==SCHEMA:return compile_problem(spec,**options)
+    raise ValueError('unknown architecture schema')
+
+
+def export_architecture(receipt):
+    if receipt.get('schema')=='axiom.qdc.unitary-receipt/v1':
+        from .omega_qdc_unitary import openqasm3 as export_unitary
+        return export_unitary(receipt)
+    verify_receipt(receipt)
+    return openqasm3(receipt['selected'])

@@ -1,0 +1,978 @@
+{
+  "schema": "axiom.qdc.unitary-receipt/v1",
+  "problem": {
+    "schema": "axiom.qdc.unitary/v1",
+    "mode": "qft",
+    "qubits": 3
+  },
+  "topology": "line",
+  "bounds": {
+    "t": 2048,
+    "cx": 2048,
+    "width": 7,
+    "gates": 2048,
+    "depth": 2048,
+    "t_depth": 2048
+  },
+  "objective": [
+    "t",
+    "cx",
+    "gates",
+    "depth",
+    "width"
+  ],
+  "ledger": [
+    {
+      "label": "textbook-qft-raw-00",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 137,
+        "cx": 109,
+        "t": 21,
+        "depth": 114,
+        "t_depth": 14,
+        "counts": {
+          "CX": 109,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "8f210b8b5a5e66f3cd4b08a920c4c78eecea77438416872584e032a8594f0a3d"
+    },
+    {
+      "label": "textbook-qft-raw-01",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 83,
+        "cx": 55,
+        "t": 21,
+        "depth": 62,
+        "t_depth": 13,
+        "counts": {
+          "CX": 55,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "a25e2c69b7891f92ddfb3551c51af06a6a5898a33741b9062b153be3aa172b08"
+    },
+    {
+      "label": "textbook-qft-raw-10",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 77,
+        "cx": 49,
+        "t": 21,
+        "depth": 56,
+        "t_depth": 13,
+        "counts": {
+          "CX": 49,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "c05e61bc18cfdaafd6f41c6e3b20742f9a1a7728c1f174a5a6a57a18d624361a"
+    },
+    {
+      "label": "textbook-qft-raw-11",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 77,
+        "cx": 49,
+        "t": 21,
+        "depth": 57,
+        "t_depth": 13,
+        "counts": {
+          "CX": 49,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "cce4cb904800471c8cb71fe4b8d2af1028e9591e977ddc5904a2ad55252c24b2"
+    },
+    {
+      "label": "textbook-qft-simplified-00",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 107,
+        "cx": 79,
+        "t": 21,
+        "depth": 89,
+        "t_depth": 14,
+        "counts": {
+          "CX": 79,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "2b8b1829763eed20c56debbd85fe05cce6f5f8261671b37bd86971f9daf9c1e0"
+    },
+    {
+      "label": "textbook-qft-simplified-01",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 77,
+        "cx": 49,
+        "t": 21,
+        "depth": 57,
+        "t_depth": 13,
+        "counts": {
+          "CX": 49,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "635d533745cb2f057a7fe9fad46762a2263a4db20dce2b2f2373c747cc9ad201"
+    },
+    {
+      "label": "textbook-qft-simplified-11",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 71,
+        "cx": 43,
+        "t": 21,
+        "depth": 51,
+        "t_depth": 13,
+        "counts": {
+          "CX": 43,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "circuit_sha256": "e4620bbe77d886ca2af99c25b673f28510e15a52c25d59bd3c8393542ce2f9b1"
+    },
+    {
+      "label": "relative-compute-qft-raw-00",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 77,
+        "cx": 55,
+        "t": 15,
+        "depth": 59,
+        "t_depth": 10,
+        "counts": {
+          "CX": 55,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "0a4f6a78382a82145e2c470214086318434d21c59fb049e33c456fbb22b1c838"
+    },
+    {
+      "label": "relative-compute-qft-raw-01",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 59,
+        "cx": 37,
+        "t": 15,
+        "depth": 44,
+        "t_depth": 10,
+        "counts": {
+          "CX": 37,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "a5523866129d53c455bb4462eec66773852eca25e561710bf8ac2270b0225738"
+    },
+    {
+      "label": "relative-compute-qft-raw-10",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 40,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "8e159f7ef6e83905a5891ee49175c9bb89cb97cdb2a4ab9f07863f99a7ee2de0"
+    },
+    {
+      "label": "relative-compute-qft-raw-11",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 39,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "e495210259b90b2c1cd75e00fb08cc492b101a8f06b4f3f88336ca8eb9ed61e6"
+    },
+    {
+      "label": "relative-compute-qft-simplified-00",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 71,
+        "cx": 49,
+        "t": 15,
+        "depth": 59,
+        "t_depth": 10,
+        "counts": {
+          "CX": 49,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "18edbe2f3b44c6a72f7268e28e3cfce4e0fb58f4187a28abbf47d910fbd1b962"
+    },
+    {
+      "label": "relative-compute-qft-simplified-01",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 39,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "aca624e7dd90d7fbff967790c9e9887203a08bc7d88b3049cfa591ab1f968a59"
+    }
+  ],
+  "status": "CERTIFIED",
+  "baseline": {
+    "label": "textbook-qft-raw-10",
+    "width": 4,
+    "gates": [
+      [
+        "H",
+        2
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "T",
+        2
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "TDG",
+        2
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "H",
+        3
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "TDG",
+        3
+      ],
+      [
+        "CX",
+        0,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "CX",
+        0,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "TDG",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "H",
+        3
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "T",
+        2
+      ],
+      [
+        "TDG",
+        1
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "H",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "TDG",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "TDG",
+        3
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "H",
+        3
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "T",
+        2
+      ],
+      [
+        "TDG",
+        1
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "T",
+        2
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "TDG",
+        0
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "H",
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "CX",
+        0,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ]
+    ],
+    "layout": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "certificate": {
+      "status": "EXACT_CLIFFORD_T_SUBSPACE",
+      "columns": 8,
+      "clean_ancillas": 1,
+      "resources": {
+        "width": 4,
+        "gates": 77,
+        "cx": 49,
+        "t": 21,
+        "depth": 56,
+        "t_depth": 13,
+        "counts": {
+          "CX": 49,
+          "H": 7,
+          "T": 13,
+          "TDG": 8
+        }
+      },
+      "problem_sha256": "7550da780d59aa4ebc477c5f458118b26b4617a01186be14a552cdfacd54a11f",
+      "circuit_sha256": "c05e61bc18cfdaafd6f41c6e3b20742f9a1a7728c1f174a5a6a57a18d624361a"
+    }
+  },
+  "selected": {
+    "label": "relative-compute-qft-raw-11",
+    "width": 4,
+    "gates": [
+      [
+        "H",
+        1
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "CX",
+        3,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "CX",
+        3,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "TDG",
+        1
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "TDG",
+        0
+      ],
+      [
+        "CX",
+        3,
+        2
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "CX",
+        3,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "TDG",
+        0
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "TDG",
+        0
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "T",
+        0
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        0
+      ],
+      [
+        "TDG",
+        0
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "H",
+        3
+      ],
+      [
+        "T",
+        2
+      ],
+      [
+        "T",
+        3
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "TDG",
+        3
+      ],
+      [
+        "CX",
+        2,
+        3
+      ],
+      [
+        "H",
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ],
+      [
+        "CX",
+        1,
+        2
+      ],
+      [
+        "CX",
+        2,
+        1
+      ]
+    ],
+    "layout": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "certificate": {
+      "status": "EXACT_CLIFFORD_T_SUBSPACE",
+      "columns": 8,
+      "clean_ancillas": 1,
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 39,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "problem_sha256": "7550da780d59aa4ebc477c5f458118b26b4617a01186be14a552cdfacd54a11f",
+      "circuit_sha256": "e495210259b90b2c1cd75e00fb08cc492b101a8f06b4f3f88336ca8eb9ed61e6"
+    }
+  },
+  "pareto": [
+    {
+      "label": "relative-compute-qft-raw-11",
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 39,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "e495210259b90b2c1cd75e00fb08cc492b101a8f06b4f3f88336ca8eb9ed61e6"
+    },
+    {
+      "label": "relative-compute-qft-simplified-01",
+      "resources": {
+        "width": 4,
+        "gates": 53,
+        "cx": 31,
+        "t": 15,
+        "depth": 39,
+        "t_depth": 10,
+        "counts": {
+          "CX": 31,
+          "H": 7,
+          "T": 9,
+          "TDG": 6
+        }
+      },
+      "circuit_sha256": "aca624e7dd90d7fbff967790c9e9887203a08bc7d88b3049cfa591ab1f968a59"
+    }
+  ]
+}

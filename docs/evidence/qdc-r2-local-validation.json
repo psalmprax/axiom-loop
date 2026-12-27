@@ -1,0 +1,29 @@
+{
+  "status": "LOCAL_VALIDATION",
+  "checks": {
+    "focused-final.log": {
+      "passed": 15,
+      "sha256": "1b9e772bceada4838cd83fc7113639d4e770b5d839110ab1758c95b085164707"
+    },
+    "apedp.log": {
+      "passed": 315,
+      "warnings": 185,
+      "sha256": "54e71901cf0a2249c07fa6c8a7aa178984c961c28b267db0baa288d37d744c61"
+    },
+    "integration.log": {
+      "passed": 183,
+      "sha256": "818f9aa31dee112ef35a0824c706eed6440905cc8b3ca073cf970e4bfa3b2fb3"
+    },
+    "lean.log": {
+      "registered_files": 9,
+      "status": "PASS",
+      "sha256": "ebf77713e6d5cb57d9422be7d8e624443a8a1da62a1cf48ffa36fdb450aff3d1"
+    },
+    "lean-negative.log": {
+      "status": "EXPECTED_REJECTION",
+      "sha256": "e765feff5e2885f36d688cf8a855ff6c8d6dbf87ee0497a738de695927f995c7"
+    }
+  },
+  "external_cold_review": false,
+  "new_official_dqi_run": false
+}

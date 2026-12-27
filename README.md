@@ -453,3 +453,10 @@ depth objectives, borrowed-bit synthesis, topology routing and independent
 exact replay. See [R1 architecture and measurements](docs/AXIOM_QDC_R1.md)
 and [runnable example](docs/examples/qdc-problem.json). This is an experimental
 research path, not a universal quantum compiler or replacement competition entry.
+
+R2 adds bounded non-monomial quantum synthesis, exact Clifford+T amplitudes,
+Pauli eigenphase specification and discovery, small QFTs, native CX topology
+routing, arbitrary source-circuit redesign within the gate/width bounds, and
+versioned `compile_architecture` / `export_architecture` APIs. See
+[R2 implementation and evidence](docs/AXIOM_QDC_R2.md) and
+[QFT example](docs/examples/qdc-unitary-problem.json).

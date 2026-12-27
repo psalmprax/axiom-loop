@@ -1,0 +1,1422 @@
+{
+  "t_first": {
+    "schema": "axiom.qdc.unitary-receipt/v1",
+    "problem": {
+      "schema": "axiom.qdc.unitary/v1",
+      "mode": "source",
+      "qubits": 4,
+      "width": 4,
+      "gates": [
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "Z",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "TDG",
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "T",
+          0
+        ]
+      ]
+    },
+    "topology": null,
+    "bounds": {
+      "t": 2048,
+      "cx": 2048,
+      "width": 7,
+      "gates": 2048,
+      "depth": 2048,
+      "t_depth": 2048
+    },
+    "objective": [
+      "t",
+      "cx",
+      "gates",
+      "depth",
+      "width"
+    ],
+    "ledger": [
+      {
+        "label": "native-source-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 22,
+          "cx": 4,
+          "t": 6,
+          "depth": 11,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 3,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "8e0a6323b3b7d385b22a5ccf169b23c83196e7c3cee8ce8db49054d36dbf585f"
+      },
+      {
+        "label": "native-source-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 19,
+          "cx": 4,
+          "t": 6,
+          "depth": 10,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 1,
+            "S": 1,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "2ac72144d7742aaf9d8c6494a0ea36763a98369fa571832c77b2379f18237ea0"
+      },
+      {
+        "label": "exact-clifford-frame-last-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 33,
+          "cx": 12,
+          "t": 4,
+          "depth": 22,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "66c4a88baa94c69d1f89ac9c6c5b9ea4fcafe438e32176a35b7a78837441a012"
+      },
+      {
+        "label": "exact-clifford-frame-last-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 30,
+          "cx": 12,
+          "t": 4,
+          "depth": 21,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "07f8929619852aff3a987d2a0d1ca19a718e0b06494a568b9d7539b7daa4fa3e"
+      },
+      {
+        "label": "exact-parity-frame-last-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 31,
+          "cx": 10,
+          "t": 4,
+          "depth": 20,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "12419d212ef6e35d3efd64e80531485f33b0cae84258163d34ef856ccf955967"
+      },
+      {
+        "label": "exact-parity-frame-last-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "c0d2c6d042c10a0f5321cab9f4f70045da86715f3bda970a5eaccc7251dc3cd6"
+      },
+      {
+        "label": "exact-clifford-frame-first-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 33,
+          "cx": 12,
+          "t": 4,
+          "depth": 22,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "9109110bc03b8096071c2ddf293ac964221e913a6ab6c543ac11c161a132e4ee"
+      },
+      {
+        "label": "exact-clifford-frame-first-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "1e43bd556573c754cfcea9132694ac4478f01c4d0a029263f269625a1a2e252a"
+      },
+      {
+        "label": "exact-parity-frame-first-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 31,
+          "cx": 10,
+          "t": 4,
+          "depth": 20,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "71d3aacab14c54c5edbe49c8c79435a0d013f745228284f34a2556cf0cf84e2b"
+      },
+      {
+        "label": "exact-parity-frame-first-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "4181dcc1627744907af4fdc8a130713f90b2df5dec228bf0d404ec373bfc26aa"
+      }
+    ],
+    "status": "CERTIFIED",
+    "baseline": {
+      "label": "native-source-raw-00",
+      "width": 4,
+      "gates": [
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "Z",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "TDG",
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "T",
+          0
+        ]
+      ],
+      "layout": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "certificate": {
+        "status": "EXACT_CLIFFORD_T_SUBSPACE",
+        "columns": 16,
+        "clean_ancillas": 0,
+        "resources": {
+          "width": 4,
+          "gates": 22,
+          "cx": 4,
+          "t": 6,
+          "depth": 11,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 3,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "problem_sha256": "cce7c88139134dd3bfb161fa1f5dc7cb043f1c7b4eda66eea1c959028707b924",
+        "circuit_sha256": "8e0a6323b3b7d385b22a5ccf169b23c83196e7c3cee8ce8db49054d36dbf585f"
+      }
+    },
+    "selected": {
+      "label": "exact-clifford-frame-first-simplified-00",
+      "width": 4,
+      "gates": [
+        [
+          "Z",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "TDG",
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "T",
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "T",
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "G7"
+        ]
+      ],
+      "layout": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "certificate": {
+        "status": "EXACT_CLIFFORD_T_SUBSPACE",
+        "columns": 16,
+        "clean_ancillas": 0,
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "problem_sha256": "cce7c88139134dd3bfb161fa1f5dc7cb043f1c7b4eda66eea1c959028707b924",
+        "circuit_sha256": "1e43bd556573c754cfcea9132694ac4478f01c4d0a029263f269625a1a2e252a"
+      }
+    },
+    "pareto": [
+      {
+        "label": "native-source-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 19,
+          "cx": 4,
+          "t": 6,
+          "depth": 10,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 1,
+            "S": 1,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "2ac72144d7742aaf9d8c6494a0ea36763a98369fa571832c77b2379f18237ea0"
+      },
+      {
+        "label": "exact-parity-frame-last-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "c0d2c6d042c10a0f5321cab9f4f70045da86715f3bda970a5eaccc7251dc3cd6"
+      },
+      {
+        "label": "exact-clifford-frame-first-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "1e43bd556573c754cfcea9132694ac4478f01c4d0a029263f269625a1a2e252a"
+      },
+      {
+        "label": "exact-parity-frame-first-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "4181dcc1627744907af4fdc8a130713f90b2df5dec228bf0d404ec373bfc26aa"
+      }
+    ]
+  },
+  "cx_first": {
+    "schema": "axiom.qdc.unitary-receipt/v1",
+    "problem": {
+      "schema": "axiom.qdc.unitary/v1",
+      "mode": "source",
+      "qubits": 4,
+      "width": 4,
+      "gates": [
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "Z",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "TDG",
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "T",
+          0
+        ]
+      ]
+    },
+    "topology": null,
+    "bounds": {
+      "t": 2048,
+      "cx": 2048,
+      "width": 7,
+      "gates": 2048,
+      "depth": 2048,
+      "t_depth": 2048
+    },
+    "objective": [
+      "cx",
+      "gates",
+      "t",
+      "depth",
+      "width"
+    ],
+    "ledger": [
+      {
+        "label": "native-source-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 22,
+          "cx": 4,
+          "t": 6,
+          "depth": 11,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 3,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "8e0a6323b3b7d385b22a5ccf169b23c83196e7c3cee8ce8db49054d36dbf585f"
+      },
+      {
+        "label": "native-source-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 19,
+          "cx": 4,
+          "t": 6,
+          "depth": 10,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 1,
+            "S": 1,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "2ac72144d7742aaf9d8c6494a0ea36763a98369fa571832c77b2379f18237ea0"
+      },
+      {
+        "label": "exact-clifford-frame-last-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 33,
+          "cx": 12,
+          "t": 4,
+          "depth": 22,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "66c4a88baa94c69d1f89ac9c6c5b9ea4fcafe438e32176a35b7a78837441a012"
+      },
+      {
+        "label": "exact-clifford-frame-last-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 30,
+          "cx": 12,
+          "t": 4,
+          "depth": 21,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "07f8929619852aff3a987d2a0d1ca19a718e0b06494a568b9d7539b7daa4fa3e"
+      },
+      {
+        "label": "exact-parity-frame-last-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 31,
+          "cx": 10,
+          "t": 4,
+          "depth": 20,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "12419d212ef6e35d3efd64e80531485f33b0cae84258163d34ef856ccf955967"
+      },
+      {
+        "label": "exact-parity-frame-last-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "c0d2c6d042c10a0f5321cab9f4f70045da86715f3bda970a5eaccc7251dc3cd6"
+      },
+      {
+        "label": "exact-clifford-frame-first-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 33,
+          "cx": 12,
+          "t": 4,
+          "depth": 22,
+          "t_depth": 3,
+          "counts": {
+            "CX": 12,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "9109110bc03b8096071c2ddf293ac964221e913a6ab6c543ac11c161a132e4ee"
+      },
+      {
+        "label": "exact-clifford-frame-first-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "1e43bd556573c754cfcea9132694ac4478f01c4d0a029263f269625a1a2e252a"
+      },
+      {
+        "label": "exact-parity-frame-first-raw-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 31,
+          "cx": 10,
+          "t": 4,
+          "depth": 20,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 7,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "circuit_sha256": "71d3aacab14c54c5edbe49c8c79435a0d013f745228284f34a2556cf0cf84e2b"
+      },
+      {
+        "label": "exact-parity-frame-first-simplified-00",
+        "status": "CERTIFIED",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "4181dcc1627744907af4fdc8a130713f90b2df5dec228bf0d404ec373bfc26aa"
+      }
+    ],
+    "status": "CERTIFIED",
+    "baseline": {
+      "label": "native-source-raw-00",
+      "width": 4,
+      "gates": [
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "H",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "Z",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "TDG",
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "SDG",
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "T",
+          0
+        ]
+      ],
+      "layout": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "certificate": {
+        "status": "EXACT_CLIFFORD_T_SUBSPACE",
+        "columns": 16,
+        "clean_ancillas": 0,
+        "resources": {
+          "width": 4,
+          "gates": 22,
+          "cx": 4,
+          "t": 6,
+          "depth": 11,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 3,
+            "S": 1,
+            "SDG": 2,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 4
+          }
+        },
+        "problem_sha256": "cce7c88139134dd3bfb161fa1f5dc7cb043f1c7b4eda66eea1c959028707b924",
+        "circuit_sha256": "8e0a6323b3b7d385b22a5ccf169b23c83196e7c3cee8ce8db49054d36dbf585f"
+      }
+    },
+    "selected": {
+      "label": "native-source-simplified-00",
+      "width": 4,
+      "gates": [
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "Z",
+          2
+        ],
+        [
+          "T",
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "Z",
+          3
+        ],
+        [
+          "TDG",
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "Z",
+          1
+        ],
+        [
+          "TDG",
+          3
+        ],
+        [
+          "Z",
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "S",
+          1
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "H",
+          0
+        ],
+        [
+          "T",
+          0
+        ]
+      ],
+      "layout": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "certificate": {
+        "status": "EXACT_CLIFFORD_T_SUBSPACE",
+        "columns": 16,
+        "clean_ancillas": 0,
+        "resources": {
+          "width": 4,
+          "gates": 19,
+          "cx": 4,
+          "t": 6,
+          "depth": 10,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 1,
+            "S": 1,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "problem_sha256": "cce7c88139134dd3bfb161fa1f5dc7cb043f1c7b4eda66eea1c959028707b924",
+        "circuit_sha256": "2ac72144d7742aaf9d8c6494a0ea36763a98369fa571832c77b2379f18237ea0"
+      }
+    },
+    "pareto": [
+      {
+        "label": "native-source-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 19,
+          "cx": 4,
+          "t": 6,
+          "depth": 10,
+          "t_depth": 3,
+          "counts": {
+            "CX": 4,
+            "H": 1,
+            "S": 1,
+            "T": 3,
+            "TDG": 3,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "2ac72144d7742aaf9d8c6494a0ea36763a98369fa571832c77b2379f18237ea0"
+      },
+      {
+        "label": "exact-parity-frame-last-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "c0d2c6d042c10a0f5321cab9f4f70045da86715f3bda970a5eaccc7251dc3cd6"
+      },
+      {
+        "label": "exact-clifford-frame-first-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "1e43bd556573c754cfcea9132694ac4478f01c4d0a029263f269625a1a2e252a"
+      },
+      {
+        "label": "exact-parity-frame-first-simplified-00",
+        "resources": {
+          "width": 4,
+          "gates": 28,
+          "cx": 10,
+          "t": 4,
+          "depth": 19,
+          "t_depth": 3,
+          "counts": {
+            "CX": 10,
+            "G7": 1,
+            "H": 5,
+            "S": 1,
+            "T": 3,
+            "TDG": 1,
+            "X": 2,
+            "Z": 5
+          }
+        },
+        "circuit_sha256": "4181dcc1627744907af4fdc8a130713f90b2df5dec228bf0d404ec373bfc26aa"
+      }
+    ]
+  }
+}
