@@ -1,0 +1,24 @@
+{
+  "scope": "exploratory process-CPU-time budget; one attempted pair and bookkeeping may overshoot; not independently blind",
+  "per_task_cpu_ns": 6000000,
+  "evaluation_runs_per_arm": 216,
+  "distinct_exponents": 72,
+  "raw_sha256": "285d85855768a827ace2ad68132a1736faa4b9568a139868140c21076db54447",
+  "arms": {
+    "star": {
+      "multiplications": 2599,
+      "pair_proposals": 1029547,
+      "cpu_ns": 1302052736,
+      "max_overshoot_ns": 1462556
+    },
+    "adaptive": {
+      "multiplications": 2604,
+      "pair_proposals": 916121,
+      "cpu_ns": 1298964543,
+      "max_overshoot_ns": 99443
+    }
+  },
+  "adaptive_wins": 3,
+  "adaptive_losses": 8,
+  "ties": 205
+}

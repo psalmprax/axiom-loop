@@ -1,0 +1,15 @@
+verification/r11/MutatedR11Chain.lean:55:2: error: Type mismatch
+  h7
+has type
+  v7 = power mul one x 45
+but is expected to have type
+  (let v0 := x;
+    let v1 := mul v0 v0;
+    let v2 := mul v1 v1;
+    let v3 := mul v2 v0;
+    let v4 := mul v3 v3;
+    let v5 := mul v4 v4;
+    let v6 := mul v5 v3;
+    let v7 := mul v6 v5;
+    v7) =
+    power mul one x 46
