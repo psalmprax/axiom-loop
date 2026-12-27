@@ -1,0 +1,44 @@
+{
+  "scope": "exploratory QDC R4; local results only",
+  "pinned_companions": {
+    "axiom-gtc": "a005bfb21b7d03ccd1050cf79011d8e4b2ea3cb8",
+    "non-neural-program-search": "ebc6e39def564f0f7801717648cbe7556cf6dc28",
+    "mag-grav": "d669173ee7a0aba9cf831ab0bf08d1de708e0212",
+    "science": "deaf72b898e3b8a89f2371cf0a7256b02ffff28c"
+  },
+  "validation": {
+    "integration_passed": 189,
+    "apedp_prescribed_passed": 315,
+    "focused_passed": 11,
+    "lean_files_passed": 11,
+    "replay": {
+      "symbolic": 21,
+      "portfolio": 26,
+      "trace": 5,
+      "angles": 16,
+      "code_orientations": 2283,
+      "code_selected_exhaustive": 6,
+      "fault_patterns": 2388,
+      "rsi_selected": 465,
+      "dqi": {
+        "virtual": 5,
+        "projection": 5
+      }
+    }
+  },
+  "sha256": {
+    "qdc-r4-angles.json.gz": "432d42769b56cbb56e867cf5a781b7aba062868578171cd74c65ba5131c2c958",
+    "qdc-r4-codes.json.gz": "41ffeb24273de0c45abb9b917168affb6b72fab7e7632faf21378931b12e82c4",
+    "qdc-r4-hardware.json.gz": "9ed0885a74183191ad2b0769cf3a4ae0c4e55f061d1b818162a9dfa2ba4de531",
+    "qdc-r4-portfolio.json.gz": "aea266ab8efc1b2ea9687d692dd9049065131c12fcc8ab4f9bdc7709decba641",
+    "qdc-r4-projection.json.gz": "cfc5cc941b4c513698aa60c7cd66294b7eb45c538f8543b4b5812df1f5e35e7f",
+    "qdc-r4-rsi.json.gz": "97fa6d397e2c1e3a4c2a868f97f8fde6a73472788e26b127c817c443c6fad331",
+    "qdc-r4-statevector.json.gz": "c826672e80f10de6690d54a6dc1db43d3741f769073c91034919580f4683f04a",
+    "qdc-r4-symbolic.json.gz": "6fea0bb4f5ddff30a8e31ad97b79f73dfbd8db4fd1faab8ce93cd39322c3fdf5",
+    "qdc-r4-trace.json.gz": "1f7a8789d8887e32165b19c6ae9d6676721c03f7d36af7b2f8071ed80c066ddb",
+    "qdc-r4-virtual.json.gz": "2576f5776fead719248917543202e646c3c5a5c0d3753fcd4808cca585fe1af8"
+  },
+  "complete_dqi_candidate": false,
+  "physical_qpu_benchmark": false,
+  "real_gpu_benchmark": false
+}

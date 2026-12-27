@@ -229,6 +229,12 @@ def compile_architecture(spec,**options):
     if spec.get('schema')=='axiom.qdc.unitary/v1':
         from .omega_qdc_unitary import compile_unitary
         return compile_unitary(spec,**options)
+    if spec.get('schema')=='axiom.qdc.symbolic/v1':
+        from .omega_qdc_r4 import symbolic_compile
+        return symbolic_compile(spec,**options)
+    if spec.get('schema')=='axiom.qdc.scalable/v1' and options.pop('portfolio',False):
+        from .omega_qdc_r4 import compile_portfolio
+        return compile_portfolio(spec,**options)
     if spec.get('schema')=='axiom.qdc.scalable/v1':
         from .omega_qdc_scalable import compile_scalable
         return compile_scalable(spec,**options)
@@ -237,6 +243,16 @@ def compile_architecture(spec,**options):
 
 
 def export_architecture(receipt):
+    if receipt.get('schema') in ('axiom.qdc.symbolic-receipt/v1','axiom.qdc.portfolio/v1'):
+        from .omega_qdc_r4 import replay_symbolic,replay_portfolio
+        s=receipt['selected']
+        if receipt['schema']=='axiom.qdc.symbolic-receipt/v1':replay_symbolic(receipt);w=s['width']
+        else:replay_portfolio(receipt);w=receipt['problem']['qubits']
+        lines=['OPENQASM 3.0;','include "stdgates.inc";',f'qubit[{w}] q;']
+        for op,*qq in s['gates']:
+            if op.startswith('G'):lines.append(f'gphase({int(op[1])}*pi/4);')
+            else:lines.append(f'{op.lower()} '+', '.join(f'q[{i}]' for i in qq)+';')
+        return '\n'.join(lines)+'\n'
     if receipt.get('schema')=='axiom.qdc.unitary-receipt/v1':
         from .omega_qdc_unitary import openqasm3 as export_unitary
         return export_unitary(receipt)

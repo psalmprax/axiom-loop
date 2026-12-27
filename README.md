@@ -463,3 +463,6 @@ versioned `compile_architecture` / `export_architecture` APIs. See
 
 ### AXIOM-QDC R3
 [Scalable certified quantum architecture discovery](docs/AXIOM_QDC_R3.md): mathematical-specification compilation, exact scalable structured equivalence, optional whole-ZX portfolio, measurement instruments, error-bounded rotations, graph-code search, and abstract fault-tolerant resource co-design. Includes real Qiskit/TKET/PyZX comparisons, replayable evidence, and negative DQI/RSI results. Research only.
+
+### AXIOM-QDC R4
+[Algebraic workspace virtualization and multi-engine architecture discovery](docs/AXIOM_QDC_R4.md): source-free nonlinear specifications, exact bounded mixed trace verification, four-engine portfolio, certified high-precision Pauli products, charged adaptive search, exact Pauli decoding and CPU fault benchmarks. Actual DQI local workspace reductions do not yet lower whole-decoder width.

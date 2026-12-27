@@ -38,6 +38,14 @@ def check(n,source,candidate):
             except ValueError as e:
                 reason=str(e)
                 if 'global phase' not in reason:break
+        if proof is None:
+            from apedp_dyn.omega_qdc_trace import mixed_trace_equal
+            for k in range(8):
+                c=b+((('G'+str(k),),) if k else ())
+                try:proof=mixed_trace_equal(n,a,c);b=c;break
+                except ValueError as e:
+                    reason=str(e)
+                    if 'budget' in reason or 'bound' in reason:break
         if proof is None:raise ValueError('large mixed external equality not proved: '+str(reason))
     return b,{'method':proof.get('method',proof.get('status')),'global_phase_repair':k,'certificate':proof}
 
