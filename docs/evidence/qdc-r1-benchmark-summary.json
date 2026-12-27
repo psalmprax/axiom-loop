@@ -1,0 +1,518 @@
+{
+  "scope": "exploratory exact local circuits, not full DQI or physical device",
+  "raw_sha256": "7506903d8b5a6ecd18f0138a2d87b296c58ea229ab559137e220d756e5e35ec7",
+  "serialized_receipts_replayed": 168,
+  "boolean_problems": 52,
+  "modes": {
+    "unrestricted": {
+      "feasible": 52,
+      "baseline_toffoli_like": 4266,
+      "selected_toffoli_like": 1102,
+      "baseline_gates": 4462,
+      "selected_gates": 5560,
+      "toffoli_wins": 45,
+      "width_increased": 32,
+      "width_decreased": 0,
+      "selected_families": {
+        "quadratic": 5,
+        "output": 14,
+        "xag": 26,
+        "direct": 7
+      },
+      "candidate_status": {
+        "CERTIFIED": 942,
+        "EXACT_DUPLICATE": 177,
+        "RESOURCE_BOUND": 3,
+        "UNSUPPORTED": 6
+      },
+      "shared_anf_toffoli_like_all_52": 2753
+    },
+    "fixed_width": {
+      "feasible": 52,
+      "baseline_toffoli_like": 4266,
+      "selected_toffoli_like": 2721,
+      "baseline_gates": 4462,
+      "selected_gates": 3757,
+      "toffoli_wins": 35,
+      "width_increased": 0,
+      "width_decreased": 0,
+      "selected_families": {
+        "quadratic": 5,
+        "output": 25,
+        "direct": 17,
+        "shared": 5
+      },
+      "candidate_status": {
+        "CERTIFIED": 213,
+        "EXACT_DUPLICATE": 91,
+        "RESOURCE_BOUND": 818,
+        "UNSUPPORTED": 6
+      },
+      "shared_anf_toffoli_like_all_52": 2753
+    },
+    "zero_scratch": {
+      "feasible": 46,
+      "baseline_toffoli_like": 4190,
+      "selected_toffoli_like": 5140,
+      "baseline_gates": 4332,
+      "selected_gates": 6320,
+      "toffoli_wins": 26,
+      "width_increased": 0,
+      "width_decreased": 31,
+      "selected_families": {
+        "quadratic": 5,
+        "output": 7,
+        "borrowed": 31,
+        "direct": 3
+      },
+      "candidate_status": {
+        "CERTIFIED": 131,
+        "EXACT_DUPLICATE": 77,
+        "RESOURCE_BOUND": 914,
+        "UNSUPPORTED": 6
+      },
+      "shared_anf_toffoli_like_all_52": 2753
+    }
+  },
+  "actual": [
+    {
+      "name": "actual-DQI-GF12",
+      "original_region_start": 115574357,
+      "prior_comparator": {
+        "width": 36,
+        "gates": 576,
+        "toffoli_like": 42,
+        "depth": 193,
+        "toffoli_depth": 37,
+        "two_wire": 534,
+        "swap": 0,
+        "counts": {
+          "CCX": 42,
+          "CX": 534
+        }
+      },
+      "selected": {
+        "width": 36,
+        "gates": 553,
+        "toffoli_like": 42,
+        "depth": 163,
+        "toffoli_depth": 32,
+        "two_wire": 511,
+        "swap": 0,
+        "counts": {
+          "CCX": 42,
+          "CX": 511
+        }
+      },
+      "selected_label": "field-infinity-greedy",
+      "source_models_sha256": "287261c3eccec2eacba3f8f2fc4c6892e4c659d56234559221eaa1620e149560"
+    },
+    {
+      "name": "actual-DQI-GF24",
+      "original_region_start": 112426828,
+      "prior_comparator": {
+        "width": 72,
+        "gates": 2223,
+        "toffoli_like": 99,
+        "depth": 607,
+        "toffoli_depth": 88,
+        "two_wire": 2124,
+        "swap": 0,
+        "counts": {
+          "CCX": 99,
+          "CX": 2124
+        }
+      },
+      "selected": {
+        "width": 72,
+        "gates": 2223,
+        "toffoli_like": 99,
+        "depth": 607,
+        "toffoli_depth": 88,
+        "two_wire": 2124,
+        "swap": 0,
+        "counts": {
+          "CCX": 99,
+          "CX": 2124
+        }
+      },
+      "selected_label": "source-incumbent",
+      "source_models_sha256": "287261c3eccec2eacba3f8f2fc4c6892e4c659d56234559221eaa1620e149560"
+    }
+  ],
+  "routed": [
+    {
+      "name": "quadratic-0",
+      "topology": "line",
+      "direct_routed": {
+        "width": 10,
+        "gates": 98,
+        "toffoli_like": 18,
+        "depth": 56,
+        "toffoli_depth": 18,
+        "two_wire": 80,
+        "swap": 80,
+        "counts": {
+          "CCX": 18,
+          "SWAP": 80
+        }
+      },
+      "toffoli_first": {
+        "width": 10,
+        "gates": 98,
+        "toffoli_like": 6,
+        "depth": 65,
+        "toffoli_depth": 6,
+        "two_wire": 92,
+        "swap": 70,
+        "counts": {
+          "CCX": 6,
+          "CX": 22,
+          "SWAP": 70
+        }
+      },
+      "gate_first": {
+        "width": 10,
+        "gates": 91,
+        "toffoli_like": 9,
+        "depth": 56,
+        "toffoli_depth": 9,
+        "two_wire": 82,
+        "swap": 70,
+        "counts": {
+          "CCX": 9,
+          "CX": 12,
+          "SWAP": 70
+        }
+      },
+      "gate_first_router": "swap-back"
+    },
+    {
+      "name": "quadratic-0",
+      "topology": "grid",
+      "direct_routed": {
+        "width": 10,
+        "gates": 48,
+        "toffoli_like": 18,
+        "depth": 31,
+        "toffoli_depth": 15,
+        "two_wire": 30,
+        "swap": 30,
+        "counts": {
+          "CCX": 18,
+          "SWAP": 30
+        }
+      },
+      "toffoli_first": {
+        "width": 10,
+        "gates": 56,
+        "toffoli_like": 6,
+        "depth": 34,
+        "toffoli_depth": 6,
+        "two_wire": 50,
+        "swap": 28,
+        "counts": {
+          "CCX": 6,
+          "CX": 22,
+          "SWAP": 28
+        }
+      },
+      "gate_first": {
+        "width": 10,
+        "gates": 48,
+        "toffoli_like": 18,
+        "depth": 31,
+        "toffoli_depth": 15,
+        "two_wire": 30,
+        "swap": 30,
+        "counts": {
+          "CCX": 18,
+          "SWAP": 30
+        }
+      },
+      "gate_first_router": "swap-back"
+    },
+    {
+      "name": "cubic-0",
+      "topology": "line",
+      "direct_routed": {
+        "width": 10,
+        "gates": 171,
+        "toffoli_like": 57,
+        "depth": 139,
+        "toffoli_depth": 57,
+        "two_wire": 114,
+        "swap": 114,
+        "counts": {
+          "CCX": 57,
+          "SWAP": 114
+        }
+      },
+      "toffoli_first": {
+        "width": 19,
+        "gates": 392,
+        "toffoli_like": 18,
+        "depth": 177,
+        "toffoli_depth": 17,
+        "two_wire": 374,
+        "swap": 318,
+        "counts": {
+          "CCX": 18,
+          "CX": 56,
+          "SWAP": 318
+        }
+      },
+      "gate_first": {
+        "width": 10,
+        "gates": 94,
+        "toffoli_like": 24,
+        "depth": 71,
+        "toffoli_depth": 24,
+        "two_wire": 70,
+        "swap": 60,
+        "counts": {
+          "CCX": 24,
+          "CX": 10,
+          "SWAP": 60
+        }
+      },
+      "gate_first_router": "retained-layout"
+    },
+    {
+      "name": "cubic-0",
+      "topology": "grid",
+      "direct_routed": {
+        "width": 10,
+        "gates": 103,
+        "toffoli_like": 57,
+        "depth": 85,
+        "toffoli_depth": 57,
+        "two_wire": 46,
+        "swap": 46,
+        "counts": {
+          "CCX": 57,
+          "SWAP": 46
+        }
+      },
+      "toffoli_first": {
+        "width": 19,
+        "gates": 216,
+        "toffoli_like": 18,
+        "depth": 110,
+        "toffoli_depth": 16,
+        "two_wire": 198,
+        "swap": 142,
+        "counts": {
+          "CCX": 18,
+          "CX": 56,
+          "SWAP": 142
+        }
+      },
+      "gate_first": {
+        "width": 10,
+        "gates": 56,
+        "toffoli_like": 24,
+        "depth": 38,
+        "toffoli_depth": 24,
+        "two_wire": 32,
+        "swap": 22,
+        "counts": {
+          "CCX": 24,
+          "CX": 10,
+          "SWAP": 22
+        }
+      },
+      "gate_first_router": "retained-layout"
+    },
+    {
+      "name": "add-2",
+      "topology": "line",
+      "direct_routed": {
+        "width": 8,
+        "gates": 44,
+        "toffoli_like": 8,
+        "depth": 33,
+        "toffoli_depth": 8,
+        "two_wire": 36,
+        "swap": 32,
+        "counts": {
+          "CCX": 8,
+          "CX": 4,
+          "SWAP": 32
+        }
+      },
+      "toffoli_first": {
+        "width": 8,
+        "gates": 44,
+        "toffoli_like": 8,
+        "depth": 33,
+        "toffoli_depth": 8,
+        "two_wire": 36,
+        "swap": 32,
+        "counts": {
+          "CCX": 8,
+          "CX": 4,
+          "SWAP": 32
+        }
+      },
+      "gate_first": {
+        "width": 7,
+        "gates": 40,
+        "toffoli_like": 10,
+        "depth": 29,
+        "toffoli_depth": 10,
+        "two_wire": 30,
+        "swap": 26,
+        "counts": {
+          "CCX": 10,
+          "CX": 4,
+          "SWAP": 26
+        }
+      },
+      "gate_first_router": "retained-layout"
+    },
+    {
+      "name": "add-2",
+      "topology": "grid",
+      "direct_routed": {
+        "width": 8,
+        "gates": 32,
+        "toffoli_like": 8,
+        "depth": 21,
+        "toffoli_depth": 7,
+        "two_wire": 24,
+        "swap": 20,
+        "counts": {
+          "CCX": 8,
+          "CX": 4,
+          "SWAP": 20
+        }
+      },
+      "toffoli_first": {
+        "width": 8,
+        "gates": 32,
+        "toffoli_like": 8,
+        "depth": 21,
+        "toffoli_depth": 7,
+        "two_wire": 24,
+        "swap": 20,
+        "counts": {
+          "CCX": 8,
+          "CX": 4,
+          "SWAP": 20
+        }
+      },
+      "gate_first": {
+        "width": 7,
+        "gates": 22,
+        "toffoli_like": 10,
+        "depth": 19,
+        "toffoli_depth": 10,
+        "two_wire": 12,
+        "swap": 8,
+        "counts": {
+          "CCX": 10,
+          "CX": 4,
+          "SWAP": 8
+        }
+      },
+      "gate_first_router": "retained-layout"
+    },
+    {
+      "name": "random-0",
+      "topology": "line",
+      "direct_routed": {
+        "width": 11,
+        "gates": 325,
+        "toffoli_like": 113,
+        "depth": 262,
+        "toffoli_depth": 113,
+        "two_wire": 212,
+        "swap": 204,
+        "counts": {
+          "CCX": 113,
+          "CX": 8,
+          "SWAP": 204
+        }
+      },
+      "toffoli_first": {
+        "width": 28,
+        "gates": 1296,
+        "toffoli_like": 38,
+        "depth": 456,
+        "toffoli_depth": 38,
+        "two_wire": 1222,
+        "swap": 1078,
+        "counts": {
+          "CCX": 38,
+          "CX": 144,
+          "SWAP": 1078,
+          "X": 36
+        }
+      },
+      "gate_first": {
+        "width": 11,
+        "gates": 286,
+        "toffoli_like": 69,
+        "depth": 206,
+        "toffoli_depth": 67,
+        "two_wire": 217,
+        "swap": 180,
+        "counts": {
+          "CCX": 69,
+          "CX": 37,
+          "SWAP": 180
+        }
+      },
+      "gate_first_router": "retained-layout"
+    },
+    {
+      "name": "random-0",
+      "topology": "grid",
+      "direct_routed": {
+        "width": 11,
+        "gates": 201,
+        "toffoli_like": 113,
+        "depth": 173,
+        "toffoli_depth": 113,
+        "two_wire": 88,
+        "swap": 80,
+        "counts": {
+          "CCX": 113,
+          "CX": 8,
+          "SWAP": 80
+        }
+      },
+      "toffoli_first": {
+        "width": 28,
+        "gates": 584,
+        "toffoli_like": 38,
+        "depth": 323,
+        "toffoli_depth": 36,
+        "two_wire": 510,
+        "swap": 366,
+        "counts": {
+          "CCX": 38,
+          "CX": 144,
+          "SWAP": 366,
+          "X": 36
+        }
+      },
+      "gate_first": {
+        "width": 11,
+        "gates": 201,
+        "toffoli_like": 113,
+        "depth": 173,
+        "toffoli_depth": 113,
+        "two_wire": 88,
+        "swap": 80,
+        "counts": {
+          "CCX": 113,
+          "CX": 8,
+          "SWAP": 80
+        }
+      },
+      "gate_first_router": "retained-layout"
+    }
+  ]
+}

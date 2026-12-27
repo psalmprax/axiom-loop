@@ -1,0 +1,469 @@
+{
+  "schema": "axiom.qdc.receipt/v1",
+  "problem_sha256": "14b3b687c30f8d081ef2282cdd915916f66d2deebddced9a1b9ab13bf98ded81",
+  "problem": {
+    "schema": "axiom.qdc.problem/v1",
+    "mode": "xor",
+    "inputs": 3,
+    "tables": [
+      128,
+      128
+    ]
+  },
+  "objective": [
+    "toffoli_like",
+    "width",
+    "gates",
+    "depth"
+  ],
+  "bounds": {
+    "width": 5,
+    "toffoli_like": 200000,
+    "depth": 200000
+  },
+  "topology": null,
+  "status": "CERTIFIED",
+  "ledger": [
+    {
+      "label": "direct-anf",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 6,
+        "gates": 6,
+        "toffoli_like": 6,
+        "depth": 6,
+        "toffoli_depth": 6,
+        "two_wire": 0,
+        "swap": 0,
+        "counts": {
+          "CCX": 6
+        }
+      }
+    },
+    {
+      "label": "shared-anf",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 6,
+        "gates": 5,
+        "toffoli_like": 3,
+        "depth": 3,
+        "toffoli_depth": 3,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 3,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "borrowed-bit-anf",
+      "status": "CERTIFIED",
+      "resources": {
+        "width": 5,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      },
+      "circuit_sha256": "6bd42d11de5bfdc829998cabd06dd87325fb89058b2c0490d95d1551277aac22",
+      "routing": null
+    },
+    {
+      "label": "xag-0-group-1",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 10,
+        "toffoli_like": 8,
+        "depth": 10,
+        "toffoli_depth": 8,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 8,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-0-group-2",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-1-group-1",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 10,
+        "toffoli_like": 8,
+        "depth": 10,
+        "toffoli_depth": 8,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 8,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-1-group-2",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-frequency-group-1",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 10,
+        "toffoli_like": 8,
+        "depth": 10,
+        "toffoli_depth": 8,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 8,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-frequency-group-2",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-balanced-group-1",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 10,
+        "toffoli_like": 8,
+        "depth": 10,
+        "toffoli_depth": 8,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 8,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "xag-balanced-group-2",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "output-frame-anf",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 6,
+        "gates": 5,
+        "toffoli_like": 3,
+        "depth": 3,
+        "toffoli_depth": 3,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 3,
+          "CX": 2
+        }
+      }
+    },
+    {
+      "label": "output-frame-frequency",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 7,
+        "toffoli_like": 4,
+        "depth": 5,
+        "toffoli_depth": 4,
+        "two_wire": 3,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 3
+        }
+      }
+    },
+    {
+      "label": "output-frame-balanced",
+      "status": "RESOURCE_BOUND",
+      "resources": {
+        "width": 7,
+        "gates": 7,
+        "toffoli_like": 4,
+        "depth": 5,
+        "toffoli_depth": 4,
+        "two_wire": 3,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 3
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "label": "direct-anf",
+    "width": 6,
+    "gates": [
+      [
+        "CCX",
+        0,
+        1,
+        5
+      ],
+      [
+        "CCX",
+        5,
+        2,
+        3
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        5
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        5
+      ],
+      [
+        "CCX",
+        5,
+        2,
+        4
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        5
+      ]
+    ],
+    "layout": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "certificate": {
+      "status": "EXACT_BOOLEAN_SIGNED_UNITARY_ON_DECLARED_SUBSPACE",
+      "input_assignments": 8,
+      "arbitrary_target_assignments": 4,
+      "clean_scratch": 1,
+      "method": "exhaustive-input-affine-arbitrary-target",
+      "resources": {
+        "width": 6,
+        "gates": 6,
+        "toffoli_like": 6,
+        "depth": 6,
+        "toffoli_depth": 6,
+        "two_wire": 0,
+        "swap": 0,
+        "counts": {
+          "CCX": 6
+        }
+      },
+      "circuit_sha256": "1acda928abdcb34b2fe324c3b12a8c59892d3a373910100471cc80ad60e97aef"
+    },
+    "resources": {
+      "width": 6,
+      "gates": 6,
+      "toffoli_like": 6,
+      "depth": 6,
+      "toffoli_depth": 6,
+      "two_wire": 0,
+      "swap": 0,
+      "counts": {
+        "CCX": 6
+      }
+    }
+  },
+  "feasible_baseline": null,
+  "selected": {
+    "label": "borrowed-bit-anf",
+    "width": 5,
+    "gates": [
+      [
+        "CX",
+        3,
+        4
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        4
+      ],
+      [
+        "CCX",
+        4,
+        2,
+        3
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        4
+      ],
+      [
+        "CCX",
+        4,
+        2,
+        3
+      ],
+      [
+        "CX",
+        3,
+        4
+      ]
+    ],
+    "layout": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "certificate": {
+      "status": "EXACT_BOOLEAN_SIGNED_UNITARY_ON_DECLARED_SUBSPACE",
+      "input_assignments": 8,
+      "arbitrary_target_assignments": 4,
+      "clean_scratch": 0,
+      "method": "exhaustive-input-and-target-bitsets",
+      "resources": {
+        "width": 5,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      },
+      "circuit_sha256": "1e227fdbd8fe4911e9ee7ee9bed2a2843bfef72ece6b5bd9bb8ee05cbac75080"
+    },
+    "resources": {
+      "width": 5,
+      "gates": 6,
+      "toffoli_like": 4,
+      "depth": 6,
+      "toffoli_depth": 4,
+      "two_wire": 2,
+      "swap": 0,
+      "counts": {
+        "CCX": 4,
+        "CX": 2
+      }
+    },
+    "circuit_sha256": "6bd42d11de5bfdc829998cabd06dd87325fb89058b2c0490d95d1551277aac22"
+  },
+  "pareto": [
+    {
+      "label": "borrowed-bit-anf",
+      "resources": {
+        "width": 5,
+        "gates": 6,
+        "toffoli_like": 4,
+        "depth": 6,
+        "toffoli_depth": 4,
+        "two_wire": 2,
+        "swap": 0,
+        "counts": {
+          "CCX": 4,
+          "CX": 2
+        }
+      },
+      "circuit_sha256": "6bd42d11de5bfdc829998cabd06dd87325fb89058b2c0490d95d1551277aac22"
+    }
+  ],
+  "replay": {
+    "status": "REPLAYED_EXACT_SELECTED_CIRCUIT",
+    "resources": {
+      "width": 5,
+      "gates": 6,
+      "toffoli_like": 4,
+      "depth": 6,
+      "toffoli_depth": 4,
+      "two_wire": 2,
+      "swap": 0,
+      "counts": {
+        "CCX": 4,
+        "CX": 2
+      }
+    },
+    "problem_sha256": "14b3b687c30f8d081ef2282cdd915916f66d2deebddced9a1b9ab13bf98ded81",
+    "circuit_sha256": "6bd42d11de5bfdc829998cabd06dd87325fb89058b2c0490d95d1551277aac22"
+  }
+}

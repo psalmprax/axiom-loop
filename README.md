@@ -445,3 +445,11 @@ its child solved 41 of 60 NNPS holdout tasks (incumbent 37) but was not
 significantly better pooled (p = 0.13) and was rejected. It stays in the
 archive as a possible parent. Three iterations are too few to show whether the
 archive helps; that needs longer runs.
+
+### AXIOM-QDC: experimental problem-first quantum discovery compiler
+The five-repository compiler can synthesize and redesign bounded signed Boolean
+oracles and projected bilinear field arithmetic, with explicit space / gate /
+depth objectives, borrowed-bit synthesis, topology routing and independent
+exact replay. See [R1 architecture and measurements](docs/AXIOM_QDC_R1.md)
+and [runnable example](docs/examples/qdc-problem.json). This is an experimental
+research path, not a universal quantum compiler or replacement competition entry.
