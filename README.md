@@ -466,3 +466,6 @@ versioned `compile_architecture` / `export_architecture` APIs. See
 
 ### AXIOM-QDC R4
 [Algebraic workspace virtualization and multi-engine architecture discovery](docs/AXIOM_QDC_R4.md): source-free nonlinear specifications, exact bounded mixed trace verification, four-engine portfolio, certified high-precision Pauli products, charged adaptive search, exact Pauli decoding and CPU fault benchmarks. Actual DQI local workspace reductions do not yet lower whole-decoder width.
+
+### AXIOM-Q-ADELIC R1
+[Source-grounded finite arithmetic representations and quantum discovery](docs/AXIOM_Q_ADELIC_R1.md): actual arithmetic-geometry/Frobenius source reconstruction, finite Witt/lattice/height models, verified GF4096 Frobenius fusion, low-width cyclotomic CRT contraction, compact legal-syndrome support recovery, definition synthesis, QEC and charged adaptation. No complete absolute shtuka, new 889-qubit decoder, or physical quantum hardware result.

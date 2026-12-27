@@ -1,0 +1,53 @@
+{
+  "scope": "exploratory finite models; no absolute shtuka or complete DQI candidate",
+  "source_assessment_sha256": "c3c4430dd70e2ef2b919586b93feddd10e8e1cc3fae7b72036d36bd406909d33",
+  "source_readable_commit": "91ea0fd91b5f",
+  "pinned_companions": {
+    "axiom-gtc": "00f180a6209f994ba755d65a08a18c0c01eefc56",
+    "non-neural-program-search": "128ef705dcb04acdaa6ebc88e61ed1a478aacb33",
+    "mag-grav": "64643a1648293ba57446ee2964f1706c29e26676",
+    "science": "07b3db603a3e179027085dfbaec36c25cf086886"
+  },
+  "validation": {
+    "integration_passed": 191,
+    "apedp_prescribed_passed": 314,
+    "apedp_prescribed_skipped": 1,
+    "kickmix_skip_retested_passed": 1,
+    "focused_passed": 10,
+    "lean_files_passed": 12,
+    "replay": {
+      "places": 40,
+      "flags": 20,
+      "witt": 120,
+      "rank": 32,
+      "squaring": 5,
+      "fused": 11,
+      "definitions": 19,
+      "dynamics": 4,
+      "short_bases": 38,
+      "trace": 6,
+      "support": 42,
+      "angles": 3,
+      "codes": 6,
+      "fault_patterns": 2568,
+      "rsi_selected": 466,
+      "frobenius_rank_models": 60,
+      "frobenius_counterexamples": 1,
+      "dqi_windows": 5
+    }
+  },
+  "sha256": {
+    "adelic-r1-angles.json.gz": "022489a3ac03972afb3d33d0854f3dc395c9441c4773a4bb24b336232701695b",
+    "adelic-r1-arithmetic.json.gz": "f790761f5096ed29381db17b62c001aa61d65bff327c8c5a1f3a67e1c080b968",
+    "adelic-r1-codes.json.gz": "ae787ee27cafff0cdc859ae2da166ed25479522eec8d450049e5da71fde1dcb7",
+    "adelic-r1-dqi.json.gz": "06d755659ad36d4ebc9f05fdef5d9463fd75b66f248eb25b663be3736ea12b5a",
+    "adelic-r1-hardware.json.gz": "172dc218bbbda3e2abb636b64199e5dbe2e23113892fc2046e9cf2ef05dd2781",
+    "adelic-r1-rsi.json.gz": "6e6c5045c5d587883ee4d08cac9b76d729dcbd4dafde7a4b80ebe3e9d3dceab5",
+    "adelic-r1-source-model.json.gz": "6b452bc78d2a1bbc5be693245a64b9c8864d498fcc4c8432e4fe3cabef805c15",
+    "adelic-r1-support.json.gz": "0e8f06c1d193f02eec8352a3afb23aa85946c52ba2755ea47814bcc483d25407",
+    "adelic-r1-trace.json.gz": "dad3e0742502b4b36837d4b91717312ddaf982ed95a9193b965ed1b0483aa042"
+  },
+  "complete_dqi_candidate": false,
+  "physical_qpu_benchmark": false,
+  "real_gpu_benchmark": false
+}
