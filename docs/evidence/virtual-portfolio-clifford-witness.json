@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "basis": 0,
+      "case": "connected-clifford-12",
+      "n": 12,
+      "portfolio_ns": 79810308,
+      "probability": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        12
+      ],
+      "quadratic_reference": {
+        "phase": 6,
+        "power": -12,
+        "status": "EXACT_QUADRATIC_PATH_SUM"
+      },
+      "selected_backend": {
+        "frame": 1
+      },
+      "support_log2": 12,
+      "z_constraint_rank": 0
+    },
+    {
+      "basis": 0,
+      "case": "connected-clifford-64",
+      "n": 64,
+      "portfolio_ns": 155072250,
+      "probability": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        63
+      ],
+      "quadratic_reference": {
+        "phase": 1,
+        "power": -63,
+        "status": "EXACT_QUADRATIC_PATH_SUM"
+      },
+      "selected_backend": {
+        "frame": 1
+      },
+      "support_log2": 63,
+      "z_constraint_rank": 1
+    },
+    {
+      "basis": 170141183460469231731687303715884105728,
+      "case": "connected-clifford-128",
+      "n": 128,
+      "portfolio_ns": 234870468,
+      "probability": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        126
+      ],
+      "quadratic_reference": {
+        "phase": 0,
+        "power": -126,
+        "status": "EXACT_QUADRATIC_PATH_SUM"
+      },
+      "selected_backend": {
+        "frame": 1
+      },
+      "support_log2": 126,
+      "z_constraint_rank": 2
+    }
+  ],
+  "scope": "supplement algebraically derived nonzero Clifford basis witnesses; frozen benchmark unchanged"
+}

@@ -1,0 +1,67 @@
+{
+  "reps": 3,
+  "rows": [
+    {
+      "queries": 1024,
+      "query_sha256": "816bd8afb67ffdd466e0410552caae2caadd5d5f99183673a5521d17e10a3b7b",
+      "result_sha256": "bc88e8bd6e6b9802400ff8cffef5d9c7fed458fee9a0f28afd32188633d316ab",
+      "source_sha256": "753f1f9f19c4597394c73b6a237c252acce93102e5ac65fc3001a7337268cd7b",
+      "speedup": 17.513955521081936,
+      "times_ns": {
+        "r3": [
+          1061597238,
+          844474334,
+          706209412
+        ],
+        "r4": [
+          106852221,
+          48217225,
+          43902395
+        ]
+      },
+      "width": 12
+    },
+    {
+      "queries": 1024,
+      "query_sha256": "785f117719233fe57f338eff8e0c5c6a230aca74b615844cc57a7621ea99bc89",
+      "result_sha256": "de0e208e615a3a224e9fbf8a370539eaa167c96eb764e9fa59d8f126dcb885b3",
+      "source_sha256": "a42b5b64ee0121537340bf1c1529018eb4eaba0e0169df91141a6fa83e20ac2b",
+      "speedup": 3.85513296470352,
+      "times_ns": {
+        "r3": [
+          677369958,
+          704591253,
+          600816809
+        ],
+        "r4": [
+          167168027,
+          175705991,
+          203419184
+        ]
+      },
+      "width": 64
+    },
+    {
+      "queries": 1024,
+      "query_sha256": "18a54a9e2a9d062d95e9957b394b0ed7c58e3ac042c371eb23eb11ceaf77ad23",
+      "result_sha256": "d6d5899cda10eb32411829262ef21d5f659628d5923ef98e51725af72c31942c",
+      "source_sha256": "831a9baa9fe97c6ef8a18d841c1e2cf0abf7723d7730102581ae045c0c2cf6c0",
+      "speedup": 3.464002484336135,
+      "times_ns": {
+        "r3": [
+          1054150398,
+          1163646964,
+          1428730095
+        ],
+        "r4": [
+          353082339,
+          335925557,
+          254509216
+        ]
+      },
+      "width": 128
+    }
+  ],
+  "scope": "cold prepare + 1024 distinct exact results; R3 16x64 call cap, R4 one call; same fixture and dependencies; analytical or dense reference",
+  "seed": 721150
+}

@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "basis_value": false,
+      "case": "plain",
+      "interval": [
+        "0",
+        "0",
+        "2",
+        "R"
+      ],
+      "opcodes": [
+        17,
+        18
+      ],
+      "scanner": {
+        "fixed": 0,
+        "hmr_closures": 0,
+        "instructions": 2,
+        "intervals": 1,
+        "other_proved_zero_value_closures": 0,
+        "peak_at": 0,
+        "peak_scratch": 1,
+        "peak_steps": 2,
+        "total_width": 1,
+        "z_reset_closures": 1
+      }
+    },
+    {
+      "basis_value": true,
+      "case": "false",
+      "interval": [
+        "0",
+        "1",
+        "3",
+        "END"
+      ],
+      "opcodes": [
+        64,
+        17,
+        146
+      ],
+      "scanner": {
+        "fixed": 0,
+        "hmr_closures": 0,
+        "instructions": 3,
+        "intervals": 1,
+        "other_proved_zero_value_closures": 0,
+        "peak_at": 1,
+        "peak_scratch": 1,
+        "peak_steps": 2,
+        "total_width": 1,
+        "z_reset_closures": 0
+      }
+    },
+    {
+      "basis_value": false,
+      "case": "true",
+      "interval": [
+        "0",
+        "1",
+        "3",
+        "R"
+      ],
+      "opcodes": [
+        65,
+        17,
+        146
+      ],
+      "scanner": {
+        "fixed": 0,
+        "hmr_closures": 0,
+        "instructions": 3,
+        "intervals": 1,
+        "other_proved_zero_value_closures": 0,
+        "peak_at": 1,
+        "peak_scratch": 1,
+        "peak_steps": 2,
+        "total_width": 1,
+        "z_reset_closures": 1
+      }
+    }
+  ],
+  "scope": "Kickmix official PyPI 1.0.0 reset fixtures; basis-value only"
+}

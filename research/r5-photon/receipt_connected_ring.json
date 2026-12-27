@@ -1,0 +1,409 @@
+{
+  "scope": "connected two-layer ring, exact integer coefficients, queries only; no general arbitrary optical circuit compression",
+  "prior_receipt_sha256": "f776ce197064364d72d916d7da930d3410fd8222a8615bd1b485241562203421",
+  "source_sha256": {
+    "photon.py": "b50d965d5b667f2e79fc2b6b0e48e9456196dc3643d3d9fc48ad39a4db464e7c",
+    "connected_ring.py": "3acfc97f42bce6346414cb5705edb9e1e3c2c29a3351629ea15b234a365a1706",
+    "benchmark_connected_ring.py": "6122e067f35926d6d9af13804fcd37a45ec92da1dd7ab354a9a36d719387948a",
+    "test_connected_ring.py": "35bedd04002836dfd2c8c47e91b6d2ad9d099cfe1fc2739419f97b101bc49ef2"
+  },
+  "cases": [
+    {
+      "modes": 8,
+      "photons": 8,
+      "connected_components": 1,
+      "query_seed": 20261231,
+      "query_count": 512,
+      "query_nonzero": 257,
+      "complete_global_nonzero_coefficient_checks": 383,
+      "exact_reference_mass": "1",
+      "boundary_trial_limit": 3,
+      "factorized_setup_and_queries": {
+        "seconds": [
+          0.003679135999959726,
+          0.0032506869999906485,
+          0.0033910490000153004
+        ],
+        "median_seconds": 0.0033910490000153004,
+        "peak_python_bytes": 8336
+      },
+      "global_build_and_queries": {
+        "seconds": [
+          0.004343994999999268,
+          0.0032458790000191584,
+          0.002251625999974749
+        ],
+        "median_seconds": 0.0032458790000191584,
+        "peak_python_bytes": 83456
+      },
+      "global_prebuilt_lookup_seconds": 8.266300000059346e-05,
+      "time_ratio": 0.9571902381842649,
+      "python_peak_ratio": 10.011516314779271
+    },
+    {
+      "modes": 10,
+      "photons": 10,
+      "connected_components": 1,
+      "query_seed": 20261232,
+      "query_count": 512,
+      "query_nonzero": 256,
+      "complete_global_nonzero_coefficient_checks": 2011,
+      "exact_reference_mass": "1",
+      "boundary_trial_limit": 3,
+      "factorized_setup_and_queries": {
+        "seconds": [
+          0.003972923000048922,
+          0.0035354780000034225,
+          0.0036927909999917574
+        ],
+        "median_seconds": 0.0036927909999917574,
+        "peak_python_bytes": 8816
+      },
+      "global_build_and_queries": {
+        "seconds": [
+          0.020003146000021843,
+          0.014908050999963507,
+          0.014542178999988664
+        ],
+        "median_seconds": 0.014908050999963507,
+        "peak_python_bytes": 886256
+      },
+      "global_prebuilt_lookup_seconds": 0.0002915739999593825,
+      "time_ratio": 4.037068710359396,
+      "python_peak_ratio": 100.52813067150635
+    },
+    {
+      "modes": 12,
+      "photons": 12,
+      "connected_components": 1,
+      "query_seed": 20261233,
+      "query_count": 512,
+      "query_nonzero": 252,
+      "complete_global_nonzero_coefficient_checks": 10139,
+      "exact_reference_mass": "1",
+      "boundary_trial_limit": 3,
+      "factorized_setup_and_queries": {
+        "seconds": [
+          0.0042542479999951865,
+          0.003933000000017728,
+          0.0038489330000288646
+        ],
+        "median_seconds": 0.003933000000017728,
+        "peak_python_bytes": 9080
+      },
+      "global_build_and_queries": {
+        "seconds": [
+          0.10191115999998601,
+          0.09781585799998993,
+          0.08688175200001069
+        ],
+        "median_seconds": 0.09781585799998993,
+        "peak_python_bytes": 5428552
+      },
+      "global_prebuilt_lookup_seconds": 0.0002916430000254877,
+      "time_ratio": 24.87054614786398,
+      "python_peak_ratio": 597.8581497797356
+    },
+    {
+      "modes": 14,
+      "photons": 14,
+      "connected_components": 1,
+      "query_seed": 20261234,
+      "query_count": 512,
+      "query_nonzero": 255,
+      "complete_global_nonzero_coefficient_checks": 49855,
+      "exact_reference_mass": "1",
+      "boundary_trial_limit": 3,
+      "factorized_setup_and_queries": {
+        "seconds": [
+          0.004002678999995624,
+          0.004163659000028019,
+          0.004104407999989235
+        ],
+        "median_seconds": 0.004104407999989235,
+        "peak_python_bytes": 9476
+      },
+      "global_build_and_queries": {
+        "seconds": [
+          0.5377895290000083,
+          0.4926913929999728,
+          0.4782094369999754
+        ],
+        "median_seconds": 0.4926913929999728,
+        "peak_python_bytes": 34788728
+      },
+      "global_prebuilt_lookup_seconds": 0.0004109250000396969,
+      "time_ratio": 120.03957525695911,
+      "python_peak_ratio": 3671.2460953989025
+    }
+  ],
+  "interference_examples": [
+    {
+      "output": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1
+        ]
+      ],
+      "coefficient": 2,
+      "coherent_squared": 4,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          -1
+        ]
+      ],
+      "coefficient": 0,
+      "coherent_squared": 0,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          -1
+        ]
+      ],
+      "coefficient": 0,
+      "coherent_squared": 0,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1
+        ]
+      ],
+      "coefficient": 2,
+      "coherent_squared": 4,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          -1
+        ]
+      ],
+      "coefficient": 0,
+      "coherent_squared": 0,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1
+        ]
+      ],
+      "coefficient": 2,
+      "coherent_squared": 4,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          1
+        ]
+      ],
+      "coefficient": 2,
+      "coherent_squared": 4,
+      "incoherent_squared": 2
+    },
+    {
+      "output": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "paths": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          -1
+        ]
+      ],
+      "coefficient": 0,
+      "coherent_squared": 0,
+      "incoherent_squared": 2
+    }
+  ],
+  "larger": {
+    "modes": 64,
+    "photons": 64,
+    "connected_components": 1,
+    "queries": 512,
+    "nonzero": 256,
+    "boundary_trial_limit": 3,
+    "setup_and_queries": {
+      "seconds": [
+        0.011508596999988185,
+        0.011195883000027607,
+        0.011114141000007294
+      ],
+      "median_seconds": 0.011195883000027607,
+      "peak_python_bytes": 15440
+    },
+    "query_value_sha256": "78e806695ebb1641f617ac3c6d7cea0ed2e831327e1b316c0c1c4f678218ae5b",
+    "global_baseline": "not run; no measured ratio nor complete support count"
+  }
+}

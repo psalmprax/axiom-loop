@@ -1,0 +1,140 @@
+{
+  "schema": "axiom.integrated-monomial/v1",
+  "n": 4,
+  "gates": [
+    [
+      "H",
+      0
+    ],
+    [
+      "T",
+      0
+    ],
+    [
+      "CX",
+      0,
+      1
+    ],
+    [
+      "H",
+      1
+    ]
+  ],
+  "global_phase": 0,
+  "source_sha256": "1b256fdb2e73fe0211979589aa202019418c3c8cd88cf7779004ee05198a4655",
+  "baseline": {
+    "native": 4,
+    "depth": 4,
+    "cc": 0,
+    "entangler_proxy": 1,
+    "t_proxy": 1
+  },
+  "candidate": {
+    "native": 4,
+    "depth": 4,
+    "cc": 0,
+    "entangler_proxy": 1,
+    "t_proxy": 1
+  },
+  "selected": {
+    "native": 4,
+    "depth": 4,
+    "cc": 0,
+    "entangler_proxy": 1,
+    "t_proxy": 1
+  },
+  "admitted": true,
+  "blocks": [
+    {
+      "status": "baseline-retained",
+      "checked": 4,
+      "action_sha256": "3c13155e37cee7a4ca0011bc6417eb5cf292840a87cdc905d8f5c04b47bddeb4",
+      "phase_method": "direct",
+      "reversible_method": "original",
+      "baseline": {
+        "native": 2,
+        "depth": 2,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "candidate": {
+        "native": 2,
+        "depth": 2,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "chosen": {
+        "native": 2,
+        "depth": 2,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "wires": [
+        0,
+        1
+      ],
+      "source_gates": 2,
+      "chosen_gates": 2,
+      "source_sha256": "6dcf3301d602a6a07285f60434a39ec13172b717b946fdc8eb971a6d722956ea",
+      "cache_hit": false
+    }
+  ],
+  "unique_blocks": 1,
+  "scope": "contains only exact local monomial unitary rewrites; nonmonomial barriers preserved; no additional ancilla",
+  "source_original_sha256": "1b256fdb2e73fe0211979589aa202019418c3c8cd88cf7779004ee05198a4655",
+  "source_original_metrics": {
+    "native": 4,
+    "depth": 4,
+    "cc": 0,
+    "entangler_proxy": 1,
+    "t_proxy": 1
+  },
+  "baseline_name": "source",
+  "baseline_rewrite_sha256": null,
+  "baseline_gates": [
+    [
+      "H",
+      0
+    ],
+    [
+      "T",
+      0
+    ],
+    [
+      "CX",
+      0,
+      1
+    ],
+    [
+      "H",
+      1
+    ]
+  ],
+  "baseline_rewrite": null,
+  "baseline_alternatives": {
+    "source": {
+      "native": 4,
+      "depth": 4,
+      "cc": 0,
+      "entangler_proxy": 1,
+      "t_proxy": 1
+    },
+    "R4-lookback-1": {
+      "native": 4,
+      "depth": 4,
+      "cc": 0,
+      "entangler_proxy": 1,
+      "t_proxy": 1
+    },
+    "R4-lookback-64": {
+      "native": 4,
+      "depth": 4,
+      "cc": 0,
+      "entangler_proxy": 1,
+      "t_proxy": 1
+    }
+  }
+}

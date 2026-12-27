@@ -1,0 +1,170 @@
+{
+  "certificate_id": "2840439caede767111cfc127a9f60714d532aff5b7c3815491dc012f2f5f40d6",
+  "ledger": [
+    {
+      "plan": {
+        "compile_work_proxy": {
+          "dense": 2923431107,
+          "frame": 23387440498,
+          "frame-factored": 23387440498,
+          "path": 34850
+        },
+        "estimated_admitted": {
+          "dense": false,
+          "frame": false,
+          "frame-factored": false,
+          "path": false
+        },
+        "group_estimate_not_memory_bound": true,
+        "query_work_proxy": {
+          "dense": 8,
+          "frame": 14073748835534050,
+          "frame-factored": 14073748835534050,
+          "path": 5368709120000
+        },
+        "resident_backends": [],
+        "routes": [
+          "path",
+          "frame",
+          "frame-factored"
+        ],
+        "shape": {
+          "active_frame_rank_upper": 24,
+          "active_frame_support_upper": 16777216,
+          "frame_log2_support_upper": 552,
+          "gates": 1393,
+          "hadamards": 576,
+          "magic_group_count": 1,
+          "magic_group_max_support_proxy": 16777216,
+          "magic_group_record_proxy": 16777216,
+          "magic_prefix_max_component_width": 24,
+          "nonclifford_count": 552,
+          "output_rank": 24,
+          "path_free_upper": 552
+        },
+        "unique_queries": 2,
+        "verification_gate_count": 1393,
+        "work_proxy": {
+          "dense": 2923431115,
+          "frame": 14073772222974548,
+          "frame-factored": 14073772222974548,
+          "path": 5368709154850
+        }
+      },
+      "reason": "residual branch budget exceeded",
+      "route": "path",
+      "status": "BOUNDED"
+    },
+    {
+      "plan": {
+        "compile_work_proxy": {
+          "dense": 2923431107,
+          "frame": 23387440498,
+          "frame-factored": 23387440498,
+          "path": 34850
+        },
+        "estimated_admitted": {
+          "dense": false,
+          "frame": false,
+          "frame-factored": false,
+          "path": false
+        },
+        "group_estimate_not_memory_bound": true,
+        "query_work_proxy": {
+          "dense": 8,
+          "frame": 14073748835534050,
+          "frame-factored": 14073748835534050,
+          "path": 5368709120000
+        },
+        "resident_backends": [],
+        "routes": [
+          "path",
+          "frame",
+          "frame-factored"
+        ],
+        "shape": {
+          "active_frame_rank_upper": 24,
+          "active_frame_support_upper": 16777216,
+          "frame_log2_support_upper": 552,
+          "gates": 1393,
+          "hadamards": 576,
+          "magic_group_count": 1,
+          "magic_group_max_support_proxy": 16777216,
+          "magic_group_record_proxy": 16777216,
+          "magic_prefix_max_component_width": 24,
+          "nonclifford_count": 552,
+          "output_rank": 24,
+          "path_free_upper": 552
+        },
+        "unique_queries": 2,
+        "verification_gate_count": 1393,
+        "work_proxy": {
+          "dense": 2923431115,
+          "frame": 14073772222974548,
+          "frame-factored": 14073772222974548,
+          "path": 5368709154850
+        }
+      },
+      "reason": "exact support budget exceeded",
+      "route": "frame",
+      "status": "BOUNDED"
+    },
+    {
+      "plan": {
+        "compile_work_proxy": {
+          "dense": 2923431107,
+          "frame": 23387440498,
+          "frame-factored": 23387440498,
+          "path": 34850
+        },
+        "estimated_admitted": {
+          "dense": false,
+          "frame": false,
+          "frame-factored": false,
+          "path": false
+        },
+        "group_estimate_not_memory_bound": true,
+        "query_work_proxy": {
+          "dense": 8,
+          "frame": 14073748835534050,
+          "frame-factored": 14073748835534050,
+          "path": 5368709120000
+        },
+        "resident_backends": [],
+        "routes": [
+          "path",
+          "frame",
+          "frame-factored"
+        ],
+        "shape": {
+          "active_frame_rank_upper": 24,
+          "active_frame_support_upper": 16777216,
+          "frame_log2_support_upper": 552,
+          "gates": 1393,
+          "hadamards": 576,
+          "magic_group_count": 1,
+          "magic_group_max_support_proxy": 16777216,
+          "magic_group_record_proxy": 16777216,
+          "magic_prefix_max_component_width": 24,
+          "nonclifford_count": 552,
+          "output_rank": 24,
+          "path_free_upper": 552
+        },
+        "unique_queries": 2,
+        "verification_gate_count": 1393,
+        "work_proxy": {
+          "dense": 2923431115,
+          "frame": 14073772222974548,
+          "frame-factored": 14073772222974548,
+          "path": 5368709154850
+        }
+      },
+      "reason": "factor aggregate budget exceeded",
+      "route": "frame-factored",
+      "status": "BOUNDED"
+    }
+  ],
+  "ring_contract": "(a+b*zeta8+c*zeta8^2+d*zeta8^3)/2^exp, zeta8^4=-1",
+  "source_id": "41123b03f837861e1d2bf3a98e3f94efc67b2a1b311ced07e83cb05a1756d8fb",
+  "status": "BOUNDED_STOP"
+}

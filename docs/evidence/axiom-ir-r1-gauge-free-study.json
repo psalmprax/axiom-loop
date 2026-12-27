@@ -1,0 +1,59 @@
+{
+  "GF4096_33_head_modeled_cases": 128,
+  "GF4_D2_zero_count": 67,
+  "GF4_exhaustive_seqend_model": 768,
+  "GF4_projective_collision_witness": {
+    "inputs": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ]
+    ],
+    "normalized": [
+      0,
+      2,
+      1,
+      1,
+      1
+    ]
+  },
+  "GF4_projective_collisions": 53,
+  "GF4_projective_unique_outputs": 203,
+  "GF4_route_measurement_branches": 480,
+  "GF4_route_value_cases": 240,
+  "all_scale_tags": {
+    "N_D_output_coefficients": 1,
+    "PA_triplet": 1,
+    "PB_triplet": -1,
+    "normalized_quotient_words": 0
+  },
+  "covariant_synthesis_prefix": "linears and product with unscaled head preserve coefficient scale by induction",
+  "mutation_current_low_after_xor": {
+    "initial_high": 0,
+    "initial_low": 1,
+    "old_chart": 0,
+    "recomputed_bad_chart": 1,
+    "xor_control": 1
+  },
+  "open_phase_obligation": "rederive every HMR payback and key measurement in changed coordinates",
+  "physical_lambda_aliasing": "selected carry low participates in mutable Pass n/d and later N/D; immutable routing not a drop-in",
+  "scope": "source-equation word-level covariance and immutable control routing; no physical width or full phase proof",
+  "source_member_sha256": {
+    "generators/dqi/repo/tools/dqi_pair_v12/endnode.py": "2a28bc0c7681f8b430e55343f7c199ccde243f45d97259abcdb99cdca1aa5114",
+    "generators/dqi/repo/tools/dqi_public_syed_v12/dqi_source_zip:dqi_source/src/controller_work/night_c27/synthesis/fused_crt_synthesis.py": "706d3555240ba60c088bbf50ae2ff9ce0f957b474f9175e917fde99a28cae240"
+  },
+  "transient_zero_flag_work": {
+    "controlled_arithmetic_extra_cost": "unmeasured",
+    "flag_and_inner": 11,
+    "zero_xor_and_erase_costed": 21
+  },
+  "whole_decoder_emitted": false
+}

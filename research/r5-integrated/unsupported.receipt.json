@@ -1,0 +1,132 @@
+{
+  "schema": "axiom.integrated-monomial/v1",
+  "n": 4,
+  "gates": [
+    [
+      "H",
+      0
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "T",
+      2
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "H",
+      2
+    ]
+  ],
+  "global_phase": 0,
+  "source_sha256": "09ba498d97b67645f495bae8a97fc2568e0f8ca3da85ba5f809afd79577fbdac",
+  "baseline": {
+    "native": 5,
+    "depth": 5,
+    "cc": 2,
+    "entangler_proxy": 12,
+    "t_proxy": 15
+  },
+  "candidate": {
+    "native": 5,
+    "depth": 5,
+    "cc": 2,
+    "entangler_proxy": 12,
+    "t_proxy": 15
+  },
+  "selected": {
+    "native": 5,
+    "depth": 5,
+    "cc": 2,
+    "entangler_proxy": 12,
+    "t_proxy": 15
+  },
+  "admitted": true,
+  "blocks": [
+    {
+      "status": "phase-domain-fallback",
+      "checked": 8,
+      "action_sha256": "f09f84cdbb14989a56de2a915d3f8cfd49236e196ab291ecba9dc0589759809f",
+      "wires": [
+        0,
+        1,
+        2
+      ],
+      "source_gates": 3,
+      "chosen_gates": 3,
+      "source_sha256": "8ccbbdb2e188d3216fba57bd8903c6d71890b4b6079adc7e681a4a944238f3bf",
+      "cache_hit": false
+    }
+  ],
+  "unique_blocks": 1,
+  "scope": "contains only exact local monomial unitary rewrites; nonmonomial barriers preserved; no additional ancilla",
+  "source_original_sha256": "09ba498d97b67645f495bae8a97fc2568e0f8ca3da85ba5f809afd79577fbdac",
+  "source_original_metrics": {
+    "native": 5,
+    "depth": 5,
+    "cc": 2,
+    "entangler_proxy": 12,
+    "t_proxy": 15
+  },
+  "baseline_name": "source",
+  "baseline_rewrite_sha256": null,
+  "baseline_gates": [
+    [
+      "H",
+      0
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "T",
+      2
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "H",
+      2
+    ]
+  ],
+  "baseline_rewrite": null,
+  "baseline_alternatives": {
+    "source": {
+      "native": 5,
+      "depth": 5,
+      "cc": 2,
+      "entangler_proxy": 12,
+      "t_proxy": 15
+    },
+    "R4-lookback-1": {
+      "native": 5,
+      "depth": 5,
+      "cc": 2,
+      "entangler_proxy": 12,
+      "t_proxy": 15
+    },
+    "R4-lookback-64": {
+      "native": 5,
+      "depth": 5,
+      "cc": 2,
+      "entangler_proxy": 12,
+      "t_proxy": 15
+    }
+  }
+}

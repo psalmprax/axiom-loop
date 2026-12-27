@@ -469,3 +469,15 @@ versioned `compile_architecture` / `export_architecture` APIs. See
 
 ### AXIOM-Q-ADELIC R1
 [Source-grounded finite arithmetic representations and quantum discovery](docs/AXIOM_Q_ADELIC_R1.md): actual arithmetic-geometry/Frobenius source reconstruction, finite Witt/lattice/height models, verified GF4096 Frobenius fusion, low-width cyclotomic CRT contraction, compact legal-syndrome support recovery, definition synthesis, QEC and charged adaptation. No complete absolute shtuka, new 889-qubit decoder, or physical quantum hardware result.
+
+### Exact virtual portfolio R4 (basis probabilities)
+
+See [AXIOM Virtual Portfolio R4](docs/AXIOM_VIRTUAL_PORTFOLIO_R4.md) for proof-bound terminal monomial query transport, structural backend routing, reusable compiled sessions, batching and measured positive/negative controls. The original R3 entry point and benchmarks remain intact.
+
+### Reversible circuit designer R5
+
+See [AXIOM Reversible Designer R5](docs/AXIOM_REVERSIBLE_DESIGNER_R5.md) for blind finite Boolean-semantic synthesis, invariant coordinate discovery, independent full coherent-unitary certificates and sealed held-out evidence.
+
+### Consolidated R5 research checkpoint
+
+The sanitized public R5 checkpoint, its SHA-256 and stage-integration provenance are in [docs/evidence/checkpoints](docs/evidence/checkpoints/README.md). Optional standalone [joint phase/permutation compiler](research/r5-integrated/README.md) and [ideal photonic occupation geometry](research/r5-photon/README.md) remain separately executable research prototypes. To run the joint compiler tests from `research/r5-integrated`, include the LOOP repository root, matched APEDP repository root, SCIENTIA-X/GTC `src/` directories and LOOP `research/r5-independent` on `PYTHONPATH`. Photon tests need Python and NumPy only. These modules preserve the archive's original implementation and evidence; neither replaces the default simulator.

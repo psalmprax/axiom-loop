@@ -1,0 +1,1500 @@
+{
+  "available_windows": 2,
+  "baseline": [
+    [
+      "H",
+      0
+    ],
+    [
+      "H",
+      1
+    ],
+    [
+      "H",
+      2
+    ],
+    [
+      "H",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "H",
+      5
+    ],
+    [
+      "H",
+      6
+    ],
+    [
+      "H",
+      7
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "T",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "CZ",
+      1,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "TDG",
+      5
+    ],
+    [
+      "H",
+      2
+    ]
+  ],
+  "baseline_certificate": {
+    "absolute_phase_preserved": true,
+    "basis_labels_checked": 128,
+    "candidate_gates": 51,
+    "candidate_sha256": "6d0be2313369c9ab5d326521bfec3ff1babee83e191d215642747d21537f99b6",
+    "coherent_unitary_equality": true,
+    "n": 8,
+    "source_gates": 83,
+    "source_sha256": "2f6201662562c9ab1cb0975c309fab508fd512e4b74cd39641881c05f08c8aa0",
+    "status": "EXACT_PHASE_FREE_LOCAL_WINDOW_SPLICES",
+    "window_count": 2,
+    "window_proofs": [
+      {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 14,
+          "SWAP": 0,
+          "X": 0
+        },
+        "candidate_gates": 19,
+        "candidate_sha256": "acd2aa8f8d83e11ca017333371a959880886a2616d3a252b6e31279ff5327a30",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      },
+      {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 14,
+          "SWAP": 0,
+          "X": 0
+        },
+        "candidate_gates": 19,
+        "candidate_sha256": "acd2aa8f8d83e11ca017333371a959880886a2616d3a252b6e31279ff5327a30",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      }
+    ]
+  },
+  "baseline_metrics": {
+    "ccx": 10,
+    "cx": 28,
+    "depth": 33,
+    "gates": 51,
+    "other_gates": 13,
+    "swaps": 0,
+    "weighted_cost": 111,
+    "x": 0
+  },
+  "baseline_splices": [
+    {
+      "candidate": [
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ]
+      ],
+      "end": 43,
+      "start": 8,
+      "wires": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "candidate": [
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ]
+      ],
+      "end": 81,
+      "start": 46,
+      "wires": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "candidate_splices": [
+    {
+      "candidate": [
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "SWAP",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          5
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "SWAP",
+          1,
+          2
+        ]
+      ],
+      "end": 43,
+      "start": 8,
+      "wires": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "candidate": [
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "SWAP",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          5
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "SWAP",
+          1,
+          2
+        ]
+      ],
+      "end": 81,
+      "start": 46,
+      "wires": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "certificate": {
+    "absolute_phase_preserved": true,
+    "basis_labels_checked": 128,
+    "candidate_gates": 29,
+    "candidate_sha256": "a4ba1d5e0839c25940d712a98e4880495cfdcb428252fe684cf1bf9ff2764b84",
+    "coherent_unitary_equality": true,
+    "n": 8,
+    "source_gates": 83,
+    "source_sha256": "2f6201662562c9ab1cb0975c309fab508fd512e4b74cd39641881c05f08c8aa0",
+    "status": "EXACT_PHASE_FREE_LOCAL_WINDOW_SPLICES",
+    "window_count": 2,
+    "window_proofs": [
+      {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 2,
+          "CNOT": 0,
+          "CX": 4,
+          "SWAP": 2,
+          "X": 0
+        },
+        "candidate_gates": 8,
+        "candidate_sha256": "577a9949c1bc59dce81347b7b396a8dfef645988da3efe03575c7744a7556724",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      },
+      {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 2,
+          "CNOT": 0,
+          "CX": 4,
+          "SWAP": 2,
+          "X": 0
+        },
+        "candidate_gates": 8,
+        "candidate_sha256": "577a9949c1bc59dce81347b7b396a8dfef645988da3efe03575c7744a7556724",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      }
+    ]
+  },
+  "claim": "local full-unitary equivalence composed at unchanged circuit boundaries, no free output permutation, no global optimality",
+  "improved_windows": 2,
+  "schema": "axiom.reversible-designer-pipeline/v1",
+  "searched_windows": 2,
+  "selected": [
+    [
+      "H",
+      0
+    ],
+    [
+      "H",
+      1
+    ],
+    [
+      "H",
+      2
+    ],
+    [
+      "H",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "H",
+      5
+    ],
+    [
+      "H",
+      6
+    ],
+    [
+      "H",
+      7
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "SWAP",
+      2,
+      3
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      4,
+      2
+    ],
+    [
+      "CX",
+      3,
+      0
+    ],
+    [
+      "SWAP",
+      2,
+      3
+    ],
+    [
+      "T",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "CZ",
+      1,
+      2
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "SWAP",
+      1,
+      2
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      7
+    ],
+    [
+      "CX",
+      5,
+      1
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "SWAP",
+      1,
+      2
+    ],
+    [
+      "TDG",
+      5
+    ],
+    [
+      "H",
+      2
+    ]
+  ],
+  "selected_metrics": {
+    "ccx": 4,
+    "cx": 8,
+    "depth": 15,
+    "gates": 29,
+    "other_gates": 13,
+    "swaps": 4,
+    "weighted_cost": 61,
+    "x": 0
+  },
+  "source": [
+    [
+      "H",
+      0
+    ],
+    [
+      "H",
+      1
+    ],
+    [
+      "H",
+      2
+    ],
+    [
+      "H",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "H",
+      5
+    ],
+    [
+      "H",
+      6
+    ],
+    [
+      "H",
+      7
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      5
+    ],
+    [
+      "CX",
+      5,
+      7
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CCX",
+      0,
+      3,
+      7
+    ],
+    [
+      "CX",
+      7,
+      5
+    ],
+    [
+      "CX",
+      4,
+      3
+    ],
+    [
+      "CX",
+      2,
+      0
+    ],
+    [
+      "T",
+      3
+    ],
+    [
+      "H",
+      4
+    ],
+    [
+      "CZ",
+      1,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      6
+    ],
+    [
+      "CX",
+      6,
+      7
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      7
+    ],
+    [
+      "CX",
+      7,
+      6
+    ],
+    [
+      "CX",
+      5,
+      2
+    ],
+    [
+      "CX",
+      1,
+      0
+    ],
+    [
+      "TDG",
+      5
+    ],
+    [
+      "H",
+      2
+    ]
+  ],
+  "source_metrics": {
+    "ccx": 10,
+    "cx": 60,
+    "depth": 33,
+    "gates": 83,
+    "other_gates": 13,
+    "swaps": 0,
+    "weighted_cost": 143,
+    "x": 0
+  },
+  "status": "EXACT",
+  "unchanged_unsearched_windows": 0,
+  "windows": [
+    {
+      "baseline_metrics": {
+        "ccx": 5,
+        "cx": 14,
+        "depth": 15,
+        "gates": 19,
+        "swaps": 0,
+        "weighted_cost": 49,
+        "x": 0
+      },
+      "certificate": {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 2,
+          "CNOT": 0,
+          "CX": 4,
+          "SWAP": 2,
+          "X": 0
+        },
+        "candidate_gates": 8,
+        "candidate_sha256": "577a9949c1bc59dce81347b7b396a8dfef645988da3efe03575c7744a7556724",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      },
+      "control_rank": 2,
+      "coordinate_witness": {
+        "affine_output_columns": [
+          1,
+          4,
+          3,
+          12,
+          16,
+          32
+        ],
+        "controls": 2,
+        "input_basis_columns": [
+          1,
+          4,
+          3,
+          12,
+          16,
+          32
+        ],
+        "linear_prefix_gates": 3,
+        "linear_suffix_gates": 3,
+        "nonlinear_updates": [
+          [
+            3,
+            48
+          ]
+        ],
+        "offset": 0
+      },
+      "degree": 2,
+      "end": 43,
+      "selected_metrics": {
+        "ccx": 2,
+        "cx": 4,
+        "depth": 6,
+        "gates": 8,
+        "swaps": 2,
+        "weighted_cost": 24,
+        "x": 0
+      },
+      "start": 8,
+      "status": "IMPROVED",
+      "wires": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "baseline_metrics": {
+        "ccx": 5,
+        "cx": 14,
+        "depth": 15,
+        "gates": 19,
+        "swaps": 0,
+        "weighted_cost": 49,
+        "x": 0
+      },
+      "certificate": {
+        "absolute_phase_preserved": true,
+        "basis_labels_checked": 64,
+        "candidate_counts": {
+          "CCX": 2,
+          "CNOT": 0,
+          "CX": 4,
+          "SWAP": 2,
+          "X": 0
+        },
+        "candidate_gates": 8,
+        "candidate_sha256": "577a9949c1bc59dce81347b7b396a8dfef645988da3efe03575c7744a7556724",
+        "coherent_unitary_equality": true,
+        "n": 6,
+        "source_counts": {
+          "CCX": 5,
+          "CNOT": 0,
+          "CX": 30,
+          "SWAP": 0,
+          "X": 0
+        },
+        "source_gates": 35,
+        "source_sha256": "d50681705401722a4c93760e55d8c6fb4f8aab11548cb96cc1df1d9a72a1241d",
+        "status": "EXACT_PHASE_FREE_REVERSIBLE_PERMUTATION",
+        "truth_sha256": "f4d81ec16cb358187157543b5d7c0168ab57e2749bd178664bc7b0a842d80076"
+      },
+      "control_rank": 2,
+      "coordinate_witness": {
+        "affine_output_columns": [
+          1,
+          4,
+          3,
+          12,
+          16,
+          32
+        ],
+        "controls": 2,
+        "input_basis_columns": [
+          1,
+          4,
+          3,
+          12,
+          16,
+          32
+        ],
+        "linear_prefix_gates": 3,
+        "linear_suffix_gates": 3,
+        "nonlinear_updates": [
+          [
+            3,
+            48
+          ]
+        ],
+        "offset": 0
+      },
+      "degree": 2,
+      "end": 81,
+      "selected_metrics": {
+        "ccx": 2,
+        "cx": 4,
+        "depth": 6,
+        "gates": 8,
+        "swaps": 2,
+        "weighted_cost": 24,
+        "x": 0
+      },
+      "start": 46,
+      "status": "IMPROVED",
+      "wires": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ]
+    }
+  ]
+}

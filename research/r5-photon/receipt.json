@@ -1,0 +1,187 @@
+{
+  "scope": "ideal passive linear optical transformations only; exact integer coefficients, real-integer rational probabilities; complex floating tests",
+  "source_sha256": {
+    "photon.py": "b50d965d5b667f2e79fc2b6b0e48e9456196dc3643d3d9fc48ad39a4db464e7c",
+    "benchmark.py": "62b7ca742a8dc858081a9f9dca4d86690b72de77c4830be0515b82f715bfd431",
+    "test_photon.py": "7cdbc9a85fe89027ae6ed8c617aa7eae05c6b351dcc8585e3e72c037ff6fd5fa"
+  },
+  "structured": [
+    {
+      "modes": 8,
+      "photons": 8,
+      "support": 16,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.0001259350000282211,
+          6.542199997738862e-05,
+          5.676600000015242e-05
+        ],
+        "median_seconds": 6.542199997738862e-05,
+        "peak_python_bytes": 5592
+      },
+      "exact_probability": "1/16",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": {
+        "seconds": [
+          0.00019087499998704516,
+          0.00014891799997940325,
+          5.4191000003811496e-05
+        ],
+        "median_seconds": 0.00014891799997940325,
+        "peak_python_bytes": 2864
+      },
+      "full_coefficient_agreement": 16,
+      "coefficient_ratio": 8.0,
+      "time_ratio": 2.276267922577616,
+      "python_peak_ratio": 0.5121602288984263
+    },
+    {
+      "modes": 16,
+      "photons": 16,
+      "support": 256,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.00014224499994952566,
+          0.00011033599997745114,
+          0.00012153599999464859
+        ],
+        "median_seconds": 0.00012153599999464859,
+        "peak_python_bytes": 9488
+      },
+      "exact_probability": "1/256",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": {
+        "seconds": [
+          0.001886404999993374,
+          0.001143499999955111,
+          0.0009767099999749007
+        ],
+        "median_seconds": 0.001143499999955111,
+        "peak_python_bytes": 41888
+      },
+      "full_coefficient_agreement": 256,
+      "coefficient_ratio": 128.0,
+      "time_ratio": 9.408734860497804,
+      "python_peak_ratio": 4.414839797639123
+    },
+    {
+      "modes": 24,
+      "photons": 24,
+      "support": 4096,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.000357506000000285,
+          0.00017955499998834057,
+          0.0005344460000173967
+        ],
+        "median_seconds": 0.000357506000000285,
+        "peak_python_bytes": 13752
+      },
+      "exact_probability": "1/4096",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": {
+        "seconds": [
+          0.04804592599998614,
+          0.03750869399999601,
+          0.034797550000007504
+        ],
+        "median_seconds": 0.03750869399999601,
+        "peak_python_bytes": 3039872
+      },
+      "full_coefficient_agreement": 4096,
+      "coefficient_ratio": 2048.0,
+      "time_ratio": 104.9176629202478,
+      "python_peak_ratio": 221.04944735311227
+    },
+    {
+      "modes": 32,
+      "photons": 32,
+      "support": 65536,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.000988472000017282,
+          0.0005370210000137376,
+          0.00034792799999650015
+        ],
+        "median_seconds": 0.0005370210000137376,
+        "peak_python_bytes": 17360
+      },
+      "exact_probability": "1/65536",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": "not run; analytic support only, not a measured speedup"
+    },
+    {
+      "modes": 48,
+      "photons": 48,
+      "support": 16777216,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.0004981490000091071,
+          0.0004769789999841123,
+          0.0012233499999751984
+        ],
+        "median_seconds": 0.0004981490000091071,
+        "peak_python_bytes": 26288
+      },
+      "exact_probability": "1/16777216",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": "not run; analytic support only, not a measured speedup"
+    },
+    {
+      "modes": 64,
+      "photons": 64,
+      "support": 4294967296,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.0032196190000490787,
+          0.0012430059999815057,
+          0.0034758170000372957
+        ],
+        "median_seconds": 0.0032196190000490787,
+        "peak_python_bytes": 33480
+      },
+      "exact_probability": "1/4294967296",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": "not run; analytic support only, not a measured speedup"
+    },
+    {
+      "modes": 128,
+      "photons": 128,
+      "support": 18446744073709551616,
+      "unique_stored_coefficients": 2,
+      "factorized": {
+        "seconds": [
+          0.003937826999958816,
+          0.0038950080000290654,
+          0.005809224000017821
+        ],
+        "median_seconds": 0.003937826999958816,
+        "peak_python_bytes": 65864
+      },
+      "exact_probability": "1/18446744073709551616",
+      "exact_mass": "1",
+      "query_checks": true,
+      "global_sparse": "not run; analytic support only, not a measured speedup"
+    }
+  ],
+  "connected_control": {
+    "blocks": 1,
+    "support": 11,
+    "stored_coefficients": 11,
+    "permutation_reference_checks": 35,
+    "maximum_probability_error": 0,
+    "exact_probability_mass": "1"
+  }
+}

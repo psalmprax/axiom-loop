@@ -1,0 +1,72 @@
+{
+  "historical_60_ambient_negative_control": {
+    "region": 0,
+    "scratch_cap": 49,
+    "status": "INFEASIBLE_IN_CANDIDATE_SET"
+  },
+  "hypothetical_49_ambient": {
+    "ccx": 141,
+    "gates": 2271,
+    "regions": [
+      {
+        "ccx": 42,
+        "certificate": {
+          "arbitrary_target": true,
+          "basis_products": 144,
+          "circuit_id": "2cfd4a5ff2fa092168597d0fd6a485e5da62bfc3bd8e64297e7f353a7e63c0b9",
+          "clean_restored": true,
+          "phase_zero": true,
+          "status": "EXACT_ANF"
+        },
+        "gates": 412,
+        "scratch_peak": 49,
+        "selected": "r2-final"
+      },
+      {
+        "ccx": 99,
+        "certificate": {
+          "arbitrary_target": true,
+          "basis_products": 576,
+          "circuit_id": "9fcadb5b6529fe1d617dfa19e931fba69b3c68ec398d9ee7538c71e1c7eddf52",
+          "clean_restored": true,
+          "phase_zero": true,
+          "status": "EXACT_ANF"
+        },
+        "gates": 1859,
+        "scratch_peak": 49,
+        "selected": "r2-final"
+      }
+    ],
+    "scratch_peak": 49,
+    "status": "OPTIMAL_IN_SEQUENTIAL_CANDIDATE_SET",
+    "width": 889
+  },
+  "inputs_sha256": {
+    "actual24-second-linear-mul.json": "65298393a62de87eb787cc2acac84f7efd500774269b6cc13f756da007008c5c",
+    "gf12-r2-final-mul.json": "b593ec036329c00809e9a2e6a43932904283686b4e9d434eea23a7dcf1bd4713",
+    "gf24-r2-final-mul.json": "ff99705858caf3f23c19a983a6840a45254571a4ea55ae97c910d39828093f9e",
+    "reference12-second-packed-mul.json": "e0243b8d9708e63049ea0a93dd4634864d0c0c28bf684c7ee1aaab709d1c6ec7"
+  },
+  "new_certificates": [
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "2cfd4a5ff2fa092168597d0fd6a485e5da62bfc3bd8e64297e7f353a7e63c0b9",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 576,
+      "circuit_id": "9fcadb5b6529fe1d617dfa19e931fba69b3c68ec398d9ee7538c71e1c7eddf52",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    }
+  ],
+  "new_isolated_gates": 2271,
+  "previous_isolated_gates": 2431,
+  "scope": "source-hash binding and exact regional selection; hypothetical 49 ambient scratch, no actual width or full decoder claim",
+  "whole_decoder_emitted": false
+}

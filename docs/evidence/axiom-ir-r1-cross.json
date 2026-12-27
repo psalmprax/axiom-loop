@@ -1,0 +1,131 @@
+{
+  "gtc_certificates": [
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "dfd785a2138167bf457c13083aafb890f5a6716d2b259426b3c55758378ae620",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 576,
+      "circuit_id": "a321126d405f525221353352f720753445010024d8ca4596d0497afeb6505d65",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 576,
+      "circuit_id": "1c9a2afa6a1d19faecc8436e12df7243d0b7f45a477610b91ebd0dba4098f360",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "6e9a8a8c1c4907afd6904b1776d960568827e2f0dba007f3d0ac1048974c1bd4",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "d3fbb984b1647a412dabafff0e94082d031cd655fb3f35d2a29e5d3a45465c8c",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "82943074f835653e1ab2f43401a38b67b26068ae3907c22abfdf6c0877a5d3c2",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "68bfc7a41b006c21ea9a229947fbf47ef947398508aa55a3a3d951b4800cdb75",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    },
+    {
+      "arbitrary_target": true,
+      "basis_products": 144,
+      "circuit_id": "e378c13c5a912b72243f5c9446696868a43042786399590236b3fe81631f6891",
+      "clean_restored": true,
+      "phase_zero": true,
+      "status": "EXACT_ANF"
+    }
+  ],
+  "hypothetical_49_ambient": {
+    "ccx": 141,
+    "gates": 2431,
+    "regions": [
+      {
+        "ccx": 42,
+        "certificate": {
+          "arbitrary_target": true,
+          "basis_products": 144,
+          "circuit_id": "68bfc7a41b006c21ea9a229947fbf47ef947398508aa55a3a3d951b4800cdb75",
+          "clean_restored": true,
+          "phase_zero": true,
+          "status": "EXACT_ANF"
+        },
+        "gates": 426,
+        "scratch_peak": 49,
+        "selected": "gtc-second-packed"
+      },
+      {
+        "ccx": 99,
+        "certificate": {
+          "arbitrary_target": true,
+          "basis_products": 576,
+          "circuit_id": "1c9a2afa6a1d19faecc8436e12df7243d0b7f45a477610b91ebd0dba4098f360",
+          "clean_restored": true,
+          "phase_zero": true,
+          "status": "EXACT_ANF"
+        },
+        "gates": 2005,
+        "scratch_peak": 49,
+        "selected": "gtc-second-linear"
+      }
+    ],
+    "scratch_peak": 49,
+    "status": "OPTIMAL_IN_SEQUENTIAL_CANDIDATE_SET",
+    "width": 889
+  },
+  "input_sha256": {
+    "actual24-mul.json": "57a4fa6cad17648db7d0d100bae712c626bee63f7075dd61a0da1500239fea32",
+    "actual24-second-linear-mul.json": "65298393a62de87eb787cc2acac84f7efd500774269b6cc13f756da007008c5c",
+    "gf4096-projective-receipt.json": "2ff164df29f4aaf0ede86051edbfacf153c215eb7f8ea3b2cf854636c84ccee0",
+    "reference12-crt-linear-mul.json": "974918c8a016d3c67c5a1cf440218824db38df28c6f8324c4ca74244d91bc109",
+    "reference12-crt-mul.json": "4f0f6c9fb0079b584719dfa317c589ef6a26752249d6a80719e46f2a4883ca8f",
+    "reference12-mul.json": "1d4be2ae79bc91481f9b9ef337679a45704085bad13321dea16b9e312fb86e28",
+    "reference12-packed-linear-mul.json": "6f91e7894ac53ddcb24dbc6267516c4ead501be068ec4211938f12a53915b777",
+    "reference12-scientia-linear-mul.json": "4efddb07f7c2fc214a9ba30c9a8d55c00e212ccdf4a51c4c11ed764f6a0af44f",
+    "reference12-second-packed-mul.json": "e0243b8d9708e63049ea0a93dd4634864d0c0c28bf684c7ee1aaab709d1c6ec7"
+  },
+  "r11_60_peak_as_ambient_control": {
+    "region": 0,
+    "scratch_cap": 49,
+    "status": "INFEASIBLE_IN_CANDIDATE_SET"
+  },
+  "scientia_certificate": {
+    "arbitrary_target": true,
+    "basis_products": 144,
+    "circuit_id": "7cc41fb2513c8814ec0f70ce6f132a4abc56ef51272c5092733cc72e96014a27",
+    "clean_restored": true,
+    "phase_zero": true,
+    "status": "EXACT_ANF"
+  },
+  "scope": "cross-repository FF source receipts; ambient occupancy hypothetical; no actual width reduction",
+  "whole_decoder_emitted": false
+}

@@ -1,0 +1,124 @@
+{
+  "certificate_id": "a64f8ac36c1b198d22e67f9e2b224ce586b78592f0c58d393041eaa1fe76dff8",
+  "ledger": [
+    {
+      "backend_metrics": {},
+      "plan": {
+        "compile_work_proxy": {
+          "dense": 4,
+          "frame": 12,
+          "frame-factored": 12,
+          "path": 8
+        },
+        "estimated_admitted": {
+          "dense": true,
+          "frame": true,
+          "frame-factored": true,
+          "path": true
+        },
+        "group_estimate_not_memory_bound": true,
+        "query_work_proxy": {
+          "dense": 8,
+          "frame": 24,
+          "frame-factored": 24,
+          "path": 16
+        },
+        "resident_backends": [],
+        "routes": [
+          "dense",
+          "path",
+          "frame",
+          "frame-factored"
+        ],
+        "shape": {
+          "active_frame_rank_upper": 1,
+          "active_frame_support_upper": 2,
+          "frame_log2_support_upper": 1,
+          "gates": 3,
+          "hadamards": 2,
+          "magic_group_count": 1,
+          "magic_group_max_support_proxy": 2,
+          "magic_group_record_proxy": 2,
+          "magic_prefix_max_component_width": 1,
+          "nonclifford_count": 1,
+          "output_rank": 1,
+          "path_free_upper": 1
+        },
+        "unique_queries": 2,
+        "verification_gate_count": 3,
+        "work_proxy": {
+          "dense": 12,
+          "frame": 36,
+          "frame-factored": 36,
+          "path": 24
+        }
+      },
+      "queries": 2,
+      "records": 8,
+      "route": "dense",
+      "session_reused": false,
+      "status": "EXACT"
+    }
+  ],
+  "metrics": {
+    "backend_compilations": 1,
+    "backend_session_reuses": 0,
+    "exact_cache_hits": 0,
+    "factors": 64,
+    "prefix_gates": 192,
+    "prepare_ns": 8479953,
+    "resident_session_records": 8,
+    "suffix_removed": 63,
+    "unique_factor_structures": 1
+  },
+  "probabilities": [
+    [
+      [
+        1572584048032918633353217,
+        1111984844349868137938112,
+        0,
+        -1111984844349868137938112
+      ],
+      96
+    ],
+    [
+      [
+        269812766699283348307203,
+        190786436983767147107902,
+        0,
+        -190786436983767147107902
+      ],
+      96
+    ],
+    [
+      [
+        46292552162781456490001,
+        32733777552734744709300,
+        0,
+        -32733777552734744709300
+      ],
+      96
+    ],
+    [
+      [
+        46292552162781456490001,
+        32733777552734744709300,
+        0,
+        -32733777552734744709300
+      ],
+      96
+    ]
+  ],
+  "query_id": "efa959d8c4694d326ed771b8d5a4d3c538eaeb7eefb9b81c7c65c15d29785cba",
+  "ring_contract": "(a+b*zeta8+c*zeta8^2+d*zeta8^3)/2^exp, zeta8^4=-1",
+  "source_id": "fed1554fa6f5a8741d8afd96fe5c01cc9f03dda7874eff40fc52a21f8f7e78a1",
+  "status": "EXACT",
+  "suffix_query_certificate": {
+    "amplitude_phase_preserved": false,
+    "queries": 4,
+    "queries_sha256": "525167b21e9ea4e03f6e5ce41a2f8b9f63bbd9ff33ee15a9487cfc35c2e1f91f",
+    "source_sha256": "997d4119b24e5a19ef200f856def866704491ad9a108afec73adce97148db78c",
+    "status": "EXACT_BASIS_ONLY_MONOMIAL_SUFFIX",
+    "suffix_gates": 63
+  }
+}

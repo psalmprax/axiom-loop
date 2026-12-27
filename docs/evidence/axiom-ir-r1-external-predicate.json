@@ -1,0 +1,217 @@
+{
+  "actual_889_peak_mapping_proved": false,
+  "baseline": {
+    "actions": [
+      [
+        "make",
+        "a0"
+      ],
+      [
+        "make",
+        "a1"
+      ],
+      [
+        "alloc",
+        "A"
+      ],
+      [
+        "and",
+        "a0",
+        "a1",
+        "A"
+      ],
+      [
+        "make",
+        "b0"
+      ],
+      [
+        "make",
+        "b1"
+      ],
+      [
+        "alloc",
+        "B"
+      ],
+      [
+        "and",
+        "b0",
+        "b1",
+        "B"
+      ],
+      [
+        "x",
+        "B"
+      ],
+      [
+        "and",
+        "A",
+        "B",
+        "out"
+      ],
+      [
+        "x",
+        "B"
+      ],
+      [
+        "and",
+        "b0",
+        "b1",
+        "B"
+      ],
+      [
+        "free",
+        "B"
+      ],
+      [
+        "erase",
+        "b1"
+      ],
+      [
+        "erase",
+        "b0"
+      ],
+      [
+        "and",
+        "a0",
+        "a1",
+        "A"
+      ],
+      [
+        "free",
+        "A"
+      ],
+      [
+        "erase",
+        "a1"
+      ],
+      [
+        "erase",
+        "a0"
+      ]
+    ],
+    "branch_assignments": 512,
+    "costed_toggles": 89,
+    "hmr_outcomes_per_assignment": 16,
+    "peak_local_workspace_excluding_target": 15,
+    "status": "EXACT_ABSTRACT_PREDICATE_BRANCHES"
+  },
+  "candidate": {
+    "actions": [
+      [
+        "make",
+        "a0"
+      ],
+      [
+        "make",
+        "a1"
+      ],
+      [
+        "alloc",
+        "A"
+      ],
+      [
+        "and",
+        "a0",
+        "a1",
+        "A"
+      ],
+      [
+        "erase",
+        "a1"
+      ],
+      [
+        "erase",
+        "a0"
+      ],
+      [
+        "make",
+        "b0"
+      ],
+      [
+        "make",
+        "b1"
+      ],
+      [
+        "alloc",
+        "B"
+      ],
+      [
+        "and",
+        "b0",
+        "b1",
+        "B"
+      ],
+      [
+        "x",
+        "B"
+      ],
+      [
+        "and",
+        "A",
+        "B",
+        "out"
+      ],
+      [
+        "x",
+        "B"
+      ],
+      [
+        "and",
+        "b0",
+        "b1",
+        "B"
+      ],
+      [
+        "free",
+        "B"
+      ],
+      [
+        "erase",
+        "b1"
+      ],
+      [
+        "erase",
+        "b0"
+      ],
+      [
+        "make",
+        "a0"
+      ],
+      [
+        "make",
+        "a1"
+      ],
+      [
+        "and",
+        "a0",
+        "a1",
+        "A"
+      ],
+      [
+        "free",
+        "A"
+      ],
+      [
+        "erase",
+        "a1"
+      ],
+      [
+        "erase",
+        "a0"
+      ]
+    ],
+    "branch_assignments": 2048,
+    "costed_toggles": 131,
+    "hmr_outcomes_per_assignment": 64,
+    "peak_local_workspace_excluding_target": 13,
+    "status": "EXACT_ABSTRACT_PREDICATE_BRANCHES"
+  },
+  "external_public_binary_sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+  "generator_archive_sha256": "9fe082e0d22e3b95b802b0c0ba548c6798ebd869cff503446af2fb82ea11148e",
+  "scope": "External Apache-2.0 Liston/Syed source-inspired abstract predicate schedule, not whole binary rewrite",
+  "source_member_sha256": {
+    "generators/dqi/repo/tools/dqi_pair_v12/confluent_ext.py": "1c65ab0d826a091440ed63fdbce55ac3c2f01dedd337b1afa3444ce34a268da6",
+    "generators/dqi/repo/tools/dqi_public_syed_v12/dqi_source_zip:dqi_source/src/controller_work/night_c27/controller/rolling_tail.py": "fa5cc8a0e4f3124355825ea74ddd42c37be6a59b25e784a6a73951d1637b6463"
+  },
+  "whole_decoder_emitted": false
+}

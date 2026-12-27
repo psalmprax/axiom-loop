@@ -1,0 +1,325 @@
+{
+  "fixtures_sha256": "4289a74a57fd23b39f3caf4544a41a1c42cf22a557de442dd7843b9ec0caf626",
+  "rows": [
+    {
+      "name": "mixed-4",
+      "n": 4,
+      "original": {
+        "native": 89,
+        "depth": 78,
+        "cc": 3,
+        "entangler_proxy": 80,
+        "t_proxy": 26
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 69,
+        "depth": 61,
+        "cc": 3,
+        "entangler_proxy": 64,
+        "t_proxy": 26
+      },
+      "selected": {
+        "native": 25,
+        "depth": 16,
+        "cc": 1,
+        "entangler_proxy": 19,
+        "t_proxy": 8
+      },
+      "global_phase": 2,
+      "blocks": 2,
+      "local_basis_checks": 18,
+      "improved_blocks": 2,
+      "cache_hits": 0,
+      "compile_s": 0.04535221499997988,
+      "admitted": true,
+      "raw_amplitude_checks": 48,
+      "probability_checks": 32,
+      "pauli_checks": 12
+    },
+    {
+      "name": "mixed-5",
+      "n": 5,
+      "original": {
+        "native": 87,
+        "depth": 68,
+        "cc": 5,
+        "entangler_proxy": 93,
+        "t_proxy": 39
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 81,
+        "depth": 68,
+        "cc": 5,
+        "entangler_proxy": 87,
+        "t_proxy": 39
+      },
+      "selected": {
+        "native": 39,
+        "depth": 26,
+        "cc": 2,
+        "entangler_proxy": 35,
+        "t_proxy": 17
+      },
+      "global_phase": 2,
+      "blocks": 2,
+      "local_basis_checks": 34,
+      "improved_blocks": 2,
+      "cache_hits": 0,
+      "compile_s": 0.08931719399993199,
+      "admitted": true,
+      "raw_amplitude_checks": 96,
+      "probability_checks": 64,
+      "pauli_checks": 15
+    },
+    {
+      "name": "mixed-6",
+      "n": 6,
+      "original": {
+        "native": 92,
+        "depth": 67,
+        "cc": 6,
+        "entangler_proxy": 92,
+        "t_proxy": 48
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 78,
+        "depth": 58,
+        "cc": 6,
+        "entangler_proxy": 82,
+        "t_proxy": 48
+      },
+      "selected": {
+        "native": 49,
+        "depth": 27,
+        "cc": 5,
+        "entangler_proxy": 50,
+        "t_proxy": 44
+      },
+      "global_phase": 2,
+      "blocks": 2,
+      "local_basis_checks": 66,
+      "improved_blocks": 2,
+      "cache_hits": 0,
+      "compile_s": 0.1562795309999956,
+      "admitted": true,
+      "raw_amplitude_checks": 192,
+      "probability_checks": 128,
+      "pauli_checks": 18
+    },
+    {
+      "name": "mixed-7",
+      "n": 7,
+      "original": {
+        "native": 97,
+        "depth": 52,
+        "cc": 7,
+        "entangler_proxy": 107,
+        "t_proxy": 51
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 91,
+        "depth": 49,
+        "cc": 7,
+        "entangler_proxy": 101,
+        "t_proxy": 51
+      },
+      "selected": {
+        "native": 45,
+        "depth": 23,
+        "cc": 6,
+        "entangler_proxy": 59,
+        "t_proxy": 44
+      },
+      "global_phase": 2,
+      "blocks": 2,
+      "local_basis_checks": 130,
+      "improved_blocks": 2,
+      "cache_hits": 0,
+      "compile_s": 0.2950214689999484,
+      "admitted": true,
+      "raw_amplitude_checks": 384,
+      "probability_checks": 256,
+      "pauli_checks": 21
+    },
+    {
+      "name": "mixed-8",
+      "n": 8,
+      "original": {
+        "native": 104,
+        "depth": 59,
+        "cc": 8,
+        "entangler_proxy": 122,
+        "t_proxy": 62
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 84,
+        "depth": 47,
+        "cc": 8,
+        "entangler_proxy": 102,
+        "t_proxy": 62
+      },
+      "selected": {
+        "native": 83,
+        "depth": 46,
+        "cc": 8,
+        "entangler_proxy": 102,
+        "t_proxy": 62
+      },
+      "global_phase": 2,
+      "blocks": 2,
+      "local_basis_checks": 258,
+      "improved_blocks": 1,
+      "cache_hits": 0,
+      "compile_s": 0.7143837990000748,
+      "admitted": true,
+      "raw_amplitude_checks": 768,
+      "probability_checks": 512,
+      "pauli_checks": 24
+    },
+    {
+      "name": "unsupported",
+      "n": 4,
+      "original": {
+        "native": 5,
+        "depth": 5,
+        "cc": 2,
+        "entangler_proxy": 12,
+        "t_proxy": 15
+      },
+      "baseline_name": "source",
+      "baseline": {
+        "native": 5,
+        "depth": 5,
+        "cc": 2,
+        "entangler_proxy": 12,
+        "t_proxy": 15
+      },
+      "selected": {
+        "native": 5,
+        "depth": 5,
+        "cc": 2,
+        "entangler_proxy": 12,
+        "t_proxy": 15
+      },
+      "global_phase": 0,
+      "blocks": 1,
+      "local_basis_checks": 8,
+      "improved_blocks": 0,
+      "cache_hits": 0,
+      "compile_s": 0.0010163240000338192,
+      "admitted": true,
+      "raw_amplitude_checks": 48,
+      "probability_checks": 32,
+      "pauli_checks": 12
+    },
+    {
+      "name": "optimal",
+      "n": 4,
+      "original": {
+        "native": 4,
+        "depth": 4,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "baseline_name": "source",
+      "baseline": {
+        "native": 4,
+        "depth": 4,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "selected": {
+        "native": 4,
+        "depth": 4,
+        "cc": 0,
+        "entangler_proxy": 1,
+        "t_proxy": 1
+      },
+      "global_phase": 0,
+      "blocks": 1,
+      "local_basis_checks": 4,
+      "improved_blocks": 0,
+      "cache_hits": 0,
+      "compile_s": 0.0017624350000460254,
+      "admitted": true,
+      "raw_amplitude_checks": 48,
+      "probability_checks": 32,
+      "pauli_checks": 12
+    },
+    {
+      "name": "connected-64",
+      "n": 64,
+      "original": {
+        "native": 885,
+        "depth": 74,
+        "cc": 64,
+        "entangler_proxy": 1047,
+        "t_proxy": 496
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 711,
+        "depth": 56,
+        "cc": 64,
+        "entangler_proxy": 887,
+        "t_proxy": 496
+      },
+      "selected": {
+        "native": 687,
+        "depth": 45,
+        "cc": 56,
+        "entangler_proxy": 727,
+        "t_proxy": 472
+      },
+      "global_phase": 0,
+      "blocks": 15,
+      "local_basis_checks": 2076,
+      "improved_blocks": 8,
+      "cache_hits": 13,
+      "compile_s": 1.062688277999996,
+      "admitted": true,
+      "global_state_simulated": false
+    },
+    {
+      "name": "connected-128",
+      "n": 128,
+      "original": {
+        "native": 1773,
+        "depth": 74,
+        "cc": 128,
+        "entangler_proxy": 2095,
+        "t_proxy": 992
+      },
+      "baseline_name": "R4-lookback-64",
+      "baseline": {
+        "native": 1423,
+        "depth": 56,
+        "cc": 128,
+        "entangler_proxy": 1775,
+        "t_proxy": 992
+      },
+      "selected": {
+        "native": 1375,
+        "depth": 45,
+        "cc": 112,
+        "entangler_proxy": 1455,
+        "t_proxy": 944
+      },
+      "global_phase": 0,
+      "blocks": 31,
+      "local_basis_checks": 4156,
+      "improved_blocks": 16,
+      "cache_hits": 29,
+      "compile_s": 1.5350776200000382,
+      "admitted": true,
+      "global_state_simulated": false
+    }
+  ]
+}

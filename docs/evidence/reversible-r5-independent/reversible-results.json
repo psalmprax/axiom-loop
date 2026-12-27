@@ -1,0 +1,7325 @@
+{
+  "fixture_sha256": "761137df154a9a52b2e2bc15adcf1f7eafd1e4f2b8a5a2310f7b1829328a503f",
+  "source_sha256": "7e317b412d8fc1b1abe4744f8e49d71d5f91a3686846c52510001308369e75fe",
+  "rows": [
+    {
+      "id": "hidden_invariant_4_847401_0",
+      "n": 4,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.04948713400000315,
+      "checked_basis_states": 16,
+      "permutation_sha256": "e72cdc041ec618620b28179168f1ce32e9618a2f2915e44fb57b7e3b12091e0f",
+      "source_gates": [
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          3
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          2,
+          0
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 10,
+        "native": {
+          "CCX": 1,
+          "CX": 9,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 9,
+        "weighted_cost": 16
+      },
+      "baseline_metrics": {
+        "gate_count": 13,
+        "native": {
+          "CCX": 3,
+          "CX": 8,
+          "X": 2,
+          "SWAP": 0
+        },
+        "depth": 10,
+        "weighted_cost": 31
+      },
+      "source_metrics": {
+        "gate_count": 23,
+        "native": {
+          "CCX": 3,
+          "CX": 14,
+          "X": 6,
+          "SWAP": 0
+        },
+        "depth": 17,
+        "weighted_cost": 41
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "hidden_invariant_4_847401_1",
+      "n": 4,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.05770700300001863,
+      "checked_basis_states": 16,
+      "permutation_sha256": "42eb3906616b792571134efeeeea4725a4aab051ea90f4f2a378412322cb63e6",
+      "source_gates": [
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          3
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          0,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          3
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          0,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 9,
+        "native": {
+          "CCX": 1,
+          "CX": 8,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 9,
+        "weighted_cost": 15
+      },
+      "baseline_metrics": {
+        "gate_count": 23,
+        "native": {
+          "CCX": 3,
+          "CX": 16,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 19,
+        "weighted_cost": 41
+      },
+      "source_metrics": {
+        "gate_count": 23,
+        "native": {
+          "CCX": 3,
+          "CX": 16,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 19,
+        "weighted_cost": 41
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "generic_nonquadratic_4_847401",
+      "n": 4,
+      "family": "general_reversible",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 3,
+      "control_rank": 4,
+      "wall_s": 0.017528956999967704,
+      "checked_basis_states": 16,
+      "permutation_sha256": "2d97ec2a6922d19350dac289c99a074509c1f9a401a1280adbd3a6b50a2448a9",
+      "source_gates": [
+        [
+          "CCX",
+          2,
+          3,
+          0
+        ],
+        [
+          "CCX",
+          3,
+          0,
+          1
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SWAP",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ],
+        [
+          "CCX",
+          3,
+          0,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "SWAP",
+          0,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          2,
+          3,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          1
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SWAP",
+          2,
+          3
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "SWAP",
+          0,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          2,
+          3,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          1
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SWAP",
+          2,
+          3
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "SWAP",
+          0,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 12,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 2,
+          "SWAP": 3
+        },
+        "depth": 9,
+        "weighted_cost": 48
+      },
+      "baseline_metrics": {
+        "gate_count": 12,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 2,
+          "SWAP": 3
+        },
+        "depth": 9,
+        "weighted_cost": 48
+      },
+      "source_metrics": {
+        "gate_count": 12,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 2,
+          "SWAP": 3
+        },
+        "depth": 9,
+        "weighted_cost": 48
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "empty_4_847401",
+      "n": 4,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.009386780999989242,
+      "checked_basis_states": 16,
+      "permutation_sha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991",
+      "source_gates": [],
+      "selected_gates": [],
+      "baseline_gates": [],
+      "selected_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "baseline_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "source_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_ccx_4_847401",
+      "n": 4,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.028304171000002043,
+      "checked_basis_states": 16,
+      "permutation_sha256": "681764c13b440a1983d0836dba2eada59d55655e8d9caf00fafff84d9031a879",
+      "source_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_cx_4_847401",
+      "n": 4,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.006593447999989621,
+      "checked_basis_states": 16,
+      "permutation_sha256": "0f5befe90c5e8d955a65cb95baebc40516710b55dfd90c1fd8b7767c67dca877",
+      "source_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "hidden_invariant_5_847503_0",
+      "n": 5,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.0837141499999916,
+      "checked_basis_states": 32,
+      "permutation_sha256": "62ea905465d2b4743ef07aa85d9c2eaed37b96691626c280b6fa4330650b1e0d",
+      "source_gates": [
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          1,
+          4
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "SWAP",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          1,
+          4
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 13,
+        "native": {
+          "CCX": 1,
+          "CX": 11,
+          "X": 0,
+          "SWAP": 1
+        },
+        "depth": 11,
+        "weighted_cost": 21
+      },
+      "baseline_metrics": {
+        "gate_count": 24,
+        "native": {
+          "CCX": 5,
+          "CX": 19,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 21,
+        "weighted_cost": 54
+      },
+      "source_metrics": {
+        "gate_count": 30,
+        "native": {
+          "CCX": 5,
+          "CX": 25,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 21,
+        "weighted_cost": 60
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "hidden_invariant_5_847503_1",
+      "n": 5,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.10628222899998718,
+      "checked_basis_states": 32,
+      "permutation_sha256": "27834e4769e4fa66cff8074920474925e44eb2e6d14acc4fc2031e664ec92b82",
+      "source_gates": [
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          0
+        ]
+      ],
+      "selected_gates": [
+        [
+          "SWAP",
+          0,
+          4
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "SWAP",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          0
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 16,
+        "native": {
+          "CCX": 1,
+          "CX": 13,
+          "X": 0,
+          "SWAP": 2
+        },
+        "depth": 13,
+        "weighted_cost": 26
+      },
+      "baseline_metrics": {
+        "gate_count": 28,
+        "native": {
+          "CCX": 5,
+          "CX": 23,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 24,
+        "weighted_cost": 58
+      },
+      "source_metrics": {
+        "gate_count": 30,
+        "native": {
+          "CCX": 5,
+          "CX": 25,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 24,
+        "weighted_cost": 60
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "generic_nonquadratic_5_847503",
+      "n": 5,
+      "family": "general_reversible",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "r3-local",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 3,
+      "wall_s": 0.020355193000000327,
+      "checked_basis_states": 32,
+      "permutation_sha256": "7e5fe2d4348e883dd06020ed93ed8d8ea4e706c400c9a695afcef224b76b07b7",
+      "source_gates": [
+        [
+          "X",
+          3
+        ],
+        [
+          "SWAP",
+          3,
+          4
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "SWAP",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          3,
+          1,
+          4
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CCX",
+          2,
+          1,
+          0
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          3
+        ],
+        [
+          "X",
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          0
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          1
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "SWAP",
+          3,
+          4
+        ],
+        [
+          "SWAP",
+          1,
+          3
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          1,
+          3
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          0
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          1
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "SWAP",
+          3,
+          4
+        ],
+        [
+          "SWAP",
+          1,
+          3
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 11,
+        "native": {
+          "CCX": 3,
+          "CX": 4,
+          "X": 2,
+          "SWAP": 2
+        },
+        "depth": 10,
+        "weighted_cost": 33
+      },
+      "baseline_metrics": {
+        "gate_count": 11,
+        "native": {
+          "CCX": 3,
+          "CX": 4,
+          "X": 2,
+          "SWAP": 2
+        },
+        "depth": 10,
+        "weighted_cost": 33
+      },
+      "source_metrics": {
+        "gate_count": 15,
+        "native": {
+          "CCX": 3,
+          "CX": 4,
+          "X": 6,
+          "SWAP": 2
+        },
+        "depth": 11,
+        "weighted_cost": 37
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "empty_5_847503",
+      "n": 5,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.01026371700004347,
+      "checked_basis_states": 32,
+      "permutation_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+      "source_gates": [],
+      "selected_gates": [],
+      "baseline_gates": [],
+      "selected_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "baseline_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "source_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_ccx_5_847503",
+      "n": 5,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.04296411799998623,
+      "checked_basis_states": 32,
+      "permutation_sha256": "e5da428cf73dc07ef0883e7727379d2814dd6fdda0dd27f8867d237471059bac",
+      "source_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_cx_5_847503",
+      "n": 5,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.010710300000027928,
+      "checked_basis_states": 32,
+      "permutation_sha256": "4589cd22ae8f87e481a1d01b23c0dd6bb7c64fd9602dcaa0df563ef589f54465",
+      "source_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "hidden_invariant_6_847601_0",
+      "n": 6,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 4,
+      "wall_s": 0.1798405640000169,
+      "checked_basis_states": 64,
+      "permutation_sha256": "66275381ac669b4ca58718a6753858549ec5602f358fbb2a4040373e1aed2d01",
+      "source_gates": [
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          5
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 11,
+        "native": {
+          "CCX": 4,
+          "CX": 7,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 8,
+        "weighted_cost": 35
+      },
+      "baseline_metrics": {
+        "gate_count": 30,
+        "native": {
+          "CCX": 6,
+          "CX": 18,
+          "X": 6,
+          "SWAP": 0
+        },
+        "depth": 20,
+        "weighted_cost": 66
+      },
+      "source_metrics": {
+        "gate_count": 36,
+        "native": {
+          "CCX": 6,
+          "CX": 20,
+          "X": 10,
+          "SWAP": 0
+        },
+        "depth": 21,
+        "weighted_cost": 72
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "hidden_invariant_6_847601_1",
+      "n": 6,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r4-local",
+      "degree": 2,
+      "control_rank": 4,
+      "wall_s": 0.21532217799995124,
+      "checked_basis_states": 64,
+      "permutation_sha256": "a68d51ee32141103a36a6e99f19fe889f5c8cd4bbc2b3566e90f2ae3f0d9abc9",
+      "source_gates": [
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          3,
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          5
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "SWAP",
+          2,
+          5
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          1,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          3,
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 14,
+        "native": {
+          "CCX": 3,
+          "CX": 10,
+          "X": 0,
+          "SWAP": 1
+        },
+        "depth": 10,
+        "weighted_cost": 34
+      },
+      "baseline_metrics": {
+        "gate_count": 28,
+        "native": {
+          "CCX": 6,
+          "CX": 18,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 17,
+        "weighted_cost": 64
+      },
+      "source_metrics": {
+        "gate_count": 36,
+        "native": {
+          "CCX": 6,
+          "CX": 22,
+          "X": 8,
+          "SWAP": 0
+        },
+        "depth": 20,
+        "weighted_cost": 72
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "generic_nonquadratic_6_847601",
+      "n": 6,
+      "family": "general_reversible",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "r4-local",
+      "baseline_kind": "r4-local",
+      "degree": 4,
+      "control_rank": 6,
+      "wall_s": 0.040621743000031074,
+      "checked_basis_states": 64,
+      "permutation_sha256": "1c7bf610bf090ce02b84e560873305e02bdde6cbca3f4b7a6fd1aa7776cf6c36",
+      "source_gates": [
+        [
+          "SWAP",
+          1,
+          4
+        ],
+        [
+          "SWAP",
+          4,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          1
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CCX",
+          5,
+          0,
+          1
+        ],
+        [
+          "SWAP",
+          4,
+          2
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          1
+        ],
+        [
+          "SWAP",
+          2,
+          4
+        ],
+        [
+          "SWAP",
+          1,
+          0
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "SWAP",
+          1,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          3
+        ],
+        [
+          "SWAP",
+          1,
+          3
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          1
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          1
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          0
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          1
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          1
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          0
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 10,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 2,
+          "SWAP": 1
+        },
+        "depth": 7,
+        "weighted_cost": 42
+      },
+      "baseline_metrics": {
+        "gate_count": 10,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 2,
+          "SWAP": 1
+        },
+        "depth": 7,
+        "weighted_cost": 42
+      },
+      "source_metrics": {
+        "gate_count": 18,
+        "native": {
+          "CCX": 5,
+          "CX": 2,
+          "X": 4,
+          "SWAP": 7
+        },
+        "depth": 12,
+        "weighted_cost": 62
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "empty_6_847601",
+      "n": 6,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.009213561000024129,
+      "checked_basis_states": 64,
+      "permutation_sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108",
+      "source_gates": [],
+      "selected_gates": [],
+      "baseline_gates": [],
+      "selected_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "baseline_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "source_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_ccx_6_847601",
+      "n": 6,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.0717828449999729,
+      "checked_basis_states": 64,
+      "permutation_sha256": "a70f936d0cd169f697dd7b2420a5cea013b037210c0e48651973eccd7bde1821",
+      "source_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_cx_6_847601",
+      "n": 6,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.011313824000012573,
+      "checked_basis_states": 64,
+      "permutation_sha256": "72df61e5e70e89f59d7b7efdb2f22eb3967e9403da229821c90b57a12cfb407a",
+      "source_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "hidden_invariant_7_847701_0",
+      "n": 7,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 6,
+      "wall_s": 0.34629282800000283,
+      "checked_basis_states": 128,
+      "permutation_sha256": "121b6545e514d7d78ebf7fd00673f711fe00754a900c56c92120b9ff840e3a8b",
+      "source_gates": [
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          4,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          5
+        ],
+        [
+          "CX",
+          6,
+          4
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          4,
+          5,
+          6
+        ],
+        [
+          "CX",
+          0,
+          6
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          3,
+          6
+        ],
+        [
+          "CX",
+          3,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          6,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          4,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          1,
+          4
+        ],
+        [
+          "CX",
+          3,
+          5
+        ],
+        [
+          "CX",
+          6,
+          4
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 20,
+        "native": {
+          "CCX": 6,
+          "CX": 14,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 17,
+        "weighted_cost": 56
+      },
+      "baseline_metrics": {
+        "gate_count": 40,
+        "native": {
+          "CCX": 7,
+          "CX": 29,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 24,
+        "weighted_cost": 82
+      },
+      "source_metrics": {
+        "gate_count": 42,
+        "native": {
+          "CCX": 7,
+          "CX": 31,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 24,
+        "weighted_cost": 84
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "hidden_invariant_7_847701_1",
+      "n": 7,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 6,
+      "wall_s": 0.5993266680000033,
+      "checked_basis_states": 128,
+      "permutation_sha256": "572f54585aa2d7089fb7481317c681c888949c2cf3c778a47d95f023386be682",
+      "source_gates": [
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          6
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          3,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          4,
+          2
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          5,
+          1
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          3,
+          4,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          5,
+          6
+        ],
+        [
+          "CX",
+          2,
+          6
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "SWAP",
+          2,
+          4
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ],
+        [
+          "CX",
+          2,
+          1
+        ],
+        [
+          "CX",
+          5,
+          1
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "X",
+          6
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          6
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          6
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          1,
+          0
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          1,
+          0
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 49,
+        "native": {
+          "CCX": 3,
+          "CX": 38,
+          "X": 6,
+          "SWAP": 2
+        },
+        "depth": 36,
+        "weighted_cost": 71
+      },
+      "baseline_metrics": {
+        "gate_count": 42,
+        "native": {
+          "CCX": 7,
+          "CX": 25,
+          "X": 10,
+          "SWAP": 0
+        },
+        "depth": 29,
+        "weighted_cost": 84
+      },
+      "source_metrics": {
+        "gate_count": 42,
+        "native": {
+          "CCX": 7,
+          "CX": 25,
+          "X": 10,
+          "SWAP": 0
+        },
+        "depth": 29,
+        "weighted_cost": 84
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "generic_nonquadratic_7_847701",
+      "n": 7,
+      "family": "general_reversible",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "r3-local",
+      "baseline_kind": "r3-local",
+      "degree": 3,
+      "control_rank": 5,
+      "wall_s": 0.060597760000007383,
+      "checked_basis_states": 128,
+      "permutation_sha256": "652ee755d9bade97f5f0685df7e90a40724caf63ff8a18b124d0d24e7cc37b6b",
+      "source_gates": [
+        [
+          "SWAP",
+          2,
+          6
+        ],
+        [
+          "SWAP",
+          1,
+          4
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          0
+        ],
+        [
+          "SWAP",
+          5,
+          1
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          2
+        ],
+        [
+          "X",
+          3
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "SWAP",
+          6,
+          0
+        ],
+        [
+          "SWAP",
+          1,
+          4
+        ],
+        [
+          "SWAP",
+          0,
+          1
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "CCX",
+          6,
+          1,
+          4
+        ],
+        [
+          "SWAP",
+          5,
+          1
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CCX",
+          6,
+          1,
+          5
+        ],
+        [
+          "X",
+          5
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          2
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "SWAP",
+          5,
+          6
+        ],
+        [
+          "SWAP",
+          4,
+          6
+        ],
+        [
+          "SWAP",
+          2,
+          5
+        ],
+        [
+          "SWAP",
+          1,
+          6
+        ],
+        [
+          "SWAP",
+          0,
+          6
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          0
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          6
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          5
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          6
+        ],
+        [
+          "CCX",
+          0,
+          4,
+          2
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "SWAP",
+          5,
+          6
+        ],
+        [
+          "SWAP",
+          4,
+          6
+        ],
+        [
+          "SWAP",
+          2,
+          5
+        ],
+        [
+          "SWAP",
+          1,
+          6
+        ],
+        [
+          "SWAP",
+          0,
+          6
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 17,
+        "native": {
+          "CCX": 4,
+          "CX": 5,
+          "X": 3,
+          "SWAP": 5
+        },
+        "depth": 9,
+        "weighted_cost": 51
+      },
+      "baseline_metrics": {
+        "gate_count": 17,
+        "native": {
+          "CCX": 4,
+          "CX": 5,
+          "X": 3,
+          "SWAP": 5
+        },
+        "depth": 9,
+        "weighted_cost": 51
+      },
+      "source_metrics": {
+        "gate_count": 21,
+        "native": {
+          "CCX": 4,
+          "CX": 5,
+          "X": 5,
+          "SWAP": 7
+        },
+        "depth": 11,
+        "weighted_cost": 59
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "empty_7_847701",
+      "n": 7,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.013097038000012162,
+      "checked_basis_states": 128,
+      "permutation_sha256": "471fb943aa23c511f6f72f8d1652d9c880cfa392ad80503120547703e56a2be5",
+      "source_gates": [],
+      "selected_gates": [],
+      "baseline_gates": [],
+      "selected_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "baseline_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "source_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_ccx_7_847701",
+      "n": 7,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.12062983700002405,
+      "checked_basis_states": 128,
+      "permutation_sha256": "572b4297a55e8fd4005feb3f5ce6b2d41b35cc1b5a8a868e695364482ed41bdf",
+      "source_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_cx_7_847701",
+      "n": 7,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.011091930000020511,
+      "checked_basis_states": 128,
+      "permutation_sha256": "d6c82289a07596bf8245631fbd87e9b230fc62ef0f298d2a81b4b5e81262d908",
+      "source_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "hidden_invariant_8_847803_0",
+      "n": 8,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 4,
+      "wall_s": 0.8705320230000098,
+      "checked_basis_states": 256,
+      "permutation_sha256": "b10f0dc7ddc0c4379b3b0404a4c29a7a8372d97398188c750556b0d4d98a88d5",
+      "source_gates": [
+        [
+          "CX",
+          7,
+          6
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          7
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          7,
+          5
+        ],
+        [
+          "CX",
+          7,
+          5
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          4,
+          5,
+          7
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          7,
+          5
+        ],
+        [
+          "CX",
+          7,
+          5
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          7
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          7,
+          6
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          7,
+          4
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          3,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          6,
+          0
+        ],
+        [
+          "CX",
+          7,
+          0
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          7,
+          1
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          5,
+          3
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CX",
+          7,
+          1
+        ],
+        [
+          "CX",
+          7,
+          0
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          6,
+          0
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          5,
+          4
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          5,
+          1
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          3,
+          1
+        ],
+        [
+          "CX",
+          2,
+          7
+        ],
+        [
+          "CX",
+          2,
+          6
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          7,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          7,
+          6
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          4,
+          5,
+          7
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          4,
+          3
+        ],
+        [
+          "CX",
+          4,
+          1
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          7,
+          6
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          7,
+          4
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          2,
+          4
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          3,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 32,
+        "native": {
+          "CCX": 3,
+          "CX": 29,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 19,
+        "weighted_cost": 50
+      },
+      "baseline_metrics": {
+        "gate_count": 32,
+        "native": {
+          "CCX": 8,
+          "CX": 24,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 21,
+        "weighted_cost": 80
+      },
+      "source_metrics": {
+        "gate_count": 48,
+        "native": {
+          "CCX": 8,
+          "CX": 40,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 29,
+        "weighted_cost": 96
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "hidden_invariant_8_847803_1",
+      "n": 8,
+      "family": "affine_conjugated_commuting_quadratic",
+      "status": "pass",
+      "selection_status": "IMPROVED",
+      "selected_kind": "radical-coordinate",
+      "baseline_kind": "r3-local",
+      "degree": 2,
+      "control_rank": 6,
+      "wall_s": 1.2404597929999568,
+      "checked_basis_states": 256,
+      "permutation_sha256": "492e6a68d300a88cc6a78e6b42f06b4e625b5a5bd38b890b1fcbf5aed24423cb",
+      "source_gates": [
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          1,
+          7
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          1,
+          7
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          7
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          1,
+          7
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          1,
+          7
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          3,
+          5
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "CX",
+          3,
+          5
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          6
+        ],
+        [
+          "CX",
+          0,
+          5
+        ],
+        [
+          "CX",
+          0,
+          4
+        ],
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          0,
+          2
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          7,
+          0
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          7
+        ],
+        [
+          "CX",
+          7,
+          6
+        ],
+        [
+          "CX",
+          7,
+          4
+        ],
+        [
+          "CX",
+          7,
+          1
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          6,
+          4
+        ],
+        [
+          "CX",
+          6,
+          1
+        ],
+        [
+          "CX",
+          6,
+          0
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          5,
+          2
+        ],
+        [
+          "CX",
+          5,
+          0
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          4,
+          0
+        ],
+        [
+          "CX",
+          3,
+          7
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          7
+        ],
+        [
+          "CX",
+          2,
+          5
+        ],
+        [
+          "CX",
+          1,
+          5
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          7,
+          0
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CCX",
+          2,
+          6,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          7
+        ],
+        [
+          "CCX",
+          3,
+          5,
+          7
+        ],
+        [
+          "CX",
+          6,
+          3
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          1,
+          6
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          0,
+          7
+        ],
+        [
+          "CX",
+          4,
+          6
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "CX",
+          6,
+          5
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          2,
+          0
+        ],
+        [
+          "CX",
+          1,
+          5
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 38,
+        "native": {
+          "CCX": 6,
+          "CX": 32,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 29,
+        "weighted_cost": 74
+      },
+      "baseline_metrics": {
+        "gate_count": 34,
+        "native": {
+          "CCX": 8,
+          "CX": 22,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 23,
+        "weighted_cost": 82
+      },
+      "source_metrics": {
+        "gate_count": 48,
+        "native": {
+          "CCX": 8,
+          "CX": 36,
+          "X": 4,
+          "SWAP": 0
+        },
+        "depth": 28,
+        "weighted_cost": 96
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "generic_nonquadratic_8_847803",
+      "n": 8,
+      "family": "general_reversible",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "r3-local",
+      "baseline_kind": "r3-local",
+      "degree": 3,
+      "control_rank": 7,
+      "wall_s": 0.09618844199997056,
+      "checked_basis_states": 256,
+      "permutation_sha256": "fb7e68431315fa8084ea3649ac01e365929e2c4b728d081ae98dabd5b8fdea89",
+      "source_gates": [
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "SWAP",
+          2,
+          7
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          7,
+          4
+        ],
+        [
+          "SWAP",
+          4,
+          0
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "CCX",
+          5,
+          7,
+          3
+        ],
+        [
+          "CX",
+          3,
+          2
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "SWAP",
+          4,
+          0
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "SWAP",
+          7,
+          3
+        ],
+        [
+          "X",
+          1
+        ],
+        [
+          "X",
+          2
+        ],
+        [
+          "CX",
+          6,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CCX",
+          2,
+          7,
+          3
+        ],
+        [
+          "SWAP",
+          5,
+          6
+        ],
+        [
+          "CCX",
+          1,
+          5,
+          7
+        ],
+        [
+          "SWAP",
+          3,
+          4
+        ],
+        [
+          "CX",
+          3,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CX",
+          3,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          5,
+          3
+        ],
+        [
+          "CX",
+          3,
+          7
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CCX",
+          3,
+          7,
+          2
+        ],
+        [
+          "CCX",
+          1,
+          6,
+          3
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "SWAP",
+          5,
+          6
+        ],
+        [
+          "SWAP",
+          4,
+          7
+        ],
+        [
+          "SWAP",
+          3,
+          7
+        ],
+        [
+          "SWAP",
+          2,
+          4
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CX",
+          3,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          5,
+          3
+        ],
+        [
+          "CX",
+          3,
+          7
+        ],
+        [
+          "CX",
+          3,
+          0
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          7,
+          2
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "X",
+          0
+        ],
+        [
+          "CCX",
+          3,
+          7,
+          2
+        ],
+        [
+          "CCX",
+          1,
+          6,
+          3
+        ],
+        [
+          "CX",
+          4,
+          7
+        ],
+        [
+          "SWAP",
+          5,
+          6
+        ],
+        [
+          "SWAP",
+          4,
+          7
+        ],
+        [
+          "SWAP",
+          3,
+          7
+        ],
+        [
+          "SWAP",
+          2,
+          4
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 20,
+        "native": {
+          "CCX": 5,
+          "CX": 8,
+          "X": 3,
+          "SWAP": 4
+        },
+        "depth": 12,
+        "weighted_cost": 58
+      },
+      "baseline_metrics": {
+        "gate_count": 20,
+        "native": {
+          "CCX": 5,
+          "CX": 8,
+          "X": 3,
+          "SWAP": 4
+        },
+        "depth": 12,
+        "weighted_cost": 58
+      },
+      "source_metrics": {
+        "gate_count": 24,
+        "native": {
+          "CCX": 5,
+          "CX": 8,
+          "X": 5,
+          "SWAP": 6
+        },
+        "depth": 12,
+        "weighted_cost": 66
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "empty_8_847803",
+      "n": 8,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.018236737999984598,
+      "checked_basis_states": 256,
+      "permutation_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "source_gates": [],
+      "selected_gates": [],
+      "baseline_gates": [],
+      "selected_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "baseline_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "source_metrics": {
+        "gate_count": 0,
+        "native": {
+          "CCX": 0,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 0,
+        "weighted_cost": 0
+      },
+      "rss_kib": 13952
+    },
+    {
+      "id": "one_ccx_8_847803",
+      "n": 8,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 2,
+      "control_rank": 2,
+      "wall_s": 0.31982058699998106,
+      "checked_basis_states": 256,
+      "permutation_sha256": "ffe92214f202e715c37bf2ae2f696c9cc08beb0343d79e6e73601523830bebf5",
+      "source_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 1,
+          "CX": 0,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 7
+      },
+      "rss_kib": 14080
+    },
+    {
+      "id": "one_cx_8_847803",
+      "n": 8,
+      "family": "optimal_control",
+      "status": "pass",
+      "selection_status": "BASELINE_RETAINED",
+      "selected_kind": "original",
+      "baseline_kind": "original",
+      "degree": 1,
+      "control_rank": 0,
+      "wall_s": 0.0886482420000334,
+      "checked_basis_states": 256,
+      "permutation_sha256": "d8dbf06915d8b74c735e502156d39a41d3ee628fd3bcb081887f874638e64c2e",
+      "source_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "baseline_gates": [
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "selected_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "baseline_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "source_metrics": {
+        "gate_count": 1,
+        "native": {
+          "CCX": 0,
+          "CX": 1,
+          "X": 0,
+          "SWAP": 0
+        },
+        "depth": 1,
+        "weighted_cost": 1
+      },
+      "rss_kib": 13952
+    }
+  ]
+}
