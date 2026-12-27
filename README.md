@@ -460,3 +460,6 @@ routing, arbitrary source-circuit redesign within the gate/width bounds, and
 versioned `compile_architecture` / `export_architecture` APIs. See
 [R2 implementation and evidence](docs/AXIOM_QDC_R2.md) and
 [QFT example](docs/examples/qdc-unitary-problem.json).
+
+### AXIOM-QDC R3
+[Scalable certified quantum architecture discovery](docs/AXIOM_QDC_R3.md): mathematical-specification compilation, exact scalable structured equivalence, optional whole-ZX portfolio, measurement instruments, error-bounded rotations, graph-code search, and abstract fault-tolerant resource co-design. Includes real Qiskit/TKET/PyZX comparisons, replayable evidence, and negative DQI/RSI results. Research only.

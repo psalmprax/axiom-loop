@@ -229,6 +229,9 @@ def compile_architecture(spec,**options):
     if spec.get('schema')=='axiom.qdc.unitary/v1':
         from .omega_qdc_unitary import compile_unitary
         return compile_unitary(spec,**options)
+    if spec.get('schema')=='axiom.qdc.scalable/v1':
+        from .omega_qdc_scalable import compile_scalable
+        return compile_scalable(spec,**options)
     if spec.get('schema')==SCHEMA:return compile_problem(spec,**options)
     raise ValueError('unknown architecture schema')
 
@@ -237,5 +240,8 @@ def export_architecture(receipt):
     if receipt.get('schema')=='axiom.qdc.unitary-receipt/v1':
         from .omega_qdc_unitary import openqasm3 as export_unitary
         return export_unitary(receipt)
+    if receipt.get('schema')=='axiom.qdc.scalable-receipt/v1':
+        from .omega_qdc_scalable import export_qasm
+        return export_qasm(receipt)
     verify_receipt(receipt)
     return openqasm3(receipt['selected'])
