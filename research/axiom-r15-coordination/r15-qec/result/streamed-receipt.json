@@ -1,0 +1,440 @@
+{
+  "scope": "One-sided CSS phase-domain detection and streamed reusable encoded resources.\nSingle total fault, clean input, exact logical diagonal layer + weight\u22641 residual\nconditional on acceptance. Resource-Z faults corrected by destructive X decoder;\ndata-Z faults commute through entire diagonal layer. Detect X components only.\n",
+  "data_Z_cover": [
+    315240613489097707,
+    18136007621431641271
+  ],
+  "resource_Z_cover": [
+    510,
+    32309
+  ],
+  "arms": [
+    {
+      "batch_size": 1,
+      "first_stage": {
+        "locations": 971674,
+        "branches": 3109450,
+        "ticks": 11544,
+        "CX_CZ": 17732,
+        "peak_wires": 102,
+        "location_types": {
+          "idle": 933246,
+          "two": 17732,
+          "single": 2340,
+          "prep": 9178,
+          "readout": 9178
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 349908,
+          "accepted_exact_resource_Z": 24336,
+          "reject_final_data_X": 1466310,
+          "accepted_contained_data_Z": 748840,
+          "accepted_exact": 52144,
+          "reject_resource_X": 87984,
+          "reject_flag": 108276,
+          "reject_joint_disagreement": 48766,
+          "reject_resource_syndrome": 129168,
+          "accepted_exact_resource_readout": 93718,
+          "reject_passive_resource_X": 0
+        },
+        "reject_coefficient": 674716.0,
+        "accepted_uncontained": 0
+      },
+      "max_correction_stage": {
+        "locations": 647872,
+        "branches": 2073748,
+        "ticks": 7696,
+        "CX_CZ": 11868,
+        "peak_wires": 102,
+        "location_types": {
+          "idle": 622160,
+          "two": 11868,
+          "single": 1560,
+          "prep": 6142,
+          "readout": 6142
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 233272,
+          "accepted_exact_resource_Z": 16224,
+          "reject_final_data_X": 977492,
+          "accepted_contained_data_Z": 499190,
+          "accepted_exact": 34854,
+          "reject_resource_X": 58656,
+          "reject_flag": 72890,
+          "reject_joint_disagreement": 32654,
+          "reject_resource_syndrome": 86112,
+          "accepted_exact_resource_readout": 62404,
+          "reject_passive_resource_X": 0
+        },
+        "reject_coefficient": 449924.8,
+        "accepted_uncontained": 0
+      },
+      "final_data_cover_locations": 2904,
+      "worst_locations": 1622450,
+      "worst_branches": 5195142,
+      "worst_ticks": 19269,
+      "worst_CX_CZ": 29894,
+      "peak_wires": 139,
+      "outcomes": {
+        "reject_pre_syndrome": 583180,
+        "accepted_exact_resource_Z": 40560,
+        "reject_final_data_X": 2443802,
+        "accepted_contained_data_Z": 1248030,
+        "accepted_exact": 86998,
+        "reject_resource_X": 146640,
+        "reject_flag": 184759,
+        "reject_joint_disagreement": 81420,
+        "reject_resource_syndrome": 215280,
+        "accepted_exact_resource_readout": 156122,
+        "reject_passive_resource_X": 0,
+        "reject_final_data_syndrome": 4153,
+        "accepted_contained_final": 4198
+      },
+      "accepted_uncontained": 0,
+      "location_reduction_vs_R14": 0.35889684974528946,
+      "conditional_bounds": {
+        "1e-12": {
+          "acceptance_lower": 0.9999983775872074,
+          "bad_given_acceptance_upper": 1.3161733254014402e-12
+        },
+        "1e-11": {
+          "acceptance_lower": 0.999983775630274,
+          "bad_given_acceptance_upper": 1.3161925444194712e-10
+        },
+        "1e-10": {
+          "acceptance_lower": 0.9998377681475781,
+          "bad_given_acceptance_upper": 1.3163847495614213e-08
+        },
+        "1e-09": {
+          "acceptance_lower": 0.9983788655054838,
+          "bad_given_acceptance_upper": 1.3183083451577438e-06
+        },
+        "1e-08": {
+          "acceptance_lower": 0.9839064081101793,
+          "bad_given_acceptance_upper": 0.00013376995811552976
+        }
+      }
+    },
+    {
+      "batch_size": 2,
+      "first_stage": {
+        "locations": 750154,
+        "branches": 2444890,
+        "ticks": 7644,
+        "CX_CZ": 17732,
+        "peak_wires": 117,
+        "location_types": {
+          "idle": 711726,
+          "two": 17732,
+          "single": 2340,
+          "prep": 9178,
+          "readout": 9178
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 349908,
+          "accepted_exact_resource_Z": 24921,
+          "reject_final_data_X": 967110,
+          "accepted_contained_data_Z": 499240,
+          "accepted_exact": 52144,
+          "reject_resource_X": 87984,
+          "reject_flag": 108276,
+          "reject_joint_disagreement": 48766,
+          "reject_resource_syndrome": 129168,
+          "accepted_exact_resource_readout": 121213,
+          "reject_passive_resource_X": 56160
+        },
+        "reject_coefficient": 527036.0,
+        "accepted_uncontained": 0
+      },
+      "max_correction_stage": {
+        "locations": 500192,
+        "branches": 1630708,
+        "ticks": 5096,
+        "CX_CZ": 11868,
+        "peak_wires": 117,
+        "location_types": {
+          "idle": 474480,
+          "two": 11868,
+          "single": 1560,
+          "prep": 6142,
+          "readout": 6142
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 233272,
+          "accepted_exact_resource_Z": 16614,
+          "reject_final_data_X": 644692,
+          "accepted_contained_data_Z": 332790,
+          "accepted_exact": 34854,
+          "reject_resource_X": 58656,
+          "reject_flag": 72890,
+          "reject_joint_disagreement": 32654,
+          "reject_resource_syndrome": 86112,
+          "accepted_exact_resource_readout": 80734,
+          "reject_passive_resource_X": 37440
+        },
+        "reject_coefficient": 351471.4666666667,
+        "accepted_uncontained": 0
+      },
+      "final_data_cover_locations": 2904,
+      "worst_locations": 1253250,
+      "worst_branches": 4087542,
+      "worst_ticks": 12769,
+      "worst_CX_CZ": 29894,
+      "peak_wires": 139,
+      "outcomes": {
+        "reject_pre_syndrome": 583180,
+        "accepted_exact_resource_Z": 41535,
+        "reject_final_data_X": 1611802,
+        "accepted_contained_data_Z": 832030,
+        "accepted_exact": 86998,
+        "reject_resource_X": 146640,
+        "reject_flag": 184759,
+        "reject_joint_disagreement": 81420,
+        "reject_resource_syndrome": 215280,
+        "accepted_exact_resource_readout": 201947,
+        "reject_passive_resource_X": 93600,
+        "reject_final_data_syndrome": 4153,
+        "accepted_contained_final": 4198
+      },
+      "accepted_uncontained": 0,
+      "location_reduction_vs_R14": 0.5047844167421394,
+      "conditional_bounds": {
+        "1e-12": {
+          "acceptance_lower": 0.9999987467785093,
+          "bad_given_acceptance_upper": 7.853181388025685e-13
+        },
+        "1e-11": {
+          "acceptance_lower": 0.9999874675774945,
+          "bad_given_acceptance_upper": 7.853269966747273e-11
+        },
+        "1e-10": {
+          "acceptance_lower": 0.9998746828424754,
+          "bad_given_acceptance_upper": 7.854155806730455e-09
+        },
+        "1e-09": {
+          "acceptance_lower": 0.9987475350245916,
+          "bad_given_acceptance_upper": 7.863019703028991e-07
+        },
+        "1e-08": {
+          "acceptance_lower": 0.9875457046128536,
+          "bad_given_acceptance_upper": 7.952210727632773e-05
+        }
+      }
+    },
+    {
+      "batch_size": 4,
+      "first_stage": {
+        "locations": 683274,
+        "branches": 2244250,
+        "ticks": 5744,
+        "CX_CZ": 17732,
+        "peak_wires": 164,
+        "location_types": {
+          "idle": 644846,
+          "two": 17732,
+          "single": 2340,
+          "prep": 9178,
+          "readout": 9178
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 349908,
+          "accepted_exact_resource_Z": 26061,
+          "reject_final_data_X": 723910,
+          "accepted_contained_data_Z": 377640,
+          "accepted_exact": 52144,
+          "reject_resource_X": 87984,
+          "reject_flag": 108276,
+          "reject_joint_disagreement": 48766,
+          "reject_resource_syndrome": 129168,
+          "accepted_exact_resource_readout": 174793,
+          "reject_passive_resource_X": 165600
+        },
+        "reject_coefficient": 482449.3333333333,
+        "accepted_uncontained": 0
+      },
+      "max_correction_stage": {
+        "locations": 454432,
+        "branches": 1493428,
+        "ticks": 3796,
+        "CX_CZ": 11868,
+        "peak_wires": 164,
+        "location_types": {
+          "idle": 428720,
+          "two": 11868,
+          "single": 1560,
+          "prep": 6142,
+          "readout": 6142
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 233272,
+          "accepted_exact_resource_Z": 17394,
+          "reject_final_data_X": 478292,
+          "accepted_contained_data_Z": 249590,
+          "accepted_exact": 34854,
+          "reject_resource_X": 58656,
+          "reject_flag": 72890,
+          "reject_joint_disagreement": 32654,
+          "reject_resource_syndrome": 86112,
+          "accepted_exact_resource_readout": 117394,
+          "reject_passive_resource_X": 112320
+        },
+        "reject_coefficient": 320964.8,
+        "accepted_uncontained": 0
+      },
+      "final_data_cover_locations": 2904,
+      "worst_locations": 1140610,
+      "worst_branches": 3749622,
+      "worst_ticks": 9569,
+      "worst_CX_CZ": 29894,
+      "peak_wires": 164,
+      "outcomes": {
+        "reject_pre_syndrome": 583180,
+        "accepted_exact_resource_Z": 43455,
+        "reject_final_data_X": 1202202,
+        "accepted_contained_data_Z": 627230,
+        "accepted_exact": 86998,
+        "reject_resource_X": 146640,
+        "reject_flag": 184759,
+        "reject_joint_disagreement": 81420,
+        "reject_resource_syndrome": 215280,
+        "accepted_exact_resource_readout": 292187,
+        "reject_passive_resource_X": 277920,
+        "reject_final_data_syndrome": 4153,
+        "accepted_contained_final": 4198
+      },
+      "accepted_uncontained": 0,
+      "location_reduction_vs_R14": 0.5492935596092173,
+      "conditional_bounds": {
+        "1e-12": {
+          "acceptance_lower": 0.9999988594158827,
+          "bad_given_acceptance_upper": 6.504957576901296e-13
+        },
+        "1e-11": {
+          "acceptance_lower": 0.9999885939641056,
+          "bad_given_acceptance_upper": 6.505024353991276e-11
+        },
+        "1e-10": {
+          "acceptance_lower": 0.9998859454952664,
+          "bad_given_acceptance_upper": 6.5056921609473664e-09
+        },
+        "1e-09": {
+          "acceptance_lower": 0.9988600402799882,
+          "bad_given_acceptance_upper": 6.512374001493356e-07
+        },
+        "1e-08": {
+          "acceptance_lower": 0.9886587028286034,
+          "bad_given_acceptance_upper": 6.579571027735863e-05
+        }
+      }
+    },
+    {
+      "batch_size": 8,
+      "first_stage": {
+        "locations": 728714,
+        "branches": 2380570,
+        "ticks": 4744,
+        "CX_CZ": 17732,
+        "peak_wires": 264,
+        "location_types": {
+          "idle": 690286,
+          "two": 17732,
+          "single": 2340,
+          "prep": 9178,
+          "readout": 9178
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 349908,
+          "accepted_exact_resource_Z": 28341,
+          "reject_final_data_X": 595910,
+          "accepted_contained_data_Z": 313640,
+          "accepted_exact": 52144,
+          "reject_resource_X": 87984,
+          "reject_flag": 108276,
+          "reject_joint_disagreement": 48766,
+          "reject_resource_syndrome": 129168,
+          "accepted_exact_resource_readout": 281953,
+          "reject_passive_resource_X": 384480
+        },
+        "reject_coefficient": 512742.6666666667,
+        "accepted_uncontained": 0
+      },
+      "max_correction_stage": {
+        "locations": 485152,
+        "branches": 1585588,
+        "ticks": 3196,
+        "CX_CZ": 11868,
+        "peak_wires": 264,
+        "location_types": {
+          "idle": 459440,
+          "two": 11868,
+          "single": 1560,
+          "prep": 6142,
+          "readout": 6142
+        },
+        "outcomes": {
+          "reject_pre_syndrome": 233272,
+          "accepted_exact_resource_Z": 18834,
+          "reject_final_data_X": 401492,
+          "accepted_contained_data_Z": 211190,
+          "accepted_exact": 34854,
+          "reject_resource_X": 58656,
+          "reject_flag": 72890,
+          "reject_joint_disagreement": 32654,
+          "reject_resource_syndrome": 86112,
+          "accepted_exact_resource_readout": 185074,
+          "reject_passive_resource_X": 250560
+        },
+        "reject_coefficient": 341444.8,
+        "accepted_uncontained": 0
+      },
+      "final_data_cover_locations": 2904,
+      "worst_locations": 1216770,
+      "worst_branches": 3978102,
+      "worst_ticks": 7969,
+      "worst_CX_CZ": 29894,
+      "peak_wires": 264,
+      "outcomes": {
+        "reject_pre_syndrome": 583180,
+        "accepted_exact_resource_Z": 47175,
+        "reject_final_data_X": 997402,
+        "accepted_contained_data_Z": 524830,
+        "accepted_exact": 86998,
+        "reject_resource_X": 146640,
+        "reject_flag": 184759,
+        "reject_joint_disagreement": 81420,
+        "reject_resource_syndrome": 215280,
+        "accepted_exact_resource_readout": 467027,
+        "reject_passive_resource_X": 635040,
+        "reject_final_data_syndrome": 4153,
+        "accepted_contained_final": 4198
+      },
+      "accepted_uncontained": 0,
+      "location_reduction_vs_R14": 0.5191993096024998,
+      "conditional_bounds": {
+        "1e-12": {
+          "acceptance_lower": 0.9999987832576572,
+          "bad_given_acceptance_upper": 7.402649087766594e-13
+        },
+        "1e-11": {
+          "acceptance_lower": 0.9999878323730194,
+          "bad_given_acceptance_upper": 7.402730154309155e-11
+        },
+        "1e-10": {
+          "acceptance_lower": 0.9998783303922735,
+          "bad_given_acceptance_upper": 7.4035408665630226e-09
+        },
+        "1e-09": {
+          "acceptance_lower": 0.9987839699982269,
+          "bad_given_acceptance_upper": 7.411652872906183e-07
+        },
+        "1e-08": {
+          "acceptance_lower": 0.9879060270083175,
+          "bad_given_acceptance_upper": 7.493263405900524e-05
+        }
+      }
+    }
+  ],
+  "actual_full_layer_first_phases": 78,
+  "worst_negative_odd_corrections": 52,
+  "reference_worst_locations": 2530716
+}

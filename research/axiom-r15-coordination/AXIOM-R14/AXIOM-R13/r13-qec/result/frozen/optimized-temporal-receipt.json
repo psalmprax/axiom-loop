@@ -1,0 +1,157 @@
+{
+  "scope": "Compositional at-most-two-total-fault CSS EC using certified verified cats.\n\nEach local check uses one cat per data coupling and sparse-plus even parity\nflags before touching data. Accepted local spread at most number of local faults\nmodulo measured stabilizer, verified by separate exhaustive all-boundary census.\nObserved-only protocol selects first full syndrome reported three times\n(not necessarily consecutive); <=2 faulty rounds implies at least one clean\nround among the three. Nine rounds suffice by pigeonhole (<=3 clean syndrome segments). Correction is exact lookup for\nweight<=2 Pauli quotient. Verify retry before data coupling; max two retries\nper batch; no physical terminal-syndrome oracle in decoder.\n",
+  "radius2_dictionary_inputs": 18337,
+  "radius2_quotient_classes": 18337,
+  "radius2_syndromes": 18337,
+  "group_checks": 8,
+  "optimized_flags": true,
+  "block_resources": [
+    {
+      "prep_layers": 12,
+      "coupling_layers": 6,
+      "prep_locations": 2320,
+      "coupling_locations": 1009,
+      "CNOT_CZ": 350,
+      "ancillas": 172,
+      "checks": 8,
+      "flags": 47
+    },
+    {
+      "prep_layers": 12,
+      "coupling_layers": 6,
+      "prep_locations": 2360,
+      "coupling_locations": 1024,
+      "CNOT_CZ": 360,
+      "ancillas": 176,
+      "checks": 8,
+      "flags": 48
+    },
+    {
+      "prep_layers": 13,
+      "coupling_layers": 4,
+      "prep_locations": 1704,
+      "coupling_locations": 451,
+      "CNOT_CZ": 182,
+      "ancillas": 89,
+      "checks": 4,
+      "flags": 24
+    },
+    {
+      "prep_layers": 10,
+      "coupling_layers": 6,
+      "prep_locations": 1576,
+      "coupling_locations": 864,
+      "CNOT_CZ": 248,
+      "ancillas": 128,
+      "checks": 8,
+      "flags": 32
+    },
+    {
+      "prep_layers": 10,
+      "coupling_layers": 7,
+      "prep_locations": 1576,
+      "coupling_locations": 1024,
+      "CNOT_CZ": 248,
+      "ancillas": 128,
+      "checks": 8,
+      "flags": 32
+    },
+    {
+      "prep_layers": 10,
+      "coupling_layers": 7,
+      "prep_locations": 1576,
+      "coupling_locations": 1024,
+      "CNOT_CZ": 248,
+      "ancillas": 128,
+      "checks": 8,
+      "flags": 32
+    },
+    {
+      "prep_layers": 11,
+      "coupling_layers": 6,
+      "prep_locations": 1753,
+      "coupling_locations": 869,
+      "CNOT_CZ": 252,
+      "ancillas": 130,
+      "checks": 8,
+      "flags": 33
+    }
+  ],
+  "base_round": {
+    "prep_layers": 78,
+    "coupling_layers": 42,
+    "prep_locations": 12865,
+    "coupling_locations": 6265,
+    "CNOT_CZ": 1888,
+    "flags": 248,
+    "peak_ancillas": 176
+  },
+  "contract_max_locations": 177434,
+  "heldout_physical_trajectories": {
+    "two_input_clean": {
+      "cases": 48,
+      "counts": {
+        "restored": 48,
+        "radius2": 48,
+        "two_fired": 0,
+        "one_fired": 0,
+        "retries_total": 0
+      },
+      "maximum_rounds": 3,
+      "paired_consecutive_rounds": 144,
+      "paired_any3_rounds": 144,
+      "any3_strictly_fewer_rounds": 0
+    },
+    "single_input_single_fault": {
+      "cases": 96,
+      "counts": {
+        "restored": 88,
+        "radius2": 96,
+        "two_fired": 0,
+        "one_fired": 96,
+        "retries_total": 5
+      },
+      "maximum_rounds": 6,
+      "paired_consecutive_rounds": 412,
+      "paired_any3_rounds": 392,
+      "any3_strictly_fewer_rounds": 13
+    },
+    "two_circuit_faults": {
+      "cases": 256,
+      "counts": {
+        "restored": 247,
+        "radius2": 256,
+        "two_fired": 255,
+        "one_fired": 1,
+        "retries_total": 70
+      },
+      "maximum_rounds": 6,
+      "paired_consecutive_rounds": 1254,
+      "paired_any3_rounds": 1205,
+      "any3_strictly_fewer_rounds": 36
+    },
+    "one_circuit_fault": {
+      "cases": 96,
+      "counts": {
+        "restored": 92,
+        "radius2": 96,
+        "two_fired": 0,
+        "one_fired": 96,
+        "retries_total": 12
+      },
+      "maximum_rounds": 6,
+      "paired_consecutive_rounds": 399,
+      "paired_any3_rounds": 381,
+      "any3_strictly_fewer_rounds": 11
+    },
+    "flag_retry_second_fault": {
+      "cases": 96,
+      "counts": {
+        "restored": 96,
+        "radius2": 96,
+        "retries_total": 111
+      }
+    }
+  },
+  "elapsed_s": 15.049174711999967
+}

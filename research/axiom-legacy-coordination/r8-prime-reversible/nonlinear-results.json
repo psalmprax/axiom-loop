@@ -1,0 +1,2418 @@
+{
+  "rows": [
+    {
+      "optimal_weighted_cost": 1,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 1,
+            "total_cost": 5,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 1,
+            "total_cost": 7,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 1,
+            "total_cost": 7,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 1,
+            "total_cost": 7,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 3,
+            "total_cost": 27,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 2,
+            "total_cost": 24,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 4,
+            "total_cost": 22,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 2,
+            "total_cost": 26,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 19,
+            "total_cost": 67,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 4,
+            "total_cost": 40,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 57,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "optimal_weighted_cost": 1,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 4,
+            "total_cost": 8,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 5,
+            "total_cost": 11,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 5,
+            "total_cost": 11,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 4,
+            "total_cost": 10,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 17,
+            "total_cost": 41,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 2,
+            "total_cost": 24,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 17,
+            "total_cost": 53,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 1,
+            "total_cost": 19,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 16,
+            "total_cost": 64,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 18,
+            "total_cost": 56,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        0,
+        3,
+        2,
+        1,
+        4,
+        7,
+        6,
+        5
+      ]
+    },
+    {
+      "optimal_weighted_cost": 7,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 10,
+            "total_cost": 14,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 9,
+            "total_cost": 15,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 12,
+            "total_cost": 18,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 10,
+            "total_cost": 16,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 9,
+            "total_cost": 33,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 9,
+            "total_cost": 31,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 10,
+            "total_cost": 46,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 8,
+            "total_cost": 26,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 10,
+            "total_cost": 34,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 10,
+            "total_cost": 58,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 10,
+            "total_cost": 46,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 9,
+            "total_cost": 47,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        0,
+        1,
+        2,
+        7,
+        4,
+        5,
+        6,
+        3
+      ]
+    },
+    {
+      "optimal_weighted_cost": 12,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 13,
+            "total_cost": 17,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 13,
+            "total_cost": 19,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 13,
+            "total_cost": 19,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 12,
+            "total_cost": 18,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 10,
+            "total_cost": 34,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 25,
+            "total_cost": 47,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 25,
+            "total_cost": 61,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 24,
+            "total_cost": 42,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 25,
+            "total_cost": 49,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 12,
+            "total_cost": 60,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 24,
+            "total_cost": 60,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 10,
+            "total_cost": 48,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        3,
+        0,
+        7,
+        4,
+        2,
+        6,
+        1,
+        5
+      ]
+    },
+    {
+      "optimal_weighted_cost": 17,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 19,
+            "total_cost": 23,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 25,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 20,
+            "total_cost": 26,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 18,
+            "total_cost": 24,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 41,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 37,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 66,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 18,
+            "total_cost": 56,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        6,
+        7,
+        2,
+        1,
+        0,
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "optimal_weighted_cost": 17,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 18,
+            "total_cost": 22,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 17,
+            "total_cost": 23,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 16,
+            "total_cost": 22,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 15,
+            "total_cost": 21,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 17,
+            "total_cost": 41,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 41,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 17,
+            "total_cost": 53,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 37,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 19,
+            "total_cost": 67,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 17,
+            "total_cost": 55,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        6,
+        7,
+        2,
+        3,
+        0,
+        5,
+        1,
+        4
+      ]
+    },
+    {
+      "optimal_weighted_cost": 25,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 26,
+            "total_cost": 30,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 24,
+            "total_cost": 30,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 26,
+            "total_cost": 32,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 25,
+            "total_cost": 31,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 13,
+            "total_cost": 37,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 11,
+            "total_cost": 33,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 13,
+            "total_cost": 49,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 24,
+            "total_cost": 42,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 24,
+            "total_cost": 48,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 25,
+            "total_cost": 73,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 13,
+            "total_cost": 49,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 24,
+            "total_cost": 62,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        5,
+        1,
+        3,
+        4,
+        0,
+        2,
+        7,
+        6
+      ]
+    },
+    {
+      "optimal_weighted_cost": 11,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 12,
+            "total_cost": 16,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 11,
+            "total_cost": 17,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 11,
+            "total_cost": 17,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 12,
+            "total_cost": 18,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 10,
+            "total_cost": 34,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 25,
+            "total_cost": 47,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 25,
+            "total_cost": 61,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 13,
+            "total_cost": 31,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 25,
+            "total_cost": 49,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 24,
+            "total_cost": 72,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 23,
+            "total_cost": 59,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 12,
+            "total_cost": 50,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        6,
+        5,
+        3,
+        4,
+        0,
+        7,
+        1,
+        2
+      ]
+    },
+    {
+      "optimal_weighted_cost": 17,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 19,
+            "total_cost": 23,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 25,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 18,
+            "total_cost": 24,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 17,
+            "total_cost": 23,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 17,
+            "total_cost": 39,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 17,
+            "total_cost": 35,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 19,
+            "total_cost": 43,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 66,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 5,
+            "total_cost": 43,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        5,
+        6,
+        2,
+        4,
+        1,
+        3,
+        7,
+        0
+      ]
+    },
+    {
+      "optimal_weighted_cost": 5,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 3,
+            "total_cost": 7,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 2,
+            "total_cost": 8,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 3,
+            "total_cost": 9,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 2,
+            "total_cost": 8,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 20,
+            "total_cost": 44,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 18,
+            "total_cost": 40,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 19,
+            "total_cost": 55,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 16,
+            "total_cost": 34,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 19,
+            "total_cost": 43,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 66,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 18,
+            "total_cost": 54,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 3,
+            "total_cost": 41,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        3,
+        1,
+        2,
+        0,
+        4,
+        6,
+        5,
+        7
+      ]
+    },
+    {
+      "optimal_weighted_cost": 18,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 17,
+            "total_cost": 21,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 19,
+            "total_cost": 25,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 18,
+            "total_cost": 24,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 19,
+            "total_cost": 25,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 5,
+            "total_cost": 27,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 17,
+            "total_cost": 53,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 18,
+            "total_cost": 36,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 42,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 18,
+            "total_cost": 66,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 19,
+            "total_cost": 55,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 6,
+            "total_cost": 44,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        0,
+        2,
+        5,
+        7,
+        3,
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "optimal_weighted_cost": 8,
+      "policies": {
+        "gray": [
+          {
+            "coordinate": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              5,
+              4
+            ],
+            "inside_cost": 11,
+            "total_cost": 15,
+            "transform_cost": 4
+          },
+          {
+            "coordinate": [
+              1,
+              0,
+              2,
+              3,
+              7,
+              6,
+              4,
+              5
+            ],
+            "inside_cost": 11,
+            "total_cost": 17,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              2,
+              3,
+              1,
+              0,
+              4,
+              5,
+              7,
+              6
+            ],
+            "inside_cost": 11,
+            "total_cost": 17,
+            "transform_cost": 6
+          },
+          {
+            "coordinate": [
+              3,
+              2,
+              0,
+              1,
+              5,
+              4,
+              6,
+              7
+            ],
+            "inside_cost": 11,
+            "total_cost": 17,
+            "transform_cost": 6
+          }
+        ],
+        "prime-residue": [
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              5,
+              6,
+              7,
+              1,
+              3
+            ],
+            "inside_cost": 12,
+            "total_cost": 36,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              0,
+              2,
+              4,
+              6,
+              7,
+              1,
+              3,
+              5
+            ],
+            "inside_cost": 10,
+            "total_cost": 32,
+            "transform_cost": 22
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              5,
+              7,
+              2,
+              4,
+              6,
+              1
+            ],
+            "inside_cost": 12,
+            "total_cost": 48,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              0,
+              3,
+              6,
+              1,
+              4,
+              7,
+              2,
+              5
+            ],
+            "inside_cost": 9,
+            "total_cost": 27,
+            "transform_cost": 18
+          }
+        ],
+        "shuffled": [
+          {
+            "coordinate": [
+              7,
+              1,
+              6,
+              0,
+              3,
+              5,
+              4,
+              2
+            ],
+            "inside_cost": 11,
+            "total_cost": 35,
+            "transform_cost": 24
+          },
+          {
+            "coordinate": [
+              5,
+              4,
+              3,
+              0,
+              1,
+              7,
+              6,
+              2
+            ],
+            "inside_cost": 11,
+            "total_cost": 59,
+            "transform_cost": 48
+          },
+          {
+            "coordinate": [
+              5,
+              2,
+              3,
+              4,
+              7,
+              1,
+              6,
+              0
+            ],
+            "inside_cost": 12,
+            "total_cost": 48,
+            "transform_cost": 36
+          },
+          {
+            "coordinate": [
+              7,
+              2,
+              1,
+              3,
+              6,
+              0,
+              4,
+              5
+            ],
+            "inside_cost": 25,
+            "total_cost": 63,
+            "transform_cost": 38
+          }
+        ]
+      },
+      "truth": [
+        2,
+        7,
+        0,
+        1,
+        6,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "scope": "complete 3-wire weighted Dijkstra over X/CX/CCX/SWAP; prime-residue rank permutations and controls include both transform costs; no permutation can beat exact unconstrained optimum",
+  "states": 40320
+}

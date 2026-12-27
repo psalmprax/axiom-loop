@@ -1,0 +1,35 @@
+{
+  "finite_spectral_modes": 36,
+  "padded_state_dimension": 64,
+  "index_qubits": 6,
+  "interference_ancilla": 1,
+  "normalized_amplitude_reconstruction_queries": 512,
+  "max_absolute_count_reconstruction_error": 1.8189894035458565e-12,
+  "probability_range": [
+    0.3455057752072871,
+    0.6434969319667831
+  ],
+  "shot_audit": [
+    {
+      "x": 500,
+      "p0": 0.45192520799862823,
+      "shots_for_1_unit_RMSE_ideal": 1263
+    },
+    {
+      "x": 1000,
+      "p0": 0.5350853132866829,
+      "shots_for_1_unit_RMSE_ideal": 2537
+    },
+    {
+      "x": 10000,
+      "p0": 0.42290604375320207,
+      "shots_for_1_unit_RMSE_ideal": 24890
+    },
+    {
+      "x": 100000,
+      "p0": 0.47807393805255766,
+      "shots_for_1_unit_RMSE_ideal": 254464
+    }
+  ],
+  "scope": "Numeric ideal overlap states and Hadamard interference metric; phase and state-preparation cost not compiled or benchmarked. No RH or speedup claim."
+}

@@ -1,0 +1,483 @@
+{
+  "source_sha256": "241d78ffc16384541a12c93b54cb4d24020f3aea69c80ef9c533037347f95129",
+  "rows": [
+    {
+      "id": "r5-3",
+      "chart": "odd_unit_log5",
+      "n": 3,
+      "width_with_ancillas": 3,
+      "global_phase": 6,
+      "actual_gates": [
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ],
+        [
+          "P8",
+          0,
+          6
+        ],
+        [
+          "P8",
+          1,
+          2
+        ],
+        [
+          "CZ",
+          0,
+          1
+        ],
+        [
+          "P8",
+          2,
+          6
+        ],
+        [
+          "CZ",
+          0,
+          2
+        ],
+        [
+          "CZ",
+          1,
+          2
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          2
+        ]
+      ],
+      "cost": {
+        "native_gates": 8,
+        "depth": 6,
+        "ancilla": 0,
+        "T_proxy": 14,
+        "entangler_proxy": 15
+      },
+      "exact_R4_amplitude_checks": 8
+    },
+    {
+      "id": "power2_indicator-4",
+      "chart": "mersenne",
+      "n": 4,
+      "width_with_ancillas": 6,
+      "global_phase": 0,
+      "actual_gates": [
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "P8",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "P8",
+          4,
+          7
+        ],
+        [
+          "CCX",
+          0,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "P8",
+          4,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "P8",
+          5,
+          1
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "P8",
+          5,
+          1
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "cost": {
+        "native_gates": 23,
+        "depth": 23,
+        "ancilla": 2,
+        "T_proxy": 89,
+        "entangler_proxy": 78
+      },
+      "exact_R4_amplitude_checks": 16
+    },
+    {
+      "id": "fibonacci_indicator-4",
+      "chart": "triangular",
+      "n": 4,
+      "width_with_ancillas": 7,
+      "global_phase": 0,
+      "actual_gates": [
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "P8",
+          4,
+          1
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "P8",
+          3,
+          1
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "P8",
+          4,
+          7
+        ],
+        [
+          "CCX",
+          1,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "P8",
+          4,
+          7
+        ],
+        [
+          "CCX",
+          2,
+          3,
+          4
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "P8",
+          5,
+          2
+        ],
+        [
+          "CCX",
+          4,
+          3,
+          5
+        ],
+        [
+          "CCX",
+          1,
+          2,
+          4
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CCX",
+          4,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          5,
+          3,
+          6
+        ],
+        [
+          "P8",
+          6,
+          6
+        ],
+        [
+          "CCX",
+          5,
+          3,
+          6
+        ],
+        [
+          "CCX",
+          4,
+          2,
+          5
+        ],
+        [
+          "CCX",
+          0,
+          1,
+          4
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          0,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "cost": {
+        "native_gates": 30,
+        "depth": 25,
+        "ancilla": 3,
+        "T_proxy": 116,
+        "entangler_proxy": 104
+      },
+      "exact_R4_amplitude_checks": 16
+    },
+    {
+      "id": "population_parity-8",
+      "chart": "mersenne",
+      "n": 8,
+      "width_with_ancillas": 8,
+      "global_phase": 0,
+      "actual_gates": [
+        [
+          "CX",
+          0,
+          1
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "P8",
+          7,
+          1
+        ],
+        [
+          "CX",
+          6,
+          7
+        ],
+        [
+          "CX",
+          5,
+          6
+        ],
+        [
+          "CX",
+          4,
+          5
+        ],
+        [
+          "CX",
+          3,
+          4
+        ],
+        [
+          "CX",
+          2,
+          3
+        ],
+        [
+          "CX",
+          1,
+          2
+        ],
+        [
+          "CX",
+          0,
+          1
+        ]
+      ],
+      "cost": {
+        "native_gates": 15,
+        "depth": 15,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 14
+      },
+      "exact_R4_amplitude_checks": 256
+    }
+  ]
+}

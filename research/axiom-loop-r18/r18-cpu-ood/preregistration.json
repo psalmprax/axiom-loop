@@ -1,0 +1,38 @@
+{
+  "allowance_us": 60000,
+  "development_seed": 581901,
+  "development_excluded_ops": [
+    21,
+    23
+  ],
+  "test_seeds": [
+    581902,
+    581903
+  ],
+  "family_forced_ops": [
+    21,
+    23
+  ],
+  "test_tasks_per_panel_family": 24,
+  "baseline_modes": [
+    "plain",
+    "diverse",
+    "incumbent",
+    "random"
+  ],
+  "candidate_modes": [
+    "geometry",
+    "repair"
+  ],
+  "criterion": "strict accepted within CPU allowance; promote only positive paired gain p<=.05, no loss per panel/family and <=1.05 incumbent mean CPU",
+  "widths": [
+    192,
+    640
+  ],
+  "native_fractions": [
+    0.72,
+    0.44
+  ],
+  "query_cap": 2,
+  "pinned_nnps": "128ef705dcb04acdaa6ebc88e61ed1a478aacb33"
+}

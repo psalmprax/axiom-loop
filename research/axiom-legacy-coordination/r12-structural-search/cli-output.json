@@ -1,0 +1,458 @@
+{
+  "attempts": [
+    {
+      "certificate": {
+        "absolute_phase_preserved": true,
+        "anf_sha256": "60608c3d0caa39d7e73f9aae60988c4a644c84172bcc72d8d9e2c1bb7a399a39",
+        "candidate_gates": 3,
+        "candidate_sha256": "07f332faca00e6df710f66897dbdfec4f67f3aad37d4fa641d0cb0c1d8440bdc",
+        "candidate_stats": {
+          "max_degree": 2,
+          "output_total_terms": 6,
+          "peak_total_terms": 7,
+          "work": 2
+        },
+        "coherent_unitary_equality": true,
+        "n": 4,
+        "source_gates": 2,
+        "source_sha256": "410283b46f555fa1e3552e603ceb4dbf53d1890b95a30b1f938327f463a219ab",
+        "source_stats": {
+          "max_degree": 2,
+          "output_total_terms": 6,
+          "peak_total_terms": 6,
+          "work": 2
+        },
+        "status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+        "term_cap": 200000,
+        "work_cap": 10000000
+      },
+      "eligible": true,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      },
+      "route": "window-source",
+      "trace": [
+        {
+          "cache_hit": false,
+          "columns": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "end": 2,
+          "exact_moves_ranked": 16,
+          "final_ccx": 1,
+          "final_cost": 9,
+          "initial_ccx": 2,
+          "initial_cost": 14,
+          "moves": [
+            [
+              "c",
+              1,
+              2
+            ]
+          ],
+          "signature": "ea2260460445d1c70fc781a04b44af75ae3d92861f016a89faf98bb9287a8a47",
+          "start": 0,
+          "states": 10,
+          "trace": [
+            {
+              "counts": {
+                "bounded_cost": 3,
+                "duplicate": 1,
+                "incumbent": 1,
+                "new": 5
+              },
+              "examples": [
+                {
+                  "ccx": 1,
+                  "cost": 9,
+                  "gain": 5,
+                  "move": [
+                    "c",
+                    1,
+                    2
+                  ],
+                  "signature": "5358f2cfb27f9fe5682dadcac060e0de05fe16e8dafe3b1bc39ecbe05693b6ef"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 9,
+                  "gain": 5,
+                  "move": [
+                    "c",
+                    2,
+                    1
+                  ],
+                  "signature": "169aa53f206ab9f446aa911e922b4c5a977e239d7c088f7b3d22cd7cd2fef0c3"
+                },
+                {
+                  "ccx": 2,
+                  "cost": 17,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    1,
+                    0
+                  ],
+                  "signature": "5044840fa123c012320f2e8d25fc1c934cbeeb57d77b386b6b35b6aa65cb401c"
+                },
+                {
+                  "ccx": 3,
+                  "cost": 24,
+                  "gain": -10,
+                  "move": [
+                    "c",
+                    0,
+                    1
+                  ],
+                  "signature": "8c396636c9aa2428c6f010666af6df29f8991231259853af13b3e7041ecc5211"
+                },
+                {
+                  "ccx": 3,
+                  "cost": 24,
+                  "gain": -10,
+                  "move": [
+                    "c",
+                    0,
+                    2
+                  ],
+                  "signature": "eddaded6d8f14c1515788c2430d7e9a73b517828cbc7d5e192863afd63fcbf2b"
+                }
+              ],
+              "frontier": 1,
+              "step": 0
+            },
+            {
+              "counts": {
+                "new": 4
+              },
+              "examples": [
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    0,
+                    1
+                  ],
+                  "signature": "8bfc58f6beb1111b03b8570813de8bde55e030f89a38fb8d7afada5315ca8ea5"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    1,
+                    0
+                  ],
+                  "signature": "54f89a1ba44fa5b5cbbc7fb1b26a5a273288b7b586652ef828ccf31ee8bc1835"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    0,
+                    2
+                  ],
+                  "signature": "7afbee8095b8f062b5fc0adc5f5fcd41011b531a90a958cf5eb70342ccc4a7dc"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    2,
+                    0
+                  ],
+                  "signature": "3fbf3f5446d88b8fe6f51f1c290797906ba4ccabf4838bc3201262252897a60a"
+                }
+              ],
+              "frontier": 2,
+              "step": 1
+            },
+            {
+              "counts": {
+                "duplicate": 6
+              },
+              "examples": [],
+              "frontier": 3,
+              "step": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "eligible": true,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      },
+      "route": "window-incumbent",
+      "trace": [
+        {
+          "cache_hit": true,
+          "columns": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "end": 2,
+          "exact_moves_ranked": 16,
+          "final_ccx": 1,
+          "final_cost": 9,
+          "initial_ccx": 2,
+          "initial_cost": 14,
+          "moves": [
+            [
+              "c",
+              1,
+              2
+            ]
+          ],
+          "signature": "ea2260460445d1c70fc781a04b44af75ae3d92861f016a89faf98bb9287a8a47",
+          "start": 0,
+          "states": 10,
+          "trace": [
+            {
+              "counts": {
+                "bounded_cost": 3,
+                "duplicate": 1,
+                "incumbent": 1,
+                "new": 5
+              },
+              "examples": [
+                {
+                  "ccx": 1,
+                  "cost": 9,
+                  "gain": 5,
+                  "move": [
+                    "c",
+                    1,
+                    2
+                  ],
+                  "signature": "5358f2cfb27f9fe5682dadcac060e0de05fe16e8dafe3b1bc39ecbe05693b6ef"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 9,
+                  "gain": 5,
+                  "move": [
+                    "c",
+                    2,
+                    1
+                  ],
+                  "signature": "169aa53f206ab9f446aa911e922b4c5a977e239d7c088f7b3d22cd7cd2fef0c3"
+                },
+                {
+                  "ccx": 2,
+                  "cost": 17,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    1,
+                    0
+                  ],
+                  "signature": "5044840fa123c012320f2e8d25fc1c934cbeeb57d77b386b6b35b6aa65cb401c"
+                },
+                {
+                  "ccx": 3,
+                  "cost": 24,
+                  "gain": -10,
+                  "move": [
+                    "c",
+                    0,
+                    1
+                  ],
+                  "signature": "8c396636c9aa2428c6f010666af6df29f8991231259853af13b3e7041ecc5211"
+                },
+                {
+                  "ccx": 3,
+                  "cost": 24,
+                  "gain": -10,
+                  "move": [
+                    "c",
+                    0,
+                    2
+                  ],
+                  "signature": "eddaded6d8f14c1515788c2430d7e9a73b517828cbc7d5e192863afd63fcbf2b"
+                }
+              ],
+              "frontier": 1,
+              "step": 0
+            },
+            {
+              "counts": {
+                "new": 4
+              },
+              "examples": [
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    0,
+                    1
+                  ],
+                  "signature": "8bfc58f6beb1111b03b8570813de8bde55e030f89a38fb8d7afada5315ca8ea5"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    1,
+                    0
+                  ],
+                  "signature": "54f89a1ba44fa5b5cbbc7fb1b26a5a273288b7b586652ef828ccf31ee8bc1835"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    0,
+                    2
+                  ],
+                  "signature": "7afbee8095b8f062b5fc0adc5f5fcd41011b531a90a958cf5eb70342ccc4a7dc"
+                },
+                {
+                  "ccx": 1,
+                  "cost": 12,
+                  "gain": -3,
+                  "move": [
+                    "c",
+                    2,
+                    0
+                  ],
+                  "signature": "3fbf3f5446d88b8fe6f51f1c290797906ba4ccabf4838bc3201262252897a60a"
+                }
+              ],
+              "frontier": 2,
+              "step": 1
+            },
+            {
+              "counts": {
+                "duplicate": 6
+              },
+              "examples": [],
+              "frontier": 3,
+              "step": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseline": [
+    [
+      "CCX",
+      0,
+      1,
+      3
+    ],
+    [
+      "CCX",
+      0,
+      2,
+      3
+    ]
+  ],
+  "baseline_metrics": {
+    "ccx": 2,
+    "cx": 0,
+    "depth": 2,
+    "gates": 2,
+    "swaps": 0,
+    "weighted_cost": 14,
+    "x": 0
+  },
+  "cache": {
+    "entries": 1,
+    "hits": 1,
+    "misses": 1,
+    "negative_hits": 0
+  },
+  "certificate": {
+    "absolute_phase_preserved": true,
+    "anf_sha256": "60608c3d0caa39d7e73f9aae60988c4a644c84172bcc72d8d9e2c1bb7a399a39",
+    "candidate_gates": 3,
+    "candidate_sha256": "07f332faca00e6df710f66897dbdfec4f67f3aad37d4fa641d0cb0c1d8440bdc",
+    "candidate_stats": {
+      "max_degree": 2,
+      "output_total_terms": 6,
+      "peak_total_terms": 7,
+      "work": 2
+    },
+    "coherent_unitary_equality": true,
+    "n": 4,
+    "source_gates": 2,
+    "source_sha256": "410283b46f555fa1e3552e603ceb4dbf53d1890b95a30b1f938327f463a219ab",
+    "source_stats": {
+      "max_degree": 2,
+      "output_total_terms": 6,
+      "peak_total_terms": 6,
+      "work": 2
+    },
+    "status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+    "term_cap": 200000,
+    "work_cap": 10000000
+  },
+  "elapsed_s": 0.007435698999984197,
+  "kind": "window-source",
+  "n": 4,
+  "selected": [
+    [
+      "CX",
+      2,
+      1
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      3
+    ],
+    [
+      "CX",
+      2,
+      1
+    ]
+  ],
+  "selected_metrics": {
+    "ccx": 1,
+    "cx": 2,
+    "depth": 3,
+    "gates": 3,
+    "swaps": 0,
+    "weighted_cost": 9,
+    "x": 0
+  },
+  "status": "IMPROVED"
+}

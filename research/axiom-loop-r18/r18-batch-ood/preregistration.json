@@ -1,0 +1,53 @@
+{
+  "allowance_us_per_task_aggregate": 65000,
+  "batch": 8,
+  "dev_seed": 582101,
+  "heldout_seeds": [
+    582102,
+    582103
+  ],
+  "family_forced_ops": [
+    21,
+    23
+  ],
+  "test_tasks_per_panel_family": 32,
+  "baseline_modes": [
+    "plain",
+    "diverse",
+    "incumbent",
+    "random"
+  ],
+  "candidate_modes": [
+    "geometry",
+    "repair"
+  ],
+  "configs": [
+    [
+      192,
+      18000
+    ],
+    [
+      640,
+      18000
+    ],
+    [
+      640,
+      35000
+    ]
+  ],
+  "repair_initial_native_us": [
+    [
+      192,
+      12000
+    ],
+    [
+      640,
+      12000
+    ],
+    [
+      640,
+      22000
+    ]
+  ],
+  "criterion": "candidate strictly improves paired exact p<=.05, no negative panel/family, <=1.05 baseline CPU and both within aggregate allowance; all six modes frozen before holdout"
+}

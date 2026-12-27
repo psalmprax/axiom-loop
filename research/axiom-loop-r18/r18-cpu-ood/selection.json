@@ -1,0 +1,42 @@
+{
+  "configs": {
+    "plain": {
+      "width": 192,
+      "frac": 0.72,
+      "dev_strict": 1,
+      "dev_mean_cpu_us": 76736.00037499976
+    },
+    "diverse": {
+      "width": 192,
+      "frac": 0.72,
+      "dev_strict": 0,
+      "dev_mean_cpu_us": 114221.82404166616
+    },
+    "incumbent": {
+      "width": 640,
+      "frac": 0.72,
+      "dev_strict": 0,
+      "dev_mean_cpu_us": 92142.1878750003
+    },
+    "geometry": {
+      "width": 192,
+      "frac": 0.72,
+      "dev_strict": 0,
+      "dev_mean_cpu_us": 94228.71387500006
+    },
+    "random": {
+      "width": 640,
+      "frac": 0.72,
+      "dev_strict": 0,
+      "dev_mean_cpu_us": 103503.08204166684
+    },
+    "repair": {
+      "width": 640,
+      "frac": 0.44,
+      "dev_strict": 1,
+      "dev_mean_cpu_us": 107465.73641666677
+    }
+  },
+  "baseline": "plain",
+  "candidate": "repair"
+}

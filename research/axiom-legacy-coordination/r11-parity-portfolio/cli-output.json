@@ -1,0 +1,226 @@
+{
+  "attempts": [
+    {
+      "arm": "local-source",
+      "details": [
+        {
+          "end": 2,
+          "gain_trace": [
+            5
+          ],
+          "initial_ccx": 2,
+          "local_weighted_saving": 5,
+          "shears": 1,
+          "start": 0,
+          "transformed_ccx": 1
+        }
+      ],
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    },
+    {
+      "arm": "local-incumbent",
+      "details": [],
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    },
+    {
+      "arm": "global-parity",
+      "details": {
+        "coordinate": 0,
+        "gain_trace": [
+          5
+        ],
+        "initial_ccx": 2,
+        "local_weighted_saving": 5,
+        "shears": 1,
+        "transformed_ccx": 1
+      },
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    },
+    {
+      "arm": "global-parity+rewrite",
+      "details": {
+        "coordinate": 0,
+        "gain_trace": [
+          5
+        ],
+        "initial_ccx": 2,
+        "local_weighted_saving": 5,
+        "shears": 1,
+        "transformed_ccx": 1
+      },
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    },
+    {
+      "arm": "global-parity",
+      "details": {
+        "coordinate": 1,
+        "gain_trace": [],
+        "initial_ccx": 1,
+        "local_weighted_saving": 0,
+        "shears": 0,
+        "transformed_ccx": 1
+      },
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    },
+    {
+      "arm": "global-parity+rewrite",
+      "details": {
+        "coordinate": 1,
+        "gain_trace": [],
+        "initial_ccx": 1,
+        "local_weighted_saving": 0,
+        "shears": 0,
+        "transformed_ccx": 1
+      },
+      "eligible": false,
+      "metrics": {
+        "ccx": 1,
+        "cx": 2,
+        "depth": 3,
+        "gates": 3,
+        "swaps": 0,
+        "weighted_cost": 9,
+        "x": 0
+      }
+    }
+  ],
+  "base_s": 0.019024220000119385,
+  "baseline": [
+    [
+      "CX",
+      2,
+      3
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "CX",
+      2,
+      3
+    ]
+  ],
+  "baseline_metrics": {
+    "ccx": 1,
+    "cx": 2,
+    "depth": 3,
+    "gates": 3,
+    "swaps": 0,
+    "weighted_cost": 9,
+    "x": 0
+  },
+  "certificate": {
+    "absolute_phase_preserved": true,
+    "anf_sha256": "7f4258be5144261ed72638cd777e05906491f6ab46f6c1f1b608d2d9b3c126bd",
+    "candidate_gates": 3,
+    "candidate_sha256": "afecce36b1c4debe5466a2744b4aadf59dc7e49bfd36a149a9fe7da539faa189",
+    "candidate_stats": {
+      "max_degree": 2,
+      "output_total_terms": 6,
+      "peak_total_terms": 6,
+      "work": 1
+    },
+    "coherent_unitary_equality": true,
+    "n": 4,
+    "source_gates": 2,
+    "source_sha256": "8e4e55db2ab5aadbfa0ea4c743427c56868e05a5dc69548152b11ca6df573557",
+    "source_stats": {
+      "max_degree": 2,
+      "output_total_terms": 6,
+      "peak_total_terms": 6,
+      "work": 2
+    },
+    "status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+    "term_cap": 100000,
+    "work_cap": 5000000
+  },
+  "degree": 2,
+  "n": 4,
+  "selected": [
+    [
+      "CX",
+      2,
+      3
+    ],
+    [
+      "CCX",
+      0,
+      1,
+      2
+    ],
+    [
+      "CX",
+      2,
+      3
+    ]
+  ],
+  "selected_kind": "archived-or-live-portfolio",
+  "selected_metrics": {
+    "ccx": 1,
+    "cx": 2,
+    "depth": 3,
+    "gates": 3,
+    "swaps": 0,
+    "weighted_cost": 9,
+    "x": 0
+  },
+  "source_metrics": {
+    "ccx": 2,
+    "cx": 0,
+    "depth": 2,
+    "gates": 2,
+    "swaps": 0,
+    "weighted_cost": 14,
+    "x": 0
+  },
+  "status": "RETAINED",
+  "total_s": 0.02141185900018172
+}

@@ -1,0 +1,570 @@
+{
+  "n": 7,
+  "global_phase": 0,
+  "selected_gates": [
+    [
+      "CX",
+      1,
+      3
+    ],
+    [
+      "CX",
+      2,
+      6
+    ],
+    [
+      "CX",
+      1,
+      4
+    ],
+    [
+      "P8",
+      3,
+      2
+    ],
+    [
+      "CX",
+      2,
+      3
+    ],
+    [
+      "P8",
+      3,
+      1
+    ],
+    [
+      "CX",
+      5,
+      3
+    ],
+    [
+      "P8",
+      3,
+      1
+    ],
+    [
+      "P8",
+      6,
+      6
+    ],
+    [
+      "CX",
+      3,
+      6
+    ],
+    [
+      "CX",
+      1,
+      3
+    ],
+    [
+      "CX",
+      0,
+      3
+    ],
+    [
+      "P8",
+      4,
+      1
+    ],
+    [
+      "CX",
+      6,
+      4
+    ],
+    [
+      "P8",
+      4,
+      2
+    ],
+    [
+      "CX",
+      0,
+      4
+    ],
+    [
+      "P8",
+      4,
+      7
+    ],
+    [
+      "P8",
+      3,
+      3
+    ],
+    [
+      "CX",
+      2,
+      3
+    ],
+    [
+      "CX",
+      3,
+      6
+    ],
+    [
+      "CX",
+      0,
+      3
+    ],
+    [
+      "CX",
+      3,
+      4
+    ],
+    [
+      "CX",
+      5,
+      3
+    ],
+    [
+      "P8",
+      6,
+      7
+    ],
+    [
+      "CX",
+      1,
+      6
+    ],
+    [
+      "CX",
+      6,
+      4
+    ],
+    [
+      "CX",
+      0,
+      6
+    ],
+    [
+      "CX",
+      5,
+      6
+    ],
+    [
+      "P8",
+      6,
+      6
+    ],
+    [
+      "CX",
+      5,
+      6
+    ]
+  ],
+  "method": "atom_walk+phase_float",
+  "baseline": {
+    "native": 34,
+    "cx": 24,
+    "entanglers": 24,
+    "t": 6,
+    "ccx": 0,
+    "weighted": 34,
+    "depth": 25
+  },
+  "selected": {
+    "native": 30,
+    "cx": 20,
+    "entanglers": 20,
+    "t": 6,
+    "ccx": 0,
+    "weighted": 30,
+    "depth": 19
+  },
+  "certificate": {
+    "output_rows": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "coefficient_count": 38,
+    "sha256": "43789f56c12f8cc036291ca0871a0028a0fc595ba94e77a42d0cf68c55acc17f"
+  },
+  "attempts": [
+    {
+      "method": "selective",
+      "metrics": {
+        "native": 34,
+        "cx": 24,
+        "entanglers": 24,
+        "t": 6,
+        "ccx": 0,
+        "weighted": 34,
+        "depth": 25
+      },
+      "eligible": true,
+      "trace": [
+        {
+          "id": 0,
+          "metrics": {
+            "native": 46,
+            "cx": 36,
+            "entanglers": 36,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 46,
+            "depth": 21
+          },
+          "eligible": false,
+          "block_fusions": 0,
+          "pivot_steps": 10,
+          "forward_cx": 18,
+          "restore_cx": 18
+        },
+        {
+          "id": 1,
+          "metrics": {
+            "native": 35,
+            "cx": 25,
+            "entanglers": 25,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 35,
+            "depth": 22
+          },
+          "eligible": false,
+          "block_fusions": 8,
+          "pivot_steps": 7,
+          "forward_cx": 16,
+          "restore_cx": 9
+        },
+        {
+          "id": 2,
+          "metrics": {
+            "native": 44,
+            "cx": 34,
+            "entanglers": 34,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 44,
+            "depth": 25
+          },
+          "eligible": false,
+          "block_fusions": 2,
+          "pivot_steps": 9,
+          "forward_cx": 17,
+          "restore_cx": 17
+        },
+        {
+          "id": 3,
+          "metrics": {
+            "native": 39,
+            "cx": 29,
+            "entanglers": 29,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 39,
+            "depth": 22
+          },
+          "eligible": false,
+          "block_fusions": 4,
+          "pivot_steps": 9,
+          "forward_cx": 15,
+          "restore_cx": 14
+        },
+        {
+          "id": 4,
+          "metrics": {
+            "native": 42,
+            "cx": 32,
+            "entanglers": 32,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 42,
+            "depth": 21
+          },
+          "eligible": false,
+          "block_fusions": 2,
+          "pivot_steps": 10,
+          "forward_cx": 16,
+          "restore_cx": 16
+        },
+        {
+          "id": 5,
+          "metrics": {
+            "native": 42,
+            "cx": 32,
+            "entanglers": 32,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 42,
+            "depth": 21
+          },
+          "eligible": false,
+          "block_fusions": 2,
+          "pivot_steps": 10,
+          "forward_cx": 16,
+          "restore_cx": 16
+        },
+        {
+          "id": 6,
+          "metrics": {
+            "native": 46,
+            "cx": 36,
+            "entanglers": 36,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 46,
+            "depth": 27
+          },
+          "eligible": false,
+          "block_fusions": 4,
+          "pivot_steps": 10,
+          "forward_cx": 18,
+          "restore_cx": 18
+        },
+        {
+          "id": 7,
+          "metrics": {
+            "native": 39,
+            "cx": 29,
+            "entanglers": 29,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 39,
+            "depth": 22
+          },
+          "eligible": false,
+          "block_fusions": 4,
+          "pivot_steps": 9,
+          "forward_cx": 15,
+          "restore_cx": 14
+        }
+      ]
+    },
+    {
+      "method": "atom_walk",
+      "metrics": {
+        "native": 30,
+        "cx": 20,
+        "entanglers": 20,
+        "t": 6,
+        "ccx": 0,
+        "weighted": 30,
+        "depth": 21
+      },
+      "eligible": true,
+      "trace": [
+        {
+          "representation": "native",
+          "mode": 0,
+          "metrics": {
+            "native": 31,
+            "cx": 21,
+            "entanglers": 21,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 31,
+            "depth": 21
+          },
+          "eligible": true,
+          "expanded": 2398,
+          "states": 77950,
+          "beam": 128
+        },
+        {
+          "representation": "native",
+          "mode": 1,
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 21
+          },
+          "eligible": true,
+          "expanded": 2265,
+          "states": 70575,
+          "beam": 128
+        }
+      ]
+    },
+    {
+      "method": "phase_float",
+      "metrics": {
+        "native": 33,
+        "cx": 23,
+        "entanglers": 23,
+        "t": 6,
+        "ccx": 0,
+        "weighted": 33,
+        "depth": 19
+      },
+      "eligible": true,
+      "trace": [
+        {
+          "method": "commuting-cancel",
+          "metrics": {
+            "native": 34,
+            "cx": 24,
+            "entanglers": 24,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 34,
+            "depth": 25
+          },
+          "moved_gate_phase_pairs": 0,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "right-float-cancel",
+          "metrics": {
+            "native": 34,
+            "cx": 24,
+            "entanglers": 24,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 34,
+            "depth": 25
+          },
+          "moved_gate_phase_pairs": 0,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "right-float-block-cancel",
+          "metrics": {
+            "native": 33,
+            "cx": 23,
+            "entanglers": 23,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 33,
+            "depth": 23
+          },
+          "moved_gate_phase_pairs": 0,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "left-float-cancel",
+          "metrics": {
+            "native": 34,
+            "cx": 24,
+            "entanglers": 24,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 34,
+            "depth": 20
+          },
+          "moved_gate_phase_pairs": 30,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "left-float-block-cancel",
+          "metrics": {
+            "native": 33,
+            "cx": 23,
+            "entanglers": 23,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 33,
+            "depth": 19
+          },
+          "moved_gate_phase_pairs": 30,
+          "canceled_pairs": 0,
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "method": "atom_walk+phase_float",
+      "metrics": {
+        "native": 30,
+        "cx": 20,
+        "entanglers": 20,
+        "t": 6,
+        "ccx": 0,
+        "weighted": 30,
+        "depth": 19
+      },
+      "eligible": true,
+      "trace": [
+        {
+          "method": "commuting-cancel",
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 21
+          },
+          "moved_gate_phase_pairs": 0,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "right-float-cancel",
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 22
+          },
+          "moved_gate_phase_pairs": 3,
+          "canceled_pairs": 0,
+          "eligible": false
+        },
+        {
+          "method": "right-float-block-cancel",
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 22
+          },
+          "moved_gate_phase_pairs": 3,
+          "canceled_pairs": 0,
+          "eligible": false
+        },
+        {
+          "method": "left-float-cancel",
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 19
+          },
+          "moved_gate_phase_pairs": 17,
+          "canceled_pairs": 0,
+          "eligible": true
+        },
+        {
+          "method": "left-float-block-cancel",
+          "metrics": {
+            "native": 30,
+            "cx": 20,
+            "entanglers": 20,
+            "t": 6,
+            "ccx": 0,
+            "weighted": 30,
+            "depth": 19
+          },
+          "moved_gate_phase_pairs": 17,
+          "canceled_pairs": 0,
+          "eligible": true
+        }
+      ]
+    }
+  ]
+}

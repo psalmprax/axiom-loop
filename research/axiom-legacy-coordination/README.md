@@ -1,0 +1,5 @@
+# AXIOM-LOOP historical coordination research R8–R12
+
+Selected earlier prime/zeta, constants/parity, reversible arithmetic, orchestrator and structural search source/receipts. Retained as opt-in research, not production-default replacement. Prime/index/constant coordinates did not demonstrate universal predictive superiority; exact semantic verification, matched controls and negative outcomes remain essential. The individual original READMEs describe scoped gains and limits.
+
+R12 structural search includes pinned LOOP and APEDP verification dependency source and R11 parity portfolio only to reproduce the experiment, not as a second production verifier. Some exact byte-identical dependencies are deduplicated against the separately archived R15 coordination research. Run `python restore_evidence.py` here to expand SHA-verified gzip fixtures and copy identical dependencies. It refuses to overwrite locally changed files. Original large snapshots and personal workspace references are excluded; see `excluded-paths.json`.

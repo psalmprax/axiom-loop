@@ -1,0 +1,2663 @@
+{
+  "source_sha256": "9d34eea54b208701a80bae75ae45136943a62b408560d2a778ae1c59cffb9c06",
+  "rows": [
+    {
+      "id": "odd_even-4",
+      "n": 4,
+      "family": "odd_even",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 80,
+            "depth": 64,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 1,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "odd_even-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 33,
+            "depth": 28,
+            "ancilla": 3,
+            "T_proxy": 149,
+            "entangler_proxy": 122
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 86,
+            "depth": 67,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 33,
+          "depth": 28,
+          "ancilla": 3,
+          "T_proxy": 149,
+          "entangler_proxy": 122
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "fibonacci",
+      "best_constant_cost": {
+        "native_gates": 32,
+        "depth": 27,
+        "ancilla": 3,
+        "T_proxy": 121,
+        "entangler_proxy": 102
+      }
+    },
+    {
+      "id": "population_parity-4",
+      "n": 4,
+      "family": "population_parity",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 38,
+            "depth": 29,
+            "ancilla": 0,
+            "T_proxy": 50,
+            "entangler_proxy": 36
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 88,
+            "depth": 66,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 7,
+            "depth": 7,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 6
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 7,
+          "depth": 7,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 6
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 7,
+        "depth": 7,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 6
+      }
+    },
+    {
+      "id": "population_parity-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 50,
+            "depth": 47,
+            "ancilla": 3,
+            "T_proxy": 236,
+            "entangler_proxy": 194
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 86,
+            "depth": 65,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 50,
+          "depth": 47,
+          "ancilla": 3,
+          "T_proxy": 236,
+          "entangler_proxy": 194
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "fibonacci_weight_control",
+      "best_constant_cost": {
+        "native_gates": 32,
+        "depth": 31,
+        "ancilla": 3,
+        "T_proxy": 146,
+        "entangler_proxy": 124
+      }
+    },
+    {
+      "id": "valuation_mod8-4",
+      "n": 4,
+      "family": "valuation_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 53,
+            "depth": 48,
+            "ancilla": 3,
+            "T_proxy": 226,
+            "entangler_proxy": 184
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 96,
+            "depth": 72,
+            "ancilla": 3,
+            "T_proxy": 341,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 42,
+            "depth": 30,
+            "ancilla": 3,
+            "T_proxy": 128,
+            "entangler_proxy": 108
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 42,
+          "depth": 30,
+          "ancilla": 3,
+          "T_proxy": 128,
+          "entangler_proxy": 108
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 53,
+        "depth": 48,
+        "ancilla": 3,
+        "T_proxy": 226,
+        "entangler_proxy": 184
+      }
+    },
+    {
+      "id": "valuation_mod8-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 39,
+            "depth": 36,
+            "ancilla": 3,
+            "T_proxy": 192,
+            "entangler_proxy": 158
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 88,
+            "depth": 68,
+            "ancilla": 3,
+            "T_proxy": 341,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 39,
+          "depth": 36,
+          "ancilla": 3,
+          "T_proxy": 192,
+          "entangler_proxy": 158
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "fibonacci",
+      "best_constant_cost": {
+        "native_gates": 36,
+        "depth": 32,
+        "ancilla": 3,
+        "T_proxy": 123,
+        "entangler_proxy": 105
+      }
+    },
+    {
+      "id": "power2_indicator-4",
+      "n": 4,
+      "family": "power2_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 61,
+            "depth": 51,
+            "ancilla": 3,
+            "T_proxy": 180,
+            "entangler_proxy": 144
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 52,
+            "depth": 35,
+            "ancilla": 3,
+            "T_proxy": 172,
+            "entangler_proxy": 144
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 52,
+          "depth": 35,
+          "ancilla": 3,
+          "T_proxy": 172,
+          "entangler_proxy": 144
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 23,
+        "depth": 23,
+        "ancilla": 2,
+        "T_proxy": 89,
+        "entangler_proxy": 78
+      }
+    },
+    {
+      "id": "power2_indicator-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 48,
+            "depth": 43,
+            "ancilla": 3,
+            "T_proxy": 197,
+            "entangler_proxy": 160
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 46,
+            "depth": 33,
+            "ancilla": 3,
+            "T_proxy": 172,
+            "entangler_proxy": 144
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 46,
+          "depth": 33,
+          "ancilla": 3,
+          "T_proxy": 172,
+          "entangler_proxy": 144
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "triangular_weight_control",
+      "best_constant_cost": {
+        "native_gates": 31,
+        "depth": 29,
+        "ancilla": 3,
+        "T_proxy": 131,
+        "entangler_proxy": 114
+      }
+    },
+    {
+      "id": "fibonacci_indicator-4",
+      "n": 4,
+      "family": "fibonacci_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 44,
+            "depth": 37,
+            "ancilla": 3,
+            "T_proxy": 180,
+            "entangler_proxy": 148
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 70,
+            "depth": 51,
+            "ancilla": 3,
+            "T_proxy": 258,
+            "entangler_proxy": 216
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 44,
+          "depth": 37,
+          "ancilla": 3,
+          "T_proxy": 180,
+          "entangler_proxy": 148
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "triangular",
+      "best_constant_cost": {
+        "native_gates": 30,
+        "depth": 25,
+        "ancilla": 3,
+        "T_proxy": 116,
+        "entangler_proxy": 104
+      }
+    },
+    {
+      "id": "fibonacci_indicator-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 57,
+            "depth": 50,
+            "ancilla": 3,
+            "T_proxy": 203,
+            "entangler_proxy": 164
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 68,
+            "depth": 49,
+            "ancilla": 3,
+            "T_proxy": 258,
+            "entangler_proxy": 216
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 57,
+          "depth": 50,
+          "ancilla": 3,
+          "T_proxy": 203,
+          "entangler_proxy": 164
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 28,
+        "depth": 25,
+        "ancilla": 3,
+        "T_proxy": 117,
+        "entangler_proxy": 102
+      }
+    },
+    {
+      "id": "odd_exponent5_log-4",
+      "n": 4,
+      "family": "odd_exponent5_log",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 17,
+            "depth": 16,
+            "ancilla": 2,
+            "T_proxy": 68,
+            "entangler_proxy": 56
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 60,
+            "depth": 48,
+            "ancilla": 3,
+            "T_proxy": 256,
+            "entangler_proxy": 216
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 17,
+          "depth": 16,
+          "ancilla": 2,
+          "T_proxy": 68,
+          "entangler_proxy": 56
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "triangular_weight_control",
+      "best_constant_cost": {
+        "native_gates": 15,
+        "depth": 12,
+        "ancilla": 1,
+        "T_proxy": 19,
+        "entangler_proxy": 20
+      }
+    },
+    {
+      "id": "odd_exponent5_log-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 44,
+            "depth": 41,
+            "ancilla": 3,
+            "T_proxy": 207,
+            "entangler_proxy": 170
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 66,
+            "depth": 50,
+            "ancilla": 3,
+            "T_proxy": 256,
+            "entangler_proxy": 216
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 44,
+          "depth": 41,
+          "ancilla": 3,
+          "T_proxy": 207,
+          "entangler_proxy": 170
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 44,
+        "depth": 41,
+        "ancilla": 3,
+        "T_proxy": 207,
+        "entangler_proxy": 170
+      }
+    },
+    {
+      "id": "modular_cube_residue-4",
+      "n": 4,
+      "family": "modular_cube_residue",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 7,
+            "depth": 6,
+            "ancilla": 0,
+            "T_proxy": 4,
+            "entangler_proxy": 3
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 80,
+            "depth": 64,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 7,
+          "depth": 6,
+          "ancilla": 0,
+          "T_proxy": 4,
+          "entangler_proxy": 3
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 7,
+        "depth": 6,
+        "ancilla": 0,
+        "T_proxy": 4,
+        "entangler_proxy": 3
+      }
+    },
+    {
+      "id": "modular_cube_residue-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 37,
+            "depth": 35,
+            "ancilla": 3,
+            "T_proxy": 190,
+            "entangler_proxy": 157
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 86,
+            "depth": 67,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 37,
+          "depth": 35,
+          "ancilla": 3,
+          "T_proxy": 190,
+          "entangler_proxy": 157
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 35,
+        "depth": 31,
+        "ancilla": 2,
+        "T_proxy": 115,
+        "entangler_proxy": 99
+      }
+    },
+    {
+      "id": "popcount_mod8-4",
+      "n": 4,
+      "family": "popcount_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 4,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 4,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 110,
+            "depth": 82,
+            "ancilla": 3,
+            "T_proxy": 428,
+            "entangler_proxy": 360
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 4,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 4,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 4,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 4,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "popcount_mod8-histogram-control-4",
+      "n": 4,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 46,
+            "depth": 41,
+            "ancilla": 3,
+            "T_proxy": 189,
+            "entangler_proxy": 154
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 116,
+            "depth": 86,
+            "ancilla": 3,
+            "T_proxy": 428,
+            "entangler_proxy": 360
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 46,
+          "depth": 41,
+          "ancilla": 3,
+          "T_proxy": 189,
+          "entangler_proxy": 154
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "fibonacci_weight_control",
+      "best_constant_cost": {
+        "native_gates": 44,
+        "depth": 41,
+        "ancilla": 3,
+        "T_proxy": 206,
+        "entangler_proxy": 172
+      }
+    },
+    {
+      "id": "mersenne_aligned-4",
+      "n": 4,
+      "family": "mersenne_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 4,
+            "depth": 4,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 8
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 80,
+            "depth": 64,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 4,
+          "depth": 4,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 8
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 4,
+        "depth": 4,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 8
+      }
+    },
+    {
+      "id": "log5_aligned-4",
+      "n": 4,
+      "family": "log5_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 3,
+            "depth": 3,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 7
+          },
+          "checked_basis": 16
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 80,
+            "depth": 64,
+            "ancilla": 3,
+            "T_proxy": 344,
+            "entangler_proxy": 288
+          },
+          "checked_basis": 16
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 3,
+          "depth": 3,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 7
+        },
+        "checked_basis": 16
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 3,
+        "depth": 3,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 7
+      }
+    },
+    {
+      "id": "odd_even-6",
+      "n": 6,
+      "family": "odd_even",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 512,
+            "depth": 384,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 1,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "odd_even-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 263,
+            "depth": 256,
+            "ancilla": 5,
+            "T_proxy": 1451,
+            "entangler_proxy": 1218
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 552,
+            "depth": 397,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 263,
+          "depth": 256,
+          "ancilla": 5,
+          "T_proxy": 1451,
+          "entangler_proxy": 1218
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "triangular_weight_control",
+      "best_constant_cost": {
+        "native_gates": 202,
+        "depth": 193,
+        "ancilla": 4,
+        "T_proxy": 1089,
+        "entangler_proxy": 926
+      }
+    },
+    {
+      "id": "population_parity-6",
+      "n": 6,
+      "family": "population_parity",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 101,
+            "depth": 78,
+            "ancilla": 0,
+            "T_proxy": 191,
+            "entangler_proxy": 150
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 544,
+            "depth": 390,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 11,
+            "depth": 11,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 10
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 11,
+          "depth": 11,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 10
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 11,
+        "depth": 11,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 10
+      }
+    },
+    {
+      "id": "population_parity-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 224,
+            "depth": 223,
+            "ancilla": 5,
+            "T_proxy": 1319,
+            "entangler_proxy": 1104
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 530,
+            "depth": 391,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 224,
+          "depth": 223,
+          "ancilla": 5,
+          "T_proxy": 1319,
+          "entangler_proxy": 1104
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 216,
+        "depth": 204,
+        "ancilla": 5,
+        "T_proxy": 1165,
+        "entangler_proxy": 988
+      }
+    },
+    {
+      "id": "valuation_mod8-6",
+      "n": 6,
+      "family": "valuation_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 321,
+            "depth": 309,
+            "ancilla": 5,
+            "T_proxy": 1755,
+            "entangler_proxy": 1468
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 576,
+            "depth": 416,
+            "ancilla": 5,
+            "T_proxy": 2261,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 88,
+            "depth": 58,
+            "ancilla": 5,
+            "T_proxy": 283,
+            "entangler_proxy": 240
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 88,
+          "depth": 58,
+          "ancilla": 5,
+          "T_proxy": 283,
+          "entangler_proxy": 240
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 321,
+        "depth": 309,
+        "ancilla": 5,
+        "T_proxy": 1755,
+        "entangler_proxy": 1468
+      }
+    },
+    {
+      "id": "valuation_mod8-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 310,
+            "depth": 303,
+            "ancilla": 5,
+            "T_proxy": 1701,
+            "entangler_proxy": 1425
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 560,
+            "depth": 396,
+            "ancilla": 5,
+            "T_proxy": 2261,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 310,
+          "depth": 303,
+          "ancilla": 5,
+          "T_proxy": 1701,
+          "entangler_proxy": 1425
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 265,
+        "depth": 251,
+        "ancilla": 5,
+        "T_proxy": 1425,
+        "entangler_proxy": 1204
+      }
+    },
+    {
+      "id": "power2_indicator-6",
+      "n": 6,
+      "family": "power2_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 351,
+            "depth": 321,
+            "ancilla": 5,
+            "T_proxy": 1673,
+            "entangler_proxy": 1398
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 126,
+            "depth": 77,
+            "ancilla": 5,
+            "T_proxy": 426,
+            "entangler_proxy": 360
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 126,
+          "depth": 77,
+          "ancilla": 5,
+          "T_proxy": 426,
+          "entangler_proxy": 360
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 127,
+        "depth": 125,
+        "ancilla": 4,
+        "T_proxy": 693,
+        "entangler_proxy": 586
+      }
+    },
+    {
+      "id": "power2_indicator-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 210,
+            "depth": 208,
+            "ancilla": 5,
+            "T_proxy": 1235,
+            "entangler_proxy": 1032
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 122,
+            "depth": 78,
+            "ancilla": 5,
+            "T_proxy": 426,
+            "entangler_proxy": 360
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 122,
+          "depth": 78,
+          "ancilla": 5,
+          "T_proxy": 426,
+          "entangler_proxy": 360
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 168,
+        "depth": 156,
+        "ancilla": 4,
+        "T_proxy": 859,
+        "entangler_proxy": 722
+      }
+    },
+    {
+      "id": "fibonacci_indicator-6",
+      "n": 6,
+      "family": "fibonacci_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 263,
+            "depth": 256,
+            "ancilla": 5,
+            "T_proxy": 1496,
+            "entangler_proxy": 1252
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 167,
+            "depth": 111,
+            "ancilla": 5,
+            "T_proxy": 639,
+            "entangler_proxy": 540
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 167,
+          "depth": 111,
+          "ancilla": 5,
+          "T_proxy": 639,
+          "entangler_proxy": 540
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 172,
+        "depth": 166,
+        "ancilla": 5,
+        "T_proxy": 977,
+        "entangler_proxy": 826
+      }
+    },
+    {
+      "id": "fibonacci_indicator-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 214,
+            "depth": 214,
+            "ancilla": 5,
+            "T_proxy": 1284,
+            "entangler_proxy": 1080
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 151,
+            "depth": 111,
+            "ancilla": 5,
+            "T_proxy": 639,
+            "entangler_proxy": 540
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 151,
+          "depth": 111,
+          "ancilla": 5,
+          "T_proxy": 639,
+          "entangler_proxy": 540
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "fibonacci_weight_control",
+      "best_constant_cost": {
+        "native_gates": 172,
+        "depth": 170,
+        "ancilla": 5,
+        "T_proxy": 948,
+        "entangler_proxy": 808
+      }
+    },
+    {
+      "id": "odd_exponent5_log-6",
+      "n": 6,
+      "family": "odd_exponent5_log",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 18,
+            "depth": 17,
+            "ancilla": 2,
+            "T_proxy": 68,
+            "entangler_proxy": 57
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 448,
+            "depth": 336,
+            "ancilla": 5,
+            "T_proxy": 1976,
+            "entangler_proxy": 1680
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 18,
+          "depth": 17,
+          "ancilla": 2,
+          "T_proxy": 68,
+          "entangler_proxy": 57
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 18,
+        "depth": 17,
+        "ancilla": 2,
+        "T_proxy": 68,
+        "entangler_proxy": 57
+      }
+    },
+    {
+      "id": "odd_exponent5_log-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 297,
+            "depth": 288,
+            "ancilla": 5,
+            "T_proxy": 1610,
+            "entangler_proxy": 1350
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 492,
+            "depth": 349,
+            "ancilla": 5,
+            "T_proxy": 1976,
+            "entangler_proxy": 1680
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 297,
+          "depth": 288,
+          "ancilla": 5,
+          "T_proxy": 1610,
+          "entangler_proxy": 1350
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "triangular",
+      "best_constant_cost": {
+        "native_gates": 261,
+        "depth": 243,
+        "ancilla": 5,
+        "T_proxy": 1361,
+        "entangler_proxy": 1158
+      }
+    },
+    {
+      "id": "modular_cube_residue-6",
+      "n": 6,
+      "family": "modular_cube_residue",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 7,
+            "depth": 6,
+            "ancilla": 0,
+            "T_proxy": 4,
+            "entangler_proxy": 3
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 512,
+            "depth": 384,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 7,
+          "depth": 6,
+          "ancilla": 0,
+          "T_proxy": 4,
+          "entangler_proxy": 3
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 7,
+        "depth": 6,
+        "ancilla": 0,
+        "T_proxy": 4,
+        "entangler_proxy": 3
+      }
+    },
+    {
+      "id": "modular_cube_residue-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 267,
+            "depth": 257,
+            "ancilla": 4,
+            "T_proxy": 1445,
+            "entangler_proxy": 1222
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 548,
+            "depth": 391,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 267,
+          "depth": 257,
+          "ancilla": 4,
+          "T_proxy": 1445,
+          "entangler_proxy": 1222
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 266,
+        "depth": 246,
+        "ancilla": 5,
+        "T_proxy": 1380,
+        "entangler_proxy": 1175
+      }
+    },
+    {
+      "id": "popcount_mod8-6",
+      "n": 6,
+      "family": "popcount_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 6,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 6,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 748,
+            "depth": 538,
+            "ancilla": 5,
+            "T_proxy": 3112,
+            "entangler_proxy": 2640
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 6,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 6,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 6,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 6,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "popcount_mod8-histogram-control-6",
+      "n": 6,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 235,
+            "depth": 224,
+            "ancilla": 5,
+            "T_proxy": 1258,
+            "entangler_proxy": 1060
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 746,
+            "depth": 539,
+            "ancilla": 5,
+            "T_proxy": 3112,
+            "entangler_proxy": 2640
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 235,
+          "depth": 224,
+          "ancilla": 5,
+          "T_proxy": 1258,
+          "entangler_proxy": 1060
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 235,
+        "depth": 224,
+        "ancilla": 5,
+        "T_proxy": 1258,
+        "entangler_proxy": 1060
+      }
+    },
+    {
+      "id": "mersenne_aligned-6",
+      "n": 6,
+      "family": "mersenne_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 4,
+            "depth": 4,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 8
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 512,
+            "depth": 384,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 4,
+          "depth": 4,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 8
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 4,
+        "depth": 4,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 8
+      }
+    },
+    {
+      "id": "log5_aligned-6",
+      "n": 6,
+      "family": "log5_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 3,
+            "depth": 3,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 7
+          },
+          "checked_basis": 64
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 512,
+            "depth": 384,
+            "ancilla": 5,
+            "T_proxy": 2272,
+            "entangler_proxy": 1920
+          },
+          "checked_basis": 64
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 3,
+          "depth": 3,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 7
+        },
+        "checked_basis": 64
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 3,
+        "depth": 3,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 7
+      }
+    },
+    {
+      "id": "odd_even-8",
+      "n": 8,
+      "family": "odd_even",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2816,
+            "depth": 2048,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 1,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "odd_even-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1545,
+            "depth": 1518,
+            "ancilla": 6,
+            "T_proxy": 9202,
+            "entangler_proxy": 7778
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2964,
+            "depth": 2097,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1545,
+          "depth": 1518,
+          "ancilla": 6,
+          "T_proxy": 9202,
+          "entangler_proxy": 7778
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 1430,
+        "depth": 1418,
+        "ancilla": 7,
+        "T_proxy": 8618,
+        "entangler_proxy": 7302
+      }
+    },
+    {
+      "id": "population_parity-8",
+      "n": 8,
+      "family": "population_parity",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 204,
+            "depth": 159,
+            "ancilla": 0,
+            "T_proxy": 484,
+            "entangler_proxy": 392
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2944,
+            "depth": 2070,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 15,
+            "depth": 15,
+            "ancilla": 0,
+            "T_proxy": 1,
+            "entangler_proxy": 14
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 15,
+          "depth": 15,
+          "ancilla": 0,
+          "T_proxy": 1,
+          "entangler_proxy": 14
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 15,
+        "depth": 15,
+        "ancilla": 0,
+        "T_proxy": 1,
+        "entangler_proxy": 14
+      }
+    },
+    {
+      "id": "population_parity-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1503,
+            "depth": 1490,
+            "ancilla": 7,
+            "T_proxy": 9034,
+            "entangler_proxy": 7634
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2968,
+            "depth": 2085,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1503,
+          "depth": 1490,
+          "ancilla": 7,
+          "T_proxy": 9034,
+          "entangler_proxy": 7634
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "fibonacci_weight_control",
+      "best_constant_cost": {
+        "native_gates": 1379,
+        "depth": 1358,
+        "ancilla": 7,
+        "T_proxy": 8227,
+        "entangler_proxy": 6982
+      }
+    },
+    {
+      "id": "valuation_mod8-8",
+      "n": 8,
+      "family": "valuation_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1776,
+            "depth": 1750,
+            "ancilla": 7,
+            "T_proxy": 10666,
+            "entangler_proxy": 8996
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 3041,
+            "depth": 2159,
+            "ancilla": 7,
+            "T_proxy": 12531,
+            "entangler_proxy": 10668
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "semantic",
+          "cost": {
+            "native_gates": 119,
+            "depth": 77,
+            "ancilla": 7,
+            "T_proxy": 396,
+            "entangler_proxy": 336
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "semantic",
+        "cost": {
+          "native_gates": 119,
+          "depth": 77,
+          "ancilla": 7,
+          "T_proxy": 396,
+          "entangler_proxy": 336
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 1776,
+        "depth": 1750,
+        "ancilla": 7,
+        "T_proxy": 10666,
+        "entangler_proxy": 8996
+      }
+    },
+    {
+      "id": "valuation_mod8-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1597,
+            "depth": 1579,
+            "ancilla": 7,
+            "T_proxy": 9616,
+            "entangler_proxy": 8124
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2945,
+            "depth": 2072,
+            "ancilla": 7,
+            "T_proxy": 12531,
+            "entangler_proxy": 10668
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1597,
+          "depth": 1579,
+          "ancilla": 7,
+          "T_proxy": 9616,
+          "entangler_proxy": 8124
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 1519,
+        "depth": 1488,
+        "ancilla": 7,
+        "T_proxy": 8989,
+        "entangler_proxy": 7629
+      }
+    },
+    {
+      "id": "power2_indicator-8",
+      "n": 8,
+      "family": "power2_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1834,
+            "depth": 1765,
+            "ancilla": 6,
+            "T_proxy": 10488,
+            "entangler_proxy": 8864
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 232,
+            "depth": 135,
+            "ancilla": 7,
+            "T_proxy": 792,
+            "entangler_proxy": 672
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 232,
+          "depth": 135,
+          "ancilla": 7,
+          "T_proxy": 792,
+          "entangler_proxy": 672
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 663,
+        "depth": 659,
+        "ancilla": 6,
+        "T_proxy": 4033,
+        "entangler_proxy": 3398
+      }
+    },
+    {
+      "id": "power2_indicator-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 849,
+            "depth": 849,
+            "ancilla": 6,
+            "T_proxy": 5340,
+            "entangler_proxy": 4500
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 184,
+            "depth": 128,
+            "ancilla": 7,
+            "T_proxy": 792,
+            "entangler_proxy": 672
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 184,
+          "depth": 128,
+          "ancilla": 7,
+          "T_proxy": 792,
+          "entangler_proxy": 672
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 399,
+        "depth": 389,
+        "ancilla": 7,
+        "T_proxy": 2382,
+        "entangler_proxy": 2044
+      }
+    },
+    {
+      "id": "fibonacci_indicator-8",
+      "n": 8,
+      "family": "fibonacci_indicator",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1205,
+            "depth": 1198,
+            "ancilla": 7,
+            "T_proxy": 7334,
+            "entangler_proxy": 6184
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 310,
+            "depth": 198,
+            "ancilla": 7,
+            "T_proxy": 1188,
+            "entangler_proxy": 1008
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 310,
+          "depth": 198,
+          "ancilla": 7,
+          "T_proxy": 1188,
+          "entangler_proxy": 1008
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "fibonacci_weight_control",
+      "best_constant_cost": {
+        "native_gates": 689,
+        "depth": 676,
+        "ancilla": 7,
+        "T_proxy": 4202,
+        "entangler_proxy": 3580
+      }
+    },
+    {
+      "id": "fibonacci_indicator-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 782,
+            "depth": 782,
+            "ancilla": 7,
+            "T_proxy": 4916,
+            "entangler_proxy": 4152
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 270,
+            "depth": 194,
+            "ancilla": 7,
+            "T_proxy": 1188,
+            "entangler_proxy": 1008
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "marked_basis",
+        "cost": {
+          "native_gates": 270,
+          "depth": 194,
+          "ancilla": 7,
+          "T_proxy": 1188,
+          "entangler_proxy": 1008
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "triangular_weight_control",
+      "best_constant_cost": {
+        "native_gates": 650,
+        "depth": 638,
+        "ancilla": 6,
+        "T_proxy": 3882,
+        "entangler_proxy": 3310
+      }
+    },
+    {
+      "id": "odd_exponent5_log-8",
+      "n": 8,
+      "family": "odd_exponent5_log",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 18,
+            "depth": 17,
+            "ancilla": 2,
+            "T_proxy": 68,
+            "entangler_proxy": 57
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2464,
+            "depth": 1792,
+            "ancilla": 7,
+            "T_proxy": 11040,
+            "entangler_proxy": 9408
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 18,
+          "depth": 17,
+          "ancilla": 2,
+          "T_proxy": 68,
+          "entangler_proxy": 57
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 18,
+        "depth": 17,
+        "ancilla": 2,
+        "T_proxy": 68,
+        "entangler_proxy": 57
+      }
+    },
+    {
+      "id": "odd_exponent5_log-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1566,
+            "depth": 1543,
+            "ancilla": 7,
+            "T_proxy": 9453,
+            "entangler_proxy": 7997
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2582,
+            "depth": 1846,
+            "ancilla": 7,
+            "T_proxy": 11040,
+            "entangler_proxy": 9408
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1566,
+          "depth": 1543,
+          "ancilla": 7,
+          "T_proxy": 9453,
+          "entangler_proxy": 7997
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "power3_weight_control",
+      "best_constant_cost": {
+        "native_gates": 1490,
+        "depth": 1463,
+        "ancilla": 7,
+        "T_proxy": 8817,
+        "entangler_proxy": 7486
+      }
+    },
+    {
+      "id": "modular_cube_residue-8",
+      "n": 8,
+      "family": "modular_cube_residue",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 7,
+            "depth": 6,
+            "ancilla": 0,
+            "T_proxy": 4,
+            "entangler_proxy": 3
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2816,
+            "depth": 2048,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 7,
+          "depth": 6,
+          "ancilla": 0,
+          "T_proxy": 4,
+          "entangler_proxy": 3
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 7,
+        "depth": 6,
+        "ancilla": 0,
+        "T_proxy": 4,
+        "entangler_proxy": 3
+      }
+    },
+    {
+      "id": "modular_cube_residue-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1463,
+            "depth": 1443,
+            "ancilla": 6,
+            "T_proxy": 8866,
+            "entangler_proxy": 7499
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2948,
+            "depth": 2099,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1463,
+          "depth": 1443,
+          "ancilla": 6,
+          "T_proxy": 8866,
+          "entangler_proxy": 7499
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 1463,
+        "depth": 1443,
+        "ancilla": 6,
+        "T_proxy": 8866,
+        "entangler_proxy": 7499
+      }
+    },
+    {
+      "id": "popcount_mod8-8",
+      "n": 8,
+      "family": "popcount_mod8",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 8,
+            "depth": 1,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 0
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 4278,
+            "depth": 3020,
+            "ancilla": 7,
+            "T_proxy": 18356,
+            "entangler_proxy": 15624
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 8,
+          "depth": 1,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 0
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 8,
+        "depth": 1,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 0
+      }
+    },
+    {
+      "id": "popcount_mod8-histogram-control-8",
+      "n": 8,
+      "family": "histogram_control",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 1498,
+            "depth": 1466,
+            "ancilla": 7,
+            "T_proxy": 8890,
+            "entangler_proxy": 7511
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 4292,
+            "depth": 3041,
+            "ancilla": 7,
+            "T_proxy": 18356,
+            "entangler_proxy": 15624
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 1498,
+          "depth": 1466,
+          "ancilla": 7,
+          "T_proxy": 8890,
+          "entangler_proxy": 7511
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "mersenne",
+      "best_constant_cost": {
+        "native_gates": 1496,
+        "depth": 1456,
+        "ancilla": 7,
+        "T_proxy": 8881,
+        "entangler_proxy": 7527
+      }
+    },
+    {
+      "id": "mersenne_aligned-8",
+      "n": 8,
+      "family": "mersenne_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 4,
+            "depth": 4,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 8
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2816,
+            "depth": 2048,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 4,
+          "depth": 4,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 8
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 4,
+        "depth": 4,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 8
+      }
+    },
+    {
+      "id": "log5_aligned-8",
+      "n": 8,
+      "family": "log5_aligned",
+      "direct_controls": [
+        {
+          "method": "direct_ANF",
+          "cost": {
+            "native_gates": 3,
+            "depth": 3,
+            "ancilla": 0,
+            "T_proxy": 8,
+            "entangler_proxy": 7
+          },
+          "checked_basis": 256
+        },
+        {
+          "method": "marked_basis",
+          "cost": {
+            "native_gates": 2816,
+            "depth": 2048,
+            "ancilla": 7,
+            "T_proxy": 12672,
+            "entangler_proxy": 10752
+          },
+          "checked_basis": 256
+        }
+      ],
+      "strong_direct_best": {
+        "method": "direct_ANF",
+        "cost": {
+          "native_gates": 3,
+          "depth": 3,
+          "ancilla": 0,
+          "T_proxy": 8,
+          "entangler_proxy": 7
+        },
+        "checked_basis": 256
+      },
+      "best_constant_chart": "powers2_identity",
+      "best_constant_cost": {
+        "native_gates": 3,
+        "depth": 3,
+        "ancilla": 0,
+        "T_proxy": 8,
+        "entangler_proxy": 7
+      }
+    }
+  ]
+}

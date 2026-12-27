@@ -1,0 +1,35 @@
+{
+  "scope": "all 78 actual logical phases, exact physical diagonal expansion; elementary local gadget fault proof conditional on fault-free terminal syndrome if the one total fault occurs during the phase layer, inherited R9 clean-code input extraction containment if solely extraction fault",
+  "target_terms": 78,
+  "unmerged_local_terms": {
+    "1": 1234,
+    "2": 9436,
+    "3": 29812
+  },
+  "merged_local_terms": {
+    "1": 30,
+    "2": 393,
+    "3": 2426
+  },
+  "exact_phase_whole_space_basis_checks": 43745,
+  "gadget_truth_checks": 21040,
+  "logical_branch_checks": 4096,
+  "affine_stabilizer_support_checks": 128,
+  "groups": 281,
+  "ticks": 2899,
+  "gate_counts": {
+    "CX": 15112,
+    "P8": 17846,
+    "CZ": 115
+  },
+  "data_idle_locations": 137236,
+  "total_gate_idle_locations": 170309,
+  "elementary_uniform_Pauli_branches": 693651,
+  "nonzero_lowweight_supports_tested_each_axis": 43744,
+  "low_weight_normalizers": {
+    "X": [],
+    "Z": []
+  },
+  "ancillas_in_phase_layer": 0,
+  "projection": "Any traceless single-location Pauli fault, after completion of its <=3-wire ideal-local diagonal gadget, remains a traceless linear combination of Paulis supported on <=3 data wires. Later diagonal ideal gates preserve X mask. All nonzero X masks weight <=3 have nonzero Z syndrome; pure Z terms commute later gates and all nonzero weight<=3 Z masks have nonzero X syndrome. Thus no accepted zero-syndrome branch for a gate-layer Pauli fault with ideal terminal syndrome. Nonzero measured syndrome aborts. No hardware threshold or deterministic correction claim."
+}

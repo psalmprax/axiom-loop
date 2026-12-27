@@ -1,0 +1,958 @@
+{
+  "scope": "R13 proof-producing observed-syndrome decoder for the frozen 64/12 logical layer.\n\nUniform post-operation Pauli faults at all active gates and data idles.\nActual adaptive verified-cat extraction from frozen R9 follows the logical layer.\nCorrection is selected only from the reported syndrome; the dictionary is generated\nfrom the declared circuit, not holdout trajectories. Extra classes are admitted\nonly outside the frozen radius-two table. Unknown or non-Pauli effects are charged.\n",
+  "input": "clean encoded data; one fault in entire logical layer or extraction/recovery, arbitrary logical superposition; no arbitrary multi-body/leakage/coherent noise",
+  "arms": {
+    "R11_shared:asap": {
+      "CX": 850,
+      "P8": 78,
+      "idle": 52046,
+      "ticks": 841,
+      "locations": 52974,
+      "variants": 169122,
+      "old": {
+        "events": {
+          "exact": 64511,
+          "abstain": 4817,
+          "wrong_Pauli_logical": 5078,
+          "non_Pauli_logical": 94716
+        },
+        "weighted_events_15": {
+          "exact": 317035,
+          "abstain": 6597,
+          "wrong_Pauli_logical": 20206,
+          "non_Pauli_logical": 450772
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1380,
+            "abstain": 4372,
+            "wrong_Pauli_logical": 1296,
+            "non_Pauli_logical": 5702
+          },
+          "idle": {
+            "exact": 63120,
+            "non_Pauli_logical": 88902,
+            "abstain": 445,
+            "wrong_Pauli_logical": 3671
+          },
+          "P8": {
+            "exact": 11,
+            "wrong_Pauli_logical": 111,
+            "non_Pauli_logical": 112
+          }
+        },
+        "single_fault_equivalent_failure_locations": 31838.333333333332,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.183122787419904e-05,
+            "upper": 3.186324211853434e-05,
+            "max_locations": 223199
+          },
+          "1e-08": {
+            "lower": 0.0003176735005548497,
+            "upper": 0.0003208742118534333,
+            "max_locations": 223199
+          },
+          "1e-07": {
+            "lower": 0.003113557989847566,
+            "upper": 0.0034329211853433334,
+            "max_locations": 223199
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 66062,
+          "wrong_Pauli_logical": 5092,
+          "non_Pauli_logical": 94716,
+          "abstain": 3252
+        },
+        "weighted_events_15": {
+          "exact": 319430,
+          "wrong_Pauli_logical": 20220,
+          "non_Pauli_logical": 450772,
+          "abstain": 4188
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 2720,
+            "wrong_Pauli_logical": 1310,
+            "non_Pauli_logical": 5702,
+            "abstain": 3018
+          },
+          "idle": {
+            "exact": 63331,
+            "non_Pauli_logical": 88902,
+            "abstain": 234,
+            "wrong_Pauli_logical": 3671
+          },
+          "P8": {
+            "exact": 11,
+            "wrong_Pauli_logical": 111,
+            "non_Pauli_logical": 112
+          }
+        },
+        "single_fault_equivalent_failure_locations": 31678.666666666668,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.167159684083526e-05,
+            "upper": 3.1703575451867673e-05,
+            "max_locations": 223199
+          },
+          "1e-08": {
+            "lower": 0.0003160803936421578,
+            "upper": 0.0003192775451867667,
+            "max_locations": 223199
+          },
+          "1e-07": {
+            "lower": 0.0030979437483447973,
+            "upper": 0.003416954518676667,
+            "max_locations": 223199
+          }
+        }
+      },
+      "new_syndromes": 803,
+      "direct_trajectory_checks": {
+        "idle": 189,
+        "CX": 9
+      },
+      "seconds": 4.104164913000005
+    },
+    "R11_shared:alap": {
+      "CX": 850,
+      "P8": 78,
+      "idle": 52046,
+      "ticks": 841,
+      "locations": 52974,
+      "variants": 169122,
+      "old": {
+        "events": {
+          "exact": 63649,
+          "abstain": 4949,
+          "wrong_Pauli_logical": 5378,
+          "non_Pauli_logical": 95146
+        },
+        "weighted_events_15": {
+          "exact": 312725,
+          "abstain": 7257,
+          "wrong_Pauli_logical": 21706,
+          "non_Pauli_logical": 452922
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1380,
+            "abstain": 4372,
+            "wrong_Pauli_logical": 1296,
+            "non_Pauli_logical": 5702
+          },
+          "idle": {
+            "exact": 62258,
+            "abstain": 577,
+            "non_Pauli_logical": 89332,
+            "wrong_Pauli_logical": 3971
+          },
+          "P8": {
+            "exact": 11,
+            "wrong_Pauli_logical": 111,
+            "non_Pauli_logical": 112
+          }
+        },
+        "single_fault_equivalent_failure_locations": 32125.666666666668,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.211849708246538e-05,
+            "upper": 3.215057545186767e-05,
+            "max_locations": 223199
+          },
+          "1e-08": {
+            "lower": 0.000320540427817356,
+            "upper": 0.0003237475451867667,
+            "max_locations": 223199
+          },
+          "1e-07": {
+            "lower": 0.0031416571050362652,
+            "upper": 0.003461654518676667,
+            "max_locations": 223199
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 65566,
+          "wrong_Pauli_logical": 5392,
+          "non_Pauli_logical": 95146,
+          "abstain": 3018
+        },
+        "weighted_events_15": {
+          "exact": 316950,
+          "wrong_Pauli_logical": 21720,
+          "non_Pauli_logical": 452922,
+          "abstain": 3018
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 2720,
+            "wrong_Pauli_logical": 1310,
+            "non_Pauli_logical": 5702,
+            "abstain": 3018
+          },
+          "idle": {
+            "exact": 62835,
+            "non_Pauli_logical": 89332,
+            "wrong_Pauli_logical": 3971
+          },
+          "P8": {
+            "exact": 11,
+            "wrong_Pauli_logical": 111,
+            "non_Pauli_logical": 112
+          }
+        },
+        "single_fault_equivalent_failure_locations": 31844.0,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.183689327621821e-05,
+            "upper": 3.1868908785201e-05,
+            "max_locations": 223199
+          },
+          "1e-08": {
+            "lower": 0.0003177300408836927,
+            "upper": 0.0003209308785201,
+            "max_locations": 223199
+          },
+          "1e-07": {
+            "lower": 0.003114112148731798,
+            "upper": 0.00343348785201,
+            "max_locations": 223199
+          }
+        }
+      },
+      "new_syndromes": 803,
+      "direct_trajectory_checks": {
+        "idle": 192,
+        "CX": 7
+      },
+      "seconds": 5.956797972999993
+    },
+    "R12_private_chart:asap": {
+      "CX": 304,
+      "P8": 78,
+      "idle": 6482,
+      "ticks": 112,
+      "locations": 6864,
+      "variants": 24240,
+      "old": {
+        "events": {
+          "exact": 12080,
+          "abstain": 7009,
+          "wrong_Pauli_logical": 2506,
+          "non_Pauli_logical": 2645
+        },
+        "weighted_events_15": {
+          "exact": 57376,
+          "abstain": 30341,
+          "wrong_Pauli_logical": 7986,
+          "non_Pauli_logical": 7257
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1176,
+            "wrong_Pauli_logical": 1136,
+            "non_Pauli_logical": 1492
+          },
+          "idle": {
+            "exact": 11316,
+            "abstain": 5833,
+            "wrong_Pauli_logical": 1234,
+            "non_Pauli_logical": 1063
+          },
+          "P8": {
+            "exact": 8,
+            "wrong_Pauli_logical": 136,
+            "non_Pauli_logical": 90
+          }
+        },
+        "single_fault_equivalent_failure_locations": 3038.9333333333334,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.0383952223700537e-06,
+            "upper": 3.0546135017493337e-06,
+            "max_locations": 177089
+          },
+          "1e-08": {
+            "lower": 3.0335565092783402e-05,
+            "upper": 3.1957350174933334e-05,
+            "max_locations": 177089
+          },
+          "1e-07": {
+            "lower": 0.0002985591174896919,
+            "upper": 0.0004606950174933333,
+            "max_locations": 177089
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 18588,
+          "wrong_Pauli_logical": 2554,
+          "non_Pauli_logical": 3098
+        },
+        "weighted_events_15": {
+          "exact": 86924,
+          "wrong_Pauli_logical": 8034,
+          "non_Pauli_logical": 8002
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1504,
+            "wrong_Pauli_logical": 1184,
+            "non_Pauli_logical": 1872
+          },
+          "idle": {
+            "exact": 17076,
+            "wrong_Pauli_logical": 1234,
+            "non_Pauli_logical": 1136
+          },
+          "P8": {
+            "exact": 8,
+            "wrong_Pauli_logical": 136,
+            "non_Pauli_logical": 90
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1069.0666666666666,
+        "bounds": {
+          "1e-09": {
+            "lower": 1.06887736455612e-06,
+            "upper": 1.0847468350826667e-06,
+            "max_locations": 177089
+          },
+          "1e-08": {
+            "lower": 1.067175153185053e-05,
+            "upper": 1.2258683508266665e-05,
+            "max_locations": 177089
+          },
+          "1e-07": {
+            "lower": 0.00010503014233206167,
+            "upper": 0.00026370835082666663,
+            "max_locations": 177089
+          }
+        }
+      },
+      "new_syndromes": 432,
+      "direct_trajectory_checks": {
+        "idle": 161,
+        "CX": 38,
+        "P8": 1
+      },
+      "seconds": 2.057079158000022
+    },
+    "R12_private_chart:alap": {
+      "CX": 304,
+      "P8": 78,
+      "idle": 6482,
+      "ticks": 112,
+      "locations": 6864,
+      "variants": 24240,
+      "old": {
+        "events": {
+          "exact": 11432,
+          "abstain": 7021,
+          "wrong_Pauli_logical": 2371,
+          "non_Pauli_logical": 3416
+        },
+        "weighted_events_15": {
+          "exact": 54136,
+          "abstain": 30401,
+          "wrong_Pauli_logical": 7311,
+          "non_Pauli_logical": 11112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1176,
+            "wrong_Pauli_logical": 1136,
+            "non_Pauli_logical": 1492
+          },
+          "idle": {
+            "exact": 10668,
+            "abstain": 5845,
+            "wrong_Pauli_logical": 1099,
+            "non_Pauli_logical": 1834
+          },
+          "P8": {
+            "exact": 8,
+            "wrong_Pauli_logical": 136,
+            "non_Pauli_logical": 90
+          }
+        },
+        "single_fault_equivalent_failure_locations": 3254.9333333333334,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.2543569747498136e-06,
+            "upper": 3.270613501749334e-06,
+            "max_locations": 177089
+          },
+          "1e-08": {
+            "lower": 3.2491743376844e-05,
+            "upper": 3.411735017493334e-05,
+            "max_locations": 177089
+          },
+          "1e-07": {
+            "lower": 0.0003197799743839224,
+            "upper": 0.00048229501749333327,
+            "max_locations": 177089
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 17761,
+          "wrong_Pauli_logical": 2419,
+          "non_Pauli_logical": 4060
+        },
+        "weighted_events_15": {
+          "exact": 82789,
+          "wrong_Pauli_logical": 7359,
+          "non_Pauli_logical": 12812
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1504,
+            "wrong_Pauli_logical": 1184,
+            "non_Pauli_logical": 1872
+          },
+          "idle": {
+            "exact": 16249,
+            "wrong_Pauli_logical": 1099,
+            "non_Pauli_logical": 2098
+          },
+          "P8": {
+            "exact": 8,
+            "wrong_Pauli_logical": 136,
+            "non_Pauli_logical": 90
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1344.7333333333333,
+        "bounds": {
+          "1e-09": {
+            "lower": 1.3444952182876962e-06,
+            "upper": 1.3604135017493335e-06,
+            "max_locations": 177089
+          },
+          "1e-08": {
+            "lower": 1.3423540792526633e-05,
+            "upper": 1.5015350174933334e-05,
+            "max_locations": 177089
+          },
+          "1e-07": {
+            "lower": 0.00013211293346096384,
+            "upper": 0.0002912750174933333,
+            "max_locations": 177089
+          }
+        }
+      },
+      "new_syndromes": 432,
+      "direct_trajectory_checks": {
+        "idle": 158,
+        "CX": 42
+      },
+      "seconds": 1.26033703600001
+    },
+    "R12_anchor_chain:asap": {
+      "CX": 249,
+      "P8": 78,
+      "idle": 5056,
+      "ticks": 88,
+      "locations": 5383,
+      "variants": 19137,
+      "old": {
+        "events": {
+          "exact": 10242,
+          "abstain": 5734,
+          "wrong_Pauli_logical": 1381,
+          "non_Pauli_logical": 1780
+        },
+        "weighted_events_15": {
+          "exact": 48230,
+          "abstain": 22078,
+          "wrong_Pauli_logical": 4553,
+          "non_Pauli_logical": 5884
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 745,
+            "abstain": 1648,
+            "wrong_Pauli_logical": 588,
+            "non_Pauli_logical": 754
+          },
+          "idle": {
+            "exact": 9492,
+            "abstain": 4086,
+            "wrong_Pauli_logical": 658,
+            "non_Pauli_logical": 932
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 2167.6666666666665,
+        "bounds": {
+          "1e-09": {
+            "lower": 2.167286042658006e-06,
+            "upper": 2.1830856636946666e-06,
+            "max_locations": 175608
+          },
+          "1e-08": {
+            "lower": 2.163863432575214e-05,
+            "upper": 2.3218566369466666e-05,
+            "max_locations": 175608
+          },
+          "1e-07": {
+            "lower": 0.00021299332034566877,
+            "upper": 0.0003709566369466666,
+            "max_locations": 175608
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 14997,
+          "wrong_Pauli_logical": 1640,
+          "non_Pauli_logical": 2246,
+          "abstain": 254
+        },
+        "weighted_events_15": {
+          "exact": 68777,
+          "wrong_Pauli_logical": 4988,
+          "non_Pauli_logical": 6702,
+          "abstain": 278
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1552,
+            "wrong_Pauli_logical": 803,
+            "non_Pauli_logical": 1132,
+            "abstain": 248
+          },
+          "idle": {
+            "exact": 13440,
+            "wrong_Pauli_logical": 702,
+            "non_Pauli_logical": 1020,
+            "abstain": 6
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 797.8666666666667,
+        "bounds": {
+          "1e-09": {
+            "lower": 7.977265680003388e-07,
+            "upper": 8.132856636946667e-07,
+            "max_locations": 175608
+          },
+          "1e-08": {
+            "lower": 7.964667864388795e-06,
+            "upper": 9.520566369466666e-06,
+            "max_locations": 175608
+          },
+          "1e-07": {
+            "lower": 7.839778741802135e-05,
+            "upper": 0.00023397663694666663,
+            "max_locations": 175608
+          }
+        }
+      },
+      "new_syndromes": 458,
+      "direct_trajectory_checks": {
+        "idle": 165,
+        "P8": 3,
+        "CX": 30
+      },
+      "seconds": 0.8346345109999902
+    },
+    "R12_anchor_chain:alap": {
+      "CX": 249,
+      "P8": 78,
+      "idle": 5056,
+      "ticks": 88,
+      "locations": 5383,
+      "variants": 19137,
+      "old": {
+        "events": {
+          "exact": 9318,
+          "abstain": 6269,
+          "wrong_Pauli_logical": 1394,
+          "non_Pauli_logical": 2156
+        },
+        "weighted_events_15": {
+          "exact": 43610,
+          "abstain": 24753,
+          "wrong_Pauli_logical": 4618,
+          "non_Pauli_logical": 7764
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 745,
+            "abstain": 1648,
+            "wrong_Pauli_logical": 588,
+            "non_Pauli_logical": 754
+          },
+          "idle": {
+            "exact": 8568,
+            "abstain": 4621,
+            "wrong_Pauli_logical": 671,
+            "non_Pauli_logical": 1308
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 2475.6666666666665,
+        "bounds": {
+          "1e-09": {
+            "lower": 2.475231960452255e-06,
+            "upper": 2.491085663694667e-06,
+            "max_locations": 175608
+          },
+          "1e-08": {
+            "lower": 2.4713230376343404e-05,
+            "upper": 2.6298566369466667e-05,
+            "max_locations": 175608
+          },
+          "1e-07": {
+            "lower": 0.00024325717210630203,
+            "upper": 0.0004017566369466666,
+            "max_locations": 175608
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 14431,
+          "wrong_Pauli_logical": 1768,
+          "non_Pauli_logical": 2682,
+          "abstain": 256
+        },
+        "weighted_events_15": {
+          "exact": 65947,
+          "wrong_Pauli_logical": 5628,
+          "non_Pauli_logical": 8882,
+          "abstain": 288
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1552,
+            "wrong_Pauli_logical": 803,
+            "non_Pauli_logical": 1132,
+            "abstain": 248
+          },
+          "idle": {
+            "exact": 12874,
+            "wrong_Pauli_logical": 830,
+            "non_Pauli_logical": 1456,
+            "abstain": 8
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 986.5333333333333,
+        "bounds": {
+          "1e-09": {
+            "lower": 9.863601063894566e-07,
+            "upper": 1.0019523303613334e-06,
+            "max_locations": 175608
+          },
+          "1e-08": {
+            "lower": 9.848024319621105e-06,
+            "upper": 1.1407233036133333e-05,
+            "max_locations": 175608
+          },
+          "1e-07": {
+            "lower": 9.693603427572525e-05,
+            "upper": 0.0002528433036133333,
+            "max_locations": 175608
+          }
+        }
+      },
+      "new_syndromes": 458,
+      "direct_trajectory_checks": {
+        "idle": 168,
+        "CX": 26,
+        "P8": 2
+      },
+      "seconds": 1.3569690040000069
+    },
+    "R12_risk_local:asap": {
+      "CX": 832,
+      "P8": 78,
+      "idle": 49906,
+      "ticks": 807,
+      "locations": 50816,
+      "variants": 162432,
+      "old": {
+        "events": {
+          "exact": 61917,
+          "abstain": 4567,
+          "wrong_Pauli_logical": 5034,
+          "non_Pauli_logical": 90914
+        },
+        "weighted_events_15": {
+          "exact": 304225,
+          "abstain": 5907,
+          "wrong_Pauli_logical": 20578,
+          "non_Pauli_logical": 431530
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1340,
+            "abstain": 4232,
+            "wrong_Pauli_logical": 1148,
+            "non_Pauli_logical": 5760
+          },
+          "idle": {
+            "exact": 60567,
+            "non_Pauli_logical": 85030,
+            "abstain": 335,
+            "wrong_Pauli_logical": 3786
+          },
+          "P8": {
+            "exact": 10,
+            "wrong_Pauli_logical": 100,
+            "non_Pauli_logical": 124
+          }
+        },
+        "single_fault_equivalent_failure_locations": 30534.333333333332,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.052758477035948e-05,
+            "upper": 3.0558762784653334e-05,
+            "max_locations": 221041
+          },
+          "1e-08": {
+            "lower": 0.000304669147806917,
+            "upper": 0.00030778627846533336,
+            "max_locations": 221041
+          },
+          "1e-07": {
+            "lower": 0.0029866807075006195,
+            "upper": 0.003297727846533333,
+            "max_locations": 221041
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 63306,
+          "wrong_Pauli_logical": 5038,
+          "non_Pauli_logical": 90915,
+          "abstain": 3173
+        },
+        "weighted_events_15": {
+          "exact": 306274,
+          "wrong_Pauli_logical": 20582,
+          "non_Pauli_logical": 431531,
+          "abstain": 3853
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 2564,
+            "wrong_Pauli_logical": 1152,
+            "non_Pauli_logical": 5761,
+            "abstain": 3003
+          },
+          "idle": {
+            "exact": 60732,
+            "non_Pauli_logical": 85030,
+            "abstain": 170,
+            "wrong_Pauli_logical": 3786
+          },
+          "P8": {
+            "exact": 10,
+            "wrong_Pauli_logical": 100,
+            "non_Pauli_logical": 124
+          }
+        },
+        "single_fault_equivalent_failure_locations": 30397.733333333334,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.039101496108584e-05,
+            "upper": 3.0422162784653336e-05,
+            "max_locations": 221041
+          },
+          "1e-08": {
+            "lower": 0.0003033061638787567,
+            "upper": 0.0003064202784653334,
+            "max_locations": 221041
+          },
+          "1e-07": {
+            "lower": 0.0029733193355593757,
+            "upper": 0.003284067846533333,
+            "max_locations": 221041
+          }
+        }
+      },
+      "new_syndromes": 737,
+      "direct_trajectory_checks": {
+        "idle": 189,
+        "CX": 8
+      },
+      "seconds": 6.154077626999992
+    },
+    "R12_risk_local:alap": {
+      "CX": 832,
+      "P8": 78,
+      "idle": 49906,
+      "ticks": 807,
+      "locations": 50816,
+      "variants": 162432,
+      "old": {
+        "events": {
+          "exact": 61163,
+          "abstain": 4999,
+          "wrong_Pauli_logical": 4908,
+          "non_Pauli_logical": 91362
+        },
+        "weighted_events_15": {
+          "exact": 300455,
+          "abstain": 8067,
+          "wrong_Pauli_logical": 19948,
+          "non_Pauli_logical": 433770
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1340,
+            "abstain": 4232,
+            "wrong_Pauli_logical": 1148,
+            "non_Pauli_logical": 5760
+          },
+          "idle": {
+            "exact": 59813,
+            "abstain": 767,
+            "non_Pauli_logical": 85478,
+            "wrong_Pauli_logical": 3660
+          },
+          "P8": {
+            "exact": 10,
+            "wrong_Pauli_logical": 100,
+            "non_Pauli_logical": 124
+          }
+        },
+        "single_fault_equivalent_failure_locations": 30785.666666666668,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.077886255511382e-05,
+            "upper": 3.081009611798667e-05,
+            "max_locations": 221041
+          },
+          "1e-08": {
+            "lower": 0.0003071769318035811,
+            "upper": 0.00031029961179866673,
+            "max_locations": 221041
+          },
+          "1e-07": {
+            "lower": 0.003011264588524773,
+            "upper": 0.0033228611798666666,
+            "max_locations": 221041
+          }
+        }
+      },
+      "new": {
+        "events": {
+          "exact": 63096,
+          "wrong_Pauli_logical": 4912,
+          "non_Pauli_logical": 91363,
+          "abstain": 3061
+        },
+        "weighted_events_15": {
+          "exact": 305224,
+          "wrong_Pauli_logical": 19952,
+          "non_Pauli_logical": 433771,
+          "abstain": 3293
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 2564,
+            "wrong_Pauli_logical": 1152,
+            "non_Pauli_logical": 5761,
+            "abstain": 3003
+          },
+          "idle": {
+            "exact": 60522,
+            "non_Pauli_logical": 85478,
+            "wrong_Pauli_logical": 3660,
+            "abstain": 58
+          },
+          "P8": {
+            "exact": 10,
+            "wrong_Pauli_logical": 100,
+            "non_Pauli_logical": 124
+          }
+        },
+        "single_fault_equivalent_failure_locations": 30467.733333333334,
+        "bounds": {
+          "1e-09": {
+            "lower": 3.04609994899962e-05,
+            "upper": 3.0492162784653337e-05,
+            "max_locations": 221041
+          },
+          "1e-08": {
+            "lower": 0.00030400461830753573,
+            "upper": 0.00030712027846533334,
+            "max_locations": 221041
+          },
+          "1e-07": {
+            "lower": 0.0029801663050753866,
+            "upper": 0.003291067846533333,
+            "max_locations": 221041
+          }
+        }
+      },
+      "new_syndromes": 737,
+      "direct_trajectory_checks": {
+        "idle": 191,
+        "CX": 4
+      },
+      "seconds": 5.3640240589999735
+    }
+  },
+  "selected": "R12_anchor_chain:asap",
+  "physical_replay": {
+    "old_exact": 24,
+    "new_exact": 24,
+    "logical": 24,
+    "abstain": 24,
+    "extraction_only_contained": 48,
+    "extraction_fired": 48
+  },
+  "invisible_fault_witness": {
+    "location": [
+      75,
+      "P8",
+      31
+    ],
+    "pauli_branch": 2,
+    "fault_x": "0",
+    "fault_z": "18371038721425472",
+    "logical_label": "42501298345826806923264",
+    "observations": [
+      "0",
+      "0",
+      "0"
+    ],
+    "witness_logical_basis": 256,
+    "relative_phase_mod8": 4,
+    "meaning": "Same observed extraction record as clean; logical sign differs. No stabilizer-syndrome-only decoder can correct both."
+  },
+  "extraction_worst_locations": 170225,
+  "decoder_locked_radius2_syndromes": 18337
+}

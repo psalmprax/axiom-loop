@@ -21,8 +21,8 @@ def engine():
         yield exe
 
 
-def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0, weights=None, macros=None):
-    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4, 5, 6, 7)
+def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode=0, weights=None, macros=None, cpu_us=None):
+    if (type(bridge) is not bool or type(mode) is not int or mode not in (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
             or not 1 <= len(tasks) <= 10000 or type(width) is not int or not 1 <= width <= 4096
             or type(depth) is not int or not 1 <= depth <= 25
             or type(budget) is not int or not 100 <= budget <= 6000000):
@@ -65,7 +65,10 @@ def propose(exe, tasks, *, width=256, depth=25, budget=180000, bridge=True, mode
                 stream.extend(map(str, [len(row), *row]))
         if w_tokens:
             stream.extend(w_tokens)
-    proc = subprocess.run([str(exe)], input=' '.join(stream), capture_output=True,
+    if cpu_us is not None and (type(cpu_us) is not int or not 1000 <= cpu_us <= 10000000):
+        raise ValueError('invalid CPU allowance')
+    command=[str(exe)]+([] if cpu_us is None else ['--cpu-us',str(cpu_us)])
+    proc = subprocess.run(command, input=' '.join(stream), capture_output=True,
                           text=True, timeout=600, check=True)
     records = []
     for line, (xs, ys) in zip(proc.stdout.splitlines(), tasks, strict=True):

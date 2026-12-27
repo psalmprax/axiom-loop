@@ -1,0 +1,4327 @@
+{
+  "scope": "Minimum-depth parity bank and complete-graph matching phase compiler.\n\nA bipartite graph connects nonpivot inputs to private logical-parity pivots.\nDegree-completion to a regular bipartite multigraph, followed by perfect\nmatching removal, gives exactly \u0394 layers (optimal for these bank edges).\nThe pair layer K12 has an explicit 11-perfect-matching circle factorization.\nTry a small portfolio of parallel anchor subtours within disjoint groups\nand matchings across groups, paying exact uncomputation and all idle sites.\n",
+  "finite_trials": [
+    {
+      "group_size": 1,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6
+        ],
+        [
+          11
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          3
+        ],
+        [
+          0
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ],
+        [
+          1
+        ],
+        [
+          10
+        ],
+        [
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5540,
+          "abstain": 3458,
+          "wrong_Pauli_logical": 855,
+          "non_Pauli_logical": 2483
+        },
+        "weighted_events_15": {
+          "exact": 24668,
+          "abstain": 12634,
+          "wrong_Pauli_logical": 1547,
+          "non_Pauli_logical": 4591
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1164,
+            "wrong_Pauli_logical": 682,
+            "non_Pauli_logical": 1956
+          },
+          "idle": {
+            "exact": 4776,
+            "abstain": 2294,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 389
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1251.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 8529,
+          "wrong_Pauli_logical": 915,
+          "non_Pauli_logical": 2892
+        },
+        "weighted_events_15": {
+          "exact": 36685,
+          "wrong_Pauli_logical": 1607,
+          "non_Pauli_logical": 5148
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1490,
+            "wrong_Pauli_logical": 742,
+            "non_Pauli_logical": 2328
+          },
+          "idle": {
+            "exact": 7033,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 426
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 450.3333333333333
+      },
+      "new_syndromes": 422
+    },
+    {
+      "group_size": 1,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ],
+        [
+          9
+        ],
+        [
+          4
+        ],
+        [
+          0
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          11
+        ],
+        [
+          7
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5528,
+          "abstain": 3502,
+          "wrong_Pauli_logical": 831,
+          "non_Pauli_logical": 2475
+        },
+        "weighted_events_15": {
+          "exact": 24608,
+          "abstain": 12758,
+          "wrong_Pauli_logical": 1531,
+          "non_Pauli_logical": 4543
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1188,
+            "wrong_Pauli_logical": 656,
+            "non_Pauli_logical": 1958
+          },
+          "idle": {
+            "exact": 4764,
+            "abstain": 2314,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 375
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1255.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 8547,
+          "wrong_Pauli_logical": 895,
+          "non_Pauli_logical": 2894
+        },
+        "weighted_events_15": {
+          "exact": 36751,
+          "wrong_Pauli_logical": 1595,
+          "non_Pauli_logical": 5094
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1496,
+            "wrong_Pauli_logical": 720,
+            "non_Pauli_logical": 2344
+          },
+          "idle": {
+            "exact": 7045,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 408
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 445.93333333333334
+      },
+      "new_syndromes": 428,
+      "direct_trajectory_checks": {
+        "CX": 73,
+        "idle": 123,
+        "P8": 4
+      },
+      "physical_replay": {
+        "old_exact": 24,
+        "new_exact": 24,
+        "logical": 24,
+        "extraction_only_contained": 48,
+        "extraction_fired": 48
+      }
+    },
+    {
+      "group_size": 1,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          11
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5544,
+          "abstain": 3458,
+          "wrong_Pauli_logical": 842,
+          "non_Pauli_logical": 2492
+        },
+        "weighted_events_15": {
+          "exact": 24688,
+          "abstain": 12602,
+          "wrong_Pauli_logical": 1522,
+          "non_Pauli_logical": 4628
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1172,
+            "wrong_Pauli_logical": 672,
+            "non_Pauli_logical": 1958
+          },
+          "idle": {
+            "exact": 4780,
+            "abstain": 2286,
+            "wrong_Pauli_logical": 80,
+            "non_Pauli_logical": 396
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1250.1333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 8524,
+          "wrong_Pauli_logical": 898,
+          "non_Pauli_logical": 2914
+        },
+        "weighted_events_15": {
+          "exact": 36636,
+          "wrong_Pauli_logical": 1578,
+          "non_Pauli_logical": 5226
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1496,
+            "wrong_Pauli_logical": 728,
+            "non_Pauli_logical": 2336
+          },
+          "idle": {
+            "exact": 7022,
+            "wrong_Pauli_logical": 80,
+            "non_Pauli_logical": 440
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 453.6
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 1,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          11
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5573,
+          "abstain": 3438,
+          "wrong_Pauli_logical": 890,
+          "non_Pauli_logical": 2435
+        },
+        "weighted_events_15": {
+          "exact": 24817,
+          "abstain": 12486,
+          "wrong_Pauli_logical": 1586,
+          "non_Pauli_logical": 4551
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 762,
+            "abstain": 1176,
+            "wrong_Pauli_logical": 716,
+            "non_Pauli_logical": 1906
+          },
+          "idle": {
+            "exact": 4805,
+            "abstain": 2262,
+            "wrong_Pauli_logical": 82,
+            "non_Pauli_logical": 393
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1241.5333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 8548,
+          "wrong_Pauli_logical": 948,
+          "non_Pauli_logical": 2840
+        },
+        "weighted_events_15": {
+          "exact": 36748,
+          "wrong_Pauli_logical": 1644,
+          "non_Pauli_logical": 5048
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1498,
+            "wrong_Pauli_logical": 774,
+            "non_Pauli_logical": 2288
+          },
+          "idle": {
+            "exact": 7044,
+            "wrong_Pauli_logical": 82,
+            "non_Pauli_logical": 416
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 446.1333333333333
+      },
+      "new_syndromes": 430
+    },
+    {
+      "group_size": 1,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8
+        ],
+        [
+          2
+        ],
+        [
+          0
+        ],
+        [
+          10
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5537,
+          "abstain": 3456,
+          "wrong_Pauli_logical": 864,
+          "non_Pauli_logical": 2479
+        },
+        "weighted_events_15": {
+          "exact": 24637,
+          "abstain": 12656,
+          "wrong_Pauli_logical": 1560,
+          "non_Pauli_logical": 4587
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 762,
+            "abstain": 1156,
+            "wrong_Pauli_logical": 690,
+            "non_Pauli_logical": 1952
+          },
+          "idle": {
+            "exact": 4769,
+            "abstain": 2300,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 387
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1253.5333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 8542,
+          "wrong_Pauli_logical": 912,
+          "non_Pauli_logical": 2882
+        },
+        "weighted_events_15": {
+          "exact": 36734,
+          "wrong_Pauli_logical": 1608,
+          "non_Pauli_logical": 5098
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 738,
+            "non_Pauli_logical": 2328
+          },
+          "idle": {
+            "exact": 7042,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 414
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 447.06666666666666
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 1,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          6
+        ],
+        [
+          11
+        ],
+        [
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2896,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2514,
+      "variants": 12336,
+      "old": {
+        "events": {
+          "exact": 5532,
+          "abstain": 3474,
+          "wrong_Pauli_logical": 873,
+          "non_Pauli_logical": 2457
+        },
+        "weighted_events_15": {
+          "exact": 24636,
+          "abstain": 12698,
+          "wrong_Pauli_logical": 1581,
+          "non_Pauli_logical": 4525
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1168,
+            "wrong_Pauli_logical": 696,
+            "non_Pauli_logical": 1940
+          },
+          "idle": {
+            "exact": 4770,
+            "abstain": 2306,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 383
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1253.6
+      },
+      "new": {
+        "events": {
+          "exact": 8543,
+          "wrong_Pauli_logical": 931,
+          "non_Pauli_logical": 2862
+        },
+        "weighted_events_15": {
+          "exact": 36739,
+          "wrong_Pauli_logical": 1639,
+          "non_Pauli_logical": 5062
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 754,
+            "non_Pauli_logical": 2312
+          },
+          "idle": {
+            "exact": 7043,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 416
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 446.73333333333335
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 2,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6,
+          11
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5832,
+          "abstain": 3638,
+          "wrong_Pauli_logical": 903,
+          "non_Pauli_logical": 2539
+        },
+        "weighted_events_15": {
+          "exact": 26148,
+          "abstain": 13534,
+          "wrong_Pauli_logical": 1799,
+          "non_Pauli_logical": 4839
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 753,
+            "abstain": 1164,
+            "wrong_Pauli_logical": 679,
+            "non_Pauli_logical": 1964
+          },
+          "idle": {
+            "exact": 5074,
+            "abstain": 2474,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 435
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1344.8
+      },
+      "new": {
+        "events": {
+          "exact": 9001,
+          "wrong_Pauli_logical": 963,
+          "non_Pauli_logical": 2948
+        },
+        "weighted_events_15": {
+          "exact": 39065,
+          "wrong_Pauli_logical": 1859,
+          "non_Pauli_logical": 5396
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1485,
+            "wrong_Pauli_logical": 739,
+            "non_Pauli_logical": 2336
+          },
+          "idle": {
+            "exact": 7511,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 472
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 483.6666666666667
+      },
+      "new_syndromes": 422
+    },
+    {
+      "group_size": 2,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5816,
+          "abstain": 3682,
+          "wrong_Pauli_logical": 867,
+          "non_Pauli_logical": 2547
+        },
+        "weighted_events_15": {
+          "exact": 26048,
+          "abstain": 13658,
+          "wrong_Pauli_logical": 1711,
+          "non_Pauli_logical": 4903
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1188,
+            "wrong_Pauli_logical": 656,
+            "non_Pauli_logical": 1958
+          },
+          "idle": {
+            "exact": 5052,
+            "abstain": 2494,
+            "wrong_Pauli_logical": 125,
+            "non_Pauli_logical": 447
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1351.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 9015,
+          "wrong_Pauli_logical": 931,
+          "non_Pauli_logical": 2966
+        },
+        "weighted_events_15": {
+          "exact": 39091,
+          "wrong_Pauli_logical": 1775,
+          "non_Pauli_logical": 5454
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1496,
+            "wrong_Pauli_logical": 720,
+            "non_Pauli_logical": 2344
+          },
+          "idle": {
+            "exact": 7513,
+            "wrong_Pauli_logical": 125,
+            "non_Pauli_logical": 480
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 481.93333333333334
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 2,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          6
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5835,
+          "abstain": 3638,
+          "wrong_Pauli_logical": 893,
+          "non_Pauli_logical": 2546
+        },
+        "weighted_events_15": {
+          "exact": 26147,
+          "abstain": 13502,
+          "wrong_Pauli_logical": 1741,
+          "non_Pauli_logical": 4930
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 757,
+            "abstain": 1172,
+            "wrong_Pauli_logical": 681,
+            "non_Pauli_logical": 1950
+          },
+          "idle": {
+            "exact": 5073,
+            "abstain": 2466,
+            "wrong_Pauli_logical": 123,
+            "non_Pauli_logical": 456
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1344.8666666666666
+      },
+      "new": {
+        "events": {
+          "exact": 8995,
+          "wrong_Pauli_logical": 949,
+          "non_Pauli_logical": 2968
+        },
+        "weighted_events_15": {
+          "exact": 38995,
+          "wrong_Pauli_logical": 1797,
+          "non_Pauli_logical": 5528
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1495,
+            "wrong_Pauli_logical": 737,
+            "non_Pauli_logical": 2328
+          },
+          "idle": {
+            "exact": 7495,
+            "wrong_Pauli_logical": 123,
+            "non_Pauli_logical": 500
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 488.3333333333333
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 2,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          7,
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5861,
+          "abstain": 3618,
+          "wrong_Pauli_logical": 908,
+          "non_Pauli_logical": 2525
+        },
+        "weighted_events_15": {
+          "exact": 26257,
+          "abstain": 13386,
+          "wrong_Pauli_logical": 1772,
+          "non_Pauli_logical": 4905
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 762,
+            "abstain": 1176,
+            "wrong_Pauli_logical": 692,
+            "non_Pauli_logical": 1930
+          },
+          "idle": {
+            "exact": 5093,
+            "abstain": 2442,
+            "wrong_Pauli_logical": 128,
+            "non_Pauli_logical": 455
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1337.5333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 9016,
+          "wrong_Pauli_logical": 966,
+          "non_Pauli_logical": 2930
+        },
+        "weighted_events_15": {
+          "exact": 39088,
+          "wrong_Pauli_logical": 1830,
+          "non_Pauli_logical": 5402
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1498,
+            "wrong_Pauli_logical": 750,
+            "non_Pauli_logical": 2312
+          },
+          "idle": {
+            "exact": 7512,
+            "wrong_Pauli_logical": 128,
+            "non_Pauli_logical": 478
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 482.1333333333333
+      },
+      "new_syndromes": 430
+    },
+    {
+      "group_size": 2,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5826,
+          "abstain": 3636,
+          "wrong_Pauli_logical": 885,
+          "non_Pauli_logical": 2565
+        },
+        "weighted_events_15": {
+          "exact": 26098,
+          "abstain": 13556,
+          "wrong_Pauli_logical": 1745,
+          "non_Pauli_logical": 4921
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1156,
+            "wrong_Pauli_logical": 670,
+            "non_Pauli_logical": 1976
+          },
+          "idle": {
+            "exact": 5062,
+            "abstain": 2480,
+            "wrong_Pauli_logical": 127,
+            "non_Pauli_logical": 449
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1348.1333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 9011,
+          "wrong_Pauli_logical": 933,
+          "non_Pauli_logical": 2968
+        },
+        "weighted_events_15": {
+          "exact": 39095,
+          "wrong_Pauli_logical": 1793,
+          "non_Pauli_logical": 5432
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1490,
+            "wrong_Pauli_logical": 718,
+            "non_Pauli_logical": 2352
+          },
+          "idle": {
+            "exact": 7515,
+            "wrong_Pauli_logical": 127,
+            "non_Pauli_logical": 476
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 481.6666666666667
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 2,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          5
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 53,
+      "locations": 3088,
+      "CX": 304,
+      "P8": 78,
+      "idle": 2706,
+      "variants": 12912,
+      "old": {
+        "events": {
+          "exact": 5822,
+          "abstain": 3654,
+          "wrong_Pauli_logical": 915,
+          "non_Pauli_logical": 2521
+        },
+        "weighted_events_15": {
+          "exact": 26094,
+          "abstain": 13598,
+          "wrong_Pauli_logical": 1815,
+          "non_Pauli_logical": 4813
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 754,
+            "abstain": 1168,
+            "wrong_Pauli_logical": 690,
+            "non_Pauli_logical": 1948
+          },
+          "idle": {
+            "exact": 5063,
+            "abstain": 2486,
+            "wrong_Pauli_logical": 132,
+            "non_Pauli_logical": 437
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 93,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1348.4
+      },
+      "new": {
+        "events": {
+          "exact": 9013,
+          "wrong_Pauli_logical": 973,
+          "non_Pauli_logical": 2926
+        },
+        "weighted_events_15": {
+          "exact": 39097,
+          "wrong_Pauli_logical": 1873,
+          "non_Pauli_logical": 5350
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1492,
+            "wrong_Pauli_logical": 748,
+            "non_Pauli_logical": 2320
+          },
+          "idle": {
+            "exact": 7516,
+            "wrong_Pauli_logical": 132,
+            "non_Pauli_logical": 470
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 93,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 481.53333333333336
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 3,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6,
+          11,
+          8
+        ],
+        [
+          9,
+          3,
+          0
+        ],
+        [
+          5,
+          4,
+          7
+        ],
+        [
+          1,
+          10,
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6120,
+          "abstain": 3866,
+          "wrong_Pauli_logical": 903,
+          "non_Pauli_logical": 2563
+        },
+        "weighted_events_15": {
+          "exact": 27588,
+          "abstain": 14546,
+          "wrong_Pauli_logical": 1943,
+          "non_Pauli_logical": 5183
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 753,
+            "abstain": 1196,
+            "wrong_Pauli_logical": 643,
+            "non_Pauli_logical": 1908
+          },
+          "idle": {
+            "exact": 5362,
+            "abstain": 2670,
+            "wrong_Pauli_logical": 173,
+            "non_Pauli_logical": 513
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1444.8
+      },
+      "new": {
+        "events": {
+          "exact": 9469,
+          "wrong_Pauli_logical": 963,
+          "non_Pauli_logical": 2972,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41405,
+          "wrong_Pauli_logical": 2003,
+          "non_Pauli_logical": 5740,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1485,
+            "wrong_Pauli_logical": 703,
+            "non_Pauli_logical": 2280,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7979,
+            "wrong_Pauli_logical": 173,
+            "non_Pauli_logical": 550,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 523.6666666666666
+      },
+      "new_syndromes": 422
+    },
+    {
+      "group_size": 3,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1,
+          8,
+          10
+        ],
+        [
+          9,
+          4,
+          0
+        ],
+        [
+          6,
+          5,
+          11
+        ],
+        [
+          7,
+          2,
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6114,
+          "abstain": 3910,
+          "wrong_Pauli_logical": 897,
+          "non_Pauli_logical": 2531
+        },
+        "weighted_events_15": {
+          "exact": 27546,
+          "abstain": 14670,
+          "wrong_Pauli_logical": 1965,
+          "non_Pauli_logical": 5079
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1220,
+            "wrong_Pauli_logical": 630,
+            "non_Pauli_logical": 1894
+          },
+          "idle": {
+            "exact": 5351,
+            "abstain": 2690,
+            "wrong_Pauli_logical": 180,
+            "non_Pauli_logical": 497
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1447.6
+      },
+      "new": {
+        "events": {
+          "exact": 9493,
+          "wrong_Pauli_logical": 961,
+          "non_Pauli_logical": 2950,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41489,
+          "wrong_Pauli_logical": 2029,
+          "non_Pauli_logical": 5630,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 694,
+            "non_Pauli_logical": 2280,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7992,
+            "wrong_Pauli_logical": 180,
+            "non_Pauli_logical": 530,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 518.0666666666667
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 3,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          6,
+          7
+        ],
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          4,
+          1,
+          9
+        ],
+        [
+          10,
+          3,
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6120,
+          "abstain": 3866,
+          "wrong_Pauli_logical": 936,
+          "non_Pauli_logical": 2530
+        },
+        "weighted_events_15": {
+          "exact": 27568,
+          "abstain": 14514,
+          "wrong_Pauli_logical": 1976,
+          "non_Pauli_logical": 5202
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1204,
+            "wrong_Pauli_logical": 676,
+            "non_Pauli_logical": 1862
+          },
+          "idle": {
+            "exact": 5356,
+            "abstain": 2662,
+            "wrong_Pauli_logical": 172,
+            "non_Pauli_logical": 528
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1446.1333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 9460,
+          "wrong_Pauli_logical": 992,
+          "non_Pauli_logical": 2952,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41316,
+          "wrong_Pauli_logical": 2032,
+          "non_Pauli_logical": 5800,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1496,
+            "wrong_Pauli_logical": 732,
+            "non_Pauli_logical": 2240,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7958,
+            "wrong_Pauli_logical": 172,
+            "non_Pauli_logical": 572,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 529.6
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 3,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9,
+          2,
+          0
+        ],
+        [
+          4,
+          8,
+          1
+        ],
+        [
+          3,
+          6,
+          5
+        ],
+        [
+          11,
+          7,
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6160,
+          "abstain": 3846,
+          "wrong_Pauli_logical": 977,
+          "non_Pauli_logical": 2469
+        },
+        "weighted_events_15": {
+          "exact": 27752,
+          "abstain": 14398,
+          "wrong_Pauli_logical": 2133,
+          "non_Pauli_logical": 4977
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 762,
+            "abstain": 1208,
+            "wrong_Pauli_logical": 688,
+            "non_Pauli_logical": 1842
+          },
+          "idle": {
+            "exact": 5392,
+            "abstain": 2638,
+            "wrong_Pauli_logical": 197,
+            "non_Pauli_logical": 491
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1433.8666666666666
+      },
+      "new": {
+        "events": {
+          "exact": 9495,
+          "wrong_Pauli_logical": 1035,
+          "non_Pauli_logical": 2874,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41483,
+          "wrong_Pauli_logical": 2191,
+          "non_Pauli_logical": 5474,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1498,
+            "wrong_Pauli_logical": 746,
+            "non_Pauli_logical": 2224,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7991,
+            "wrong_Pauli_logical": 197,
+            "non_Pauli_logical": 514,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 518.4666666666667
+      },
+      "new_syndromes": 430
+    },
+    {
+      "group_size": 3,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          2,
+          0
+        ],
+        [
+          10,
+          1,
+          3
+        ],
+        [
+          9,
+          4,
+          6
+        ],
+        [
+          7,
+          11,
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6115,
+          "abstain": 3864,
+          "wrong_Pauli_logical": 916,
+          "non_Pauli_logical": 2557
+        },
+        "weighted_events_15": {
+          "exact": 27543,
+          "abstain": 14568,
+          "wrong_Pauli_logical": 1948,
+          "non_Pauli_logical": 5201
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1188,
+            "wrong_Pauli_logical": 658,
+            "non_Pauli_logical": 1896
+          },
+          "idle": {
+            "exact": 5350,
+            "abstain": 2676,
+            "wrong_Pauli_logical": 171,
+            "non_Pauli_logical": 521
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1447.8
+      },
+      "new": {
+        "events": {
+          "exact": 9480,
+          "wrong_Pauli_logical": 964,
+          "non_Pauli_logical": 2960,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41440,
+          "wrong_Pauli_logical": 1996,
+          "non_Pauli_logical": 5712,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1490,
+            "wrong_Pauli_logical": 706,
+            "non_Pauli_logical": 2272,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7983,
+            "wrong_Pauli_logical": 171,
+            "non_Pauli_logical": 548,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 521.3333333333334
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 3,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          5,
+          7
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          9
+        ],
+        [
+          6,
+          11,
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 56,
+      "locations": 3284,
+      "CX": 300,
+      "P8": 78,
+      "idle": 2906,
+      "variants": 13452,
+      "old": {
+        "events": {
+          "exact": 6108,
+          "abstain": 3882,
+          "wrong_Pauli_logical": 953,
+          "non_Pauli_logical": 2509
+        },
+        "weighted_events_15": {
+          "exact": 27516,
+          "abstain": 14610,
+          "wrong_Pauli_logical": 2029,
+          "non_Pauli_logical": 5105
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1200,
+            "wrong_Pauli_logical": 684,
+            "non_Pauli_logical": 1860
+          },
+          "idle": {
+            "exact": 5346,
+            "abstain": 2682,
+            "wrong_Pauli_logical": 175,
+            "non_Pauli_logical": 515
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1449.6
+      },
+      "new": {
+        "events": {
+          "exact": 9479,
+          "wrong_Pauli_logical": 1011,
+          "non_Pauli_logical": 2914,
+          "abstain": 48
+        },
+        "weighted_events_15": {
+          "exact": 41419,
+          "wrong_Pauli_logical": 2087,
+          "non_Pauli_logical": 5642,
+          "abstain": 112
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 742,
+            "non_Pauli_logical": 2232,
+            "abstain": 32
+          },
+          "idle": {
+            "exact": 7979,
+            "wrong_Pauli_logical": 175,
+            "non_Pauli_logical": 548,
+            "abstain": 16
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 522.7333333333333
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 4,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6,
+          11,
+          8,
+          9
+        ],
+        [
+          3,
+          0,
+          5,
+          4
+        ],
+        [
+          7,
+          1,
+          10,
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6409,
+          "abstain": 4100,
+          "wrong_Pauli_logical": 967,
+          "non_Pauli_logical": 2507
+        },
+        "weighted_events_15": {
+          "exact": 29033,
+          "abstain": 15508,
+          "wrong_Pauli_logical": 2259,
+          "non_Pauli_logical": 5415
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 753,
+            "abstain": 1248,
+            "wrong_Pauli_logical": 644,
+            "non_Pauli_logical": 1780
+          },
+          "idle": {
+            "exact": 5650,
+            "abstain": 2852,
+            "wrong_Pauli_logical": 231,
+            "non_Pauli_logical": 591
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1545.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 9938,
+          "wrong_Pauli_logical": 1027,
+          "non_Pauli_logical": 2916,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43750,
+          "wrong_Pauli_logical": 2319,
+          "non_Pauli_logical": 5972,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1485,
+            "wrong_Pauli_logical": 704,
+            "non_Pauli_logical": 2152,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8447,
+            "wrong_Pauli_logical": 231,
+            "non_Pauli_logical": 628,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 564.3333333333334
+      },
+      "new_syndromes": 422
+    },
+    {
+      "group_size": 4,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1,
+          8,
+          10,
+          9
+        ],
+        [
+          4,
+          0,
+          6,
+          5
+        ],
+        [
+          11,
+          7,
+          2,
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6399,
+          "abstain": 4144,
+          "wrong_Pauli_logical": 971,
+          "non_Pauli_logical": 2469
+        },
+        "weighted_events_15": {
+          "exact": 28971,
+          "abstain": 15632,
+          "wrong_Pauli_logical": 2267,
+          "non_Pauli_logical": 5345
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1272,
+            "wrong_Pauli_logical": 647,
+            "non_Pauli_logical": 1750
+          },
+          "idle": {
+            "exact": 5638,
+            "abstain": 2872,
+            "wrong_Pauli_logical": 235,
+            "non_Pauli_logical": 579
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1549.6
+      },
+      "new": {
+        "events": {
+          "exact": 9958,
+          "wrong_Pauli_logical": 1035,
+          "non_Pauli_logical": 2888,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43814,
+          "wrong_Pauli_logical": 2331,
+          "non_Pauli_logical": 5896,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 711,
+            "non_Pauli_logical": 2136,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8459,
+            "wrong_Pauli_logical": 235,
+            "non_Pauli_logical": 612,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 560.0666666666667
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 4,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          6,
+          7,
+          0
+        ],
+        [
+          2,
+          11,
+          4,
+          1
+        ],
+        [
+          9,
+          10,
+          3,
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6416,
+          "abstain": 4100,
+          "wrong_Pauli_logical": 995,
+          "non_Pauli_logical": 2472
+        },
+        "weighted_events_15": {
+          "exact": 29056,
+          "abstain": 15476,
+          "wrong_Pauli_logical": 2259,
+          "non_Pauli_logical": 5424
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 756,
+            "abstain": 1256,
+            "wrong_Pauli_logical": 679,
+            "non_Pauli_logical": 1734
+          },
+          "idle": {
+            "exact": 5654,
+            "abstain": 2844,
+            "wrong_Pauli_logical": 226,
+            "non_Pauli_logical": 600
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1543.9333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 9936,
+          "wrong_Pauli_logical": 1051,
+          "non_Pauli_logical": 2894,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43704,
+          "wrong_Pauli_logical": 2315,
+          "non_Pauli_logical": 6022,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1494,
+            "wrong_Pauli_logical": 735,
+            "non_Pauli_logical": 2112,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8436,
+            "wrong_Pauli_logical": 226,
+            "non_Pauli_logical": 644,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 90,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 567.4
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 4,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9,
+          2,
+          0,
+          4
+        ],
+        [
+          8,
+          1,
+          3,
+          6
+        ],
+        [
+          5,
+          11,
+          7,
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6441,
+          "abstain": 4080,
+          "wrong_Pauli_logical": 1021,
+          "non_Pauli_logical": 2441
+        },
+        "weighted_events_15": {
+          "exact": 29161,
+          "abstain": 15360,
+          "wrong_Pauli_logical": 2345,
+          "non_Pauli_logical": 5349
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 761,
+            "abstain": 1260,
+            "wrong_Pauli_logical": 690,
+            "non_Pauli_logical": 1714
+          },
+          "idle": {
+            "exact": 5674,
+            "abstain": 2820,
+            "wrong_Pauli_logical": 237,
+            "non_Pauli_logical": 593
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1536.9333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 9956,
+          "wrong_Pauli_logical": 1079,
+          "non_Pauli_logical": 2846,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43792,
+          "wrong_Pauli_logical": 2403,
+          "non_Pauli_logical": 5846,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1497,
+            "wrong_Pauli_logical": 748,
+            "non_Pauli_logical": 2096,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8453,
+            "wrong_Pauli_logical": 237,
+            "non_Pauli_logical": 616,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 94,
+            "non_Pauli_logical": 134
+          }
+        },
+        "single_fault_equivalent_failure_locations": 561.5333333333333
+      },
+      "new_syndromes": 430
+    },
+    {
+      "group_size": 4,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          2,
+          0,
+          10
+        ],
+        [
+          1,
+          3,
+          9,
+          4
+        ],
+        [
+          6,
+          7,
+          11,
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6409,
+          "abstain": 4098,
+          "wrong_Pauli_logical": 969,
+          "non_Pauli_logical": 2507
+        },
+        "weighted_events_15": {
+          "exact": 29009,
+          "abstain": 15530,
+          "wrong_Pauli_logical": 2213,
+          "non_Pauli_logical": 5463
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 759,
+            "abstain": 1240,
+            "wrong_Pauli_logical": 658,
+            "non_Pauli_logical": 1768
+          },
+          "idle": {
+            "exact": 5644,
+            "abstain": 2858,
+            "wrong_Pauli_logical": 225,
+            "non_Pauli_logical": 597
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1547.0666666666666
+      },
+      "new": {
+        "events": {
+          "exact": 9954,
+          "wrong_Pauli_logical": 1017,
+          "non_Pauli_logical": 2910,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43806,
+          "wrong_Pauli_logical": 2261,
+          "non_Pauli_logical": 5974,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1491,
+            "wrong_Pauli_logical": 706,
+            "non_Pauli_logical": 2144,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8457,
+            "wrong_Pauli_logical": 225,
+            "non_Pauli_logical": 624,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 560.6
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 4,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          5,
+          7,
+          0
+        ],
+        [
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          9,
+          6,
+          11,
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 59,
+      "locations": 3481,
+      "CX": 295,
+      "P8": 78,
+      "idle": 3108,
+      "variants": 13983,
+      "old": {
+        "events": {
+          "exact": 6400,
+          "abstain": 4116,
+          "wrong_Pauli_logical": 998,
+          "non_Pauli_logical": 2469
+        },
+        "weighted_events_15": {
+          "exact": 28984,
+          "abstain": 15572,
+          "wrong_Pauli_logical": 2306,
+          "non_Pauli_logical": 5353
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 754,
+            "abstain": 1252,
+            "wrong_Pauli_logical": 671,
+            "non_Pauli_logical": 1748
+          },
+          "idle": {
+            "exact": 5639,
+            "abstain": 2864,
+            "wrong_Pauli_logical": 240,
+            "non_Pauli_logical": 581
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1548.7333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 9951,
+          "wrong_Pauli_logical": 1056,
+          "non_Pauli_logical": 2874,
+          "abstain": 102
+        },
+        "weighted_events_15": {
+          "exact": 43787,
+          "wrong_Pauli_logical": 2364,
+          "non_Pauli_logical": 5890,
+          "abstain": 174
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1492,
+            "wrong_Pauli_logical": 729,
+            "non_Pauli_logical": 2120,
+            "abstain": 84
+          },
+          "idle": {
+            "exact": 8452,
+            "wrong_Pauli_logical": 240,
+            "non_Pauli_logical": 614,
+            "abstain": 18
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 561.8666666666667
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 6,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6,
+          11,
+          8,
+          9,
+          3,
+          0
+        ],
+        [
+          5,
+          4,
+          7,
+          1,
+          10,
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6707,
+          "abstain": 4382,
+          "wrong_Pauli_logical": 1112,
+          "non_Pauli_logical": 2259
+        },
+        "weighted_events_15": {
+          "exact": 30523,
+          "abstain": 16518,
+          "wrong_Pauli_logical": 2860,
+          "non_Pauli_logical": 5359
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 753,
+            "abstain": 1348,
+            "wrong_Pauli_logical": 675,
+            "non_Pauli_logical": 1484
+          },
+          "idle": {
+            "exact": 5947,
+            "abstain": 3034,
+            "wrong_Pauli_logical": 338,
+            "non_Pauli_logical": 647
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 99,
+            "non_Pauli_logical": 128
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1649.1333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 10416,
+          "wrong_Pauli_logical": 1172,
+          "non_Pauli_logical": 2668,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46140,
+          "wrong_Pauli_logical": 2920,
+          "non_Pauli_logical": 5916,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1485,
+            "wrong_Pauli_logical": 735,
+            "non_Pauli_logical": 1856,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8924,
+            "wrong_Pauli_logical": 338,
+            "non_Pauli_logical": 684,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 7,
+            "wrong_Pauli_logical": 99,
+            "non_Pauli_logical": 128
+          }
+        },
+        "single_fault_equivalent_failure_locations": 608.0
+      },
+      "new_syndromes": 422
+    },
+    {
+      "group_size": 6,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1,
+          8,
+          10,
+          9,
+          4,
+          0
+        ],
+        [
+          6,
+          5,
+          11,
+          7,
+          2,
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6708,
+          "abstain": 4426,
+          "wrong_Pauli_logical": 995,
+          "non_Pauli_logical": 2331
+        },
+        "weighted_events_15": {
+          "exact": 30508,
+          "abstain": 16642,
+          "wrong_Pauli_logical": 2591,
+          "non_Pauli_logical": 5519
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1372,
+            "wrong_Pauli_logical": 596,
+            "non_Pauli_logical": 1534
+          },
+          "idle": {
+            "exact": 5945,
+            "abstain": 3054,
+            "wrong_Pauli_logical": 308,
+            "non_Pauli_logical": 659
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 91,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1650.1333333333334
+      },
+      "new": {
+        "events": {
+          "exact": 10447,
+          "wrong_Pauli_logical": 1059,
+          "non_Pauli_logical": 2750,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46251,
+          "wrong_Pauli_logical": 2655,
+          "non_Pauli_logical": 6070,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1496,
+            "wrong_Pauli_logical": 660,
+            "non_Pauli_logical": 1920,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8946,
+            "wrong_Pauli_logical": 308,
+            "non_Pauli_logical": 692,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 91,
+            "non_Pauli_logical": 138
+          }
+        },
+        "single_fault_equivalent_failure_locations": 600.6
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 6,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          6,
+          7,
+          0,
+          2,
+          11
+        ],
+        [
+          4,
+          1,
+          9,
+          10,
+          3,
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6703,
+          "abstain": 4382,
+          "wrong_Pauli_logical": 1065,
+          "non_Pauli_logical": 2310
+        },
+        "weighted_events_15": {
+          "exact": 30495,
+          "abstain": 16486,
+          "wrong_Pauli_logical": 2577,
+          "non_Pauli_logical": 5702
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 755,
+            "abstain": 1356,
+            "wrong_Pauli_logical": 687,
+            "non_Pauli_logical": 1462
+          },
+          "idle": {
+            "exact": 5942,
+            "abstain": 3026,
+            "wrong_Pauli_logical": 286,
+            "non_Pauli_logical": 712
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1651.0
+      },
+      "new": {
+        "events": {
+          "exact": 10403,
+          "wrong_Pauli_logical": 1121,
+          "non_Pauli_logical": 2732,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46043,
+          "wrong_Pauli_logical": 2633,
+          "non_Pauli_logical": 6300,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1493,
+            "wrong_Pauli_logical": 743,
+            "non_Pauli_logical": 1840,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8904,
+            "wrong_Pauli_logical": 286,
+            "non_Pauli_logical": 756,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 92,
+            "non_Pauli_logical": 136
+          }
+        },
+        "single_fault_equivalent_failure_locations": 614.4666666666667
+      },
+      "new_syndromes": 428
+    },
+    {
+      "group_size": 6,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9,
+          2,
+          0,
+          4,
+          8,
+          1
+        ],
+        [
+          3,
+          6,
+          5,
+          11,
+          7,
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6736,
+          "abstain": 4362,
+          "wrong_Pauli_logical": 1021,
+          "non_Pauli_logical": 2341
+        },
+        "weighted_events_15": {
+          "exact": 30632,
+          "abstain": 16370,
+          "wrong_Pauli_logical": 2641,
+          "non_Pauli_logical": 5617
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 762,
+            "abstain": 1360,
+            "wrong_Pauli_logical": 616,
+            "non_Pauli_logical": 1522
+          },
+          "idle": {
+            "exact": 5968,
+            "abstain": 3002,
+            "wrong_Pauli_logical": 317,
+            "non_Pauli_logical": 679
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1641.8666666666666
+      },
+      "new": {
+        "events": {
+          "exact": 10431,
+          "wrong_Pauli_logical": 1079,
+          "non_Pauli_logical": 2746,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46163,
+          "wrong_Pauli_logical": 2699,
+          "non_Pauli_logical": 6114,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1498,
+            "wrong_Pauli_logical": 674,
+            "non_Pauli_logical": 1904,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8927,
+            "wrong_Pauli_logical": 317,
+            "non_Pauli_logical": 702,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 88,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 606.4666666666667
+      },
+      "new_syndromes": 430
+    },
+    {
+      "group_size": 6,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          2,
+          0,
+          10,
+          1,
+          3
+        ],
+        [
+          9,
+          4,
+          6,
+          7,
+          11,
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6701,
+          "abstain": 4380,
+          "wrong_Pauli_logical": 1028,
+          "non_Pauli_logical": 2351
+        },
+        "weighted_events_15": {
+          "exact": 30473,
+          "abstain": 16540,
+          "wrong_Pauli_logical": 2668,
+          "non_Pauli_logical": 5579
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1340,
+            "wrong_Pauli_logical": 618,
+            "non_Pauli_logical": 1544
+          },
+          "idle": {
+            "exact": 5938,
+            "abstain": 3040,
+            "wrong_Pauli_logical": 323,
+            "non_Pauli_logical": 665
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1652.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 10426,
+          "wrong_Pauli_logical": 1076,
+          "non_Pauli_logical": 2754,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46170,
+          "wrong_Pauli_logical": 2716,
+          "non_Pauli_logical": 6090,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1490,
+            "wrong_Pauli_logical": 666,
+            "non_Pauli_logical": 1920,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8931,
+            "wrong_Pauli_logical": 323,
+            "non_Pauli_logical": 692,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 87,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 606.0
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 6,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          5,
+          7,
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          9,
+          6,
+          11,
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 62,
+      "locations": 3684,
+      "CX": 284,
+      "P8": 78,
+      "idle": 3322,
+      "variants": 14460,
+      "old": {
+        "events": {
+          "exact": 6711,
+          "abstain": 4398,
+          "wrong_Pauli_logical": 992,
+          "non_Pauli_logical": 2359
+        },
+        "weighted_events_15": {
+          "exact": 30559,
+          "abstain": 16582,
+          "wrong_Pauli_logical": 2612,
+          "non_Pauli_logical": 5507
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 749,
+            "abstain": 1352,
+            "wrong_Pauli_logical": 587,
+            "non_Pauli_logical": 1572
+          },
+          "idle": {
+            "exact": 5956,
+            "abstain": 3046,
+            "wrong_Pauli_logical": 319,
+            "non_Pauli_logical": 645
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1646.7333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 10442,
+          "wrong_Pauli_logical": 1050,
+          "non_Pauli_logical": 2764,
+          "abstain": 204
+        },
+        "weighted_events_15": {
+          "exact": 46262,
+          "wrong_Pauli_logical": 2670,
+          "non_Pauli_logical": 6044,
+          "abstain": 284
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1487,
+            "wrong_Pauli_logical": 645,
+            "non_Pauli_logical": 1944,
+            "abstain": 184
+          },
+          "idle": {
+            "exact": 8949,
+            "wrong_Pauli_logical": 319,
+            "non_Pauli_logical": 678,
+            "abstain": 20
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 599.8666666666667
+      },
+      "new_syndromes": 426
+    },
+    {
+      "group_size": 12,
+      "seed": 202701140,
+      "bank_depth": 8,
+      "groups": [
+        [
+          6,
+          11,
+          8,
+          9,
+          3,
+          0,
+          5,
+          4,
+          7,
+          1,
+          10,
+          2
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        42
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5619,
+          "abstain": 3956,
+          "wrong_Pauli_logical": 871,
+          "non_Pauli_logical": 1395
+        },
+        "weighted_events_15": {
+          "exact": 25103,
+          "abstain": 13220,
+          "wrong_Pauli_logical": 2407,
+          "non_Pauli_logical": 3535
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 748,
+            "abstain": 1640,
+            "wrong_Pauli_logical": 487,
+            "non_Pauli_logical": 860
+          },
+          "idle": {
+            "exact": 4870,
+            "abstain": 2316,
+            "wrong_Pauli_logical": 291,
+            "non_Pauli_logical": 395
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 93,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1277.4666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 8654,
+          "wrong_Pauli_logical": 1047,
+          "non_Pauli_logical": 1804,
+          "abstain": 336
+        },
+        "weighted_events_15": {
+          "exact": 37210,
+          "wrong_Pauli_logical": 2627,
+          "non_Pauli_logical": 4092,
+          "abstain": 336
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1515,
+            "wrong_Pauli_logical": 652,
+            "non_Pauli_logical": 1232,
+            "abstain": 336
+          },
+          "idle": {
+            "exact": 7138,
+            "wrong_Pauli_logical": 302,
+            "non_Pauli_logical": 432
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 93,
+            "non_Pauli_logical": 140
+          }
+        },
+        "single_fault_equivalent_failure_locations": 470.3333333333333
+      },
+      "new_syndromes": 435
+    },
+    {
+      "group_size": 12,
+      "seed": 202701141,
+      "bank_depth": 8,
+      "groups": [
+        [
+          1,
+          8,
+          10,
+          9,
+          4,
+          0,
+          6,
+          5,
+          11,
+          7,
+          2,
+          3
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        50,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5606,
+          "abstain": 4000,
+          "wrong_Pauli_logical": 814,
+          "non_Pauli_logical": 1421
+        },
+        "weighted_events_15": {
+          "exact": 25042,
+          "abstain": 13344,
+          "wrong_Pauli_logical": 2302,
+          "non_Pauli_logical": 3577
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 747,
+            "abstain": 1664,
+            "wrong_Pauli_logical": 442,
+            "non_Pauli_logical": 882
+          },
+          "idle": {
+            "exact": 4858,
+            "abstain": 2336,
+            "wrong_Pauli_logical": 293,
+            "non_Pauli_logical": 385
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 79,
+            "non_Pauli_logical": 154
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1281.5333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 8665,
+          "wrong_Pauli_logical": 976,
+          "non_Pauli_logical": 1840,
+          "abstain": 360
+        },
+        "weighted_events_15": {
+          "exact": 37269,
+          "wrong_Pauli_logical": 2508,
+          "non_Pauli_logical": 4128,
+          "abstain": 360
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1514,
+            "wrong_Pauli_logical": 593,
+            "non_Pauli_logical": 1268,
+            "abstain": 360
+          },
+          "idle": {
+            "exact": 7150,
+            "wrong_Pauli_logical": 304,
+            "non_Pauli_logical": 418
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 79,
+            "non_Pauli_logical": 154
+          }
+        },
+        "single_fault_equivalent_failure_locations": 466.4
+      },
+      "new_syndromes": 438
+    },
+    {
+      "group_size": 12,
+      "seed": 202701142,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          6,
+          7,
+          0,
+          2,
+          11,
+          4,
+          1,
+          9,
+          10,
+          3,
+          5
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        37,
+        4,
+        9,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5620,
+          "abstain": 3956,
+          "wrong_Pauli_logical": 815,
+          "non_Pauli_logical": 1450
+        },
+        "weighted_events_15": {
+          "exact": 25120,
+          "abstain": 13188,
+          "wrong_Pauli_logical": 2267,
+          "non_Pauli_logical": 3690
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 745,
+            "abstain": 1648,
+            "wrong_Pauli_logical": 452,
+            "non_Pauli_logical": 890
+          },
+          "idle": {
+            "exact": 4874,
+            "abstain": 2308,
+            "wrong_Pauli_logical": 284,
+            "non_Pauli_logical": 406
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 79,
+            "non_Pauli_logical": 154
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1276.3333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 8640,
+          "wrong_Pauli_logical": 969,
+          "non_Pauli_logical": 1872,
+          "abstain": 360
+        },
+        "weighted_events_15": {
+          "exact": 37152,
+          "wrong_Pauli_logical": 2465,
+          "non_Pauli_logical": 4288,
+          "abstain": 360
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1512,
+            "wrong_Pauli_logical": 595,
+            "non_Pauli_logical": 1268,
+            "abstain": 360
+          },
+          "idle": {
+            "exact": 7127,
+            "wrong_Pauli_logical": 295,
+            "non_Pauli_logical": 450
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 79,
+            "non_Pauli_logical": 154
+          }
+        },
+        "single_fault_equivalent_failure_locations": 474.2
+      },
+      "new_syndromes": 438
+    },
+    {
+      "group_size": 12,
+      "seed": 202701143,
+      "bank_depth": 8,
+      "groups": [
+        [
+          9,
+          2,
+          0,
+          4,
+          8,
+          1,
+          3,
+          6,
+          5,
+          11,
+          7,
+          10
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        16,
+        20,
+        43,
+        31
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5651,
+          "abstain": 3936,
+          "wrong_Pauli_logical": 839,
+          "non_Pauli_logical": 1415
+        },
+        "weighted_events_15": {
+          "exact": 25251,
+          "abstain": 13072,
+          "wrong_Pauli_logical": 2331,
+          "non_Pauli_logical": 3611
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 751,
+            "abstain": 1652,
+            "wrong_Pauli_logical": 466,
+            "non_Pauli_logical": 866
+          },
+          "idle": {
+            "exact": 4899,
+            "abstain": 2284,
+            "wrong_Pauli_logical": 288,
+            "non_Pauli_logical": 401
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 85,
+            "non_Pauli_logical": 148
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1267.6
+      },
+      "new": {
+        "events": {
+          "exact": 8666,
+          "wrong_Pauli_logical": 995,
+          "non_Pauli_logical": 1820,
+          "abstain": 360
+        },
+        "weighted_events_15": {
+          "exact": 37266,
+          "wrong_Pauli_logical": 2531,
+          "non_Pauli_logical": 4108,
+          "abstain": 360
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1516,
+            "wrong_Pauli_logical": 611,
+            "non_Pauli_logical": 1248,
+            "abstain": 360
+          },
+          "idle": {
+            "exact": 7149,
+            "wrong_Pauli_logical": 299,
+            "non_Pauli_logical": 424
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 85,
+            "non_Pauli_logical": 148
+          }
+        },
+        "single_fault_equivalent_failure_locations": 466.6
+      },
+      "new_syndromes": 440
+    },
+    {
+      "group_size": 12,
+      "seed": 202701144,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          2,
+          0,
+          10,
+          1,
+          3,
+          9,
+          4,
+          6,
+          7,
+          11,
+          5
+        ]
+      ],
+      "pivots": [
+        58,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        27,
+        48,
+        20,
+        43,
+        31
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5616,
+          "abstain": 3954,
+          "wrong_Pauli_logical": 870,
+          "non_Pauli_logical": 1401
+        },
+        "weighted_events_15": {
+          "exact": 25072,
+          "abstain": 13242,
+          "wrong_Pauli_logical": 2402,
+          "non_Pauli_logical": 3549
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 752,
+            "abstain": 1632,
+            "wrong_Pauli_logical": 487,
+            "non_Pauli_logical": 864
+          },
+          "idle": {
+            "exact": 4863,
+            "abstain": 2322,
+            "wrong_Pauli_logical": 294,
+            "non_Pauli_logical": 393
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 144
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1279.5333333333333
+      },
+      "new": {
+        "events": {
+          "exact": 8661,
+          "wrong_Pauli_logical": 1016,
+          "non_Pauli_logical": 1804,
+          "abstain": 360
+        },
+        "weighted_events_15": {
+          "exact": 37253,
+          "wrong_Pauli_logical": 2592,
+          "non_Pauli_logical": 4060,
+          "abstain": 360
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1513,
+            "wrong_Pauli_logical": 622,
+            "non_Pauli_logical": 1240,
+            "abstain": 360
+          },
+          "idle": {
+            "exact": 7147,
+            "wrong_Pauli_logical": 305,
+            "non_Pauli_logical": 420
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 144
+          }
+        },
+        "single_fault_equivalent_failure_locations": 467.46666666666664
+      },
+      "new_syndromes": 436
+    },
+    {
+      "group_size": 12,
+      "seed": 202701145,
+      "bank_depth": 8,
+      "groups": [
+        [
+          8,
+          5,
+          7,
+          0,
+          2,
+          4,
+          1,
+          3,
+          9,
+          6,
+          11,
+          10
+        ]
+      ],
+      "pivots": [
+        61,
+        8,
+        12,
+        4,
+        23,
+        41,
+        59,
+        32,
+        16,
+        20,
+        43,
+        18
+      ],
+      "ticks": 50,
+      "locations": 2951,
+      "CX": 249,
+      "P8": 78,
+      "idle": 2624,
+      "variants": 11841,
+      "old": {
+        "events": {
+          "exact": 5610,
+          "abstain": 3972,
+          "wrong_Pauli_logical": 830,
+          "non_Pauli_logical": 1429
+        },
+        "weighted_events_15": {
+          "exact": 25070,
+          "abstain": 13284,
+          "wrong_Pauli_logical": 2318,
+          "non_Pauli_logical": 3593
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 745,
+            "abstain": 1644,
+            "wrong_Pauli_logical": 458,
+            "non_Pauli_logical": 888
+          },
+          "idle": {
+            "exact": 4864,
+            "abstain": 2328,
+            "wrong_Pauli_logical": 289,
+            "non_Pauli_logical": 391
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 150
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1279.6666666666667
+      },
+      "new": {
+        "events": {
+          "exact": 8661,
+          "wrong_Pauli_logical": 986,
+          "non_Pauli_logical": 1834,
+          "abstain": 360
+        },
+        "weighted_events_15": {
+          "exact": 37257,
+          "wrong_Pauli_logical": 2518,
+          "non_Pauli_logical": 4130,
+          "abstain": 360
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1512,
+            "wrong_Pauli_logical": 603,
+            "non_Pauli_logical": 1260,
+            "abstain": 360
+          },
+          "idle": {
+            "exact": 7148,
+            "wrong_Pauli_logical": 300,
+            "non_Pauli_logical": 424
+          },
+          "P8": {
+            "exact": 1,
+            "wrong_Pauli_logical": 83,
+            "non_Pauli_logical": 150
+          }
+        },
+        "single_fault_equivalent_failure_locations": 467.2
+      },
+      "new_syndromes": 436
+    }
+  ],
+  "selected": {
+    "group_size": 1,
+    "seed": 202701141,
+    "bank_depth": 8,
+    "groups": [
+      [
+        1
+      ],
+      [
+        8
+      ],
+      [
+        10
+      ],
+      [
+        9
+      ],
+      [
+        4
+      ],
+      [
+        0
+      ],
+      [
+        6
+      ],
+      [
+        5
+      ],
+      [
+        11
+      ],
+      [
+        7
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "pivots": [
+      58,
+      8,
+      12,
+      4,
+      23,
+      41,
+      59,
+      50,
+      16,
+      20,
+      43,
+      18
+    ],
+    "ticks": 50,
+    "locations": 2896,
+    "CX": 304,
+    "P8": 78,
+    "idle": 2514,
+    "variants": 12336,
+    "old": {
+      "events": {
+        "exact": 5528,
+        "abstain": 3502,
+        "wrong_Pauli_logical": 831,
+        "non_Pauli_logical": 2475
+      },
+      "weighted_events_15": {
+        "exact": 24608,
+        "abstain": 12758,
+        "wrong_Pauli_logical": 1531,
+        "non_Pauli_logical": 4543
+      },
+      "by_kind": {
+        "CX": {
+          "exact": 758,
+          "abstain": 1188,
+          "wrong_Pauli_logical": 656,
+          "non_Pauli_logical": 1958
+        },
+        "idle": {
+          "exact": 4764,
+          "abstain": 2314,
+          "wrong_Pauli_logical": 89,
+          "non_Pauli_logical": 375
+        },
+        "P8": {
+          "exact": 6,
+          "wrong_Pauli_logical": 86,
+          "non_Pauli_logical": 142
+        }
+      },
+      "single_fault_equivalent_failure_locations": 1255.4666666666667
+    },
+    "new": {
+      "events": {
+        "exact": 8547,
+        "wrong_Pauli_logical": 895,
+        "non_Pauli_logical": 2894
+      },
+      "weighted_events_15": {
+        "exact": 36751,
+        "wrong_Pauli_logical": 1595,
+        "non_Pauli_logical": 5094
+      },
+      "by_kind": {
+        "CX": {
+          "exact": 1496,
+          "wrong_Pauli_logical": 720,
+          "non_Pauli_logical": 2344
+        },
+        "idle": {
+          "exact": 7045,
+          "wrong_Pauli_logical": 89,
+          "non_Pauli_logical": 408
+        },
+        "P8": {
+          "exact": 6,
+          "wrong_Pauli_logical": 86,
+          "non_Pauli_logical": 142
+        }
+      },
+      "single_fault_equivalent_failure_locations": 445.93333333333334
+    },
+    "new_syndromes": 428,
+    "direct_trajectory_checks": {
+      "CX": 73,
+      "idle": 123,
+      "P8": 4
+    },
+    "physical_replay": {
+      "old_exact": 24,
+      "new_exact": 24,
+      "logical": 24,
+      "extraction_only_contained": 48,
+      "extraction_fired": 48
+    }
+  }
+}

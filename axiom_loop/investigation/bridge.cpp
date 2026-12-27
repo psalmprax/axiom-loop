@@ -3,6 +3,8 @@
 #include <map>
 #include <numeric>
 #include <queue>
+#include <ctime>
+#include <cstdlib>
 
 namespace {
 using Word = std::string;
@@ -54,6 +56,8 @@ struct Trial {
     State start{},goal{};
     int width=0, limit=0, budget=0, use_bridge=0, mode=0;
     int steps=0, attempts=0, meetings=0;
+    long cpu_us=0; std::clock_t cpu_start=0;
+    bool expired() const { return cpu_us>0 && double(std::clock()-cpu_start)*1000000.0/CLOCKS_PER_SEC>=cpu_us; }
     std::unordered_map<Key,std::vector<Ending>> index;
     std::unordered_map<Key,std::vector<Ending>> diff_index;
     std::unordered_map<Key,std::vector<Ending>> sorted_index;
@@ -191,7 +195,7 @@ struct Trial {
             for(auto &item:frontier) {
                 auto k=signature(item.first);
                 index[use_bridge ? k.key : fingerprint(item.first)].push_back({k,item.second});
-                if(mode==7 && use_bridge) {
+                if((mode==7 || mode==8 || mode==9 || mode==10) && use_bridge) {
                     if(is_all_sorted(item.first)) sorted_index[k.key].push_back({k,item.second});
                     if(is_all_nonneg(item.first)) nonneg_index[k.key].push_back({k,item.second});
                     if(d<=2 && diff_seeds.size()<256) diff_seeds.push_back(item);
@@ -202,9 +206,9 @@ struct Trial {
                     })) anchors.push_back(item);
                 if(d==5 || d==limit) continue;
                 for(int op:{0,2,3,4,5,7,8,18,23}) {
-                    if(steps>=budget/5) break;
+                    if(steps>=budget/5 || ((steps&127)==0 && expired())) break;
                     ++steps;
-                    if(mode==7 && op==8) {
+                    if((mode==7 || mode==8 || mode==9 || mode==10) && op==8) {
                         bool qr_ok=true;
                         for(const auto &r : item.first)
                             for(int j=0;j<r.n;j++)
@@ -221,7 +225,7 @@ struct Trial {
         }
         // In mode 7, add translation-invariant difference (op 21) endings in a separate
         // diff_index AFTER the core backward pass so mode-4 anchors & index are untouched.
-        if(mode==7 && use_bridge) {
+        if((mode==7 || mode==8 || mode==9 || mode==10) && use_bridge) {
             int diff_cap = steps + budget / 25;
             for(const auto &item : diff_seeds) {
                 if(steps >= diff_cap || steps >= budget / 4) break;
@@ -253,11 +257,11 @@ struct Trial {
             if(it!=index.end()) {
                 for(const Ending &end:it->second) {
                     if(prefix.size()+end.path.size()>size_t(limit)) continue;
-                    if(attempts==budget) return;
+                    if(attempts==budget || ((attempts&127)==0 && expired())) return;
                     ++attempts;
                     if(end.sig.unit%k.unit) continue;
                     int m=end.sig.unit/k.unit;
-                    if(mode==7) {
+                    if(mode==7 || mode==8 || mode==9 || mode==10) {
                         int m_ops=smooth3_min_ops(m);
                         if(m_ops<0 || prefix.size()+size_t(m_ops)+end.path.size()>size_t(limit)) continue;
                     }
@@ -273,7 +277,7 @@ struct Trial {
         // In mode 7, exact translation-invariant diff bridge + zero-branching one-step non-invertible
         // bridges into backward indices, guarded so extra bridges never starve core mode-4 attempts
         // or prematurely fill the 64-answer buffer before deeper paths are explored.
-        if(mode==7 && use_bridge && answers.size()<48 && attempts < (budget * 3) / 4) {
+        if((mode==7 || mode==8 || mode==9 || mode==10) && use_bridge && answers.size()<48 && attempts < (budget * 3) / 4) {
             // All suffixes in diff_index preserve length after D.
             bool diff_lengths=!diff_index.empty();
             for(int i=0;i<N && diff_lengths;++i)
@@ -468,8 +472,33 @@ struct Trial {
             1.0
         };
     }
+
+    // Exact lower bound for alternate anchor distance. Dropping the
+    // nonnegative correlation term permits early rejection only when
+    // the partial sum is already strictly above the incumbent.
+    static double bounded_alt(const State&s,const State&goal,double incumbent,double extra) {
+        double gap=0,den=0, mismatch=0,sx=0,sy=0,xx=0,yy=0,xy=0,count=0,sequence=0,edge=0;
+        for(int i=0;i<N;i++){gap+=s[i].n-goal[i].n;den+=goal[i].n;}
+        den=std::max(1.,den);
+        for(int i=0;i<N;i++){
+            const auto&a=s[i],&b=goal[i];
+            for(int j=0;j<b.n;j++){
+                double x=a.x[j],y=b.x[j];int mirrored=a.n-1-j,aligned=a.n-b.n+j;
+                if(y!=x && y!=a.x[mirrored] && y!=a.x[aligned])sequence+=1;
+                if(j>0){double dx=x-a.x[j-1],dy=y-b.x[j-1];if(dx!=dy && dx!=-dy)edge+=1;}
+                sx+=x;sy+=y;xx+=x*x;yy+=y*y;xy+=x*y;count++;
+                if(x!=y)mismatch+=0.45+std::min(1.,std::abs(x-y)/(1+std::abs(y)));
+            }
+            if((sequence+0.45*edge+0.18*mismatch)/den+0.006*gap+extra>incumbent+1e-12)return incumbent;
+        }
+        double covariance=count*xy-sx*sy;double scale=(count*xx-sx*sx)*(count*yy-sy*sy);
+        double corr=scale>0?std::min(1.,std::abs(covariance)/std::sqrt(scale)):0.;
+        return (sequence+0.45*edge+0.18*mismatch)/std::max(1.,count)+0.3*(1.-corr)+0.006*gap+extra;
+    }
+
     void run(const std::map<Affine,Word> &words) {
-        backwards();
+        cpu_start=std::clock();backwards();
+        if(expired()) return;
         std::unordered_set<Key> seen;
         std::vector<Node> beam{{start,"",0,fingerprint(start)}};
         for(int depth=1;depth<=limit && !beam.empty();depth++) {
@@ -495,7 +524,7 @@ struct Trial {
                     for(int op=0;op<24;op++) logp[op] -= lse;
                 }
                 for(int op=0;op<24;op++) {
-                    if(steps>=budget || attempts>=budget || answers.size()>=64) return;
+                    if(steps>=budget || attempts>=budget || answers.size()>=64 || ((steps&127)==0 && expired())) return;
                     ++steps;
                     auto state=prev.state;
                     bool ok=true;
@@ -509,7 +538,7 @@ struct Trial {
                     if(path.size()>size_t(limit)) continue;
                     join(state,path,words);
                     if(int(path.size())>=limit) continue;
-                    double score=distance(state,goal,int(path.size()),mode==1);
+                    double score=mode==9 ? 0 : distance(state,goal,int(path.size()),mode==1);
                     next.push_back({state,path,score,k});
                     if(mode==5 || mode==6) {
                         double gv = mlp_anchor_value(state, int(path.size()));
@@ -517,11 +546,11 @@ struct Trial {
                         guided_scores.push_back(gv - 0.12 * logp[op]);
                     }
                 }
-                if(mode==7) {
+                if(mode==7 || mode==8 || mode==9 || mode==10) {
                     // Charge each attempted primitive, including a failed macro prefix.
                     for(const Word &mac:macros) {
                         if(prev.path.size()+mac.size()>size_t(limit)) continue;
-                        if(steps>=budget || attempts>=budget || answers.size()>=64) return;
+                        if(steps>=budget || attempts>=budget || answers.size()>=64 || ((steps&127)==0 && expired())) return;
                         auto state=prev.state;
                         bool ok=true;
                         for(char ch:mac) {
@@ -544,7 +573,10 @@ struct Trial {
             auto order=[](const Node&a,const Node&b){
                 return a.score==b.score ? a.path<b.path : a.score<b.score;
             };
-            if(mode==6) {
+            if(mode==9) {
+                auto random_order=[](const Node&a,const Node&b){auto h=[](Key x){x^=x>>30;x*=0xbf58476d1ce4e5b9ULL;x^=x>>27;x*=0x94d049bb133111ebULL;return x^(x>>31);};return h(a.key)==h(b.key)?a.path<b.path:h(a.key)<h(b.key);};
+                auto end=next.begin()+std::min(size_t(width),next.size());std::partial_sort(next.begin(),end,next.end(),random_order);next.erase(end,next.end());for(auto &node:next)seen.insert(node.key);
+            } else if(mode==6) {
                 // Pure learned execution-guided beam (ablation).
                 for(size_t i=0;i<next.size();i++) next[i].score = guided_scores[i];
                 const size_t count=std::min(size_t(width),next.size());
@@ -557,22 +589,24 @@ struct Trial {
                 const size_t count=std::min(size_t(width),next.size());
                 std::vector<Node> chosen;
                 std::unordered_set<Key> selected;
-                const int n_slices = (mode==5) ? 5 : ((mode==4 || mode==7) ? 4 : 3);
+                const int n_slices = (mode==5) ? 5 : ((mode==4 || mode==7 || mode==8 || mode==10) ? 4 : 3);
                 const int n_fams = (mode==5) ? 4 : 3;
                 // Preserve guided_scores aligned with original next index before sorting.
                 std::vector<size_t> orig_idx(next.size());
                 std::iota(orig_idx.begin(), orig_idx.end(), 0);
-                std::vector<double> cur_score(next.size());
+                std::vector<double> cur_score(next.size()),alt_cache(mode==10?next.size():0);
                 for(int family=0;family<n_fams;++family) {
+                    if(expired()) return;
                     for(size_t i=0;i<next.size();i++) {
                         const auto &node = next[i];
                         if(family==0) cur_score[i] = node.score;
-                        else if(family==1) cur_score[i] = distance(node.state,goal,depth,true);
+                        else if(family==1) {cur_score[i] = distance(node.state,goal,depth,true);if(mode==10)alt_cache[i]=cur_score[i];}
                         else if(family==2 && mode>=3) {
                             double best=1e9;
                             for(const auto &a:anchors) {
                                 if(node.path.size()+a.second.size()>size_t(limit)) continue;
-                                best=std::min(best,distance(node.state,a.first,depth,true)+0.02*a.second.size());
+                                if(mode==10)best=std::min(best,a.second.empty()?alt_cache[i]:bounded_alt(node.state,a.first,best,0.02*a.second.size()));
+                                else best=std::min(best,distance(node.state,a.first,depth,true)+0.02*a.second.size());
                             }
                             cur_score[i] = best;
                         } else if(family==2 && mode==2) {
@@ -588,18 +622,20 @@ struct Trial {
                         }
                     }
                     size_t take=(family+1)*count/n_slices;
-                    std::sort(orig_idx.begin(), orig_idx.end(), [&](size_t a, size_t b){
-                        return cur_score[a]==cur_score[b] ? next[a].path<next[b].path : cur_score[a]<cur_score[b];
-                    });
+                    if(mode==8 && depth<=5) take=(family+1)*count/5;
+                    auto cmp=[&](size_t a,size_t b){return cur_score[a]==cur_score[b]?next[a].path<next[b].path:cur_score[a]<cur_score[b];};
+                    if(mode==10 && family<n_fams-1)std::partial_sort(orig_idx.begin(),orig_idx.begin()+std::min(take,orig_idx.size()),orig_idx.end(),cmp);
+                    else std::sort(orig_idx.begin(),orig_idx.end(),cmp);
                     for(size_t idx:orig_idx) {
                         if(chosen.size()>=take) break;
                         if(selected.insert(next[idx].key).second) chosen.push_back(next[idx]);
                     }
                 }
-                if(mode==4 || mode==5 || mode==7){
+                if(mode==4 || mode==5 || mode==7 || mode==8 || mode==10){
                     // Reserve the last slice for different intermediate length profiles and operators.
                     std::unordered_set<Key> families;
-                    auto profile=[](const Node &v){
+                    auto profile=[&](const Node &v){
+                        if(mode==8) {Key h=14695981039346656037ULL;for(const auto &r:v.state){h=(h^r.n)*1099511628211ULL;unsigned eq=0,asc=0,desc=0;for(int j=1;j<r.n;j++){eq|=unsigned(r.x[j]==r.x[j-1])<<(j-1);asc|=unsigned(r.x[j]>r.x[j-1])<<(j-1);desc|=unsigned(r.x[j]<r.x[j-1])<<(j-1);}h=(h^eq)*1099511628211ULL;h=(h^std::min(asc,desc))*1099511628211ULL;h=(h^std::max(asc,desc))*1099511628211ULL;}return h;}
                         Key h=v.path.back();
                         for(auto &r:v.state)h=10*h+r.n;
                         return h;
@@ -628,16 +664,17 @@ struct Trial {
 };
 }
 
-int main() {
+int main(int argc,char** argv) {
+    long cpu_us=0; if(argc==3 && std::string(argv[1])=="--cpu-us") {cpu_us=std::strtol(argv[2],nullptr,10);if(cpu_us<1000 || cpu_us>10000000)return 2;} else if(argc!=1)return 2;
     const auto words=dictionary();
     int count;
     if(!(std::cin>>count) || count<1 || count>10000) return 2;
     for(int i=0;i<count;i++) {
-        Trial t;
+        Trial t;t.cpu_us=cpu_us;
         if(!(std::cin>>t.width>>t.limit>>t.budget>>t.use_bridge>>t.mode)
             || t.width<1 || t.width>4096 || t.limit<1 || t.limit>25
             || t.budget<100 || t.budget>6000000 || t.use_bridge<0 || t.use_bridge>1
-            || t.mode<0 || t.mode>7 || !read(t.start) || !read(t.goal)) return 2;
+            || t.mode<0 || t.mode>10 || !read(t.start) || !read(t.goal)) return 2;
         if(t.mode==5 || t.mode==6) {
             for(int i=0;i<32;i++) for(int k=0;k<16;k++)
                 if(!(std::cin>>t.mlp_w1[i][k]) || !std::isfinite(t.mlp_w1[i][k])) return 2;

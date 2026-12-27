@@ -1,0 +1,777 @@
+{
+  "scope": "Proof-producing one-fault terminal postselection for physical local\ndiagonal gadgets (support <=3). Compress full CSS detection checks via\nexact low-weight error coverage, not decoder oracle.",
+  "axes": {
+    "X": {
+      "baseline": {
+        "locations": 19237,
+        "ticks": 241,
+        "CX_CZ": 1212,
+        "peak_wires": 97,
+        "locations_by_type": {
+          "idle": 16773,
+          "readout": 616,
+          "two": 1212,
+          "prep": 616,
+          "single": 20
+        }
+      },
+      "baseline_checks": 20,
+      "selected_masks": [
+        9223947653656860675,
+        9250588533330593798,
+        9511626203914203249,
+        9802405685503002856,
+        8623268097595358352,
+        4612975673897459460,
+        6884026954977304,
+        81206145865494927,
+        362974086913935951,
+        5773635769807072992,
+        162134624302017823,
+        9259955645943666609
+      ],
+      "selected_coefficients": [
+        5,
+        1537,
+        540674,
+        557072,
+        489950,
+        262152,
+        80,
+        4352,
+        20512,
+        328192,
+        9216,
+        2295
+      ],
+      "selected_resources": {
+        "locations": 13573,
+        "ticks": 156,
+        "CX_CZ": 1072,
+        "peak_wires": 113,
+        "locations_by_type": {
+          "idle": 11405,
+          "readout": 542,
+          "two": 1072,
+          "prep": 542,
+          "single": 12
+        }
+      },
+      "detected_supports": 43744,
+      "trials": [
+        {
+          "seed": 2721,
+          "checks": 16,
+          "resources": {
+            "locations": 15308,
+            "ticks": 192,
+            "CX_CZ": 964,
+            "peak_wires": 95,
+            "locations_by_type": {
+              "idle": 13348,
+              "readout": 490,
+              "two": 964,
+              "prep": 490,
+              "single": 16
+            }
+          }
+        },
+        {
+          "seed": 2722,
+          "checks": 14,
+          "resources": {
+            "locations": 14402,
+            "ticks": 175,
+            "CX_CZ": 982,
+            "peak_wires": 111,
+            "locations_by_type": {
+              "idle": 12410,
+              "readout": 498,
+              "two": 982,
+              "prep": 498,
+              "single": 14
+            }
+          }
+        },
+        {
+          "seed": 2723,
+          "checks": 15,
+          "resources": {
+            "locations": 15203,
+            "ticks": 186,
+            "CX_CZ": 1019,
+            "peak_wires": 111,
+            "locations_by_type": {
+              "idle": 13135,
+              "readout": 517,
+              "two": 1019,
+              "prep": 517,
+              "single": 15
+            }
+          }
+        },
+        {
+          "seed": 2724,
+          "checks": 14,
+          "resources": {
+            "locations": 14519,
+            "ticks": 175,
+            "CX_CZ": 1018,
+            "peak_wires": 115,
+            "locations_by_type": {
+              "idle": 12455,
+              "readout": 516,
+              "two": 1018,
+              "prep": 516,
+              "single": 14
+            }
+          }
+        },
+        {
+          "seed": 2725,
+          "checks": 12,
+          "resources": {
+            "locations": 13573,
+            "ticks": 156,
+            "CX_CZ": 1072,
+            "peak_wires": 113,
+            "locations_by_type": {
+              "idle": 11405,
+              "readout": 542,
+              "two": 1072,
+              "prep": 542,
+              "single": 12
+            }
+          }
+        }
+      ]
+    },
+    "Z": {
+      "baseline": {
+        "locations": 29164,
+        "ticks": 384,
+        "CX_CZ": 1444,
+        "peak_wires": 89,
+        "locations_by_type": {
+          "idle": 26212,
+          "readout": 738,
+          "two": 1444,
+          "prep": 738,
+          "single": 32
+        }
+      },
+      "baseline_checks": 32,
+      "selected_masks": [
+        955634164995,
+        24330721442984,
+        9223407775647912465,
+        1152962625886241108,
+        2305856257170344485,
+        576743366596272314,
+        1759304773977520,
+        3184703853337840648,
+        14204375696533469639,
+        54045604001615424,
+        6898203971631393,
+        148627310386563744,
+        4664059237766539424
+      ],
+      "selected_coefficients": [
+        49152,
+        40,
+        2147483776,
+        268435968,
+        536870916,
+        134283264,
+        395264,
+        741527442,
+        3307271892,
+        12582914,
+        1589248,
+        34603012,
+        1085931566
+      ],
+      "selected_resources": {
+        "locations": 13288,
+        "ticks": 162,
+        "CX_CZ": 897,
+        "peak_wires": 111,
+        "locations_by_type": {
+          "idle": 11468,
+          "readout": 455,
+          "two": 897,
+          "prep": 455,
+          "single": 13
+        }
+      },
+      "detected_supports": 43744,
+      "trials": [
+        {
+          "seed": 2721,
+          "checks": 23,
+          "resources": {
+            "locations": 20965,
+            "ticks": 276,
+            "CX_CZ": 1039,
+            "peak_wires": 89,
+            "locations_by_type": {
+              "idle": 18841,
+              "readout": 531,
+              "two": 1039,
+              "prep": 531,
+              "single": 23
+            }
+          }
+        },
+        {
+          "seed": 2722,
+          "checks": 15,
+          "resources": {
+            "locations": 14623,
+            "ticks": 183,
+            "CX_CZ": 911,
+            "peak_wires": 107,
+            "locations_by_type": {
+              "idle": 12771,
+              "readout": 463,
+              "two": 911,
+              "prep": 463,
+              "single": 15
+            }
+          }
+        },
+        {
+          "seed": 2723,
+          "checks": 14,
+          "resources": {
+            "locations": 14498,
+            "ticks": 176,
+            "CX_CZ": 986,
+            "peak_wires": 119,
+            "locations_by_type": {
+              "idle": 12498,
+              "readout": 500,
+              "two": 986,
+              "prep": 500,
+              "single": 14
+            }
+          }
+        },
+        {
+          "seed": 2724,
+          "checks": 13,
+          "resources": {
+            "locations": 13288,
+            "ticks": 162,
+            "CX_CZ": 897,
+            "peak_wires": 111,
+            "locations_by_type": {
+              "idle": 11468,
+              "readout": 455,
+              "two": 897,
+              "prep": 455,
+              "single": 13
+            }
+          }
+        },
+        {
+          "seed": 2725,
+          "checks": 13,
+          "resources": {
+            "locations": 14233,
+            "ticks": 168,
+            "CX_CZ": 1041,
+            "peak_wires": 119,
+            "locations_by_type": {
+              "idle": 12125,
+              "readout": 527,
+              "two": 1041,
+              "prep": 527,
+              "single": 13
+            }
+          }
+        }
+      ]
+    }
+  },
+  "selected_terminal": {
+    "checks": [
+      [
+        "Z",
+        955634164995,
+        "S"
+      ],
+      [
+        "Z",
+        24330721442984,
+        "S"
+      ],
+      [
+        "Z",
+        9223407775647912465,
+        "S"
+      ],
+      [
+        "Z",
+        1152962625886241108,
+        "S"
+      ],
+      [
+        "Z",
+        2305856257170344485,
+        "S"
+      ],
+      [
+        "Z",
+        576743366596272314,
+        "S"
+      ],
+      [
+        "Z",
+        1759304773977520,
+        "S"
+      ],
+      [
+        "Z",
+        3184703853337840648,
+        "S"
+      ],
+      [
+        "Z",
+        14204375696533469639,
+        "S"
+      ],
+      [
+        "Z",
+        54045604001615424,
+        "S"
+      ],
+      [
+        "Z",
+        6898203971631393,
+        "S"
+      ],
+      [
+        "Z",
+        148627310386563744,
+        "S"
+      ],
+      [
+        "Z",
+        4664059237766539424,
+        "S"
+      ],
+      [
+        "X",
+        9223947653656860675,
+        "S"
+      ],
+      [
+        "X",
+        9250588533330593798,
+        "S"
+      ],
+      [
+        "X",
+        9511626203914203249,
+        "S"
+      ],
+      [
+        "X",
+        9802405685503002856,
+        "S"
+      ],
+      [
+        "X",
+        8623268097595358352,
+        "S"
+      ],
+      [
+        "X",
+        4612975673897459460,
+        "S"
+      ],
+      [
+        "X",
+        6884026954977304,
+        "S"
+      ],
+      [
+        "X",
+        81206145865494927,
+        "S"
+      ],
+      [
+        "X",
+        362974086913935951,
+        "S"
+      ],
+      [
+        "X",
+        5773635769807072992,
+        "S"
+      ],
+      [
+        "X",
+        162134624302017823,
+        "S"
+      ],
+      [
+        "X",
+        9259955645943666609,
+        "S"
+      ]
+    ],
+    "locations": 26861,
+    "ticks": 318,
+    "CX_CZ": 1969,
+    "peak_wires": 113,
+    "locations_by_type": {
+      "idle": 22873,
+      "readout": 997,
+      "two": 1969,
+      "prep": 997,
+      "single": 25
+    },
+    "branches": 102217,
+    "outcomes": {
+      "reject_syndrome": 58508,
+      "accepted_contained": 20935,
+      "reject_flag": 22774
+    },
+    "accepted_uncontained": 0,
+    "by_kind": {
+      "idle": {
+        "reject_syndrome": 47225,
+        "reject_flag": 4992,
+        "accepted_contained": 16402
+      },
+      "readout": {
+        "reject_syndrome": 511,
+        "reject_flag": 486
+      },
+      "two": {
+        "reject_syndrome": 10672,
+        "accepted_contained": 3511,
+        "reject_flag": 15352
+      },
+      "prep": {
+        "reject_flag": 1944,
+        "accepted_contained": 997,
+        "reject_syndrome": 50
+      },
+      "single": {
+        "accepted_contained": 25,
+        "reject_syndrome": 50
+      }
+    }
+  },
+  "full_basis_terminal": {
+    "checks": [
+      [
+        "Z",
+        550286528545,
+        "S"
+      ],
+      [
+        "Z",
+        3373732469828,
+        "S"
+      ],
+      [
+        "Z",
+        6047344379941,
+        "S"
+      ],
+      [
+        "Z",
+        6747464939656,
+        "S"
+      ],
+      [
+        "Z",
+        9898306709888,
+        "S"
+      ],
+      [
+        "Z",
+        17609168913440,
+        "S"
+      ],
+      [
+        "Z",
+        26710419636233,
+        "S"
+      ],
+      [
+        "Z",
+        35257856372873,
+        "S"
+      ],
+      [
+        "Z",
+        35485120606264,
+        "S"
+      ],
+      [
+        "Z",
+        36971217444948,
+        "S"
+      ],
+      [
+        "Z",
+        53979719517248,
+        "S"
+      ],
+      [
+        "Z",
+        70515712745746,
+        "S"
+      ],
+      [
+        "Z",
+        70970241212528,
+        "S"
+      ],
+      [
+        "Z",
+        123424476264968,
+        "S"
+      ],
+      [
+        "Z",
+        140873351307520,
+        "S"
+      ],
+      [
+        "Z",
+        141566990353411,
+        "S"
+      ],
+      [
+        "Z",
+        282596005126347,
+        "S"
+      ],
+      [
+        "Z",
+        563493405230080,
+        "S"
+      ],
+      [
+        "Z",
+        1126211834618018,
+        "S"
+      ],
+      [
+        "Z",
+        2253973620920320,
+        "S"
+      ],
+      [
+        "Z",
+        4503620133521441,
+        "S"
+      ],
+      [
+        "Z",
+        9007444074463840,
+        "S"
+      ],
+      [
+        "Z",
+        18015541043282437,
+        "S"
+      ],
+      [
+        "Z",
+        36028982814199809,
+        "S"
+      ],
+      [
+        "Z",
+        72062164173129748,
+        "S"
+      ],
+      [
+        "Z",
+        144117681573857956,
+        "S"
+      ],
+      [
+        "Z",
+        288235363147715912,
+        "S"
+      ],
+      [
+        "Z",
+        576460805017993329,
+        "S"
+      ],
+      [
+        "Z",
+        1152926754181488896,
+        "S"
+      ],
+      [
+        "Z",
+        2305853508362977792,
+        "S"
+      ],
+      [
+        "Z",
+        4611686057092648489,
+        "S"
+      ],
+      [
+        "Z",
+        9223372655498945176,
+        "S"
+      ],
+      [
+        "X",
+        9223372656172286977,
+        "S"
+      ],
+      [
+        "X",
+        287567464910337,
+        "S"
+      ],
+      [
+        "X",
+        575134929820674,
+        "S"
+      ],
+      [
+        "X",
+        1150269859641348,
+        "S"
+      ],
+      [
+        "X",
+        2300539719282696,
+        "S"
+      ],
+      [
+        "X",
+        2675270838433955,
+        "S"
+      ],
+      [
+        "X",
+        4601079438565392,
+        "S"
+      ],
+      [
+        "X",
+        5350541676867910,
+        "S"
+      ],
+      [
+        "X",
+        9150703254438163,
+        "S"
+      ],
+      [
+        "X",
+        9202158877130784,
+        "S"
+      ],
+      [
+        "X",
+        18014960164686887,
+        "S"
+      ],
+      [
+        "X",
+        36029920329373774,
+        "S"
+      ],
+      [
+        "X",
+        72059840658747548,
+        "S"
+      ],
+      [
+        "X",
+        144119681317495096,
+        "S"
+      ],
+      [
+        "X",
+        288239362634990192,
+        "S"
+      ],
+      [
+        "X",
+        576478725269980384,
+        "S"
+      ],
+      [
+        "X",
+        1152957450539960768,
+        "S"
+      ],
+      [
+        "X",
+        2305914901079921536,
+        "S"
+      ],
+      [
+        "X",
+        4611829802159843072,
+        "S"
+      ],
+      [
+        "X",
+        9223679924003863552,
+        "S"
+      ]
+    ],
+    "locations": 48401,
+    "ticks": 625,
+    "CX_CZ": 2656,
+    "peak_wires": 97,
+    "locations_by_type": {
+      "idle": 42985,
+      "readout": 1354,
+      "two": 2656,
+      "prep": 1354,
+      "single": 52
+    },
+    "branches": 174367,
+    "outcomes": {
+      "reject_syndrome": 112545,
+      "accepted_contained": 32285,
+      "reject_flag": 29537
+    },
+    "accepted_uncontained": 0,
+    "by_kind": {
+      "idle": {
+        "reject_syndrome": 96626,
+        "reject_flag": 5866,
+        "accepted_contained": 26463
+      },
+      "readout": {
+        "reject_syndrome": 703,
+        "reject_flag": 651
+      },
+      "two": {
+        "reject_syndrome": 15008,
+        "accepted_contained": 4416,
+        "reject_flag": 20416
+      },
+      "prep": {
+        "reject_flag": 2604,
+        "accepted_contained": 1354,
+        "reject_syndrome": 104
+      },
+      "single": {
+        "accepted_contained": 52,
+        "reject_syndrome": 104
+      }
+    }
+  },
+  "reduction": 0.44503212743538356
+}

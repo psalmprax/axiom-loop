@@ -1,0 +1,1210 @@
+{
+  "scope": "generator-known feature-coordinate diagnostic, exact linear equalities; no dense large tables or independent feature discovery",
+  "source_sha256": "b8c1b37bcfd6f3df48245a852c9c7e851676def50747b5f6c3cfc11cedc6ff9c",
+  "rows": [
+    {
+      "n": 32,
+      "rank": 12,
+      "actual_R6_gates": 206,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "parity_weight": 120,
+          "cost": {
+            "native_gates": 206,
+            "depth": 109,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 194
+          },
+          "map_inverse_CX": 0,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "mersenne",
+          "rep": 0,
+          "parity_weight": 173,
+          "cost": {
+            "native_gates": 296,
+            "depth": 163,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 284
+          },
+          "map_inverse_CX": 62,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 0,
+          "parity_weight": 173,
+          "cost": {
+            "native_gates": 296,
+            "depth": 163,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 284
+          },
+          "map_inverse_CX": 62,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 1,
+          "parity_weight": 173,
+          "cost": {
+            "native_gates": 296,
+            "depth": 163,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 284
+          },
+          "map_inverse_CX": 62,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 2,
+          "parity_weight": 173,
+          "cost": {
+            "native_gates": 296,
+            "depth": 163,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 284
+          },
+          "map_inverse_CX": 62,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 3,
+          "parity_weight": 173,
+          "cost": {
+            "native_gates": 296,
+            "depth": 163,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 284
+          },
+          "map_inverse_CX": 62,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "fibonacci",
+          "rep": 0,
+          "parity_weight": 165,
+          "cost": {
+            "native_gates": 614,
+            "depth": 232,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 602
+          },
+          "map_inverse_CX": 402,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 0,
+          "parity_weight": 176,
+          "cost": {
+            "native_gates": 601,
+            "depth": 217,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 589
+          },
+          "map_inverse_CX": 402,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 1,
+          "parity_weight": 176,
+          "cost": {
+            "native_gates": 617,
+            "depth": 206,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 605
+          },
+          "map_inverse_CX": 402,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 2,
+          "parity_weight": 175,
+          "cost": {
+            "native_gates": 623,
+            "depth": 231,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 611
+          },
+          "map_inverse_CX": 402,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 3,
+          "parity_weight": 166,
+          "cost": {
+            "native_gates": 602,
+            "depth": 205,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 590
+          },
+          "map_inverse_CX": 402,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "power3",
+          "rep": 0,
+          "parity_weight": 171,
+          "cost": {
+            "native_gates": 708,
+            "depth": 229,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 696
+          },
+          "map_inverse_CX": 490,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 0,
+          "parity_weight": 170,
+          "cost": {
+            "native_gates": 745,
+            "depth": 200,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 733
+          },
+          "map_inverse_CX": 514,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 1,
+          "parity_weight": 182,
+          "cost": {
+            "native_gates": 737,
+            "depth": 225,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 725
+          },
+          "map_inverse_CX": 534,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 2,
+          "parity_weight": 180,
+          "cost": {
+            "native_gates": 674,
+            "depth": 205,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 662
+          },
+          "map_inverse_CX": 474,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 3,
+          "parity_weight": 167,
+          "cost": {
+            "native_gates": 719,
+            "depth": 206,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 707
+          },
+          "map_inverse_CX": 516,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "triangular",
+          "rep": 0,
+          "parity_weight": 143,
+          "cost": {
+            "native_gates": 453,
+            "depth": 188,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 441
+          },
+          "map_inverse_CX": 242,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 0,
+          "parity_weight": 169,
+          "cost": {
+            "native_gates": 473,
+            "depth": 195,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 461
+          },
+          "map_inverse_CX": 252,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 1,
+          "parity_weight": 162,
+          "cost": {
+            "native_gates": 484,
+            "depth": 212,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 472
+          },
+          "map_inverse_CX": 252,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 2,
+          "parity_weight": 160,
+          "cost": {
+            "native_gates": 488,
+            "depth": 181,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 476
+          },
+          "map_inverse_CX": 252,
+          "exact_parity_equalities": 12
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 3,
+          "parity_weight": 180,
+          "cost": {
+            "native_gates": 460,
+            "depth": 202,
+            "ancilla": 0,
+            "T_proxy": 12,
+            "entangler_proxy": 448
+          },
+          "map_inverse_CX": 252,
+          "exact_parity_equalities": 12
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "rank": 20,
+      "actual_R6_gates": 621,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "parity_weight": 400,
+          "cost": {
+            "native_gates": 621,
+            "depth": 315,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 601
+          },
+          "map_inverse_CX": 0,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "mersenne",
+          "rep": 0,
+          "parity_weight": 552,
+          "cost": {
+            "native_gates": 842,
+            "depth": 539,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 822
+          },
+          "map_inverse_CX": 126,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 0,
+          "parity_weight": 552,
+          "cost": {
+            "native_gates": 842,
+            "depth": 539,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 822
+          },
+          "map_inverse_CX": 126,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 1,
+          "parity_weight": 552,
+          "cost": {
+            "native_gates": 842,
+            "depth": 539,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 822
+          },
+          "map_inverse_CX": 126,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 2,
+          "parity_weight": 552,
+          "cost": {
+            "native_gates": 842,
+            "depth": 539,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 822
+          },
+          "map_inverse_CX": 126,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 3,
+          "parity_weight": 552,
+          "cost": {
+            "native_gates": 842,
+            "depth": 539,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 822
+          },
+          "map_inverse_CX": 126,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "fibonacci",
+          "rep": 0,
+          "parity_weight": 557,
+          "cost": {
+            "native_gates": 2242,
+            "depth": 617,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2222
+          },
+          "map_inverse_CX": 1512,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 0,
+          "parity_weight": 623,
+          "cost": {
+            "native_gates": 2197,
+            "depth": 603,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2177
+          },
+          "map_inverse_CX": 1512,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 1,
+          "parity_weight": 666,
+          "cost": {
+            "native_gates": 2205,
+            "depth": 597,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2185
+          },
+          "map_inverse_CX": 1512,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 2,
+          "parity_weight": 644,
+          "cost": {
+            "native_gates": 2190,
+            "depth": 623,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2170
+          },
+          "map_inverse_CX": 1512,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 3,
+          "parity_weight": 646,
+          "cost": {
+            "native_gates": 2252,
+            "depth": 621,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2232
+          },
+          "map_inverse_CX": 1512,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "power3",
+          "rep": 0,
+          "parity_weight": 634,
+          "cost": {
+            "native_gates": 2713,
+            "depth": 678,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2693
+          },
+          "map_inverse_CX": 1974,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 0,
+          "parity_weight": 629,
+          "cost": {
+            "native_gates": 2731,
+            "depth": 678,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2711
+          },
+          "map_inverse_CX": 2022,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 1,
+          "parity_weight": 650,
+          "cost": {
+            "native_gates": 2769,
+            "depth": 706,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2749
+          },
+          "map_inverse_CX": 2066,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 2,
+          "parity_weight": 636,
+          "cost": {
+            "native_gates": 2781,
+            "depth": 646,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2761
+          },
+          "map_inverse_CX": 2016,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 3,
+          "parity_weight": 618,
+          "cost": {
+            "native_gates": 2757,
+            "depth": 626,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 2737
+          },
+          "map_inverse_CX": 2002,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "triangular",
+          "rep": 0,
+          "parity_weight": 455,
+          "cost": {
+            "native_gates": 1237,
+            "depth": 520,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 1217
+          },
+          "map_inverse_CX": 610,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 0,
+          "parity_weight": 606,
+          "cost": {
+            "native_gates": 1284,
+            "depth": 551,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 1264
+          },
+          "map_inverse_CX": 618,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 1,
+          "parity_weight": 610,
+          "cost": {
+            "native_gates": 1334,
+            "depth": 523,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 1314
+          },
+          "map_inverse_CX": 618,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 2,
+          "parity_weight": 621,
+          "cost": {
+            "native_gates": 1331,
+            "depth": 523,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 1311
+          },
+          "map_inverse_CX": 618,
+          "exact_parity_equalities": 20
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 3,
+          "parity_weight": 619,
+          "cost": {
+            "native_gates": 1282,
+            "depth": 612,
+            "ancilla": 0,
+            "T_proxy": 20,
+            "entangler_proxy": 1262
+          },
+          "map_inverse_CX": 618,
+          "exact_parity_equalities": 20
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "rank": 24,
+      "actual_R6_gates": 1469,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "parity_weight": 768,
+          "cost": {
+            "native_gates": 1469,
+            "depth": 784,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1445
+          },
+          "map_inverse_CX": 0,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "mersenne",
+          "rep": 0,
+          "parity_weight": 1109,
+          "cost": {
+            "native_gates": 1905,
+            "depth": 1126,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1881
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 0,
+          "parity_weight": 1109,
+          "cost": {
+            "native_gates": 1905,
+            "depth": 1126,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1881
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 1,
+          "parity_weight": 1109,
+          "cost": {
+            "native_gates": 1905,
+            "depth": 1126,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1881
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 2,
+          "parity_weight": 1109,
+          "cost": {
+            "native_gates": 1905,
+            "depth": 1126,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1881
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 3,
+          "parity_weight": 1109,
+          "cost": {
+            "native_gates": 1905,
+            "depth": 1126,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 1881
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "fibonacci",
+          "rep": 0,
+          "parity_weight": 1298,
+          "cost": {
+            "native_gates": 7397,
+            "depth": 1365,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 7373
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 0,
+          "parity_weight": 1529,
+          "cost": {
+            "native_gates": 7606,
+            "depth": 1527,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 7582
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 1,
+          "parity_weight": 1510,
+          "cost": {
+            "native_gates": 7535,
+            "depth": 1443,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 7511
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 2,
+          "parity_weight": 1498,
+          "cost": {
+            "native_gates": 7580,
+            "depth": 1518,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 7556
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 3,
+          "parity_weight": 1531,
+          "cost": {
+            "native_gates": 7544,
+            "depth": 1359,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 7520
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "power3",
+          "rep": 0,
+          "parity_weight": 1535,
+          "cost": {
+            "native_gates": 10015,
+            "depth": 1341,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 9991
+          },
+          "map_inverse_CX": 8094,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 0,
+          "parity_weight": 1480,
+          "cost": {
+            "native_gates": 9660,
+            "depth": 1485,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 9636
+          },
+          "map_inverse_CX": 8036,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 1,
+          "parity_weight": 1518,
+          "cost": {
+            "native_gates": 9836,
+            "depth": 1567,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 9812
+          },
+          "map_inverse_CX": 8066,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 2,
+          "parity_weight": 1464,
+          "cost": {
+            "native_gates": 9762,
+            "depth": 1493,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 9738
+          },
+          "map_inverse_CX": 8098,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 3,
+          "parity_weight": 1486,
+          "cost": {
+            "native_gates": 9709,
+            "depth": 1394,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 9685
+          },
+          "map_inverse_CX": 8016,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "triangular",
+          "rep": 0,
+          "parity_weight": 826,
+          "cost": {
+            "native_gates": 2858,
+            "depth": 1193,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 2834
+          },
+          "map_inverse_CX": 1484,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 0,
+          "parity_weight": 1435,
+          "cost": {
+            "native_gates": 3099,
+            "depth": 1196,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 3075
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 1,
+          "parity_weight": 1420,
+          "cost": {
+            "native_gates": 2998,
+            "depth": 1146,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 2974
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 2,
+          "parity_weight": 1349,
+          "cost": {
+            "native_gates": 3176,
+            "depth": 1089,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 3152
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 24
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 3,
+          "parity_weight": 1383,
+          "cost": {
+            "native_gates": 3082,
+            "depth": 1083,
+            "ancilla": 0,
+            "T_proxy": 24,
+            "entangler_proxy": 3058
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 24
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "rank": 40,
+      "actual_R6_gates": 1960,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "parity_weight": 1000,
+          "cost": {
+            "native_gates": 1960,
+            "depth": 1875,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 1920
+          },
+          "map_inverse_CX": 0,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "mersenne",
+          "rep": 0,
+          "parity_weight": 1588,
+          "cost": {
+            "native_gates": 2967,
+            "depth": 1536,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 2927
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 0,
+          "parity_weight": 1588,
+          "cost": {
+            "native_gates": 2967,
+            "depth": 1536,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 2927
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 1,
+          "parity_weight": 1588,
+          "cost": {
+            "native_gates": 2967,
+            "depth": 1536,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 2927
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 2,
+          "parity_weight": 1588,
+          "cost": {
+            "native_gates": 2967,
+            "depth": 1536,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 2927
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "mersenne_weight_control",
+          "rep": 3,
+          "parity_weight": 1588,
+          "cost": {
+            "native_gates": 2967,
+            "depth": 1536,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 2927
+          },
+          "map_inverse_CX": 254,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "fibonacci",
+          "rep": 0,
+          "parity_weight": 2027,
+          "cost": {
+            "native_gates": 8127,
+            "depth": 1938,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 8087
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 0,
+          "parity_weight": 2484,
+          "cost": {
+            "native_gates": 8569,
+            "depth": 2165,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 8529
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 1,
+          "parity_weight": 2537,
+          "cost": {
+            "native_gates": 8281,
+            "depth": 2281,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 8241
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 2,
+          "parity_weight": 2485,
+          "cost": {
+            "native_gates": 8476,
+            "depth": 2122,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 8436
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "fibonacci_weight_control",
+          "rep": 3,
+          "parity_weight": 2504,
+          "cost": {
+            "native_gates": 8375,
+            "depth": 2140,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 8335
+          },
+          "map_inverse_CX": 5834,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "power3",
+          "rep": 0,
+          "parity_weight": 2494,
+          "cost": {
+            "native_gates": 10617,
+            "depth": 2277,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 10577
+          },
+          "map_inverse_CX": 8094,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 0,
+          "parity_weight": 2536,
+          "cost": {
+            "native_gates": 10641,
+            "depth": 2134,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 10601
+          },
+          "map_inverse_CX": 8046,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 1,
+          "parity_weight": 2518,
+          "cost": {
+            "native_gates": 10768,
+            "depth": 2149,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 10728
+          },
+          "map_inverse_CX": 8086,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 2,
+          "parity_weight": 2501,
+          "cost": {
+            "native_gates": 10759,
+            "depth": 2245,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 10719
+          },
+          "map_inverse_CX": 8132,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "power3_weight_control",
+          "rep": 3,
+          "parity_weight": 2462,
+          "cost": {
+            "native_gates": 10837,
+            "depth": 2091,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 10797
+          },
+          "map_inverse_CX": 8158,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "triangular",
+          "rep": 0,
+          "parity_weight": 1160,
+          "cost": {
+            "native_gates": 3492,
+            "depth": 1551,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 3452
+          },
+          "map_inverse_CX": 1484,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 0,
+          "parity_weight": 2251,
+          "cost": {
+            "native_gates": 3867,
+            "depth": 1989,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 3827
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 1,
+          "parity_weight": 2183,
+          "cost": {
+            "native_gates": 3899,
+            "depth": 1801,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 3859
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 2,
+          "parity_weight": 2211,
+          "cost": {
+            "native_gates": 3974,
+            "depth": 1724,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 3934
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 40
+        },
+        {
+          "kind": "triangular_weight_control",
+          "rep": 3,
+          "parity_weight": 2322,
+          "cost": {
+            "native_gates": 3976,
+            "depth": 1959,
+            "ancilla": 0,
+            "T_proxy": 40,
+            "entangler_proxy": 3936
+          },
+          "map_inverse_CX": 1492,
+          "exact_parity_equalities": 40
+        }
+      ]
+    }
+  ]
+}

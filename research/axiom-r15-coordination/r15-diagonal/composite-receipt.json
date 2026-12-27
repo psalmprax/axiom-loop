@@ -1,0 +1,40 @@
+{
+  "phase_layer_locations": 164861,
+  "terminal_detector_locations": 14514,
+  "combined_locations": 179375,
+  "combined_ticks": 2918,
+  "combined_CX_CZ": 17140,
+  "peak_wires": 254,
+  "phase_layer_structurally_covered_single_branches": 676635,
+  "detector_exhaustively_replayed_branches": 65176,
+  "R14_worst_full_layer_projected_locations": 2530716,
+  "location_reduction": 0.9291208495935538,
+  "CX_CZ_reduction": 0.8631864623243933,
+  "uniform_independent_conditional_bounds": [
+    {
+      "p": 1e-10,
+      "clean_path_acceptance_lower": 0.9999820626608751,
+      "gate_single_fault_abort_lower": 1.6485804284882034e-05,
+      "conditional_uncontained_upper": 1.6087894199014056e-10,
+      "R14_projection_upper": 3.2030709747715284e-08,
+      "upper_bound_ratio_old_over_new": 199.09821230474205
+    },
+    {
+      "p": 1e-09,
+      "clean_path_acceptance_lower": 0.9998206410866438,
+      "gate_single_fault_abort_lower": 0.0001648314308750166,
+      "conditional_uncontained_upper": 1.60904915980884e-08,
+      "R14_projection_upper": 3.210374745686377e-06,
+      "upper_bound_ratio_old_over_new": 199.51999142572993
+    },
+    {
+      "p": 1e-08,
+      "clean_path_acceptance_lower": 0.9982078577990997,
+      "gate_single_fault_abort_lower": 0.0016456554729027285,
+      "conditional_uncontained_upper": 1.6116488664465922e-06,
+      "R14_projection_upper": 0.00032843347429176894,
+      "upper_bound_ratio_old_over_new": 203.787239968659
+    }
+  ],
+  "scope": "New exact 78-phase schedule + discrete verified compressed detector; phase-layer faults covered by local support/trace proof, detector-only faults exhaustively classified. All >=2 faults charged bad. R14 old comparison is a worst-path resource projection and bound, not a measured physical logical rate."
+}

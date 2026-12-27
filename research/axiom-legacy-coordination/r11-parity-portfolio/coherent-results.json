@@ -1,0 +1,6966 @@
+{
+  "rows": [
+    {
+      "after": [
+        [
+          "H",
+          8
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "CX",
+          1,
+          10
+        ],
+        [
+          "T",
+          10
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "X",
+          9
+        ],
+        [
+          "X",
+          11
+        ],
+        [
+          "X",
+          13
+        ],
+        [
+          "H",
+          8
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "H",
+          10
+        ],
+        [
+          "T",
+          8
+        ],
+        [
+          "CX",
+          8,
+          1
+        ],
+        [
+          "S",
+          10
+        ]
+      ],
+      "id": "fanout_16_671601_1",
+      "indices": [
+        40463,
+        39375,
+        8401,
+        39117,
+        39119,
+        37896,
+        40717,
+        40141,
+        9427,
+        40461,
+        9425,
+        8403,
+        28178,
+        19652,
+        36172,
+        11601,
+        36046,
+        11680,
+        27450,
+        23634
+      ],
+      "n": 16,
+      "paulis": [
+        [
+          256,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1024
+        ],
+        [
+          1282,
+          1282
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.1732451940001738,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 83,
+          "metrics": {
+            "active_support": 32,
+            "clifford_updates": 134,
+            "coefficient_bits": 192,
+            "coefficient_integer_count": 128,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 39,
+            "peak_active_support": 32,
+            "qubits": 16,
+            "steps": 99
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.008471105999888096,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 103,
+          "metrics": {
+            "active_support": 32,
+            "clifford_updates": 124,
+            "coefficient_bits": 192,
+            "coefficient_integer_count": 128,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 9,
+            "peak_active_support": 32,
+            "qubits": 16,
+            "steps": 119
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.008015775999865582,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 79,
+          "metrics": {
+            "active_support": 32,
+            "clifford_updates": 100,
+            "coefficient_bits": 192,
+            "coefficient_integer_count": 128,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 9,
+            "peak_active_support": 32,
+            "qubits": 16,
+            "steps": 95
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 6
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 0
+    },
+    {
+      "after": [
+        [
+          "H",
+          4
+        ],
+        [
+          "H",
+          8
+        ],
+        [
+          "H",
+          12
+        ],
+        [
+          "CX",
+          8,
+          12
+        ],
+        [
+          "T",
+          12
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          3
+        ],
+        [
+          "X",
+          5
+        ],
+        [
+          "X",
+          6
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "X",
+          14
+        ],
+        [
+          "H",
+          4
+        ],
+        [
+          "H",
+          8
+        ],
+        [
+          "H",
+          12
+        ],
+        [
+          "T",
+          4
+        ],
+        [
+          "CX",
+          4,
+          8
+        ],
+        [
+          "S",
+          12
+        ]
+      ],
+      "id": "fanout_16_671601_1",
+      "indices": [
+        20707,
+        20712,
+        20728,
+        20207,
+        24303,
+        57400,
+        61496,
+        61480,
+        16616,
+        24319,
+        12081,
+        14420,
+        36539,
+        41636,
+        24043,
+        31077,
+        15672,
+        35032
+      ],
+      "n": 16,
+      "paulis": [
+        [
+          16,
+          0
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          4096,
+          0
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          4096,
+          4096
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          4096
+        ],
+        [
+          4368,
+          4368
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.07694393199972183,
+          "expectations": [
+            {
+              "coeffs": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 83,
+          "metrics": {
+            "active_support": 16,
+            "clifford_updates": 134,
+            "coefficient_bits": 128,
+            "coefficient_integer_count": 64,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 39,
+            "peak_active_support": 16,
+            "qubits": 16,
+            "steps": 99
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.004727799999727722,
+          "expectations": [
+            {
+              "coeffs": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 103,
+          "metrics": {
+            "active_support": 16,
+            "clifford_updates": 124,
+            "coefficient_bits": 128,
+            "coefficient_integer_count": 64,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 9,
+            "peak_active_support": 16,
+            "qubits": 16,
+            "steps": 119
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.00483853600007933,
+          "expectations": [
+            {
+              "coeffs": [
+                -1,
+                0,
+                0,
+                0
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 2
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 79,
+          "metrics": {
+            "active_support": 16,
+            "clifford_updates": 100,
+            "coefficient_bits": 128,
+            "coefficient_integer_count": 64,
+            "denominator_exponent": 3,
+            "frame_mask_bits": 1088,
+            "frame_pauli_rows": 32,
+            "nonclifford_updates": 9,
+            "peak_active_support": 16,
+            "qubits": 16,
+            "steps": 95
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "after": [
+        [
+          "H",
+          1
+        ],
+        [
+          "H",
+          28
+        ],
+        [
+          "H",
+          15
+        ],
+        [
+          "CX",
+          28,
+          15
+        ],
+        [
+          "T",
+          15
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          7
+        ],
+        [
+          "X",
+          8
+        ],
+        [
+          "X",
+          10
+        ],
+        [
+          "X",
+          16
+        ],
+        [
+          "X",
+          24
+        ],
+        [
+          "H",
+          1
+        ],
+        [
+          "H",
+          28
+        ],
+        [
+          "H",
+          15
+        ],
+        [
+          "T",
+          1
+        ],
+        [
+          "CX",
+          1,
+          28
+        ],
+        [
+          "S",
+          15
+        ]
+      ],
+      "id": "fanout_32_673201_1",
+      "indices": [
+        2254559853,
+        2254559855,
+        16844160,
+        2254527085,
+        16876928,
+        2292595224,
+        2904720625,
+        3067437339,
+        2527645190,
+        2766679962,
+        2768961674,
+        2264472327,
+        2542862546
+      ],
+      "n": 32,
+      "paulis": [
+        [
+          2,
+          0
+        ],
+        [
+          268435456,
+          0
+        ],
+        [
+          32768,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          268435456,
+          268435456
+        ],
+        [
+          32768,
+          32768
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          268435456
+        ],
+        [
+          0,
+          32768
+        ],
+        [
+          268468226,
+          268468226
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.07709495300014169,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 144,
+          "metrics": {
+            "active_support": 8,
+            "clifford_updates": 208,
+            "coefficient_bits": 48,
+            "coefficient_integer_count": 32,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 52,
+            "peak_active_support": 8,
+            "qubits": 32,
+            "steps": 160
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.004806746999747702,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 203,
+          "metrics": {
+            "active_support": 8,
+            "clifford_updates": 226,
+            "coefficient_bits": 48,
+            "coefficient_integer_count": 32,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 11,
+            "peak_active_support": 8,
+            "qubits": 32,
+            "steps": 219
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.004476772000089113,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 145,
+          "metrics": {
+            "active_support": 8,
+            "clifford_updates": 168,
+            "coefficient_bits": 48,
+            "coefficient_integer_count": 32,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 11,
+            "peak_active_support": 8,
+            "qubits": 32,
+            "steps": 161
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 4
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 0
+    },
+    {
+      "after": [
+        [
+          "H",
+          3
+        ],
+        [
+          "H",
+          20
+        ],
+        [
+          "H",
+          31
+        ],
+        [
+          "CX",
+          20,
+          31
+        ],
+        [
+          "T",
+          31
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          4
+        ],
+        [
+          "X",
+          7
+        ],
+        [
+          "X",
+          8
+        ],
+        [
+          "X",
+          15
+        ],
+        [
+          "X",
+          27
+        ],
+        [
+          "H",
+          3
+        ],
+        [
+          "H",
+          20
+        ],
+        [
+          "H",
+          31
+        ],
+        [
+          "T",
+          3
+        ],
+        [
+          "CX",
+          3,
+          20
+        ],
+        [
+          "S",
+          31
+        ]
+      ],
+      "id": "fanout_32_673201_1",
+      "indices": [
+        1218512887,
+        3365996535,
+        3365996543,
+        1218512895,
+        1550594965,
+        1337712970,
+        638963940,
+        2385753386,
+        2775492013,
+        4270634718,
+        2612943676,
+        296312553
+      ],
+      "n": 32,
+      "paulis": [
+        [
+          8,
+          0
+        ],
+        [
+          1048576,
+          0
+        ],
+        [
+          2147483648,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          1048576,
+          1048576
+        ],
+        [
+          2147483648,
+          2147483648
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          1048576
+        ],
+        [
+          0,
+          2147483648
+        ],
+        [
+          2148532232,
+          2148532232
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.06165035300000454,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 144,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 208,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 52,
+            "peak_active_support": 4,
+            "qubits": 32,
+            "steps": 160
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.0038083669996922254,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 203,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 226,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 11,
+            "peak_active_support": 4,
+            "qubits": 32,
+            "steps": 219
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.0033601720001570357,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 145,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 168,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 4224,
+            "frame_pauli_rows": 64,
+            "nonclifford_updates": 11,
+            "peak_active_support": 4,
+            "qubits": 32,
+            "steps": 161
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "after": [
+        [
+          "H",
+          45
+        ],
+        [
+          "H",
+          57
+        ],
+        [
+          "H",
+          32
+        ],
+        [
+          "CX",
+          57,
+          32
+        ],
+        [
+          "T",
+          32
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          33
+        ],
+        [
+          "X",
+          35
+        ],
+        [
+          "X",
+          39
+        ],
+        [
+          "X",
+          58
+        ],
+        [
+          "X",
+          59
+        ],
+        [
+          "H",
+          45
+        ],
+        [
+          "H",
+          57
+        ],
+        [
+          "H",
+          32
+        ],
+        [
+          "T",
+          45
+        ],
+        [
+          "CX",
+          45,
+          57
+        ],
+        [
+          "S",
+          32
+        ]
+      ],
+      "id": "fanout_64_676401_1",
+      "indices": [
+        864691725455589376,
+        864726909827678208,
+        864691721160622080,
+        864726905532710912,
+        9010855028494988574,
+        17259631488513340980,
+        18211858671397692142,
+        13978614970215658167,
+        8320606860537395629,
+        1191066657483096813,
+        695905194394280655,
+        9908494348447192854
+      ],
+      "n": 64,
+      "paulis": [
+        [
+          35184372088832,
+          0
+        ],
+        [
+          144115188075855872,
+          0
+        ],
+        [
+          4294967296,
+          0
+        ],
+        [
+          35184372088832,
+          35184372088832
+        ],
+        [
+          144115188075855872,
+          144115188075855872
+        ],
+        [
+          4294967296,
+          4294967296
+        ],
+        [
+          0,
+          35184372088832
+        ],
+        [
+          0,
+          144115188075855872
+        ],
+        [
+          0,
+          4294967296
+        ],
+        [
+          144150376742912000,
+          144150376742912000
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.12580730599984236,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 240,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 304,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 52,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 256
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.004686523000145826,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 231,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 256,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 247
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.004282020000118791,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 185,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 210,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 201
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 0
+    },
+    {
+      "after": [
+        [
+          "H",
+          13
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "CX",
+          17,
+          9
+        ],
+        [
+          "T",
+          9
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          2
+        ],
+        [
+          "X",
+          4
+        ],
+        [
+          "X",
+          10
+        ],
+        [
+          "X",
+          12
+        ],
+        [
+          "X",
+          63
+        ],
+        [
+          "H",
+          13
+        ],
+        [
+          "H",
+          17
+        ],
+        [
+          "H",
+          9
+        ],
+        [
+          "T",
+          13
+        ],
+        [
+          "CX",
+          13,
+          17
+        ],
+        [
+          "S",
+          9
+        ]
+      ],
+      "id": "fanout_64_676401_1",
+      "indices": [
+        9223372036854781460,
+        9223372036854780948,
+        9223372036854789140,
+        12163286733418075702,
+        3964213031749010136,
+        6040103160850190520,
+        10962138018332302837,
+        9990697028166493437,
+        4600827979358875371,
+        2312404117138019977,
+        17647506953359771225
+      ],
+      "n": 64,
+      "paulis": [
+        [
+          8192,
+          0
+        ],
+        [
+          131072,
+          0
+        ],
+        [
+          512,
+          0
+        ],
+        [
+          8192,
+          8192
+        ],
+        [
+          131072,
+          131072
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          0,
+          8192
+        ],
+        [
+          0,
+          131072
+        ],
+        [
+          0,
+          512
+        ],
+        [
+          139776,
+          139776
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.10643264200007252,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 240,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 304,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 52,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 256
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.004887446999873646,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 231,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 256,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 247
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.004481611999835877,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 185,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 210,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 16640,
+            "frame_pauli_rows": 128,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 64,
+            "steps": 201
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "after": [
+        [
+          "H",
+          116
+        ],
+        [
+          "H",
+          22
+        ],
+        [
+          "H",
+          89
+        ],
+        [
+          "CX",
+          22,
+          89
+        ],
+        [
+          "T",
+          89
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          15
+        ],
+        [
+          "X",
+          38
+        ],
+        [
+          "X",
+          63
+        ],
+        [
+          "X",
+          102
+        ],
+        [
+          "X",
+          106
+        ],
+        [
+          "H",
+          116
+        ],
+        [
+          "H",
+          22
+        ],
+        [
+          "H",
+          89
+        ],
+        [
+          "T",
+          116
+        ],
+        [
+          "CX",
+          116,
+          22
+        ],
+        [
+          "S",
+          89
+        ]
+      ],
+      "id": "fanout_128_6712801_1",
+      "indices": [
+        86200859785548465364225000243200,
+        83162950596342790521852166267764736,
+        86200240815528822674087550681088,
+        83162949977372770879162028818202624,
+        127134048300817256681056277414722284627,
+        339963356403962343231088412236912760527,
+        309216404127672085588044877482882196855,
+        52850002906667492635082320290753088492,
+        28241356252715204136572403142212135964,
+        186446819532427297116451142759705448495,
+        196317682089368328322502714763707223615,
+        198404438773856906651319400358305079393
+      ],
+      "n": 128,
+      "paulis": [
+        [
+          83076749736557242056487941267521536,
+          0
+        ],
+        [
+          4194304,
+          0
+        ],
+        [
+          618970019642690137449562112,
+          0
+        ],
+        [
+          83076749736557242056487941267521536,
+          83076749736557242056487941267521536
+        ],
+        [
+          4194304,
+          4194304
+        ],
+        [
+          618970019642690137449562112,
+          618970019642690137449562112
+        ],
+        [
+          0,
+          83076749736557242056487941267521536
+        ],
+        [
+          0,
+          4194304
+        ],
+        [
+          0,
+          618970019642690137449562112
+        ],
+        [
+          83076750355527261699178078721277952,
+          83076750355527261699178078721277952
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.2596027370000229,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 432,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 496,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 52,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 448
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.003477841000403714,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 263,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 288,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 279
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.0035607250001703505,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 189,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 214,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 205
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 0
+    },
+    {
+      "after": [
+        [
+          "H",
+          70
+        ],
+        [
+          "H",
+          80
+        ],
+        [
+          "H",
+          78
+        ],
+        [
+          "CX",
+          80,
+          78
+        ],
+        [
+          "T",
+          78
+        ]
+      ],
+      "before": [
+        [
+          "X",
+          74
+        ],
+        [
+          "X",
+          93
+        ],
+        [
+          "X",
+          107
+        ],
+        [
+          "X",
+          120
+        ],
+        [
+          "X",
+          124
+        ],
+        [
+          "H",
+          70
+        ],
+        [
+          "H",
+          80
+        ],
+        [
+          "H",
+          78
+        ],
+        [
+          "T",
+          70
+        ],
+        [
+          "CX",
+          70,
+          80
+        ],
+        [
+          "S",
+          78
+        ]
+      ],
+      "id": "fanout_128_6712801_1",
+      "indices": [
+        22597099044752749228813836830194270600,
+        22597099044753051460268740487487947144,
+        22597099044753052640860361204899250568,
+        22597099044752750409405457547605574024,
+        125217540873318088028590942406510399487,
+        291659567147495897285556262520488715721,
+        100166098258381103845036837685257318714,
+        44493148803091623450471925279780382206,
+        83822346705481555989257042106230846836,
+        273909910345972526523975894923085309692,
+        138283267874407263152912568313272956371,
+        12736650730825271961110556534465500413
+      ],
+      "n": 128,
+      "paulis": [
+        [
+          1180591620717411303424,
+          0
+        ],
+        [
+          1208925819614629174706176,
+          0
+        ],
+        [
+          302231454903657293676544,
+          0
+        ],
+        [
+          1180591620717411303424,
+          1180591620717411303424
+        ],
+        [
+          1208925819614629174706176,
+          1208925819614629174706176
+        ],
+        [
+          302231454903657293676544,
+          302231454903657293676544
+        ],
+        [
+          0,
+          1180591620717411303424
+        ],
+        [
+          0,
+          1208925819614629174706176
+        ],
+        [
+          0,
+          302231454903657293676544
+        ],
+        [
+          1512337866139003879686144,
+          1512337866139003879686144
+        ]
+      ],
+      "proof_status": "EXACT_SYMBOLIC_REVERSIBLE_PERMUTATION",
+      "results": [
+        {
+          "arm": "source",
+          "elapsed_s": 0.1869213770000897,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 432,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 496,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 52,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 448
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "incumbent",
+          "elapsed_s": 0.0041865510002025985,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 263,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 288,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 279
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        },
+        {
+          "arm": "selected",
+          "elapsed_s": 0.005558798000038223,
+          "expectations": [
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                -1,
+                0,
+                1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                0,
+                1,
+                0,
+                -1
+              ],
+              "exp": 1
+            },
+            {
+              "coeffs": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ],
+          "gates": 189,
+          "metrics": {
+            "active_support": 4,
+            "clifford_updates": 214,
+            "coefficient_bits": 28,
+            "coefficient_integer_count": 16,
+            "denominator_exponent": 2,
+            "frame_mask_bits": 66048,
+            "frame_pauli_rows": 256,
+            "nonclifford_updates": 13,
+            "peak_active_support": 4,
+            "qubits": 128,
+            "steps": 205
+          },
+          "norm": {
+            "coeffs": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "exp": 0
+          },
+          "probabilities": [
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                1,
+                0,
+                -1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                2,
+                -1,
+                0,
+                1
+              ],
+              "exp": 3
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            },
+            {
+              "coeffs": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "exp": 0
+            }
+          ]
+        }
+      ],
+      "trial": 1
+    }
+  ],
+  "schema": "axiom.r11-coherent-results/v1",
+  "seed": 11023021
+}

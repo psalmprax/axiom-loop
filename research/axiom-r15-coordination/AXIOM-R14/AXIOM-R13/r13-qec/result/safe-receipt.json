@@ -1,0 +1,166 @@
+{
+  "scope": "A risk guard: admit high syndrome only if every modeled one-fault branch\nwith that observation has the same Pauli-correctable action. Ambiguous new\nsyndromes remain explicit abstentions. Existing low-weight contract stays locked.",
+  "arms": {
+    "R12_anchor": {
+      "old": {
+        "events": {
+          "exact": 10242,
+          "abstain": 5734,
+          "wrong_Pauli_logical": 1381,
+          "non_Pauli_logical": 1780
+        },
+        "weighted_events_15": {
+          "exact": 48230,
+          "abstain": 22078,
+          "wrong_Pauli_logical": 4553,
+          "non_Pauli_logical": 5884
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 745,
+            "abstain": 1648,
+            "wrong_Pauli_logical": 588,
+            "non_Pauli_logical": 754
+          },
+          "idle": {
+            "exact": 9492,
+            "abstain": 4086,
+            "wrong_Pauli_logical": 658,
+            "non_Pauli_logical": 932
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 2167.6666666666665
+      },
+      "safe": {
+        "events": {
+          "exact": 13296,
+          "abstain": 2680,
+          "wrong_Pauli_logical": 1381,
+          "non_Pauli_logical": 1780
+        },
+        "weighted_events_15": {
+          "exact": 62092,
+          "abstain": 8216,
+          "wrong_Pauli_logical": 4553,
+          "non_Pauli_logical": 5884
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1097,
+            "abstain": 1296,
+            "wrong_Pauli_logical": 588,
+            "non_Pauli_logical": 754
+          },
+          "idle": {
+            "exact": 12194,
+            "abstain": 1384,
+            "wrong_Pauli_logical": 658,
+            "non_Pauli_logical": 932
+          },
+          "P8": {
+            "exact": 5,
+            "wrong_Pauli_logical": 135,
+            "non_Pauli_logical": 94
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1243.5333333333333
+      },
+      "new_unambiguous_syndromes": 138,
+      "new_ambiguous_syndromes": 351,
+      "bounds_p1e-8": {
+        "lower": 1.2420665809794433e-05,
+        "upper": 1.3131775254333333e-05
+      }
+    },
+    "R13_parallel": {
+      "old": {
+        "events": {
+          "exact": 5528,
+          "abstain": 3502,
+          "wrong_Pauli_logical": 831,
+          "non_Pauli_logical": 2475
+        },
+        "weighted_events_15": {
+          "exact": 24608,
+          "abstain": 12758,
+          "wrong_Pauli_logical": 1531,
+          "non_Pauli_logical": 4543
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 758,
+            "abstain": 1188,
+            "wrong_Pauli_logical": 656,
+            "non_Pauli_logical": 1958
+          },
+          "idle": {
+            "exact": 4764,
+            "abstain": 2314,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 375
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 1255.4666666666667
+      },
+      "safe": {
+        "events": {
+          "exact": 7344,
+          "abstain": 1686,
+          "wrong_Pauli_logical": 831,
+          "non_Pauli_logical": 2475
+        },
+        "weighted_events_15": {
+          "exact": 32376,
+          "abstain": 4990,
+          "wrong_Pauli_logical": 1531,
+          "non_Pauli_logical": 4543
+        },
+        "by_kind": {
+          "CX": {
+            "exact": 1086,
+            "abstain": 860,
+            "wrong_Pauli_logical": 656,
+            "non_Pauli_logical": 1958
+          },
+          "idle": {
+            "exact": 6252,
+            "abstain": 826,
+            "wrong_Pauli_logical": 89,
+            "non_Pauli_logical": 375
+          },
+          "P8": {
+            "exact": 6,
+            "wrong_Pauli_logical": 86,
+            "non_Pauli_logical": 142
+          }
+        },
+        "single_fault_equivalent_failure_locations": 737.6
+      },
+      "new_unambiguous_syndromes": 126,
+      "new_ambiguous_syndromes": 302,
+      "bounds_p1e-8": {
+        "lower": 7.367483206635403e-06,
+        "upper": 8.0433994811e-06
+      },
+      "physical_replay": {
+        "old_exact": 24,
+        "abstain": 24,
+        "new_exact": 24,
+        "logical": 24,
+        "extraction_only_contained": 48,
+        "extraction_fired": 48
+      }
+    }
+  },
+  "strict_reduction_vs_R12_same_guard": 0.3524180100911095
+}

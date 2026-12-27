@@ -1,0 +1,30 @@
+{
+  "physical_qubits": 64,
+  "X_stabilizers": 20,
+  "logical_X_rows": 12,
+  "polynomial_constraints": 5488,
+  "target_count": 78,
+  "feasible_count": 0,
+  "feasible_targets": [],
+  "unit_elimination": [
+    {
+      "mod": 8,
+      "unit_pivots": 32,
+      "odd_residual_targets": 0,
+      "remaining_rows": 5456
+    },
+    {
+      "mod": 4,
+      "unit_pivots": 32,
+      "odd_residual_targets": 52,
+      "remaining_rows": 5424
+    },
+    {
+      "mod": 2,
+      "unit_pivots": 0,
+      "odd_residual_targets": 78,
+      "remaining_rows": 5424
+    }
+  ],
+  "scope": "pure product of arbitrary single-wire P8 angles on frozen CSS computational support; no ancilla or code switching"
+}

@@ -1,0 +1,1223 @@
+{
+  "scope": "Resource-aware exact check grouping; mathematical contract unchanged.",
+  "results": [
+    {
+      "baseline": {
+        "worst_locations": 207088,
+        "base_ticks": 196,
+        "peak_ancillas": 89,
+        "CNOT_CZ": 1888,
+        "union_p1e-8": 1.480155214966736e-09
+      },
+      "selected": {
+        "worst_locations": 203803,
+        "base_ticks": 193,
+        "peak_ancillas": 89,
+        "CNOT_CZ": 1888,
+        "union_p1e-8": 1.410828013480301e-09
+      },
+      "partition": {
+        "X": [
+          [
+            15,
+            4,
+            14,
+            9
+          ],
+          [
+            16,
+            10,
+            7,
+            8
+          ],
+          [
+            5,
+            2,
+            13,
+            3
+          ],
+          [
+            17,
+            18,
+            19,
+            1
+          ],
+          [
+            0,
+            11,
+            12,
+            6
+          ]
+        ],
+        "Z": [
+          [
+            21,
+            15,
+            30,
+            28
+          ],
+          [
+            16,
+            0,
+            26,
+            27
+          ],
+          [
+            2,
+            6,
+            10,
+            19
+          ],
+          [
+            18,
+            20,
+            22,
+            17
+          ],
+          [
+            1,
+            14,
+            8,
+            11
+          ],
+          [
+            31,
+            3,
+            29,
+            13
+          ],
+          [
+            7,
+            24,
+            9,
+            5
+          ],
+          [
+            25,
+            23,
+            12,
+            4
+          ]
+        ]
+      },
+      "attempts": 72,
+      "wins": 4,
+      "evaluations": [
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 210117,
+          "base_ticks": 199,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.54605921310513e-09
+        },
+        {
+          "worst_locations": 208965,
+          "base_ticks": 198,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.52076871072273e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 206944,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477069639706144e-09
+        },
+        {
+          "worst_locations": 208249,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.505189801590124e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 208096,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.50187464537488e-09
+        },
+        {
+          "worst_locations": 207061,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.47957634260149e-09
+        },
+        {
+          "worst_locations": 206944,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477069639706144e-09
+        },
+        {
+          "worst_locations": 206944,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477069639706144e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 207097,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.48034820596894e-09
+        },
+        {
+          "worst_locations": 206953,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477262362411076e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 206089,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.458837315044564e-09
+        },
+        {
+          "worst_locations": 206944,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477069639706144e-09
+        },
+        {
+          "worst_locations": 204928,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.434320800290176e-09
+        },
+        {
+          "worst_locations": 213406,
+          "base_ticks": 202,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.61980420219862e-09
+        },
+        {
+          "worst_locations": 207205,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.48266540663641e-09
+        },
+        {
+          "worst_locations": 204928,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.434320800290176e-09
+        },
+        {
+          "worst_locations": 207214,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.482858615767564e-09
+        },
+        {
+          "worst_locations": 208119,
+          "base_ticks": 197,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.502372691001819e-09
+        },
+        {
+          "worst_locations": 204928,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.434320800290176e-09
+        },
+        {
+          "worst_locations": 211278,
+          "base_ticks": 200,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.571829423583276e-09
+        },
+        {
+          "worst_locations": 204811,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.431865490739365e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 209113,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.524002280380636e-09
+        },
+        {
+          "worst_locations": 208105,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.50206951968346e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 209401,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.5303077639651e-09
+        },
+        {
+          "worst_locations": 209257,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.52715285260666e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 208249,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.505189801590124e-09
+        },
+        {
+          "worst_locations": 209248,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.526955814750496e-09
+        },
+        {
+          "worst_locations": 204811,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.431865490739365e-09
+        },
+        {
+          "worst_locations": 208960,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.52065954845152e-09
+        },
+        {
+          "worst_locations": 206224,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.461706071234224e-09
+        },
+        {
+          "worst_locations": 204820,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.43205426114674e-09
+        },
+        {
+          "worst_locations": 206949,
+          "base_ticks": 196,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.477176705806074e-09
+        },
+        {
+          "worst_locations": 206080,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45864619820416e-09
+        },
+        {
+          "worst_locations": 204811,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.431865490739365e-09
+        },
+        {
+          "worst_locations": 210265,
+          "base_ticks": 199,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.54932852111158e-09
+        },
+        {
+          "worst_locations": 208096,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.50187464537488e-09
+        },
+        {
+          "worst_locations": 204811,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.431865490739365e-09
+        },
+        {
+          "worst_locations": 209127,
+          "base_ticks": 198,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.524308395673875e-09
+        },
+        {
+          "worst_locations": 205936,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45559059842824e-09
+        },
+        {
+          "worst_locations": 205819,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.453111068066269e-09
+        },
+        {
+          "worst_locations": 207214,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.482858615767564e-09
+        },
+        {
+          "worst_locations": 208069,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.501290123580394e-09
+        },
+        {
+          "worst_locations": 203803,
+          "base_ticks": 193,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.410828013480301e-09
+        },
+        {
+          "worst_locations": 208240,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.50499465749128e-09
+        },
+        {
+          "worst_locations": 206080,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45864619820416e-09
+        },
+        {
+          "worst_locations": 204955,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.434887808506285e-09
+        },
+        {
+          "worst_locations": 208213,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.504409326395986e-09
+        },
+        {
+          "worst_locations": 206089,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.458837315044564e-09
+        },
+        {
+          "worst_locations": 203803,
+          "base_ticks": 193,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.410828013480301e-09
+        },
+        {
+          "worst_locations": 208249,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.505189801590124e-09
+        },
+        {
+          "worst_locations": 208249,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.505189801590124e-09
+        },
+        {
+          "worst_locations": 206080,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45864619820416e-09
+        },
+        {
+          "worst_locations": 207088,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.480155214966736e-09
+        },
+        {
+          "worst_locations": 205945,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45578144827774e-09
+        },
+        {
+          "worst_locations": 206080,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.45864619820416e-09
+        },
+        {
+          "worst_locations": 206089,
+          "base_ticks": 195,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.458837315044564e-09
+        },
+        {
+          "worst_locations": 207241,
+          "base_ticks": 196,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.48343834386946e-09
+        },
+        {
+          "worst_locations": 204928,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.434320800290176e-09
+        },
+        {
+          "worst_locations": 209401,
+          "base_ticks": 198,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.5303077639651e-09
+        },
+        {
+          "worst_locations": 208240,
+          "base_ticks": 197,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.50499465749128e-09
+        },
+        {
+          "worst_locations": 204811,
+          "base_ticks": 194,
+          "peak_ancillas": 89,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.431865490739365e-09
+        },
+        {
+          "worst_locations": 209109,
+          "base_ticks": 198,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.523914826396434e-09
+        },
+        {
+          "worst_locations": 208119,
+          "base_ticks": 197,
+          "peak_ancillas": 88,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.502372691001819e-09
+        }
+      ],
+      "seed": 182607,
+      "group": 4,
+      "fresh_global_fault_controls": {
+        "radius2": 64,
+        "strict": 63,
+        "both_fired": 64
+      }
+    },
+    {
+      "baseline": {
+        "worst_locations": 177434,
+        "base_ticks": 120,
+        "peak_ancillas": 176,
+        "CNOT_CZ": 1888,
+        "union_p1e-8": 9.31004834777384e-10
+      },
+      "selected": {
+        "worst_locations": 170225,
+        "base_ticks": 115,
+        "peak_ancillas": 176,
+        "CNOT_CZ": 1888,
+        "union_p1e-8": 8.220744001382e-10
+      },
+      "partition": {
+        "X": [
+          [
+            18,
+            15,
+            1,
+            3,
+            2,
+            12,
+            7,
+            4
+          ],
+          [
+            14,
+            6,
+            5,
+            10,
+            16,
+            9,
+            0,
+            8
+          ],
+          [
+            17,
+            13,
+            11,
+            19
+          ]
+        ],
+        "Z": [
+          [
+            20,
+            9,
+            5,
+            15,
+            26,
+            24,
+            14,
+            12
+          ],
+          [
+            8,
+            25,
+            27,
+            22,
+            1,
+            31,
+            4,
+            3
+          ],
+          [
+            18,
+            13,
+            6,
+            11,
+            16,
+            10,
+            29,
+            23
+          ],
+          [
+            21,
+            30,
+            0,
+            2,
+            17,
+            19,
+            28,
+            7
+          ]
+        ]
+      },
+      "attempts": 72,
+      "wins": 7,
+      "evaluations": [
+        {
+          "worst_locations": 175733,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.04484866607906e-10
+        },
+        {
+          "worst_locations": 181476,
+          "base_ticks": 122,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.960913410609e-10
+        },
+        {
+          "worst_locations": 177165,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.2677685900163e-10
+        },
+        {
+          "worst_locations": 177434,
+          "base_ticks": 120,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.31004834777384e-10
+        },
+        {
+          "worst_locations": 177889,
+          "base_ticks": 120,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.38185478818864e-10
+        },
+        {
+          "worst_locations": 178789,
+          "base_ticks": 120,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.52497508203514e-10
+        },
+        {
+          "worst_locations": 175733,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.04484866607906e-10
+        },
+        {
+          "worst_locations": 175558,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.01785404726356e-10
+        },
+        {
+          "worst_locations": 177259,
+          "base_ticks": 119,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.28252834746709e-10
+        },
+        {
+          "worst_locations": 177434,
+          "base_ticks": 120,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.31004834777384e-10
+        },
+        {
+          "worst_locations": 177173,
+          "base_ticks": 120,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.26902413002546e-10
+        },
+        {
+          "worst_locations": 174554,
+          "base_ticks": 118,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.86401947539304e-10
+        },
+        {
+          "worst_locations": 177295,
+          "base_ticks": 119,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.28818516791815e-10
+        },
+        {
+          "worst_locations": 178595,
+          "base_ticks": 121,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.49400251971665e-10
+        },
+        {
+          "worst_locations": 174545,
+          "base_ticks": 118,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.8626484523444e-10
+        },
+        {
+          "worst_locations": 175985,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.0838154783132e-10
+        },
+        {
+          "worst_locations": 172557,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.5632563298051e-10
+        },
+        {
+          "worst_locations": 175558,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.01785404726356e-10
+        },
+        {
+          "worst_locations": 173997,
+          "base_ticks": 117,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.7794344936299e-10
+        },
+        {
+          "worst_locations": 181363,
+          "base_ticks": 122,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.94231775024761e-10
+        },
+        {
+          "worst_locations": 176282,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.1298841356996e-10
+        },
+        {
+          "worst_locations": 172557,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.5632563298051e-10
+        },
+        {
+          "worst_locations": 179590,
+          "base_ticks": 121,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.6535699128898e-10
+        },
+        {
+          "worst_locations": 176589,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.17766736658814e-10
+        },
+        {
+          "worst_locations": 172557,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.5632563298051e-10
+        },
+        {
+          "worst_locations": 180184,
+          "base_ticks": 121,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.74967615001384e-10
+        },
+        {
+          "worst_locations": 181039,
+          "base_ticks": 122,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.88912756327639e-10
+        },
+        {
+          "worst_locations": 173709,
+          "base_ticks": 117,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.73591117789534e-10
+        },
+        {
+          "worst_locations": 171283,
+          "base_ticks": 115,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.37498284011081e-10
+        },
+        {
+          "worst_locations": 178299,
+          "base_ticks": 120,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.44687490603549e-10
+        },
+        {
+          "worst_locations": 172557,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.5632563298051e-10
+        },
+        {
+          "worst_locations": 181048,
+          "base_ticks": 122,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.89060250068296e-10
+        },
+        {
+          "worst_locations": 186511,
+          "base_ticks": 125,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.081322191377415e-09
+        },
+        {
+          "worst_locations": 174285,
+          "base_ticks": 117,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.8231021286067e-10
+        },
+        {
+          "worst_locations": 177147,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.26494403955165e-10
+        },
+        {
+          "worst_locations": 176710,
+          "base_ticks": 119,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.1965462063202e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 174554,
+          "base_ticks": 118,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.86401947539304e-10
+        },
+        {
+          "worst_locations": 176107,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.10272050270485e-10
+        },
+        {
+          "worst_locations": 172557,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.5632563298051e-10
+        },
+        {
+          "worst_locations": 177138,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.26353197955536e-10
+        },
+        {
+          "worst_locations": 174109,
+          "base_ticks": 117,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.79639918948934e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 181669,
+          "base_ticks": 122,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.99272773587994e-10
+        },
+        {
+          "worst_locations": 175612,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.0261780774142e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 174581,
+          "base_ticks": 118,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.8681333928957e-10
+        },
+        {
+          "worst_locations": 179005,
+          "base_ticks": 120,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.5595391673551e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 175567,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.01924103007655e-10
+        },
+        {
+          "worst_locations": 177259,
+          "base_ticks": 119,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.28252834746709e-10
+        },
+        {
+          "worst_locations": 173997,
+          "base_ticks": 117,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.7794344936299e-10
+        },
+        {
+          "worst_locations": 176998,
+          "base_ticks": 119,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.24158507266996e-10
+        },
+        {
+          "worst_locations": 174109,
+          "base_ticks": 117,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.79639918948934e-10
+        },
+        {
+          "worst_locations": 175986,
+          "base_ticks": 118,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.0839703310344e-10
+        },
+        {
+          "worst_locations": 175288,
+          "base_ticks": 118,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.97631065364936e-10
+        },
+        {
+          "worst_locations": 174118,
+          "base_ticks": 117,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.79776337180916e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 178150,
+          "base_ticks": 120,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.423211010773e-10
+        },
+        {
+          "worst_locations": 178789,
+          "base_ticks": 120,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.52497508203514e-10
+        },
+        {
+          "worst_locations": 172548,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.56191649889796e-10
+        },
+        {
+          "worst_locations": 183474,
+          "base_ticks": 123,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 1.029355137310224e-09
+        },
+        {
+          "worst_locations": 171665,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.4311425737188e-10
+        },
+        {
+          "worst_locations": 173114,
+          "base_ticks": 117,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.64644926563464e-10
+        },
+        {
+          "worst_locations": 174118,
+          "base_ticks": 117,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.79776337180916e-10
+        },
+        {
+          "worst_locations": 173821,
+          "base_ticks": 117,
+          "peak_ancillas": 177,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.7528197779903e-10
+        },
+        {
+          "worst_locations": 171665,
+          "base_ticks": 116,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.4311425737188e-10
+        },
+        {
+          "worst_locations": 175706,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.0406802722532e-10
+        },
+        {
+          "worst_locations": 180909,
+          "base_ticks": 122,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.86783926498734e-10
+        },
+        {
+          "worst_locations": 170225,
+          "base_ticks": 115,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 8.220744001382e-10
+        },
+        {
+          "worst_locations": 178020,
+          "base_ticks": 120,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.4025969676714e-10
+        },
+        {
+          "worst_locations": 175733,
+          "base_ticks": 119,
+          "peak_ancillas": 176,
+          "CNOT_CZ": 1888,
+          "union_p1e-8": 9.04484866607906e-10
+        }
+      ],
+      "seed": 182607,
+      "group": 8,
+      "fresh_global_fault_controls": {
+        "radius2": 64,
+        "strict": 58,
+        "both_fired": 64
+      }
+    }
+  ]
+}

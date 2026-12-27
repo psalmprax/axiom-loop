@@ -1,0 +1,370 @@
+{
+  "scope": "Actual simultaneous same-axis verified-cat terminal extraction.\nIndependent physical global fault signatures; one-location extraction\nfault containment and ideal detector rejection of all <=3 masks.",
+  "group_size": 4,
+  "group_order": "ascending",
+  "selected_masks_X": [
+    9223947653656860675,
+    9250588533330593798,
+    9511626203914203249,
+    9802405685503002856,
+    8623268097595358352,
+    4612975673897459460,
+    6884026954977304,
+    81206145865494927,
+    362974086913935951,
+    5773635769807072992,
+    162134624302017823,
+    9259955645943666609
+  ],
+  "selected_masks_Z": [
+    955634164995,
+    24330721442984,
+    9223407775647912465,
+    1152962625886241108,
+    2305856257170344485,
+    576743366596272314,
+    1759304773977520,
+    3184703853337840648,
+    14204375696533469639,
+    54045604001615424,
+    6898203971631393,
+    148627310386563744,
+    4664059237766539424
+  ],
+  "selected": {
+    "locations": 14514,
+    "ticks": 105,
+    "CX_CZ": 1969,
+    "peak_wires": 254,
+    "locations_by_type": {
+      "idle": 10526,
+      "prep": 997,
+      "single": 25,
+      "two": 1969,
+      "readout": 997
+    },
+    "branches": 65176,
+    "outcomes": {
+      "reject_syndrome": 30490,
+      "accepted_contained": 11912,
+      "reject_flag": 22774
+    },
+    "by_kind": {
+      "idle": {
+        "reject_syndrome": 19207,
+        "accepted_contained": 7379,
+        "reject_flag": 4992
+      },
+      "readout": {
+        "reject_syndrome": 511,
+        "reject_flag": 486
+      },
+      "two": {
+        "reject_syndrome": 10672,
+        "accepted_contained": 3511,
+        "reject_flag": 15352
+      },
+      "prep": {
+        "reject_flag": 1944,
+        "accepted_contained": 997,
+        "reject_syndrome": 50
+      },
+      "single": {
+        "accepted_contained": 25,
+        "reject_syndrome": 50
+      }
+    },
+    "accepted_uncontained": 0,
+    "independent_forward_signatures": {
+      "two": 113,
+      "idle": 623,
+      "readout": 50,
+      "prep": 54
+    },
+    "ideal_terminal_origin_controls": {
+      "X": 96,
+      "Z": 96
+    },
+    "independent_full_stream": {
+      "X": 96,
+      "Z": 96,
+      "stream_rejected": 141,
+      "stream_contained": 27
+    }
+  },
+  "matched_full_basis": {
+    "locations": 21807,
+    "ticks": 185,
+    "CX_CZ": 2656,
+    "peak_wires": 190,
+    "locations_by_type": {
+      "idle": 16391,
+      "prep": 1354,
+      "single": 52,
+      "two": 2656,
+      "readout": 1354
+    },
+    "branches": 94585,
+    "outcomes": {
+      "reject_syndrome": 48846,
+      "accepted_contained": 16202,
+      "reject_flag": 29537
+    },
+    "by_kind": {
+      "idle": {
+        "reject_syndrome": 32927,
+        "accepted_contained": 10380,
+        "reject_flag": 5866
+      },
+      "readout": {
+        "reject_syndrome": 703,
+        "reject_flag": 651
+      },
+      "two": {
+        "reject_syndrome": 15008,
+        "accepted_contained": 4416,
+        "reject_flag": 20416
+      },
+      "prep": {
+        "reject_flag": 2604,
+        "accepted_contained": 1354,
+        "reject_syndrome": 104
+      },
+      "single": {
+        "accepted_contained": 52,
+        "reject_syndrome": 104
+      }
+    },
+    "accepted_uncontained": 0,
+    "independent_forward_signatures": {
+      "idle": 1167,
+      "prep": 110,
+      "readout": 93,
+      "two": 184,
+      "single": 6
+    },
+    "ideal_terminal_origin_controls": {
+      "X": 96,
+      "Z": 96
+    },
+    "independent_full_stream": {
+      "X": 96,
+      "Z": 96,
+      "stream_rejected": 261,
+      "stream_contained": 51
+    }
+  },
+  "reduction": 0.33443389737240337,
+  "trials": [
+    {
+      "group_size": 1,
+      "order": "ascending",
+      "locations": 26861,
+      "ticks": 318,
+      "CX_CZ": 1969,
+      "peak_wires": 113,
+      "locations_by_type": {
+        "idle": 22873,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 1,
+      "order": "descending",
+      "locations": 26861,
+      "ticks": 318,
+      "CX_CZ": 1969,
+      "peak_wires": 113,
+      "locations_by_type": {
+        "idle": 22873,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 2,
+      "order": "ascending",
+      "locations": 18404,
+      "ticks": 178,
+      "CX_CZ": 1969,
+      "peak_wires": 160,
+      "locations_by_type": {
+        "idle": 14416,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 2,
+      "order": "descending",
+      "locations": 18334,
+      "ticks": 177,
+      "CX_CZ": 1969,
+      "peak_wires": 160,
+      "locations_by_type": {
+        "idle": 14346,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 4,
+      "order": "ascending",
+      "locations": 14514,
+      "ticks": 105,
+      "CX_CZ": 1969,
+      "peak_wires": 254,
+      "locations_by_type": {
+        "idle": 10526,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 4,
+      "order": "descending",
+      "locations": 14619,
+      "ticks": 105,
+      "CX_CZ": 1969,
+      "peak_wires": 254,
+      "locations_by_type": {
+        "idle": 10631,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 6,
+      "order": "ascending",
+      "locations": 13436,
+      "ticks": 79,
+      "CX_CZ": 1969,
+      "peak_wires": 348,
+      "locations_by_type": {
+        "idle": 9448,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 6,
+      "order": "descending",
+      "locations": 13394,
+      "ticks": 78,
+      "CX_CZ": 1969,
+      "peak_wires": 348,
+      "locations_by_type": {
+        "idle": 9406,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 8,
+      "order": "ascending",
+      "locations": 12745,
+      "ticks": 66,
+      "CX_CZ": 1969,
+      "peak_wires": 416,
+      "locations_by_type": {
+        "idle": 8757,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 8,
+      "order": "descending",
+      "locations": 13062,
+      "ticks": 67,
+      "CX_CZ": 1969,
+      "peak_wires": 442,
+      "locations_by_type": {
+        "idle": 9074,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 12,
+      "order": "ascending",
+      "locations": 13145,
+      "ticks": 52,
+      "CX_CZ": 1969,
+      "peak_wires": 606,
+      "locations_by_type": {
+        "idle": 9157,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 12,
+      "order": "descending",
+      "locations": 13127,
+      "ticks": 51,
+      "CX_CZ": 1969,
+      "peak_wires": 606,
+      "locations_by_type": {
+        "idle": 9139,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 16,
+      "order": "ascending",
+      "locations": 12755,
+      "ticks": 40,
+      "CX_CZ": 1969,
+      "peak_wires": 606,
+      "locations_by_type": {
+        "idle": 8767,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    },
+    {
+      "group_size": 16,
+      "order": "descending",
+      "locations": 12755,
+      "ticks": 40,
+      "CX_CZ": 1969,
+      "peak_wires": 606,
+      "locations_by_type": {
+        "idle": 8767,
+        "prep": 997,
+        "single": 25,
+        "two": 1969,
+        "readout": 997
+      }
+    }
+  ]
+}

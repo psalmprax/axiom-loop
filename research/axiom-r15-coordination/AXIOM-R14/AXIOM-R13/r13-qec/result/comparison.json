@@ -1,0 +1,538 @@
+{
+  "scope": "Conservative bounded modeled failure or abort of logical layer + R9 observed extraction on clean encoded input. Good output means exact logical action with \u22642 residual physical Pauli weight modulo stabilizer; no terminal decoder oracle. R9 extraction-only single-fault contract inherited and physically sampled. All logical circuit single faults exactly classified. \u22652 event progress charged fully; independent Pauli locations, not threshold or hardware.",
+  "second_fault_prefix_extraction_locations": 112638,
+  "round_locations": 18329,
+  "retry_locations_bound": 2600,
+  "arms": {
+    "R11_shared_frozen_radius2": {
+      "locations": 52974,
+      "ticks": 841,
+      "CX": 850,
+      "equivalent_failure_locations": {
+        "CX": 758.0,
+        "idle": 31006.0,
+        "P8": 74.33333333333333
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 3.183306099184907e-05,
+          "upper": 3.1852046917799336e-05,
+          "single_event_bad_hazard": 3.1838333333333337e-05,
+          "pair_union": 1.3713584466000001e-08
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.0003178564918799989,
+          "upper": 0.00031975469177993336,
+          "single_event_bad_hazard": 0.00031838333333333337,
+          "pair_union": 1.3713584466000002e-06
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 0.003131539763259054,
+          "upper": 0.003320969177993333,
+          "single_event_bad_hazard": 0.0031838333333333332,
+          "pair_union": 0.00013713584466
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 7.054938687174141e-05,
+          "upper": 7.1884183097855e-05,
+          "single_event_bad_hazard": 7.1136e-05,
+          "pair_union": 7.48183097855e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.00031870664361898215,
+          "upper": 0.0003227331969812667,
+          "single_event_bad_hazard": 0.0003213566666666667,
+          "pair_union": 1.3765303146e-06
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.0009338521029826452,
+          "upper": 0.0009421403166151333,
+          "single_event_bad_hazard": 0.0009385033333333333,
+          "pair_union": 3.6369832817999996e-06
+        }
+      }
+    },
+    "R11_shared_specialized": {
+      "locations": 52974,
+      "ticks": 841,
+      "CX": 850,
+      "equivalent_failure_locations": {
+        "CX": 668.6666666666666,
+        "idle": 30935.666666666668,
+        "P8": 74.33333333333333
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 3.1673420765548536e-05,
+          "upper": 3.169238025113267e-05,
+          "single_event_bad_hazard": 3.167866666666667e-05,
+          "pair_union": 1.3713584466000001e-08
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.00031626246728061117,
+          "upper": 0.0003181580251132667,
+          "single_event_bad_hazard": 0.0003167866666666667,
+          "pair_union": 1.3713584466000002e-06
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 0.0031158353446169443,
+          "upper": 0.0033050025113266664,
+          "single_event_bad_hazard": 0.0031678666666666664,
+          "pair_union": 0.00013713584466
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 6.604980061109854e-05,
+          "upper": 6.734718309785501e-05,
+          "single_event_bad_hazard": 6.6599e-05,
+          "pair_union": 7.48183097855e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.00031712314364186955,
+          "upper": 0.00032113653031460004,
+          "single_event_bad_hazard": 0.00031976000000000004,
+          "pair_union": 1.3765303146e-06
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 0.000930863654194371,
+          "upper": 0.0009391369832817999,
+          "single_event_bad_hazard": 0.0009354999999999999,
+          "pair_union": 3.6369832817999996e-06
+        }
+      }
+    },
+    "R12_anchor_frozen_radius2": {
+      "locations": 5383,
+      "ticks": 88,
+      "CX": 249,
+      "equivalent_failure_locations": {
+        "CX": 199.33333333333334,
+        "idle": 1892.0,
+        "P8": 76.33333333333333
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 2.1674108537495908e-06,
+          "upper": 2.1746310858766667e-06,
+          "single_event_bad_hazard": 2.1676666666666666e-06,
+          "pair_union": 6.964419210000001e-09
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 2.1651098954884793e-05,
+          "upper": 2.2373108587666668e-05,
+          "single_event_bad_hazard": 2.167666666666667e-05,
+          "pair_union": 6.964419209999999e-07
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 0.00021422342353857697,
+          "upper": 0.0002864108587666667,
+          "single_event_bad_hazard": 0.00021676666666666666,
+          "pair_union": 6.96441921e-05
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 1.4065421239731939e-05,
+          "upper": 1.4805577707426667e-05,
+          "single_event_bad_hazard": 1.4148666666666667e-05,
+          "pair_union": 6.5691104076e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 2.4584497992171524e-05,
+          "upper": 2.54301289498e-05,
+          "single_event_bad_hazard": 2.4730000000000002e-05,
+          "pair_union": 7.001289498e-07
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 5.9306314559313646e-05,
+          "upper": 6.033756202766666e-05,
+          "single_event_bad_hazard": 5.951666666666666e-05,
+          "pair_union": 8.208953610000001e-07
+        }
+      }
+    },
+    "R12_anchor_specialized": {
+      "locations": 5383,
+      "ticks": 88,
+      "CX": 249,
+      "equivalent_failure_locations": {
+        "CX": 145.53333333333333,
+        "idle": 576.0,
+        "P8": 76.33333333333333
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 7.977725080016947e-07,
+          "upper": 8.048310858766667e-07,
+          "single_event_bad_hazard": 7.978666666666667e-07,
+          "pair_union": 6.964419210000001e-09
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 7.969255798617906e-06,
+          "upper": 8.675108587666668e-06,
+          "single_event_bad_hazard": 7.978666666666667e-06,
+          "pair_union": 6.964419209999999e-07
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 7.885055921604457e-05,
+          "upper": 0.00014943085876666665,
+          "single_event_bad_hazard": 7.978666666666667e-05,
+          "pair_union": 6.96441921e-05
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 1.0082991035258053e-05,
+          "upper": 1.0799577707426665e-05,
+          "single_event_bad_hazard": 1.0142666666666665e-05,
+          "pair_union": 6.5691104076e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 1.0967091866139758e-05,
+          "upper": 1.17321289498e-05,
+          "single_event_bad_hazard": 1.1031999999999999e-05,
+          "pair_union": 7.001289498e-07
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 1.942975175839603e-05,
+          "upper": 2.0319562027666665e-05,
+          "single_event_bad_hazard": 1.9498666666666663e-05,
+          "pair_union": 8.208953610000001e-07
+        }
+      }
+    },
+    "R13_parallel_frozen_radius2": {
+      "locations": 2896,
+      "ticks": 50,
+      "CX": 304,
+      "equivalent_failure_locations": {
+        "CX": 253.46666666666667,
+        "idle": 926.0,
+        "P8": 76.0
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 1.2553216272188787e-06,
+          "upper": 1.2621406614776666e-06,
+          "single_event_bad_hazard": 1.2554666666666667e-06,
+          "pair_union": 6.673994810999999e-09
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 1.2540170259161055e-05,
+          "upper": 1.3222066147766667e-05,
+          "single_event_bad_hazard": 1.2554666666666667e-05,
+          "pair_union": 6.673994810999999e-07
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 0.0001241045350222079,
+          "upper": 0.00019228661477666665,
+          "single_event_bad_hazard": 0.00012554666666666668,
+          "pair_union": 6.673994810999999e-05
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 1.578786841485014e-05,
+          "upper": 1.6536482743254332e-05,
+          "single_event_bad_hazard": 1.5879333333333332e-05,
+          "pair_union": 6.57149409921e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 1.550484142743921e-05,
+          "upper": 1.6265675582166664e-05,
+          "single_event_bad_hazard": 1.5594666666666665e-05,
+          "pair_union": 6.710089155e-07
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 3.0967148616869526e-05,
+          "upper": 3.180141967656666e-05,
+          "single_event_bad_hazard": 3.107466666666666e-05,
+          "pair_union": 7.267530098999998e-07
+        }
+      }
+    },
+    "R13_parallel_specialized": {
+      "locations": 2896,
+      "ticks": 50,
+      "CX": 304,
+      "equivalent_failure_locations": {
+        "CX": 204.26666666666668,
+        "idle": 165.66666666666666,
+        "P8": 76.0
+      },
+      "profiles": {
+        "uniform_1e-9": {
+          "rates": {
+            "CX": 1e-09,
+            "P8": 1e-09,
+            "idle": 1e-09,
+            "extract": 1e-09
+          },
+          "lower": 4.4588181629498085e-07,
+          "upper": 4.526073281443333e-07,
+          "single_event_bad_hazard": 4.4593333333333334e-07,
+          "pair_union": 6.673994810999999e-09
+        },
+        "uniform_1e-8": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 4.454184306686931e-06,
+          "upper": 5.126732814433333e-06,
+          "single_event_bad_hazard": 4.459333333333333e-06,
+          "pair_union": 6.673994810999999e-07
+        },
+        "uniform_1e-7": {
+          "rates": {
+            "CX": 1e-07,
+            "P8": 1e-07,
+            "idle": 1e-07,
+            "extract": 1e-07
+          },
+          "lower": 4.4081097852779767e-05,
+          "upper": 0.00011133328144333332,
+          "single_event_bad_hazard": 4.459333333333333e-05,
+          "pair_union": 6.673994810999999e-05
+        },
+        "gate_heavy": {
+          "rates": {
+            "CX": 5e-08,
+            "P8": 3e-08,
+            "idle": 1e-09,
+            "extract": 1e-08
+          },
+          "lower": 1.258608419309719e-05,
+          "upper": 1.3316149409921e-05,
+          "single_event_bad_hazard": 1.2659e-05,
+          "pair_union": 6.57149409921e-07
+        },
+        "phase_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 5e-08,
+            "idle": 1e-08,
+            "extract": 1e-08
+          },
+          "lower": 7.456137192940479e-06,
+          "upper": 8.170342248833333e-06,
+          "single_event_bad_hazard": 7.499333333333334e-06,
+          "pair_union": 6.710089155e-07
+        },
+        "idle_heavy": {
+          "rates": {
+            "CX": 1e-08,
+            "P8": 1e-08,
+            "idle": 3e-08,
+            "extract": 1e-08
+          },
+          "lower": 7.745773314255596e-06,
+          "upper": 8.499419676566666e-06,
+          "single_event_bad_hazard": 7.772666666666666e-06,
+          "pair_union": 7.267530098999998e-07
+        }
+      }
+    }
+  },
+  "strict_lower_vs_upper_comparison": {
+    "R11_shared_specialized": {
+      "uniform_1e-9": 0.985710184842534,
+      "uniform_1e-8": 0.9837896261971405,
+      "uniform_1e-7": 0.9642685607133645,
+      "gate_heavy": 0.7983922845077681,
+      "phase_heavy": 0.9742360580971656,
+      "idle_heavy": 0.9908693183601388
+    },
+    "R12_anchor_frozen_radius2": {
+      "uniform_1e-9": 0.7911760350552232,
+      "uniform_1e-8": 0.7632114275069317,
+      "uniform_1e-7": 0.48029361306848584,
+      "gate_heavy": 0.05327048632531517,
+      "phase_heavy": 0.6676628397523094,
+      "idle_heavy": 0.8566860925396705
+    },
+    "R12_anchor_specialized": {
+      "uniform_1e-9": 0.4326611614154898,
+      "uniform_1e-8": 0.35668612678708933,
+      "uniform_1e-7": -0.41195297218233473,
+      "gate_heavy": -0.32065469098973587,
+      "phase_heavy": 0.2550128741003094,
+      "idle_heavy": 0.5625564452775946
+    }
+  }
+}

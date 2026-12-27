@@ -1,0 +1,782 @@
+{
+  "scope": "generator-known feature-coordinate diagnostic, not independent discovery or large truth-table experiment",
+  "source_sha256": "26a611364559f24bcda475c00a52a13e2e33cd82cc78c4060e0ffce636cdfe25",
+  "rows": [
+    {
+      "n": 32,
+      "rank": 12,
+      "actual_r6_gates": 206,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "transformed_total_parity_weight": 120,
+          "coordinate_CX_overhead": 0,
+          "cost": {
+            "gates": 206,
+            "depth": 109,
+            "two_wire": 194,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 194,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "gray",
+          "rep": 0,
+          "transformed_total_parity_weight": 181,
+          "coordinate_CX_overhead": 62,
+          "cost": {
+            "gates": 317,
+            "depth": 173,
+            "two_wire": 305,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 305,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "prime_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 129,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 413,
+            "depth": 199,
+            "two_wire": 401,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 401,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 166,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 447,
+            "depth": 198,
+            "two_wire": 435,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 435,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 1,
+          "transformed_total_parity_weight": 163,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 428,
+            "depth": 192,
+            "two_wire": 416,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 416,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 2,
+          "transformed_total_parity_weight": 144,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 457,
+            "depth": 184,
+            "two_wire": 445,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 445,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 3,
+          "transformed_total_parity_weight": 150,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 434,
+            "depth": 173,
+            "two_wire": 422,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 422,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 4,
+          "transformed_total_parity_weight": 166,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 432,
+            "depth": 210,
+            "two_wire": 420,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 420,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 5,
+          "transformed_total_parity_weight": 174,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 447,
+            "depth": 189,
+            "two_wire": 435,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 435,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 6,
+          "transformed_total_parity_weight": 162,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 487,
+            "depth": 182,
+            "two_wire": 475,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 475,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 7,
+          "transformed_total_parity_weight": 173,
+          "coordinate_CX_overhead": 234,
+          "cost": {
+            "gates": 490,
+            "depth": 200,
+            "two_wire": 478,
+            "three_wire": 0,
+            "t_proxy": 12,
+            "entangler_proxy": 478,
+            "ancilla": 0,
+            "width": 32
+          },
+          "parity_equalities": 12
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "rank": 20,
+      "actual_r6_gates": 621,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "transformed_total_parity_weight": 400,
+          "coordinate_CX_overhead": 0,
+          "cost": {
+            "gates": 621,
+            "depth": 315,
+            "two_wire": 601,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 601,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "gray",
+          "rep": 0,
+          "transformed_total_parity_weight": 661,
+          "coordinate_CX_overhead": 126,
+          "cost": {
+            "gates": 866,
+            "depth": 616,
+            "two_wire": 846,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 846,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "prime_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 452,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1149,
+            "depth": 501,
+            "two_wire": 1129,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1129,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 592,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1266,
+            "depth": 549,
+            "two_wire": 1246,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1246,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 1,
+          "transformed_total_parity_weight": 636,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1201,
+            "depth": 550,
+            "two_wire": 1181,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1181,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 2,
+          "transformed_total_parity_weight": 619,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1214,
+            "depth": 539,
+            "two_wire": 1194,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1194,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 3,
+          "transformed_total_parity_weight": 615,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1214,
+            "depth": 511,
+            "two_wire": 1194,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1194,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 4,
+          "transformed_total_parity_weight": 572,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1248,
+            "depth": 568,
+            "two_wire": 1228,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1228,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 5,
+          "transformed_total_parity_weight": 594,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1185,
+            "depth": 560,
+            "two_wire": 1165,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1165,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 6,
+          "transformed_total_parity_weight": 610,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1240,
+            "depth": 572,
+            "two_wire": 1220,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1220,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 7,
+          "transformed_total_parity_weight": 603,
+          "coordinate_CX_overhead": 540,
+          "cost": {
+            "gates": 1232,
+            "depth": 478,
+            "two_wire": 1212,
+            "three_wire": 0,
+            "t_proxy": 20,
+            "entangler_proxy": 1212,
+            "ancilla": 0,
+            "width": 64
+          },
+          "parity_equalities": 20
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "rank": 24,
+      "actual_r6_gates": 1469,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "transformed_total_parity_weight": 768,
+          "coordinate_CX_overhead": 0,
+          "cost": {
+            "gates": 1469,
+            "depth": 784,
+            "two_wire": 1445,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 1445,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "gray",
+          "rep": 0,
+          "transformed_total_parity_weight": 1531,
+          "coordinate_CX_overhead": 254,
+          "cost": {
+            "gates": 2040,
+            "depth": 1098,
+            "two_wire": 2016,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2016,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "prime_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 811,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2653,
+            "depth": 1089,
+            "two_wire": 2629,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2629,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 1381,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2793,
+            "depth": 1264,
+            "two_wire": 2769,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2769,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 1,
+          "transformed_total_parity_weight": 1340,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2928,
+            "depth": 1173,
+            "two_wire": 2904,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2904,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 2,
+          "transformed_total_parity_weight": 1347,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2926,
+            "depth": 1038,
+            "two_wire": 2902,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2902,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 3,
+          "transformed_total_parity_weight": 1404,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2800,
+            "depth": 1231,
+            "two_wire": 2776,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2776,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 4,
+          "transformed_total_parity_weight": 1390,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2963,
+            "depth": 1208,
+            "two_wire": 2939,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2939,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 5,
+          "transformed_total_parity_weight": 1346,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2919,
+            "depth": 1107,
+            "two_wire": 2895,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2895,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 6,
+          "transformed_total_parity_weight": 1377,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2937,
+            "depth": 1020,
+            "two_wire": 2913,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2913,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 7,
+          "transformed_total_parity_weight": 1361,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 2879,
+            "depth": 1104,
+            "two_wire": 2855,
+            "three_wire": 0,
+            "t_proxy": 24,
+            "entangler_proxy": 2855,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 24
+        }
+      ]
+    },
+    {
+      "n": 128,
+      "rank": 40,
+      "actual_r6_gates": 1960,
+      "rows": [
+        {
+          "kind": "identity",
+          "rep": 0,
+          "transformed_total_parity_weight": 1000,
+          "coordinate_CX_overhead": 0,
+          "cost": {
+            "gates": 1960,
+            "depth": 1875,
+            "two_wire": 1920,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 1920,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "gray",
+          "rep": 0,
+          "transformed_total_parity_weight": 2536,
+          "coordinate_CX_overhead": 254,
+          "cost": {
+            "gates": 2284,
+            "depth": 2284,
+            "two_wire": 2244,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 2244,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "prime_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 1110,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3114,
+            "depth": 1612,
+            "two_wire": 3074,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3074,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 0,
+          "transformed_total_parity_weight": 2249,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3819,
+            "depth": 1837,
+            "two_wire": 3779,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3779,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 1,
+          "transformed_total_parity_weight": 2084,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3771,
+            "depth": 1656,
+            "two_wire": 3731,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3731,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 2,
+          "transformed_total_parity_weight": 2171,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3671,
+            "depth": 1687,
+            "two_wire": 3631,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3631,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 3,
+          "transformed_total_parity_weight": 2229,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3856,
+            "depth": 1624,
+            "two_wire": 3816,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3816,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 4,
+          "transformed_total_parity_weight": 2278,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3745,
+            "depth": 1931,
+            "two_wire": 3705,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3705,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 5,
+          "transformed_total_parity_weight": 2233,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3753,
+            "depth": 1696,
+            "two_wire": 3713,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3713,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 6,
+          "transformed_total_parity_weight": 2233,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3613,
+            "depth": 1848,
+            "two_wire": 3573,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3573,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        },
+        {
+          "kind": "random_weight_matched_triangular",
+          "rep": 7,
+          "transformed_total_parity_weight": 2184,
+          "coordinate_CX_overhead": 1248,
+          "cost": {
+            "gates": 3697,
+            "depth": 1797,
+            "two_wire": 3657,
+            "three_wire": 0,
+            "t_proxy": 40,
+            "entangler_proxy": 3657,
+            "ancilla": 0,
+            "width": 128
+          },
+          "parity_equalities": 40
+        }
+      ]
+    }
+  ]
+}
