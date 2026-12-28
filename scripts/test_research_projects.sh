@@ -20,7 +20,8 @@ while read -r project revision; do
 done < scripts/research-project-pins.txt
 export PYTHONPATH="$PWD:$root/axiom-gtc/src:$root/non-neural-program-search/src:$root/science:$root/mag-grav"
 python -m pytest -q tests/test_omega*.py tests/test_artcog*.py tests/test_cross_verified*.py \
-    tests/test_axiom_ir*.py tests/test_reversible_designer*.py tests/test_virtual_portfolio*.py tests/test_axiom_q.py tests/test_phase_research.py tests/test_proof_phase.py "$@"
+    tests/test_axiom_ir*.py tests/test_reversible_designer*.py tests/test_virtual_portfolio*.py tests/test_axiom_q.py tests/test_axiom_quantum_resume_integrity.py tests/test_training_resume.py \
+    tests/test_phase_research.py tests/test_proof_phase.py "$@"
 
 # Isolate companion tests to avoid sharing import caches and pytest settings.
 # Explicit pytest arguments are reserved for focused LOOP investigations.

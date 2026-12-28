@@ -6,7 +6,8 @@ candidate. The reference itself must satisfy its clean contract.
 """
 from collections import defaultdict
 from pathlib import Path
-import math,random,time,os,json,fcntl
+import math,random,time,json
+from ..checkpoint_io import atomic_bytes, checkpoint_lock
 from .model import Circuit,digest,objective,resources
 from .synthesis import discovery,compile_update,simplify,Unsupported
 from .verify import certify
@@ -78,17 +79,15 @@ def select(pending,policy,est,rng,attempt,remaining,current_gain=0.0):
     return max(range(len(pending)),key=lambda i:(score(pending[i]),-i))
 
 def atomic(path,x):
-    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    tmp=path.with_name(path.name+'.tmp')
-    with tmp.open('w') as f:json.dump(x,f,indent=2,allow_nan=False);f.flush();os.fsync(f.fileno())
-    os.replace(tmp,path)
+    atomic_bytes(path,json.dumps(x,indent=2,allow_nan=False).encode())
 
 def code_id():
     # Content identity includes all new participating modules.
     import inspect,apedp_dyn.quantum_invariants as a,axiom_gtc.gf2_quadratic as g,scientia_x.quantum_basis as s
     from . import model,synthesis,verify
+    from .. import checkpoint_io
     from axiom_gtc import modular
-    modules=(a,g,s,model,synthesis,verify,modular)
+    modules=(a,g,s,model,synthesis,verify,modular,checkpoint_io)
     files=[Path(inspect.getfile(m)).read_text() for m in modules]+[Path(__file__).read_text()]
     return digest(files)
 
@@ -102,10 +101,18 @@ def _run(ref,policy,budget,seed,records,transfer,path,stop_after):
     else:unsupported=None
     available=actions(targets,policy,seed,transfer if policy=='full_egd_transfer' else ())
     ident=dict(reference=ref.id,policy=policy,budget=budget,seed=seed,training=digest(records),transfer=digest(transfer),code=code_id(),actions=digest(available))
+    if stop_after is not None and (type(stop_after) is not int or stop_after<0):
+        raise ValueError("invalid attempt stop cursor")
     if path and Path(path).exists():
         state=json.loads(Path(path).read_text())
-        if state['identity']!=ident or digest(state['reference'])!=ref.id:raise ValueError("checkpoint identity mismatch")
-    else:state=dict(identity=ident,reference=ref.data(),events=[],unsupported=unsupported)
+        if (type(state) is not dict or set(state)!={'schema','identity','reference','events','unsupported'}
+            or state['schema']!='axiom.quantum.search/v2' or digest(state['identity'])!=digest(ident)
+            or digest(state['reference'])!=ref.id or state['unsupported']!=unsupported
+            or type(state['events']) is not list or len(state['events'])>min(budget,len(available))):
+            raise ValueError("checkpoint identity/schema/cursor mismatch")
+    else:
+        state=dict(schema='axiom.quantum.search/v2',identity=ident,reference=ref.data(),events=[],unsupported=unsupported)
+        if path:atomic(path,state)
     events=state['events'];pending=available.copy();best=ref;prior="0"*64;observed=list(records);est=Estimator(observed)
     adaptive=policy in ('full_egd','full_egd_transfer')
     def gain_of(c):return (resources(ref)['cost']-resources(c)['cost'])/max(1,resources(ref)['cost'])
@@ -114,29 +121,7 @@ def _run(ref,policy,budget,seed,records,transfer,path,stop_after):
         if adaptive and e['status']!='UNSUPPORTED':
             observed.append(dict(case=ref.id,action=e['action'],exact=e['exact'],success=e['success'],gain=e['gain']))
             est=Estimator(observed)
-    # Reconstruct the deterministic schedule; validate hashes, circuits and
-    # every accepted and rejected status without relying on candidate metadata.
-    for j,e in enumerate(events):
-        body={k:v for k,v in e.items() if k!='hash'}
-        if e['hash']!=digest(body) or e['prior']!=prior or e['index']!=j:
-            raise ValueError("checkpoint chain mismatch")
-        idx=select(pending,policy,est,random.Random(seed*1009+j),j,budget-j,gain_of(best))
-        a=pending.pop(idx)
-        if a!=e['action']:raise ValueError("checkpoint schedule mismatch")
-        if e['candidate'] is not None:
-            c=Circuit.from_data(e['candidate'])
-            cert=certify(ref,c,seed=seed+j)
-            if cert.data()!=e['certificate']: # normalize JSON tuples
-                if digest(cert.data())!=digest(e['certificate']):raise ValueError("checkpoint replay certificate mismatch")
-            if cert.status=='EXACT' and objective(c)<objective(best):best=c
-        else:
-            if e['status']!='UNSUPPORTED':raise ValueError("checkpoint missing candidate")
-        prior=e['hash'];observe(e)
-    if len(events)>min(budget,len(available)):raise ValueError("checkpoint exceeds budget")
-    new_attempts=0
-    while pending and len(events)<budget and (stop_after is None or new_attempts<stop_after):
-        j=len(events);idx=select(pending,policy,est,random.Random(seed*1009+j),j,budget-j,gain_of(best));a=pending.pop(idx)
-        prediction=est.predict(a,min(budget-j,3),gain_of(best) if adaptive else 0.0);start=time.perf_counter();cpu=time.process_time()
+    def attempt(a,j,prediction):
         c=cert=None
         try:
             if a['method']=='cancel':c=simplify(ref)
@@ -145,12 +130,38 @@ def _run(ref,policy,budget,seed,records,transfer,path,stop_after):
         else:
             cert=certify(ref,c,seed=seed+j)
             status=cert.status;reason=None
-            if status=='EXACT' and objective(c)<objective(best):best=c
         ref_cost=resources(ref)['cost'];gain=(ref_cost-resources(c)['cost'])/max(1,ref_cost) if c and status=='EXACT' else 0
-        body=dict(index=j,prior=prior,action=a,prediction=prediction,candidate=c.data() if c else None,certificate=cert.data() if cert else None,
-                  status=status,reason=reason,exact=status=='EXACT',success=bool(status=='EXACT' and gain>0),gain=gain,
-                  verification_gate_evaluations=cert.assignments*(len(ref.gates)+len(c.gates)) if cert else 0,
-                  wall_seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu)
+        body=dict(index=j,prior=prior,action=a,prediction=prediction,candidate=c.data() if c else None,
+                  certificate=cert.data() if cert else None,status=status,reason=reason,exact=status=='EXACT',
+                  success=bool(status=='EXACT' and gain>0),gain=gain,
+                  verification_gate_evaluations=cert.assignments*(len(ref.gates)+len(c.gates)) if cert else 0)
+        return c,body
+
+    # Replay deterministic action, its actual compiled candidate, exact
+    # certificate and all estimator feedback. A recomputed hash chain alone
+    # cannot authorize forged gain/status/prediction or an unrelated circuit.
+    for j,e in enumerate(events):
+        if type(e) is not dict or 'hash' not in e:raise ValueError("checkpoint event schema")
+        body={k:v for k,v in e.items() if k!='hash'}
+        if e['hash']!=digest(body) or e.get('prior')!=prior or e.get('index')!=j:
+            raise ValueError("checkpoint chain mismatch")
+        a=pending.pop(select(pending,policy,est,random.Random(seed*1009+j),j,budget-j,gain_of(best)))
+        prediction=est.predict(a,min(budget-j,3),gain_of(best) if adaptive else 0.0)
+        c,expected=attempt(a,j,prediction)
+        for k in ('wall_seconds','cpu_seconds'):
+            x=body.pop(k,None)
+            if type(x) not in (int,float) or not math.isfinite(x) or x<0:
+                raise ValueError("invalid checkpoint timing")
+        if digest(body)!=digest(expected):raise ValueError("checkpoint semantic replay mismatch")
+        if c and expected['status']=='EXACT' and objective(c)<objective(best):best=c
+        prior=e['hash'];observe(expected)
+    new_attempts=0
+    while pending and len(events)<budget and (stop_after is None or new_attempts<stop_after):
+        j=len(events);idx=select(pending,policy,est,random.Random(seed*1009+j),j,budget-j,gain_of(best));a=pending.pop(idx)
+        prediction=est.predict(a,min(budget-j,3),gain_of(best) if adaptive else 0.0);start=time.perf_counter();cpu=time.process_time()
+        c,body=attempt(a,j,prediction)
+        if c and body['status']=='EXACT' and objective(c)<objective(best):best=c
+        body.update(wall_seconds=time.perf_counter()-start,cpu_seconds=time.process_time()-cpu)
         body['hash']=digest(body);prior=body['hash'];events.append(body);observe(body);new_attempts+=1
         if path:atomic(path,state)
     return dict(identity=ident,unsupported=unsupported,reference=resources(ref),best=best.data(),best_resources=resources(best),best_id=best.id,
@@ -159,9 +170,8 @@ def _run(ref,policy,budget,seed,records,transfer,path,stop_after):
 
 def run(ref,*,policy='full_heuristic',budget=8,seed=0,records=(),transfer=(),checkpoint=None,stop_after=None):
     if checkpoint:
-        p=Path(checkpoint);p.parent.mkdir(parents=True,exist_ok=True)
-        with open(str(p)+'.lock','a') as lock:
-            fcntl.flock(lock,fcntl.LOCK_EX)
+        p=Path(checkpoint)
+        with checkpoint_lock(p):
             return _run(ref,policy,budget,seed,records,transfer,p,stop_after)
     return _run(ref,policy,budget,seed,records,transfer,None,stop_after)
 

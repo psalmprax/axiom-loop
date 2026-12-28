@@ -52,7 +52,7 @@ DOMAINS = {"nnps": nnps, "mag": maggrav}
 UNIFORM = M.UniformScorer()
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS_FILES = [f"axiom_loop/{n}.py" for n in ("core", "cert", "engine", "rules", "rsi", "approval", "audit",
-                                                "dreams", "grow", "vocab", "model", "memory")] + \
+                                                "dreams", "grow", "vocab", "model", "memory", "checkpoint_io", "training_checkpoint")] + \
                 ["axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py",
                  "axiom_loop/representation/reuse.py"]     # the scorer whose real cost the prices describe
 SCALES = {
@@ -364,14 +364,17 @@ class Run:
             base = grow.apply(base, structural, self.seed + gen)
         seqs = self.sequences(gen, who, batch)
         t0 = time.time()
+        checkpoint = self.dir / "training" / (tag + ".ckpt")
         child, loss = M.train(base, seqs, steps=genes["steps"], batch=self.p["train_batch"], lr=genes["lr"],
-                              seed=int(digest([self.seed, "train", gen, who])[:8], 16), threads=1)
+                              seed=int(digest([self.seed, "train", gen, who])[:8], 16), threads=1,
+                              checkpoint=checkpoint, resume=checkpoint.exists())
         M.save(child, self.mdir(tag))
         cfg = child.config
         self.ledger.append("model", {"tag": tag, "sha256": file_digest(self.mdir(tag) / "model.safetensors"),
                                      "config_sha256": file_digest(self.mdir(tag) / "config.json")})
         self.ledger.append("train", {"generation": gen, "tag": tag, "parent": parent, "genes": genes,
                                      "structural": structural, "sequences": len(seqs), "loss": loss,
+                                     "training_checkpoint_sha256": file_digest(checkpoint) if checkpoint.is_file() else None,
                                      "seconds": time.time() - t0, "layers": cfg.num_hidden_layers,
                                      "mlp": cfg.intermediate_size, "cost_factor": M.cost_factor(cfg)})
         return tag

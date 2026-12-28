@@ -55,38 +55,80 @@ def load(path: str | Path):
 
 
 def train(model, sequences: Sequence[list[int]], *, steps: int, batch: int = 64, lr: float = 1e-3,
-          seed: int = 0, threads: int = 2):
-    """Next-token loss on answer tokens only (everything after <sep>). Returns the mean loss of the last 50 steps."""
+          seed: int = 0, threads: int = 2, checkpoint: str | Path | None = None,
+          resume: bool = False, checkpoint_every: int = 10, stop_after: int | None = None):
+    """Actual answer-token CPU training; optional sealed optimizer-step resume.
+
+    ``steps`` is the original total schedule, even on resume. Recreate the
+    original parent and ordered examples; changing either fails closed. A
+    deliberate partial run raises TrainingInterrupted, not a candidate result.
+    """
+    import math
     import torch
+    from contextlib import nullcontext
+    from . import training_checkpoint as C
+    from .checkpoint_io import checkpoint_lock
+    if (type(steps) is not int or steps < 1 or type(batch) is not int or batch < 1
+        or type(threads) is not int or threads < 1 or type(seed) is not int
+        or type(lr) not in (int,float) or not math.isfinite(lr) or lr <= 0
+        or type(checkpoint_every) is not int or checkpoint_every < 1
+        or (stop_after is not None and (type(stop_after) is not int or stop_after < 1))
+        or ((resume or stop_after is not None) and checkpoint is None)):
+        raise ValueError("invalid training schedule/checkpoint options")
     torch.set_num_threads(threads)
     if not sequences:
+        if resume or stop_after is not None:
+            raise ValueError("cannot resume empty training")
         return model.eval().requires_grad_(False), float("nan")
-    rng = random.Random(seed)
-    torch.manual_seed(seed)
-    model.train().requires_grad_(True)
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 30) * max(0.1, 1 - s / steps))
-    losses = []
-    for _ in range(steps):
-        rows = [sequences[rng.randrange(len(sequences))] for _ in range(batch)]
-        width = max(map(len, rows))
-        ids = torch.full((batch, width), vocab.PAD)
-        labels = torch.full((batch, width), -100)
-        mask = torch.zeros((batch, width), dtype=torch.long)
-        for i, r in enumerate(rows):
-            ids[i, :len(r)] = torch.tensor(r)
-            mask[i, :len(r)] = 1
-            sep = next(j for j, t in enumerate(r) if t in (vocab.SEP, vocab.BAG))
-            labels[i, sep + 1:len(r)] = torch.tensor(r[sep + 1:])
-        loss = model(input_ids=ids, attention_mask=mask, labels=labels).loss
-        opt.zero_grad()
-        loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step()
-        sched.step()
-        losses.append(float(loss.detach()))
-    model.eval().requires_grad_(False)
-    return model, float(np.mean(losses[-50:]))
+    path = Path(checkpoint) if checkpoint is not None else None
+    if path is not None:
+        sequences = [list(row) for row in sequences]
+    with checkpoint_lock(path) if path is not None else nullcontext():
+        if path is not None and path.exists() != resume:
+            raise ValueError("training checkpoint already exists; explicitly resume it" if path.exists()
+                             else "no training checkpoint to resume")
+        ident = C.identity(model, sequences, steps=steps, batch=batch, lr=lr, seed=seed, threads=threads) if path else None
+        rng = random.Random(seed)
+        torch.manual_seed(seed)
+        model.train().requires_grad_(True)
+        opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.01)
+        sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 30) * max(0.1, 1 - s / steps))
+        done, losses, chain = 0, [], C.ZERO_CHAIN
+        if resume:
+            done, losses, chain = C.restore(path, ident, model, opt, sched, rng)
+        elif path:
+            C.save(path, ident, model, opt, sched, rng, done, losses, chain, sequences)
+        end = steps if stop_after is None else min(steps, done + stop_after)
+        for step in range(done, end):
+            indices = [rng.randrange(len(sequences)) for _ in range(batch)]
+            rows = [sequences[i] for i in indices]
+            width = max(map(len, rows))
+            ids = torch.full((batch, width), vocab.PAD)
+            labels = torch.full((batch, width), -100)
+            mask = torch.zeros((batch, width), dtype=torch.long)
+            for i, r in enumerate(rows):
+                ids[i, :len(r)] = torch.tensor(r)
+                mask[i, :len(r)] = 1
+                sep = next(j for j, t in enumerate(r) if t in (vocab.SEP, vocab.BAG))
+                labels[i, sep + 1:len(r)] = torch.tensor(r[sep + 1:])
+            loss = model(input_ids=ids, attention_mask=mask, labels=labels).loss
+            opt.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            sched.step()
+            value = float(loss.detach())
+            if not math.isfinite(value):
+                raise ValueError("non-finite training loss; checkpoint not advanced")
+            losses.append(value)
+            if path:
+                chain = C.advance_chain(chain, indices)
+                if (step + 1) % checkpoint_every == 0 or step + 1 == end:
+                    C.save(path, ident, model, opt, sched, rng, step + 1, losses, chain, sequences)
+        model.eval().requires_grad_(False)
+        if end < steps:
+            raise C.TrainingInterrupted(end)
+        return model, float(np.mean(losses[-50:]))
 
 
 BASE_LAYER_COST = 4 * 128 ** 2 + 2 * 128 * 512

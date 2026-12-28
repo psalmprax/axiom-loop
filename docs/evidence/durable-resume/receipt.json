@@ -1,0 +1,116 @@
+{
+  "runtime": {
+    "numpy": "2.5.5",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.3"
+  },
+  "scope": "real LOOP CPU trainer and bounded quantum search, fresh processes; not model quality or fault tolerance",
+  "search": {
+    "attempts": 8,
+    "best_id": "ad84430abccd5cc873e2a8e9e8e7ad81408f426540846befc4834caebbd411b3",
+    "best_resources": {
+      "cost": 243,
+      "dependency_depth": 8,
+      "gates": 13,
+      "qubits": 9,
+      "toffoli": 3
+    },
+    "hard_kill_after_attempts": 3,
+    "partial_checkpoint_sha256": "6dca6e0cb89b5d1f1633289746a5ac1740dd9ec4c52b9a8c4e5aa85764fe2ce3",
+    "policy": "full_egd",
+    "post_resume_attempts": 5,
+    "reference_id": "6ebbf9caee856f14304edff834413535bd85387c2ee893cb458f3c73a5b4ed92",
+    "semantic_event_sha256": "e8b5b963b3ddb05aaf12ef37755c83552fbb797486b5d477665fbe801f71c01c"
+  },
+  "timings": {
+    "search": {
+      "full": {
+        "returncode": 0,
+        "seconds": 1.3330430010000782
+      },
+      "interrupt": {
+        "returncode": -9,
+        "seconds": 0.7002656460001617
+      },
+      "resume": {
+        "returncode": 0,
+        "seconds": 1.2189795960000538
+      }
+    },
+    "train": {
+      "full": {
+        "returncode": 0,
+        "seconds": 9.50833280200004
+      },
+      "interrupt": {
+        "returncode": -9,
+        "seconds": 6.852356864000058
+      },
+      "resume": {
+        "returncode": 0,
+        "seconds": 7.660149995999973
+      }
+    }
+  },
+  "training": {
+    "batch": 16,
+    "checkpoint_bytes": 10201303,
+    "data_sha256": "9ef149b799965ecd5fc67b0b315264e9d1406ca840e87843d457dbe2882a896a",
+    "hard_kill_after_steps": 12,
+    "identical_state_fields": {
+      "config": true,
+      "identity": true,
+      "losses": true,
+      "model": true,
+      "numpy_rng": true,
+      "optimizer": true,
+      "python_rng": true,
+      "rows": true,
+      "sample_chain": true,
+      "sampler_rng": true,
+      "scheduler": true,
+      "step": true,
+      "torch_rng": true
+    },
+    "initial_loss": 5.289236068725586,
+    "last_loss": 4.098180294036865,
+    "mean_loss": 4.491336494684219,
+    "model": "default GPT-NeoX from axiom_loop.model.build",
+    "model_sha256": "1be6b38d576e25b3d65ec9aa4ddd6d0d3143a3e7c5e47360d5a0bbfb1a36aa5f",
+    "ordered_sequences": 128,
+    "partial_checkpoint_sha256": "9422925ed56ab1c0fd0e495c16ad8595f791f3cc6af02c5966742a7da2497e0a",
+    "post_resume_steps": 12,
+    "sample_chain": "828afe004b93269587304301ffab0f91ea36d3920f622525c89501940fd8296e",
+    "steps": 24,
+    "verified_practice_tasks": 64
+  },
+  "repository_base": "63743161e0e8c79181731ab96ad33315cf2b0c00",
+  "companions": {
+    "axiom-gtc": "6de709eca4d6f1b365edb9d8d6dadb2099db435a",
+    "non-neural-program-search": "3695fbd92b600965edcd2a9f637567653b3c2667",
+    "science": "0501c97f306e72e76aa92ad8ecba434bcf3d51cb"
+  },
+  "test_record": {
+    "passed": 18,
+    "seconds": 8.78,
+    "selection": [
+      "tests/test_training_resume.py",
+      "tests/test_axiom_quantum_resume_integrity.py",
+      "tests/test_axiom_q.py"
+    ]
+  },
+  "cli": {
+    "pause": {
+      "status": "PAUSED",
+      "committed_step": 2
+    },
+    "resume": {
+      "status": "COMPLETE_TRAINING_ONLY",
+      "steps": 4,
+      "loss": 5.187129259109497,
+      "model_sha256": "fbcc311154542a4d4115492d37f615613e820e0dd53a12eb9efce80dcbb22fa6"
+    },
+    "partial_output_absent": true,
+    "export_sha256": "7c2ef26dd26924798d1fb41e37bef92657fbe43b9458193cda80a5d9277f9b15"
+  }
+}

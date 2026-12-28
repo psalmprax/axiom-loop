@@ -42,7 +42,8 @@ from .domains import Domain, default
 HOLDOUT_SEED = 10_000_000
 TRAIN_SEED = 1_000
 HARNESS_FILES = ["axiom_loop/core.py", "axiom_loop/loop.py", "axiom_loop/approval.py", "axiom_loop/treesearch.py",
-                 "axiom_loop/engine.py", "axiom_loop/vocab.py",
+                 "axiom_loop/engine.py", "axiom_loop/vocab.py", "axiom_loop/model.py",
+                 "axiom_loop/checkpoint_io.py", "axiom_loop/training_checkpoint.py",
                  "axiom_loop/domains/__init__.py", "axiom_loop/domains/nnps.py", "axiom_loop/domains/maggrav.py",
                  "axiom_loop/domains/apedp.py"]
 OPERATOR_CARD = {
@@ -233,12 +234,15 @@ class Run:
         collected = self.collect(pool, self.model_dir(parent), it)
         base = M.build(self.seed) if parent == A.BASELINE else M.load(self.model_dir(parent))
         t0 = time.time()
-        child, loss = M.train(base, self.sequences(), steps=self.steps, seed=self.seed + it)
         tag = f"cand-{it}"
+        checkpoint = self.dir / "training" / (tag + ".ckpt")
+        child, loss = M.train(base, self.sequences(), steps=self.steps, seed=self.seed + it,
+                              checkpoint=checkpoint, resume=checkpoint.exists())
         child_dir = self.save(child, tag)
         self.ledger.append("train", {"iteration": it, "tag": tag, "parent": parent, "loss": loss,
                                      "seconds": time.time() - t0,
-                                     "examples": {n: len(v) for n, v in self.data.items()}})
+                                     "examples": {n: len(v) for n, v in self.data.items()},
+                                     "training_checkpoint_sha256": file_digest(checkpoint) if checkpoint.is_file() else None})
         evals = self.evaluate(pool, child_dir)
         self.add(tag, child_dir, evals, parent)
         self.archive[parent]["children"] += 1
