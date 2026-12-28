@@ -1,0 +1,160 @@
+{
+  "exit_code": -9,
+  "schedule": {
+    "seeds": [
+      1
+    ],
+    "pre_turns": 2,
+    "post_turns": 2,
+    "chooser_turns": 2,
+    "h": 8,
+    "tasks": 2,
+    "width": 12,
+    "chooser_tasks": 4,
+    "chooser_width": 24
+  },
+  "fields": {
+    "pre-1": {
+      "identity": true,
+      "done": true,
+      "model": true,
+      "optimizer": true,
+      "scaler": true,
+      "pool": true,
+      "generator": true,
+      "torch_rng": true,
+      "curriculum": true,
+      "losses": true,
+      "log": true,
+      "list_count": true
+    },
+    "post-1": {
+      "identity": true,
+      "done": true,
+      "model": true,
+      "optimizer": true,
+      "scaler": true,
+      "pool": true,
+      "generator": true,
+      "torch_rng": true,
+      "curriculum": true,
+      "losses": true,
+      "log": true,
+      "list_count": true
+    },
+    "rl-1": {
+      "identity": true,
+      "done": true,
+      "model": true,
+      "optimizer": true,
+      "scaler": true,
+      "pool": true,
+      "generator": true,
+      "torch_rng": true,
+      "curriculum": true,
+      "losses": true,
+      "log": true,
+      "list_count": true
+    },
+    "chooser": {
+      "identity": true,
+      "done": true,
+      "model": true,
+      "optimizer": true,
+      "scaler": true,
+      "pool": true,
+      "generator": true,
+      "torch_rng": true,
+      "curriculum": true,
+      "losses": true,
+      "log": true,
+      "list_count": true
+    }
+  },
+  "final_report": {
+    "chooser": {
+      "chosen_right": 0.0,
+      "first_right": 0.0,
+      "groups": 2,
+      "last": 1,
+      "protocol": "fixed-turn-v1",
+      "stage": "chooser",
+      "turns": 2
+    },
+    "post-1": {
+      "loss": 3.9173319339752197,
+      "programs": 4,
+      "protocol": "fixed-turn-v1",
+      "rl": null,
+      "stage": "post",
+      "turns": 2
+    },
+    "pre-1": {
+      "loss": 3.8860708475112915,
+      "programs": 4,
+      "protocol": "fixed-turn-v1",
+      "rl": null,
+      "stage": "pre",
+      "turns": 2
+    },
+    "rl-1": {
+      "loss": 3.9082605838775635,
+      "programs": 2,
+      "protocol": "fixed-turn-v1",
+      "rl": {
+        "fits": 81,
+        "groups": 24,
+        "left": 6,
+        "mixed": 17,
+        "tried": 11,
+        "won": 7,
+        "wrong": 8
+      },
+      "stage": "rl",
+      "turns": 2
+    }
+  },
+  "base_commit": "0a2452de8df24d87ad5be483d48e4a36bfd9d468",
+  "identity": {
+    "code": {
+      "ranker_resume.py": "e5d1c4e793d50b6f6c0d5cf73ef98ae29b56a9c44904f5a79722cfb1cd2c5495",
+      "ranker.py": "04c4cae7953ec2f4cf2f707a8cf0a3db48b7fe22b8f900ebe75e149d6d15dae6",
+      "checkpoint_io.py": "8dc94549abc4b3ebbd338a010954e58c71b6aaa695120062f3ef7be5a49c2ed3"
+    },
+    "runtime": {
+      "python": [
+        3,
+        12,
+        16
+      ],
+      "torch": "2.8.0+cpu",
+      "torch_config": "137f019a8dafd1b6c9f19db31ada87008e425c9e1eb05fb3fec5f8ee0d85e309",
+      "machine": "x86_64",
+      "capability": "AVX512",
+      "threads": 1,
+      "interop": 9,
+      "mkldnn": true,
+      "precision": "highest",
+      "deterministic": true
+    },
+    "protocol": "fixed-turn-v1",
+    "seeds": [
+      1
+    ],
+    "counts": [
+      2,
+      2,
+      2,
+      2,
+      12,
+      4,
+      24,
+      1,
+      8
+    ],
+    "name": "rl-1",
+    "total": 2,
+    "initial": "d9ff802d16e53eb2ac80ba08061ce0e8f6ad638832912eab56772dc0d0d9ca1a",
+    "parent": "d9ff802d16e53eb2ac80ba08061ce0e8f6ad638832912eab56772dc0d0d9ca1a"
+  }
+}

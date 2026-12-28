@@ -49,7 +49,8 @@ scores approximately 305.7323B and 305.7303B. The 888q R20 staged candidate
 remains 900q globally, so reject promotion. A fixed heuristic, not the
 online probability scheduler, remains the best initial control policy.
 
-Companion stage commits for this checkpoint:
+Companion stage commits for this historical checkpoint (the separately observed
+[stage snapshot](STAGE_REPOSITORY_SNAPSHOT.md) is not a replay pin):
 
 - science: c3dea41a183697a0a457cd484e8852f22c6699fc
 - non-neural-program-search: a8c30cb327f1615443b6598fb7c7b5322dc6b2cd

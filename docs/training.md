@@ -172,3 +172,7 @@ network size, one RL design: this rejects this recipe, not RL in general. The tw
 every stored answer was judged again and the summary recomputed; both runs' decisions were recomputed here from the verdicts. No independent review.
 
 **Next, if anything:** a new protocol with fresh programs that names pre-training as the trained arm, and longer pre-training as the thing to vary.
+
+For exact same-runtime CPU recovery inside training phases, see the opt-in
+[fixed-turn ranker study](RANKER_DURABLE_RESUME.md). This is a separate
+protocol, not a reinterpretation of the timed results above.

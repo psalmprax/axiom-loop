@@ -23,6 +23,8 @@ def same(a,b):
 
 
 def start(seed=7):
+    # Lazy Transformers imports can consume global RNG on the first invocation.
+    from transformers import GPTNeoXConfig, GPTNeoXForCausalLM  # noqa: F401
     random.seed(212);np.random.seed(123)
     return model.build(seed,**CFG)
 

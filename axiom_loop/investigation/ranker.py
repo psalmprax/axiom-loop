@@ -648,33 +648,45 @@ def verdicts(programs, prog, g, device, count=64):
     return good & (rx == wx).all((-1, -2)) & (rn == wn).all(-1)
 
 
+def chooser_turn(net, model, opt, ends, pool, g, device, width, tasks, log):
+    prog, xs, ns = pool(tasks)
+    found, _ = beam(xs[:, 0], ns[:, 0], xs[:, -1], ns[:, -1], width, "model", net, g, ends, (xs[:, 1:], ns[:, 1:]), True, None, 48)
+    opt.zero_grad(set_to_none=True)
+    used = 0
+    for t, ps in enumerate(found):
+        v = verdicts(ps, prog[t].tolist(), g, device) if len(ps) > 1 else None
+        if v is None or not v.any() or v.all():
+            continue
+        s = model(*describe(ps, xs[t, :1], ns[t, :1], xs[t, -1:], ns[t, -1:]))
+        loss = torch.logsumexp(s, 0) - torch.logsumexp(s[v], 0)
+        loss.backward()
+        used += 1
+        log.append((bool(v[0]), bool(v[s.argmax()])))
+    if used:
+        nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+
+
 def train_chooser(net, seconds, ends, g, device, width=256, tasks=16):
     model = Chooser().to(device)
     opt, start, log = torch.optim.AdamW(model.parameters(), 5e-4, weight_decay=0.01), time.time(), []
     pool = Pool(g, device)
     while time.time() - start < seconds:
-        prog, xs, ns = pool(tasks)
-        found, _ = beam(xs[:, 0], ns[:, 0], xs[:, -1], ns[:, -1], width, "model", net, g, ends, (xs[:, 1:], ns[:, 1:]), True, None, 48)
-        opt.zero_grad(set_to_none=True)
-        used = 0
-        for t, ps in enumerate(found):
-            v = verdicts(ps, prog[t].tolist(), g, device) if len(ps) > 1 else None
-            if v is None or not v.any() or v.all():
-                continue
-            s = model(*describe(ps, xs[t, :1], ns[t, :1], xs[t, -1:], ns[t, -1:]))
-            loss = torch.logsumexp(s, 0) - torch.logsumexp(s[v], 0)
-            loss.backward()
-            used += 1
-            log.append((bool(v[0]), bool(v[s.argmax()])))
-        if used:
-            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step()
+        chooser_turn(net, model, opt, ends, pool, g, device, width, tasks, log)
     last = log[-max(1, len(log) // 4):]
     return model, {"groups": len(log), "first_right": sum(a for a, _ in last) / max(1, len(last)),
                    "chosen_right": sum(b for _, b in last) / max(1, len(last)), "last": len(last)}
 
 
 # ---- one training phase ----
+def list_turn(net, opt, scaler, stage, turn, pool, g, ends, tasks, width):
+    _, xs, ns = pool(tasks)
+    kind = ("random", "hand", "random", "hand2")[turn % 4] if stage == "pre" else ("hand" if turn % 8 == 7 else "model")
+    lists = Lists(xs[:, -1], ns[:, -1], g)
+    beam(xs[:, 0], ns[:, 0], xs[:, -1], ns[:, -1], width, kind, net, g, ends, (xs[:, 1:], ns[:, 1:]), True, lists)
+    return learn_lists(net, opt, scaler, lists, g)
+
+
 def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=64, say=print):
     """stage: pre (rivals from untrained beams), post (rivals from the model's own beams), rl (post, with half the time on rewards)."""
     g = torch.Generator(device).manual_seed(seed)
@@ -691,11 +703,7 @@ def phase(net, stage, seconds, seed, device, ends, lr=1e-3, tasks=144, width=64,
             reinforce(net, opt, scaler, ends, cur, pool, g, device)
             spent["rl"] += time.time() - t0
             continue
-        _, xs, ns = pool(tasks)
-        kind = ("random", "hand", "random", "hand2")[turn % 4] if stage == "pre" else ("hand" if turn % 8 == 7 else "model")
-        lists = Lists(xs[:, -1], ns[:, -1], g)
-        beam(xs[:, 0], ns[:, 0], xs[:, -1], ns[:, -1], width, kind, net, g, ends, (xs[:, 1:], ns[:, 1:]), True, lists)
-        losses.append(learn_lists(net, opt, scaler, lists, g))
+        losses.append(list_turn(net, opt, scaler, stage, turn, pool, g, ends, tasks, width))
         seen, turn = seen + tasks, turn + 1
         spent["lists"] += time.time() - t0
         if time.time() - note > seconds / 8:

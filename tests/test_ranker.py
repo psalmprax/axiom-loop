@@ -72,17 +72,23 @@ def test_order_of_examples_does_not_change_the_score():
     assert rk.encode(x, n, gx, gn, d)[0].shape == (8, 5, rk.FE) and torch.allclose(a, b, atol=1e-5)
 
 
-def test_all_three_stages_and_the_chooser_run(ends):
-    torch.manual_seed(1)
-    net, quiet = rk.Ranker(16), lambda *a, **k: None
+def test_all_three_stages_and_the_chooser_run(ends, tmp_path):
+    # A wall-clock assertion changed outcomes when another process competed
+    # for CPU. Exercise the same training operations on a fixed turn budget.
+    from axiom_loop.investigation.ranker_resume import train
+    report = train(tmp_path, [1], 2, 2, 2, h=8, tasks=2, width=12,
+                   chooser_tasks=4, chooser_width=24)
     for stage in ("pre", "post", "rl"):
-        old = [p.clone() for p in net.parameters()]
-        log = rk.phase(net, stage, 6, 3, CPU, ends, tasks=2, width=12, say=quiet)
-        assert log["programs"] and any((a != b).any() for a, b in zip(old, net.parameters())), stage
-        assert all(p.isfinite().all() for p in net.parameters())
-    assert log["rl"]["groups"] > 0 and log["rl"]["fits"] >= log["rl"]["wrong"]
-    model, report = rk.train_chooser(net, 8, ends, torch.Generator().manual_seed(2), CPU, width=24, tasks=4)
-    assert report["groups"] > 0
+        state = torch.load(tmp_path / f"{stage}-1.pt", weights_only=True)
+        assert report[f"{stage}-1"]["programs"] > 0
+        assert all(p.isfinite().all() for p in state.values())
+    assert report["rl-1"]["rl"]["groups"] > 0
+    assert report["rl-1"]["rl"]["fits"] >= report["rl-1"]["rl"]["wrong"]
+    assert report["chooser"]["groups"] > 0
+    pre = torch.load(tmp_path / "pre-1.pt", weights_only=True)
+    for stage in ("post", "rl"):
+        child = torch.load(tmp_path / f"{stage}-1.pt", weights_only=True)
+        assert any(not torch.equal(pre[k], child[k]) for k in pre), stage
 
 
 def test_a_restart_keeps_finished_parts(tmp_path, monkeypatch):
