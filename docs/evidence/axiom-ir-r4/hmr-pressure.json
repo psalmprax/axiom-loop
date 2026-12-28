@@ -1,0 +1,48 @@
+{
+  "scope": "native rescan of exact emitted HMR-advanced candidate, no width reduction",
+  "source_sha256": "b0d6efe9c019cb80ab3f8efd3cade0ae501accecb15d67bd71b49908f8004637",
+  "candidate_sha256": "622fe6c6681884c867029f79848a19ddd369c9a8a29a3146b73d03a3f437038c",
+  "source_ledger_sha256": "e076ac1a68d7bf4abe7db371d513e00965902734609ae6fdad14f65f2e3f4388",
+  "candidate_ledger_sha256": "fc82723909a97a26edcf4ada81f3bd599d2a29b827dcffe208ff3716848a93a8",
+  "source": {
+    "peak": 60,
+    "earliest_peak": 112457060,
+    "peak_steps": 26446811,
+    "over49_steps": 39737240,
+    "wire_coordinate_integral": 2853853095,
+    "closures": {
+      "ZERO": 9129,
+      "HMR": 24818,
+      "END": 12
+    }
+  },
+  "candidate": {
+    "peak": 60,
+    "earliest_peak": 112457060,
+    "peak_steps": 26409763,
+    "over49_steps": 39700873,
+    "wire_coordinate_integral": 2849832778,
+    "closures": {
+      "ZERO": 9129,
+      "HMR": 24818,
+      "END": 12
+    }
+  },
+  "fresh_native_scanner_peak_steps": 25987937,
+  "prior_native_scanner_peak_steps": 26024983,
+  "remaining_exact_unweighted_cuts": {
+    "59": 115,
+    "54": 761,
+    "49": 1418
+  },
+  "remaining_weighted_cuts": {
+    "min_total_then_hmr": {
+      "HMR": 579,
+      "ZERO": 839
+    },
+    "min_hmr_then_total": {
+      "HMR": 543,
+      "ZERO": 915
+    }
+  }
+}

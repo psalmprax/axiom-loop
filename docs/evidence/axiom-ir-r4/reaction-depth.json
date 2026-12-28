@@ -1,0 +1,193 @@
+{
+  "scope": "independent streaming reconstruction of terminal CCZ-state reaction-depth metric; not official full binary invocation or official CLI/score",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "compile_flags": "-std=c++17 -O3 -Wall -Wextra -Werror -Wno-misleading-indentation",
+  "source_file_sha256": "7484469e3ccf6009c56b0c02241065e62073b5d31c7104b2708d546cbd5263e8",
+  "local_executable_sha256": "2787e99095851c820f1dd1bb82e88cf83fd99df66f9ad522bffef6da706dec96",
+  "official_binary_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "official_full_attempt": {
+    "reason": "std::bad_alloc",
+    "max_rss_kib": 5225356,
+    "ulimit_v_kib": 8200000,
+    "note": "failed attempt; not a matched successful memory-performance baseline"
+  },
+  "full_rows": [
+    {
+      "source": "r3-candidate.kmb",
+      "sha256": "b0d6efe9c019cb80ab3f8efd3cade0ae501accecb15d67bd71b49908f8004637",
+      "size_bytes": 1045529596,
+      "wall_s": 2.4441288240000176,
+      "max_child_rss_kib_running_max": 11008,
+      "status": "SCOPED_STREAMING_REACTION_DEPTH",
+      "reaction_depth": 19628,
+      "instructions": 170108587,
+      "qubits": 900,
+      "bits": 106028,
+      "max_guard_depth": 14,
+      "buffer_bytes": 786432,
+      "opcodes": {
+        "0": 65,
+        "1": 31679564,
+        "16": 20892,
+        "17": 126037,
+        "32": 604568,
+        "33": 46662280,
+        "34": 1688311,
+        "48": 6473,
+        "49": 310798,
+        "64": 349643,
+        "65": 7518491,
+        "66": 20621237,
+        "80": 90568,
+        "129": 31679564,
+        "144": 50328,
+        "145": 36352,
+        "160": 921760,
+        "161": 994236,
+        "194": 26747420
+      }
+    },
+    {
+      "source": "dqi.kmb",
+      "sha256": "89c87e70e977f90065561ca4fa2fd68ba0e454b5c1bb81bc04c38a62c9da7177",
+      "size_bytes": 1045533592,
+      "wall_s": 2.4018678079999063,
+      "max_child_rss_kib_running_max": 11264,
+      "status": "SCOPED_STREAMING_REACTION_DEPTH",
+      "reaction_depth": 19628,
+      "instructions": 170109031,
+      "qubits": 900,
+      "bits": 106028,
+      "max_guard_depth": 14,
+      "buffer_bytes": 786432,
+      "opcodes": {
+        "0": 65,
+        "1": 31679564,
+        "16": 20892,
+        "17": 126037,
+        "32": 604568,
+        "33": 46662724,
+        "34": 1688311,
+        "48": 6473,
+        "49": 310798,
+        "64": 349643,
+        "65": 7518491,
+        "66": 20621237,
+        "80": 90568,
+        "129": 31679564,
+        "144": 50328,
+        "145": 36352,
+        "160": 921760,
+        "161": 994236,
+        "194": 26747420
+      }
+    }
+  ],
+  "differential": [
+    {
+      "negative_controls_rejected": [
+        "bad_magic",
+        "bad_version",
+        "inconsistent_count",
+        "unsupported_opcode",
+        "aliased_qubits",
+        "out_of_range_qubit",
+        "out_of_range_bit",
+        "out_of_range_guard",
+        "unbalanced_guard",
+        "truncated_column",
+        "missing_last_column",
+        "trailing_bytes",
+        "unsupported_annotation"
+      ]
+    },
+    {
+      "official_binary_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+      "cases": 1210,
+      "operations": 161494,
+      "max_guard_depth": 8,
+      "opcode_counts": {
+        "64": 6820,
+        "80": 6971,
+        "48": 6742,
+        "49": 6711,
+        "145": 2850,
+        "1": 12387,
+        "17": 6896,
+        "18": 6890,
+        "129": 12387,
+        "162": 2956,
+        "19": 7007,
+        "147": 2948,
+        "66": 6810,
+        "177": 3003,
+        "194": 2905,
+        "50": 6703,
+        "7": 1,
+        "23": 1,
+        "71": 1,
+        "16": 6853,
+        "32": 6883,
+        "33": 6751,
+        "34": 6768,
+        "65": 6653,
+        "144": 2959,
+        "146": 2984,
+        "161": 2860,
+        "176": 2992,
+        "178": 2955,
+        "192": 2945,
+        "193": 2984,
+        "208": 2942,
+        "160": 2976
+      },
+      "status": "all matched"
+    }
+  ],
+  "actual_slices": {
+    "status": "all actual slice depths matched",
+    "rows": [
+      {
+        "start": 0,
+        "end": 1000000,
+        "slice_sha256": "e86722ca797df0796a69cc69c8ac0b78d890988fed18b9a7721d078ed549680e",
+        "depth": 0,
+        "instructions": 1000000,
+        "nested_guard_depth": 0
+      },
+      {
+        "start": 40000104,
+        "end": 41000110,
+        "slice_sha256": "2ef2241976d6aa41c83bde3ec9a19ce1a38bf9930fec0179328c7a4d7aeec799",
+        "depth": 0,
+        "instructions": 1000006,
+        "nested_guard_depth": 14
+      },
+      {
+        "start": 112000000,
+        "end": 113000000,
+        "slice_sha256": "8b15a963e492dd1ff972b381bdaf7d30d4d9fb8fd6a65b609272dc65297b037e",
+        "depth": 62,
+        "instructions": 1000000,
+        "nested_guard_depth": 1
+      },
+      {
+        "start": 168000000,
+        "end": 169000000,
+        "slice_sha256": "0ed3d714cfef5f4a7fea18673dae456f4c01d51ecc7102b61d532ad9d2b707fa",
+        "depth": 193,
+        "instructions": 1000000,
+        "nested_guard_depth": 4
+      },
+      {
+        "start": 169900000,
+        "end": 170000000,
+        "slice_sha256": "9542ad8231264fba17fd596f0019241607cb7517ff90ab89eb05cb64821849a7",
+        "depth": 0,
+        "instructions": 100000,
+        "nested_guard_depth": 0
+      }
+    ],
+    "operations": 4100006
+  }
+}

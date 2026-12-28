@@ -1,0 +1,65 @@
+axiom-gtc 72381315124da26d44ac92f0a504d61ca212220f
+non-neural-program-search 40ee48f8ec5d1cc7bd3c16df0fd708ca153fa200
+mag-grav 85775c9d211dfe10a79db332cffcb0fbdfcb97ee
+science 3725660f156f1c06d4d29628fa3c2a86e19ab4c1
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 85%]
+.....................................                                    [100%]
+253 passed in 39.17s
+..............................                                     [100%]
+=============================== warnings summary ===============================
+<site-packages>/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning, 6 subtests passed in 46.81s
+...........................                                              [100%]
+=============================== warnings summary ===============================
+<site-packages>/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 1 warning in 1.69s
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: <research-root>/science
+configfile: pyproject.toml
+plugins: platformdirs-4.16.0, anyio-4.14.2
+collected 38 items
+
+tests/test_axiom_ir_admission.py ..........                              [ 26%]
+tests/test_axiom_ir_certificate.py ..........                            [ 52%]
+tests/test_axiom_ir_chart_admission.py .......                           [ 71%]
+tests/test_axiom_ir_r2.py ..........                                     [ 97%]
+tests/test_axiom_ir_schedule.py .                                        [100%]
+
+=============================== warnings summary ===============================
+<site-packages>/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 38 passed, 1 warning in 2.80s =========================
+...........................                                              [100%]
+=============================== warnings summary ===============================
+<site-packages>/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 1 warning in 1.69s
