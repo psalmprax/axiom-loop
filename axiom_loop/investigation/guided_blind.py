@@ -8,6 +8,11 @@ from __future__ import annotations
 import math
 import random
 import numpy as np
+from pathlib import Path
+from threadpoolctl import threadpool_limits
+from ..checkpoint_io import checkpoint_lock
+from ..training_checkpoint import TrainingInterrupted
+from . import guided_checkpoint as C
 from ..research.verify import execute
 
 
@@ -106,7 +111,31 @@ def state_goal_features(state, goal, depth: int, limit: int) -> np.ndarray:
     ], dtype=np.float64)
 
 
-def train_guided_weights(seed: int = 40401, n_traj: int = 2400, max_depth: int = 25, steps: int = 160):
+def train_guided_weights(seed: int = 40401, n_traj: int = 2400, max_depth: int = 25, steps: int = 160,
+                         *, checkpoint=None, resume=False, checkpoint_every=10, stop_after=None):
+    """Train the real guided bridge scorer; checkpoint mode uses one BLAS thread.
+
+    The synthetic order is deterministic and regenerated before restoring Adam
+    state. Full batches consume no random values after initialization.
+    """
+    if any(type(x) is not int for x in (seed,n_traj,max_depth,steps,checkpoint_every)) or min(n_traj,steps,checkpoint_every)<1 or max_depth<4:
+        raise ValueError("invalid guided trainer configuration")
+    if checkpoint is None:
+        if resume or stop_after is not None:
+            raise ValueError("checkpoint required")
+        return _train_guided_weights(seed,n_traj,max_depth,steps,checkpoint=None,checkpoint_every=checkpoint_every)
+    if stop_after is not None and (type(stop_after) is not int or not 0<=stop_after<steps):
+        raise ValueError("invalid stop_after")
+    checkpoint=Path(checkpoint)
+    with checkpoint_lock(checkpoint), threadpool_limits(limits=1, user_api="blas"):
+        if checkpoint.exists()!=bool(resume):
+            raise ValueError("checkpoint existence does not match resume request")
+        return _train_guided_weights(seed,n_traj,max_depth,steps,checkpoint=checkpoint,resume=resume,
+                                     checkpoint_every=checkpoint_every,stop_after=stop_after)
+
+
+def _train_guided_weights(seed, n_traj, max_depth, steps, *, checkpoint, resume=False,
+                          checkpoint_every=10, stop_after=None):
     """Hindsight-relabel synthetic random DSL trajectories into a 2-layer ReLU MLP (16->32->1+24)."""
     rng = random.Random(seed)
     np_rng = np.random.default_rng(seed + 17)
@@ -160,6 +189,9 @@ def train_guided_weights(seed: int = 40401, n_traj: int = 2400, max_depth: int =
     px = np.asarray(pol_x, dtype=np.float64)
     py = np.asarray(pol_op, dtype=np.int64)
 
+    if not len(vx) or not len(px):
+        raise ValueError("no valid synthetic trajectories")
+
     # Joint 2-layer ReLU MLP (16 -> 32 -> 1 value + 24 policy logits) trained with Adam.
     w1 = np_rng.normal(0.0, 0.25, size=(32, 16))
     b1 = np.zeros(32, dtype=np.float64)
@@ -175,7 +207,20 @@ def train_guided_weights(seed: int = 40401, n_traj: int = 2400, max_depth: int =
     nv = float(len(vx))
     np_n = float(len(px))
 
-    for step in range(1, steps + 1):
+    start = 0
+    if checkpoint is not None:
+        ident = C.identity(seed,n_traj,max_depth,steps,(vx,vy,px,py),params)
+        if resume:
+            start, params, ms, vs = C.restore(checkpoint,ident,params)
+            w1,b1,wv,bv,wp,bp = params
+        else:
+            C.save(checkpoint,ident,0,params,ms,vs)
+        if stop_after is not None and stop_after <= start:
+            if stop_after != start:
+                raise ValueError("stop_after precedes durable cursor")
+            raise TrainingInterrupted(start)
+
+    for step in range(start+1, steps + 1):
         # Value head forward/backward
         zv = vx @ w1.T + b1
         hv = np.maximum(0.0, zv)
@@ -209,5 +254,10 @@ def train_guided_weights(seed: int = 40401, n_traj: int = 2400, max_depth: int =
             m_hat = ms[idx] / (1.0 - 0.9**step)
             v_hat = vs[idx] / (1.0 - 0.999**step)
             p -= lr * m_hat / (np.sqrt(v_hat) + 1e-8)
+
+        if checkpoint is not None and (step % checkpoint_every == 0 or step == steps or step == stop_after):
+            C.save(checkpoint, ident, step, params, ms, vs)
+        if step == stop_after:
+            raise TrainingInterrupted(step)
 
     return w1.tolist(), b1.tolist(), wv.tolist(), float(bv), wp.tolist(), bp.tolist()

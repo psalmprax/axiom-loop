@@ -1,0 +1,162 @@
+{
+  "all_18_arrays_exact": true,
+  "checkpoint_bytes": 40255,
+  "exported_weights_byte_identical": true,
+  "identity": {
+    "code": {
+      "checkpoint_io.py": "8dc94549abc4b3ebbd338a010954e58c71b6aaa695120062f3ef7be5a49c2ed3",
+      "investigation/guided_blind.py": "5bcee65f7d5d27683d621b513462c0b3f7ef008d533abca530c25d495645c537",
+      "investigation/guided_checkpoint.py": "1d7ca638125adb058c7be71eb649de8e5cc2a2bb1225cf38e560d0da826a31a1",
+      "research/verify.py": "2f622732139f16b8897640ceb2457fa043db973f525f0a0efddea8f67030a795"
+    },
+    "data_sha256": "706567364f13b8c7f4012b1d85a1d06ba0c7000e3af0ba1aa0724f7677da9f33",
+    "data_shapes": [
+      [
+        16196,
+        16
+      ],
+      [
+        16196
+      ],
+      [
+        14655,
+        16
+      ],
+      [
+        14655
+      ]
+    ],
+    "initial_model_sha256": "eb1212984324b2091e27e2ff0901eb50ea6b2876b50991957b0b07da2a376959",
+    "max_depth": 25,
+    "n_traj": 2400,
+    "optimizer": "full-batch Adam 0.025/0.9/0.999",
+    "runtime": {
+      "blas": [
+        {
+          "architecture": "Haswell",
+          "filepath": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.30"
+        }
+      ],
+      "machine": "x86_64",
+      "numpy": "2.3.5",
+      "numpy_config": {
+        "Build Dependencies": {
+          "blas": {
+            "detection method": "pkgconfig",
+            "found": true,
+            "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+            "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+            "name": "scipy-openblas",
+            "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+            "pc file directory": "/project/.openblas",
+            "version": "0.3.30"
+          },
+          "lapack": {
+            "detection method": "pkgconfig",
+            "found": true,
+            "include directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include",
+            "lib directory": "/opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib",
+            "name": "scipy-openblas",
+            "openblas configuration": "OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+            "pc file directory": "/project/.openblas",
+            "version": "0.3.30"
+          }
+        },
+        "Compilers": {
+          "c": {
+            "commands": "cc",
+            "linker": "ld.bfd",
+            "name": "gcc",
+            "version": "14.2.1"
+          },
+          "c++": {
+            "commands": "c++",
+            "linker": "ld.bfd",
+            "name": "gcc",
+            "version": "14.2.1"
+          },
+          "cython": {
+            "commands": "cython",
+            "linker": "cython",
+            "name": "cython",
+            "version": "3.2.1"
+          }
+        },
+        "Machine Information": {
+          "build": {
+            "cpu": "x86_64",
+            "endian": "little",
+            "family": "x86_64",
+            "system": "linux"
+          },
+          "host": {
+            "cpu": "x86_64",
+            "endian": "little",
+            "family": "x86_64",
+            "system": "linux"
+          }
+        },
+        "Python Information": {
+          "path": "/tmp/build-env-aw1mwcap/bin/python",
+          "version": "3.12"
+        },
+        "SIMD Extensions": {
+          "baseline": [
+            "SSE",
+            "SSE2",
+            "SSE3"
+          ],
+          "found": [
+            "SSSE3",
+            "SSE41",
+            "POPCNT",
+            "SSE42",
+            "AVX",
+            "F16C",
+            "FMA3",
+            "AVX2"
+          ],
+          "not found": [
+            "AVX512F",
+            "AVX512CD",
+            "AVX512_KNL",
+            "AVX512_KNM",
+            "AVX512_SKX",
+            "AVX512_CLX",
+            "AVX512_CNL",
+            "AVX512_ICL",
+            "AVX512_SPR"
+          ]
+        }
+      },
+      "python": [
+        3,
+        12,
+        16
+      ]
+    },
+    "seed": 40401,
+    "steps": 160,
+    "version": 1
+  },
+  "killed_at": 80,
+  "partial_sha256": "cb06a162d674b896e451809e49c1c1d3c0319bbecaa0db507e9fadd86d66c76d",
+  "seconds": {
+    "full": 4.821871987000009,
+    "interrupt": 3.1865411609999796,
+    "resume": 2.9711704499999883
+  },
+  "status": "exact_same_cpu_runtime",
+  "steps": 160,
+  "tensor_groups": {
+    "first_moments": "c32067596ce9149a0661d821347b24f4a5e614ebf78454758abd584a455bf485",
+    "parameters": "11a1371c5890a36d015105b466e54b55b44322071c6f103de8a100b3e93130bc",
+    "second_moments": "0143e66190c5926ebcb8f1b1ad3bda0836af3961a30fcd1573bb3bd8a8fe2fa1"
+  }
+}
