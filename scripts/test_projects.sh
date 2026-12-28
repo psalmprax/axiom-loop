@@ -47,7 +47,7 @@ export PYTHONPATH="$PWD:$AXIOM_LOOP_NNPS/src:$AXIOM_LOOP_MAGGRAV:$AXIOM_LOOP_APE
 if [[ $# -eq 0 ]]; then
     ignored=()
     for path in tests/test_omega*.py tests/test_artcog*.py tests/test_cross_verified*.py \
-        tests/test_axiom_q.py tests/test_phase_research.py tests/test_proof_phase.py; do
+        tests/test_axiom_ir*.py tests/test_reversible_designer*.py tests/test_virtual_portfolio*.py tests/test_axiom_q.py tests/test_phase_research.py tests/test_proof_phase.py; do
         ignored+=(--ignore="$path")
     done
     python -m pytest -q tests "${ignored[@]}"

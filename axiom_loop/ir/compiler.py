@@ -131,14 +131,25 @@ def import_ff_payload(payload):
             if not x: raise ValueError('singular coordinate map')
             basis[x.bit_length()]=x
     matrix=payload['source_tensor']; expected=tuple(tuple(linear(maps[2],field.mul(maps[0][i],maps[1][j])) for j in range(n)) for i in range(n))
-    if tuple(map(tuple,matrix))!=expected: raise ValueError('basis mapping mismatch')
+    if any(type(x) is not int for row in matrix for x in row) or tuple(map(tuple,matrix))!=expected: raise ValueError('basis mapping mismatch')
     if hashlib.sha256(json.dumps(matrix,separators=(',',':')).encode()).hexdigest()!=payload['source_tensor_sha256']:
         raise ValueError('source tensor hash mismatch')
     t=CoordinateBilinear(n,expected,tuple(map(tuple,payload['terms'])))
-    layout=payload['interface']; count=layout['scratch']
-    if type(count) is not int or count<0 or layout['bank_width']!=n or layout['target_initial_state']!='arbitrary': raise ValueError('invalid FF interface')
+    layout = payload.get("interface")
+    if not isinstance(layout, dict):
+        raise ValueError("missing FF interface")
+    count = layout.get("scratch")
+    expected_layout = dict(inputs=["left", "right", "target"],
+                           outputs=["left", "right", "target XOR product"],
+                           bank_width=n, scratch=count, target_initial_state="arbitrary")
+    if (type(count) is not int or not 0 <= count <= 128
+            or type(layout.get("bank_width")) is not int or layout != expected_layout):
+        raise ValueError("invalid FF interface")
     c=Circuit(tuple(range(3*n+count)),tuple(range(3*n,3*n+count)),tuple(map(tuple,payload['gates'])))
-    proof=certify(t,c); metrics=resources(c); claimed=payload['resources']
+    proof=certify(t,c)
+    claimed=payload.get('resources')
+    if not isinstance(claimed,dict) or any(type(claimed.get(k)) is not int for k in ('width','scratch','cx','ccx','cz')):
+        raise ValueError("invalid FF resource type")
     if (claimed['width'],claimed['scratch'],claimed['cx'],claimed['ccx'],claimed['cz'])!=(len(c.wires),count,sum(g[0]=='CX' for g in c.gates),sum(g[0]=='CCX' for g in c.gates),0):
         raise ValueError('resource mismatch')
     return t,c,proof
@@ -165,4 +176,4 @@ def select_sequential(regions, *, registered_width, scratch_cap):
         if not candidates: return {'status':'INFEASIBLE_IN_CANDIDATE_SET','region':len(rows),'scratch_cap':scratch_cap}
         ccx,gates,need,label,c,proof=min(candidates,key=lambda x:x[:4]); peak=max(peak,need)
         rows.append({'selected':label,'scratch_peak':need,'gates':gates,'ccx':ccx,'certificate':proof})
-    return {'status':'OPTIMAL_IN_SEQUENTIAL_CANDIDATE_SET','regions':rows,'scratch_peak':peak,'width':registered_width+peak,'gates':sum(r['gates'] for r in rows),'ccx':sum(r['ccx'] for r in rows)}
+    return {'scope':'HYPOTHETICAL_OCCUPANCY_ONLY','global_width_verified':False,'status':'OPTIMAL_IN_SEQUENTIAL_CANDIDATE_SET','regions':rows,'scratch_peak':peak,'width':registered_width+peak,'gates':sum(r['gates'] for r in rows),'ccx':sum(r['ccx'] for r in rows)}

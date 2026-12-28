@@ -67,7 +67,7 @@ def test_cross_payload_and_joint_budget():
     t=Bilinear(f,terms); c,p=optimize(t,0)
     payload={'schema':'axiom.ff.mul-xor/v1','field':{'degree':2,'polynomial':7,'left_to_poly':[1,2],'right_to_poly':[1,2],'poly_to_out':[1,2]},'source_tensor':matrix,'terms':terms,'gates':c.gates,
        'source_tensor_sha256':hashlib.sha256(json.dumps(matrix,separators=(',',':')).encode()).hexdigest(),
-       'resources':{'width':6,'scratch':0,'cx':len(c.gates)-4,'ccx':4,'cz':0},'interface':{'scratch':0,'bank_width':2,'target_initial_state':'arbitrary'}}
+       'resources':{'width':6,'scratch':0,'cx':len(c.gates)-4,'ccx':4,'cz':0},'interface':{'inputs':['left','right','target'],'outputs':['left','right','target XOR product'],'scratch':0,'bank_width':2,'target_initial_state':'arbitrary'}}
     imported,ic,cert=import_ff_payload(payload); assert cert['basis_products']==4
     assert ic==c
     assert select_sequential([(49,imported,(('import',ic),))],registered_width=840,scratch_cap=49)['width']==889

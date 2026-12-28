@@ -121,3 +121,51 @@ def verify_program(program,circuit,*,max_inputs=12):
         if sum(v<<w for w,v in got)!=want or any(v for _,v in clean) or phase:
             raise ValueError(f'counterexample {p}')
     return {'status':'EXACT_EXHAUSTIVE','assignments':1<<logical,'resources':resources(circuit)}
+
+
+def checkpoint_chain(program, budget, *, max_actions=250000):
+    """Balanced reversible pebbling for a single chain of arbitrary length.
+
+    Each noninitial node must depend on its predecessor and one immutable
+    input. A bridge toggles only its endpoint, restoring all internal nodes.
+    A budget miss is inconclusive about other schedules.
+    """
+    if any(type(x) is not int or x<0 for x in (budget,max_actions)):
+        raise ValueError("invalid limits")
+    n = len(program.nodes)
+    if not n or program.outputs != (program.inputs+n-1,):
+        raise ValueError("require the final chain value as the only output")
+    for j, node in enumerate(program.nodes[1:], 1):
+        if sorted(w for w in (node.lhs,node.rhs) if w>=program.inputs) != [program.inputs+j-1]:
+            raise ValueError("non-chain dependency")
+    actions = []
+    live = set()
+    peak = 0
+
+    def bridge(lo, hi):
+        nonlocal peak
+        if hi-lo == 1:
+            if len(actions) >= max_actions//2:
+                raise OverflowError
+            q = hi-1
+            actions.append(("toggle",q))
+            live.symmetric_difference_update([q])
+            peak = max(peak,len(live))
+            if peak>budget:
+                raise OverflowError
+            return
+        mid = (lo+hi)//2
+        bridge(lo,mid)
+        bridge(mid,hi)
+        bridge(lo,mid)
+
+    try:
+        bridge(0,n)
+    except OverflowError:
+        return {"status":"UNKNOWN_LIMIT"}
+    if live!={n-1} or 2*len(actions)+1>max_actions:
+        return {"status":"UNKNOWN_LIMIT"}
+    seq = tuple(actions+[("copy",0)]+actions[::-1])
+    circuit = emit(program,seq,peak)
+    return dict(status="FEASIBLE_CHAIN",actions=seq,peak=peak,
+                resources=resources(circuit))

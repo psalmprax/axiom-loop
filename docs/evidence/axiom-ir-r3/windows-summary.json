@@ -1,0 +1,544 @@
+{
+  "source_sha256": "b0d6efe9c019cb80ab3f8efd3cade0ae501accecb15d67bd71b49908f8004637",
+  "ledger_sha256": "e076ac1a68d7bf4abe7db371d513e00965902734609ae6fdad14f65f2e3f4388",
+  "proof_sha256": "7fd77c83a93c2e76e6d95c2df551f7c1d3501a5f1050d188b8742584ffc03863",
+  "outside": {
+    "peak": 60,
+    "earliest_peak": 112483782,
+    "peak_steps": 26426611,
+    "over49_steps": 39713814,
+    "full_ledger_at_60": 26446811
+  },
+  "scope": "local prefix relations on source coordinates only",
+  "windows": [
+    {
+      "original": 112457060,
+      "point": 112457060,
+      "window": [
+        112439919,
+        112468755
+      ],
+      "baseline": {
+        "peak": 60,
+        "at_witness": 60,
+        "over49": 5441
+      },
+      "choices": [
+        {
+          "cap": 8,
+          "virtual_prefixes": 114,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 58,
+            "over49": 5341
+          },
+          "added_operations": 554,
+          "added_toffoli_like": 615,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 28836,
+            "candidate_events": 29390,
+            "source_sha256": "93dbe896fd8681765a9cb0dc7c8bf70382dfce0b878db9ec97dfa82cdb8f8586",
+            "candidate_sha256": "a736fab9bebba4d07a5460715312ff5fb7d223e1cfd4d13ac6c284cce5c5a07d",
+            "clean_start_premises": 114,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 32,
+          "virtual_prefixes": 114,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 51,
+            "over49": 5024
+          },
+          "added_operations": 2578,
+          "added_toffoli_like": 2745,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 28836,
+            "candidate_events": 31414,
+            "source_sha256": "93dbe896fd8681765a9cb0dc7c8bf70382dfce0b878db9ec97dfa82cdb8f8586",
+            "candidate_sha256": "f39024eb8dad3521a6c9d5f3480d0c77a81e219127e240aaa808a059b575d815",
+            "clean_start_premises": 114,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 96,
+          "virtual_prefixes": 114,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 48,
+            "over49": 4853
+          },
+          "added_operations": 8592,
+          "added_toffoli_like": 8856,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 28836,
+            "candidate_events": 37428,
+            "source_sha256": "93dbe896fd8681765a9cb0dc7c8bf70382dfce0b878db9ec97dfa82cdb8f8586",
+            "candidate_sha256": "f50595b11402d04ef2b31e9619fdaed927454e5b06a884aa48d5e70d1df01a12",
+            "clean_start_premises": 114,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 256,
+          "virtual_prefixes": 114,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 45,
+            "over49": 4745
+          },
+          "added_operations": 27757,
+          "added_toffoli_like": 28173,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 28836,
+            "candidate_events": 56593,
+            "source_sha256": "93dbe896fd8681765a9cb0dc7c8bf70382dfce0b878db9ec97dfa82cdb8f8586",
+            "candidate_sha256": "c8f9b776394de31623931510a8c6b0a28940345093e638c771712d63992727f6",
+            "clean_start_premises": 114,
+            "phase_preserved": true
+          }
+        }
+      ],
+      "projection": {
+        "status": "EXACT_LOCAL_PROJECTION_REWRITE",
+        "ccx_delta": 919,
+        "candidate_events": 29765,
+        "projected": {
+          "peak": 60,
+          "at_witness": 49,
+          "over49": 5152
+        }
+      }
+    },
+    {
+      "original": 117696206,
+      "point": 117696206,
+      "window": [
+        117680659,
+        117706381
+      ],
+      "baseline": {
+        "peak": 60,
+        "at_witness": 60,
+        "over49": 5441
+      },
+      "choices": [
+        {
+          "cap": 8,
+          "virtual_prefixes": 113,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 5341
+          },
+          "added_operations": 602,
+          "added_toffoli_like": 650,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 25722,
+            "candidate_events": 26324,
+            "source_sha256": "e9d7cc568a3a85d59656c2529cc6b6426d32f54bb8e2f43f02693d39407eff57",
+            "candidate_sha256": "a4303baf07e68109db7e5d401b66ace4f1bdcfb3392301778291f0b80452d369",
+            "clean_start_premises": 113,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 32,
+          "virtual_prefixes": 113,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 5024
+          },
+          "added_operations": 2633,
+          "added_toffoli_like": 2773,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 25722,
+            "candidate_events": 28355,
+            "source_sha256": "e9d7cc568a3a85d59656c2529cc6b6426d32f54bb8e2f43f02693d39407eff57",
+            "candidate_sha256": "8c9bd25a2d929e22915b2d5a93d5b28860c5c92b041a5aad3260185c5063009d",
+            "clean_start_premises": 113,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 96,
+          "virtual_prefixes": 113,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 4853
+          },
+          "added_operations": 8493,
+          "added_toffoli_like": 8720,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 25722,
+            "candidate_events": 34215,
+            "source_sha256": "e9d7cc568a3a85d59656c2529cc6b6426d32f54bb8e2f43f02693d39407eff57",
+            "candidate_sha256": "9f01576c6b9b5e91ed9b4c8d80b27dbc80faf592d9b0e1521d308ddfd6e872e0",
+            "clean_start_premises": 113,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 256,
+          "virtual_prefixes": 113,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 4745
+          },
+          "added_operations": 26659,
+          "added_toffoli_like": 27042,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 25722,
+            "candidate_events": 52381,
+            "source_sha256": "e9d7cc568a3a85d59656c2529cc6b6426d32f54bb8e2f43f02693d39407eff57",
+            "candidate_sha256": "0911114096a02c7a7d497a567436a8c63fb907745d0726b924e14b2c5ad7ffb0",
+            "clean_start_premises": 113,
+            "phase_preserved": true
+          }
+        }
+      ],
+      "projection": {
+        "status": "EXACT_LOCAL_PROJECTION_REWRITE",
+        "ccx_delta": 28,
+        "candidate_events": 25751,
+        "projected": {
+          "peak": 60,
+          "at_witness": 54,
+          "over49": 5457
+        }
+      }
+    },
+    {
+      "original": 158618161,
+      "point": 158617735,
+      "window": [
+        158609745,
+        158622747
+      ],
+      "baseline": {
+        "peak": 60,
+        "at_witness": 60,
+        "over49": 3794
+      },
+      "choices": [
+        {
+          "cap": 8,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 3788
+          },
+          "added_operations": 340,
+          "added_toffoli_like": 907,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 13002,
+            "candidate_events": 13342,
+            "source_sha256": "612800374a1cc756765d205853dc4d546483192d4ac923bb819e9f8e218dbb19",
+            "candidate_sha256": "df4454f3d8b3e793f05c75aaeabd3718d0a5b159516e95b0917666e64759bd48",
+            "clean_start_premises": 144,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 32,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 3706
+          },
+          "added_operations": 1350,
+          "added_toffoli_like": 2015,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 13002,
+            "candidate_events": 14352,
+            "source_sha256": "612800374a1cc756765d205853dc4d546483192d4ac923bb819e9f8e218dbb19",
+            "candidate_sha256": "86313848767341cb21514a862fb475f886784c3dd8abb7c4566cd40964d57cc3",
+            "clean_start_premises": 144,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 96,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 3669
+          },
+          "added_operations": 3367,
+          "added_toffoli_like": 3816,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 13002,
+            "candidate_events": 16369,
+            "source_sha256": "612800374a1cc756765d205853dc4d546483192d4ac923bb819e9f8e218dbb19",
+            "candidate_sha256": "15e76b4d924cc5d40acc967da4795d84c949465230d9a7cc2cc9b7e97dad83bd",
+            "clean_start_premises": 144,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 256,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 54,
+            "over49": 3669
+          },
+          "added_operations": 3367,
+          "added_toffoli_like": 3816,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 13002,
+            "candidate_events": 16369,
+            "source_sha256": "612800374a1cc756765d205853dc4d546483192d4ac923bb819e9f8e218dbb19",
+            "candidate_sha256": "15e76b4d924cc5d40acc967da4795d84c949465230d9a7cc2cc9b7e97dad83bd",
+            "clean_start_premises": 144,
+            "phase_preserved": true
+          }
+        }
+      ],
+      "projection": {
+        "status": "EXACT_LOCAL_PROJECTION_REWRITE",
+        "ccx_delta": 0,
+        "candidate_events": 13002,
+        "projected": {
+          "peak": 60,
+          "at_witness": 54,
+          "over49": 3794
+        }
+      }
+    },
+    {
+      "original": 165090751,
+      "point": 165090319,
+      "window": [
+        165073704,
+        165105389
+      ],
+      "baseline": {
+        "peak": 60,
+        "at_witness": 60,
+        "over49": 4375
+      },
+      "choices": [
+        {
+          "cap": 8,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4355
+          },
+          "added_operations": 692,
+          "added_toffoli_like": 738,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 31685,
+            "candidate_events": 32377,
+            "source_sha256": "0a2fe55d00c83a64cb0ad9d868919091135b1a26cf3528a86e0db09d1062dd3c",
+            "candidate_sha256": "a4ace841027f0a1a2aaf874c2a850be8af763b688ec50f8995c3995698f4bcc9",
+            "clean_start_premises": 156,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 32,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4349
+          },
+          "added_operations": 3337,
+          "added_toffoli_like": 3477,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 31685,
+            "candidate_events": 35022,
+            "source_sha256": "0a2fe55d00c83a64cb0ad9d868919091135b1a26cf3528a86e0db09d1062dd3c",
+            "candidate_sha256": "71bddf501f78731d2091a0827d6290d0ff4f8a2660685750a57f71e9c4b25f96",
+            "clean_start_premises": 156,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 96,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 51,
+            "over49": 4278
+          },
+          "added_operations": 12368,
+          "added_toffoli_like": 11949,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 31685,
+            "candidate_events": 44053,
+            "source_sha256": "0a2fe55d00c83a64cb0ad9d868919091135b1a26cf3528a86e0db09d1062dd3c",
+            "candidate_sha256": "bfe5003083c6b8b6486fdd5fc2e5d2aeecabf7821b2918f5e17ed4d6cf534013",
+            "clean_start_premises": 156,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 256,
+          "virtual_prefixes": 132,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4082
+          },
+          "added_operations": 34510,
+          "added_toffoli_like": 33319,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 31685,
+            "candidate_events": 66195,
+            "source_sha256": "0a2fe55d00c83a64cb0ad9d868919091135b1a26cf3528a86e0db09d1062dd3c",
+            "candidate_sha256": "a9ee087995381ee1b7e4b112814360c74f9ba2e49c8016cd0836014713187ff8",
+            "clean_start_premises": 156,
+            "phase_preserved": true
+          }
+        }
+      ],
+      "projection": {
+        "status": "EXACT_LOCAL_PROJECTION_REWRITE",
+        "ccx_delta": 2430,
+        "candidate_events": 34163,
+        "projected": {
+          "peak": 60,
+          "at_witness": 41,
+          "over49": 4091
+        }
+      }
+    },
+    {
+      "original": 169386551,
+      "point": 169386107,
+      "window": [
+        169376456,
+        169401177
+      ],
+      "baseline": {
+        "peak": 60,
+        "at_witness": 60,
+        "over49": 4375
+      },
+      "choices": [
+        {
+          "cap": 8,
+          "virtual_prefixes": 119,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4355
+          },
+          "added_operations": 609,
+          "added_toffoli_like": 668,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 24721,
+            "candidate_events": 25330,
+            "source_sha256": "b3f7d7dd166631b26ea7618784f26657b7ede738b6fdc637d2a063c5b1f11bdf",
+            "candidate_sha256": "70c6e913b03dc2f75618db3bece6eadb112aad50a7bb17768efd3019aee8484d",
+            "clean_start_premises": 131,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 32,
+          "virtual_prefixes": 119,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4349
+          },
+          "added_operations": 2938,
+          "added_toffoli_like": 3048,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 24721,
+            "candidate_events": 27659,
+            "source_sha256": "b3f7d7dd166631b26ea7618784f26657b7ede738b6fdc637d2a063c5b1f11bdf",
+            "candidate_sha256": "07fe7217d8b84c8f1a8cb70f9614e49fb671fef33f00a490ba74e76f5fd9400a",
+            "clean_start_premises": 131,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 96,
+          "virtual_prefixes": 119,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 51,
+            "over49": 4278
+          },
+          "added_operations": 9192,
+          "added_toffoli_like": 9100,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 24721,
+            "candidate_events": 33913,
+            "source_sha256": "b3f7d7dd166631b26ea7618784f26657b7ede738b6fdc637d2a063c5b1f11bdf",
+            "candidate_sha256": "2e98f39791142b8aaa0a5b5eb8a9e67fe243f65c5c0a3936b722a0c440ad7475",
+            "clean_start_premises": 131,
+            "phase_preserved": true
+          }
+        },
+        {
+          "cap": 256,
+          "virtual_prefixes": 119,
+          "source_coordinate_profile": {
+            "peak": 60,
+            "at_witness": 57,
+            "over49": 4082
+          },
+          "added_operations": 14806,
+          "added_toffoli_like": 15091,
+          "proof": {
+            "status": "EXACT_LOCAL_KMB_SIMULATION_RELATION",
+            "events": 24721,
+            "candidate_events": 39527,
+            "source_sha256": "b3f7d7dd166631b26ea7618784f26657b7ede738b6fdc637d2a063c5b1f11bdf",
+            "candidate_sha256": "27103238db7b85cd8820a8aa6386aeded6c4b6fae8461f3cc86ab53b0a0794f1",
+            "clean_start_premises": 131,
+            "phase_preserved": true
+          }
+        }
+      ],
+      "projection": {
+        "status": "EXACT_LOCAL_PROJECTION_REWRITE",
+        "ccx_delta": 6487,
+        "candidate_events": 31579,
+        "projected": {
+          "peak": 60,
+          "at_witness": 40,
+          "over49": 4133
+        }
+      }
+    }
+  ],
+  "raw_sha256": {
+    "projections.json": "448e91d184936718a471a716126bb3efd68df39d44159df876397b648ce81689",
+    "windows.json": "554c2f5bfb04645380d495929268b4b50d64a646bbe0d47565dc3da25dca937c"
+  }
+}
