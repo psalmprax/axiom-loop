@@ -1,6 +1,7 @@
 // Recover native commuting quadratic arithmetic chart across affine gates.
 // Every control covector annihilates every nonlinear displacement direction;
 // this is an exact certificate for the factored quadratic operator.
+#define AXIOM_GEO_RESET_BOUNDARY
 #define main archived_main
 #include "axiom_r37_commuting_pairs.cpp"
 #undef main

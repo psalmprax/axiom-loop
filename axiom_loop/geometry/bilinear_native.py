@@ -166,3 +166,31 @@ def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532):
         if score is None or len(ops)<score:score=len(ops);best=ops
     if best is None:best=[]
     return best,dict(qubits=n+m+k,ccx=sum(g[0]==49 for g in best),cx=sum(g[0]==33 for g in best),swap=sum(g[0]==34 for g in best),operations=len(best))
+
+def tile_shared_left(ops,n,m,k,lanes):
+    """Reuse a restored left parity chart across independent right/output lanes.
+
+    Layout is L, R_0...R_(lanes-1), O_0...O_(lanes-1). Only affine
+    transformations entirely within L are shared. Right/output affine changes
+    and CCX terms are replicated lane-wise. This helper refuses arbitrary
+    cross-register affine gates: the proven input is a scratch-free bilinear
+    schedule whose controls and dirty output occupy distinct registers.
+    """
+    if min(n,m,k,lanes)<=0:raise ValueError("positive dimensions required")
+    def region(q):
+        if not 0<=q<n+m+k:raise ValueError("wire range")
+        return 0 if q<n else 1 if q<n+m else 2
+    def ix(q,lane):
+        r=region(q)
+        return q if r==0 else n+lane*m+q-n if r==1 else n+lanes*m+lane*k+q-n-m
+    out=[]
+    for op,*qs in ops:
+        rs=[region(q)for q in qs]
+        if op==49:
+            if rs!=[0,1,2]:raise ValueError("non-bilinear CCX")
+        elif op in (17,33,34):
+            if len(qs)!=(1 if op==17 else 2) or len(set(rs))!=1:raise ValueError("cross-register affine operation")
+        else:raise ValueError("unsupported operation")
+        for lane in (range(1) if rs==[0]*len(rs) else range(lanes)):
+            out.append((op,*(ix(q,lane)for q in qs)))
+    return out

@@ -39,7 +39,13 @@ struct Source {
  ~Source(){if(p&&p!=MAP_FAILED)munmap((void*)p,size);if(fd>=0)close(fd);}
  Event next(I i){
    Event e{};e.op=(unsigned char)sec[1][i];e.base=e.op&127;e.k=(e.base&48)/16;e.depth=depth;
-   switch(e.base){case 0:case 1:case 16:case 17:case 32:case 33:case 34:case 48:case 49:case 50:case 64:case 65:case 66:case 80:break;default:throw runtime_error("unknown opcode");}
+   switch(e.base){case 0:case 1:case 16:case 17:case 32:case 33:case 34:case 48:case 49:case 50:case 64:case 65:case 66:case 80:break;
+#ifdef AXIOM_GEO_RESET_BOUNDARY
+   // Geometry windows explicitly stop at reset. Do not enable this in
+   // the older general commuting-pair proposer, whose hazards omit reset.
+   case 18:break;
+#endif
+   default:throw runtime_error("unknown opcode "+to_string(e.op)+" at "+to_string(i));}
    if(e.op&128){require(ofs[9]+4<=len[9]&&u32(sec[9]+ofs[9])<(I)nb,"guard bit");ofs[9]+=4;}
    if(e.op==129)++depth;
    else if(e.op==1){require(depth>0,"guard underflow");--depth;}

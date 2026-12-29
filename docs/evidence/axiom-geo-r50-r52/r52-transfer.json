@@ -1,0 +1,114 @@
+{
+  "seed": 535252,
+  "offset": 2,
+  "pairs": 4,
+  "node": 7,
+  "fields": [
+    {
+      "n": 12,
+      "rank": 42,
+      "baseline": {
+        "qubits": 36,
+        "ccx": 42,
+        "cx": 1176,
+        "operations": 1218
+      },
+      "fixed": {
+        "qubits": 36,
+        "ccx": 42,
+        "cx": 554,
+        "operations": 596
+      },
+      "adaptive": {
+        "qubits": 36,
+        "ccx": 42,
+        "cx": 508,
+        "swap": 12,
+        "operations": 562
+      },
+      "selected": {
+        "qubits": 36,
+        "ccx": 42,
+        "cx": 508,
+        "swap": 12,
+        "operations": 562
+      },
+      "simulator": {
+        "shots": 256,
+        "active_t": 42,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0
+      }
+    },
+    {
+      "n": 24,
+      "rank": 99,
+      "baseline": {
+        "qubits": 72,
+        "ccx": 99,
+        "cx": 6048,
+        "operations": 6147
+      },
+      "fixed": {
+        "qubits": 72,
+        "ccx": 99,
+        "cx": 2672,
+        "operations": 2771
+      },
+      "adaptive": {
+        "qubits": 72,
+        "ccx": 99,
+        "cx": 2012,
+        "swap": 37,
+        "operations": 2148
+      },
+      "selected": {
+        "qubits": 72,
+        "ccx": 99,
+        "cx": 2012,
+        "swap": 37,
+        "operations": 2148
+      },
+      "simulator": {
+        "shots": 1024,
+        "active_t": 99,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0
+      }
+    }
+  ],
+  "block": {
+    "coefficient_inputs": 144,
+    "state_inputs": 48,
+    "dirty_outputs": 72,
+    "total_oracle_wires": 264,
+    "ccx": 594,
+    "naive_operations": 37314,
+    "separate_geometry_operations": 12924,
+    "joint_geometry_operations": 16822,
+    "tiled_geometry_operations": 10384,
+    "selected_operations": 10384,
+    "reference_checks": 704,
+    "mutation_rejections": 704,
+    "native": {
+      "shots": 8192,
+      "active_t": 594,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0
+    },
+    "full_native": {
+      "shots": 512,
+      "operations": 10522,
+      "wires": 288,
+      "active_t": 594,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0
+    },
+    "normalizer": 1289,
+    "not_complete_decoder": true
+  }
+}

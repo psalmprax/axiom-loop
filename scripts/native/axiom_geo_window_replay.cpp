@@ -1,5 +1,6 @@
 // Read literal operations of disjoint native chart windows for independent
 // symbolic replay. No modifying the source or depending on detector states.
+#define AXIOM_GEO_RESET_BOUNDARY
 #define main archived_main
 #include "axiom_r37_commuting_pairs.cpp"
 #undef main
