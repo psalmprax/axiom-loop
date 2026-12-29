@@ -1,0 +1,265 @@
+{
+  "label": "fresh1",
+  "source_sha": "00a4aa06ad939d807c9a9ef598b67ebed13a51fd134ebf8df50bbca8e99a36c4",
+  "candidate_sha": "daaa2e05b90bf3113fbc68d8023a4119fcc79ccef867c895d6d6f26b277eb7be",
+  "source_ops": 7395,
+  "candidate_ops": 6907,
+  "source_depth": 1,
+  "candidate_depth": 1,
+  "rank_factors": 99,
+  "literal_tiles": 6,
+  "source_tile_ops": 1957,
+  "native_old": {
+    "shots": 1024,
+    "operations": 7395,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00040367299999388706
+  },
+  "native_new": {
+    "shots": 1024,
+    "operations": 6907,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.000220223999974678
+  },
+  "trials": 2200,
+  "screened": 36,
+  "best": {
+    "cost": 6907,
+    "depth": 1,
+    "label": "trajectory-2200-linear-original"
+  },
+  "unconstrained": {
+    "cost": 6907,
+    "depth": 1,
+    "label": "trajectory-2200-linear-original"
+  },
+  "exact_binary_poly": true,
+  "negative_rejected": true,
+  "admission_reports": [
+    {
+      "label": "R4-projected-literal-original",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-literal-depth",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-literal-depth-alt",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-linear-original",
+      "operations": 6926,
+      "depth": 1,
+      "linear_cost": 93
+    },
+    {
+      "label": "R4-projected-linear-depth",
+      "operations": 6926,
+      "depth": 1,
+      "linear_cost": 93
+    },
+    {
+      "label": "R4-projected-linear-depth-alt",
+      "operations": 6926,
+      "depth": 1,
+      "linear_cost": 93
+    },
+    {
+      "label": "trajectory-1648-literal-original",
+      "operations": 7374,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-1648-literal-depth",
+      "operations": 7374,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-1648-literal-depth-alt",
+      "operations": 7374,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-1648-linear-original",
+      "operations": 6961,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-1648-linear-depth",
+      "operations": 6961,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-1648-linear-depth-alt",
+      "operations": 6961,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2200-literal-original",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2200-literal-depth",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2200-literal-depth-alt",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2200-linear-original",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2200-linear-depth",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2200-linear-depth-alt",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2198-literal-original",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2198-literal-depth",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2198-literal-depth-alt",
+      "operations": 7340,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2198-linear-original",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2198-linear-depth",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2198-linear-depth-alt",
+      "operations": 6907,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2143-literal-original",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2143-literal-depth",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2143-literal-depth-alt",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2143-linear-original",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2143-linear-depth",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2143-linear-depth-alt",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2123-literal-original",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2123-literal-depth",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2123-literal-depth-alt",
+      "operations": 7349,
+      "depth": 1,
+      "linear_cost": 97
+    },
+    {
+      "label": "trajectory-2123-linear-original",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2123-linear-depth",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    },
+    {
+      "label": "trajectory-2123-linear-depth-alt",
+      "operations": 6916,
+      "depth": 1,
+      "linear_cost": 84
+    }
+  ],
+  "not_complete_decoder": true
+}

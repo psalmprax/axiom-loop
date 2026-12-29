@@ -1,0 +1,500 @@
+{
+  "label": "second",
+  "source_sha": "4466d78a50ec9a3018674be8a9a9c41a610885d16b5189c918791c9f9b58510d",
+  "seed_sha": "e7e1df356a6cc52b6ac85a6b7c1e215ec1504e583b6163d4be06b46089e717be",
+  "candidate_sha": "e39561808d0aeb995bcbd2ac3d7d455e8db923d8f7639383235dde098b0c68b8",
+  "source_ops": 7565,
+  "candidate_ops": 6702,
+  "source_depth": 1,
+  "candidate_depth": 1,
+  "rank_factors": 99,
+  "literal_tiles": 6,
+  "source_tile_ops": 1820,
+  "native_old": {
+    "shots": 1024,
+    "operations": 7565,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0001600410000150987
+  },
+  "native_new": {
+    "shots": 1024,
+    "operations": 6702,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0001414079999904061
+  },
+  "trials": 1600,
+  "screened": 75,
+  "best": {
+    "cost": 6702,
+    "depth": 1,
+    "label": "trajectory-99-linear-original"
+  },
+  "unconstrained": {
+    "cost": 6702,
+    "depth": 1,
+    "label": "trajectory-99-linear-original"
+  },
+  "exact_binary_poly": true,
+  "negative_rejected": true,
+  "admission_reports": [
+    {
+      "label": "R4-projected-literal-original",
+      "operations": 6929,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "R4-projected-literal-depth",
+      "operations": 6929,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "R4-projected-literal-depth-alt",
+      "operations": 6929,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "R4-projected-linear-original",
+      "operations": 6793,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "R4-projected-linear-depth",
+      "operations": 6793,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "R4-projected-linear-depth-alt",
+      "operations": 6793,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "literal-pivot-replay-literal-original",
+      "operations": 7114,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "literal-pivot-replay-literal-depth",
+      "operations": 7114,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "literal-pivot-replay-literal-depth-alt",
+      "operations": 7114,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "trajectory-98-literal-original",
+      "operations": 7020,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-98-literal-depth",
+      "operations": 7020,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-98-literal-depth-alt",
+      "operations": 7020,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-98-linear-original",
+      "operations": 6735,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-98-linear-depth",
+      "operations": 6735,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-98-linear-depth-alt",
+      "operations": 6735,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-328-literal-original",
+      "operations": 7027,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-328-literal-depth",
+      "operations": 7027,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-328-literal-depth-alt",
+      "operations": 7027,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-328-linear-original",
+      "operations": 6818,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-328-linear-depth",
+      "operations": 6818,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-328-linear-depth-alt",
+      "operations": 6818,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-99-literal-original",
+      "operations": 7032,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-99-literal-depth",
+      "operations": 7032,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-99-literal-depth-alt",
+      "operations": 7032,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-99-linear-original",
+      "operations": 6702,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-99-linear-depth",
+      "operations": 6702,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-99-linear-depth-alt",
+      "operations": 6702,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-100-literal-original",
+      "operations": 7040,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-100-literal-depth",
+      "operations": 7040,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-100-literal-depth-alt",
+      "operations": 7040,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-100-linear-original",
+      "operations": 6755,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-100-linear-depth",
+      "operations": 6755,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-100-linear-depth-alt",
+      "operations": 6755,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-85-literal-original",
+      "operations": 7042,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-85-literal-depth",
+      "operations": 7042,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-85-literal-depth-alt",
+      "operations": 7042,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-85-linear-original",
+      "operations": 6811,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-85-linear-depth",
+      "operations": 6811,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-85-linear-depth-alt",
+      "operations": 6811,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-95-literal-original",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-95-literal-depth",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-95-literal-depth-alt",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-95-linear-original",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-95-linear-depth",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-95-linear-depth-alt",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-90-literal-original",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-90-literal-depth",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-90-literal-depth-alt",
+      "operations": 7050,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-90-linear-original",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-90-linear-depth",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-90-linear-depth-alt",
+      "operations": 6819,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-318-literal-original",
+      "operations": 7049,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-318-literal-depth",
+      "operations": 7049,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-318-literal-depth-alt",
+      "operations": 7049,
+      "depth": 1,
+      "linear_cost": 114
+    },
+    {
+      "label": "trajectory-318-linear-original",
+      "operations": 6808,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-318-linear-depth",
+      "operations": 6808,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-318-linear-depth-alt",
+      "operations": 6808,
+      "depth": 1,
+      "linear_cost": 115
+    },
+    {
+      "label": "trajectory-41-literal-original",
+      "operations": 7055,
+      "depth": 1,
+      "linear_cost": 117
+    },
+    {
+      "label": "trajectory-41-literal-depth",
+      "operations": 7055,
+      "depth": 1,
+      "linear_cost": 117
+    },
+    {
+      "label": "trajectory-41-literal-depth-alt",
+      "operations": 7055,
+      "depth": 1,
+      "linear_cost": 117
+    },
+    {
+      "label": "trajectory-41-linear-original",
+      "operations": 6824,
+      "depth": 1,
+      "linear_cost": 121
+    },
+    {
+      "label": "trajectory-41-linear-depth",
+      "operations": 6824,
+      "depth": 1,
+      "linear_cost": 121
+    },
+    {
+      "label": "trajectory-41-linear-depth-alt",
+      "operations": 6824,
+      "depth": 1,
+      "linear_cost": 121
+    },
+    {
+      "label": "trajectory-108-literal-original",
+      "operations": 7060,
+      "depth": 1,
+      "linear_cost": 119
+    },
+    {
+      "label": "trajectory-108-literal-depth",
+      "operations": 7060,
+      "depth": 1,
+      "linear_cost": 119
+    },
+    {
+      "label": "trajectory-108-literal-depth-alt",
+      "operations": 7060,
+      "depth": 1,
+      "linear_cost": 119
+    },
+    {
+      "label": "trajectory-108-linear-original",
+      "operations": 6777,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "trajectory-108-linear-depth",
+      "operations": 6777,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "trajectory-108-linear-depth-alt",
+      "operations": 6777,
+      "depth": 1,
+      "linear_cost": 113
+    },
+    {
+      "label": "trajectory-83-literal-original",
+      "operations": 7064,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-83-literal-depth",
+      "operations": 7064,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-83-literal-depth-alt",
+      "operations": 7064,
+      "depth": 1,
+      "linear_cost": 116
+    },
+    {
+      "label": "trajectory-83-linear-original",
+      "operations": 6833,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-83-linear-depth",
+      "operations": 6833,
+      "depth": 1,
+      "linear_cost": 120
+    },
+    {
+      "label": "trajectory-83-linear-depth-alt",
+      "operations": 6833,
+      "depth": 1,
+      "linear_cost": 120
+    }
+  ],
+  "not_complete_decoder": true
+}

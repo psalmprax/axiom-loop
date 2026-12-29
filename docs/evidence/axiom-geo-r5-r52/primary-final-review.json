@@ -1,0 +1,69 @@
+{
+  "label": "primary",
+  "source_sha": "295a57e3d2b688d9f2de3bf8b695d17fa237e5e118acce439e0918aee822e596",
+  "candidate_sha": "47c27a2565eacfc4eb67801ebf9558c365424945ce2cdaa4d384cdc05604ef17",
+  "before": {
+    "operations": 7571,
+    "ccx": 594,
+    "cx": 6866,
+    "swap": 111,
+    "cx_equivalent": 7199
+  },
+  "after": {
+    "operations": 6922,
+    "ccx": 594,
+    "cx": 6160,
+    "swap": 168,
+    "cx_equivalent": 6664
+  },
+  "depth_source": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 7571,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 6866,
+      "34": 111,
+      "49": 594
+    }
+  },
+  "depth_candidate": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 6922,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 6160,
+      "34": 168,
+      "49": 594
+    }
+  },
+  "native_source": {
+    "shots": 1024,
+    "operations": 7571,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00016252599999688755
+  },
+  "native_candidate": {
+    "shots": 1024,
+    "operations": 6922,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00016105200000993136
+  },
+  "exact": true,
+  "seed": 539100
+}

@@ -1,0 +1,301 @@
+{
+  "label": "fresh1",
+  "source_sha": "00a4aa06ad939d807c9a9ef598b67ebed13a51fd134ebf8df50bbca8e99a36c4",
+  "candidate_sha": "ec43a0fb6c1e1b4e1f28d85d0cf2978ba58c6e86039c3987e1f9351a52a0b581",
+  "source_ops": 7395,
+  "candidate_ops": 7303,
+  "source_depth": 1,
+  "candidate_depth": 1,
+  "rank_factors": 99,
+  "literal_tiles": 6,
+  "source_tile_ops": 1957,
+  "native_old": {
+    "shots": 1024,
+    "operations": 7395,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0007678190000035556
+  },
+  "native_new": {
+    "shots": 1024,
+    "operations": 7303,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0004158540000105404
+  },
+  "trials": 900,
+  "screened": 42,
+  "best": {
+    "cost": 7303,
+    "depth": 1,
+    "label": "trajectory-898-linear-original"
+  },
+  "unconstrained": {
+    "cost": 7303,
+    "depth": 1,
+    "label": "trajectory-898-linear-original"
+  },
+  "exact_binary_poly": true,
+  "negative_rejected": true,
+  "admission_reports": [
+    {
+      "label": "R4-projected-literal-original",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-literal-depth",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-literal-depth-alt",
+      "operations": 7395,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-linear-original",
+      "operations": 7361,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-linear-depth",
+      "operations": 7361,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "R4-projected-linear-depth-alt",
+      "operations": 7361,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-literal-original",
+      "operations": 7458,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-literal-depth",
+      "operations": 7458,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-literal-depth-alt",
+      "operations": 7458,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-linear-original",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-linear-depth",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-53-linear-depth-alt",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 95
+    },
+    {
+      "label": "trajectory-898-literal-original",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-898-literal-depth",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-898-literal-depth-alt",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-898-linear-original",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-898-linear-depth",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-898-linear-depth-alt",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-868-literal-original",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-868-literal-depth",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-868-literal-depth-alt",
+      "operations": 7421,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-868-linear-original",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-868-linear-depth",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-868-linear-depth-alt",
+      "operations": 7303,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-870-literal-original",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-870-literal-depth",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-870-literal-depth-alt",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-870-linear-original",
+      "operations": 7306,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-870-linear-depth",
+      "operations": 7306,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-870-linear-depth-alt",
+      "operations": 7306,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-863-literal-original",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-863-literal-depth",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-863-literal-depth-alt",
+      "operations": 7424,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-863-linear-original",
+      "operations": 7313,
+      "depth": 1,
+      "linear_cost": 87
+    },
+    {
+      "label": "trajectory-863-linear-depth",
+      "operations": 7313,
+      "depth": 1,
+      "linear_cost": 87
+    },
+    {
+      "label": "trajectory-863-linear-depth-alt",
+      "operations": 7313,
+      "depth": 1,
+      "linear_cost": 87
+    },
+    {
+      "label": "trajectory-831-literal-original",
+      "operations": 7425,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-831-literal-depth",
+      "operations": 7425,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-831-literal-depth-alt",
+      "operations": 7425,
+      "depth": 1,
+      "linear_cost": 91
+    },
+    {
+      "label": "trajectory-831-linear-original",
+      "operations": 7307,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-831-linear-depth",
+      "operations": 7307,
+      "depth": 1,
+      "linear_cost": 92
+    },
+    {
+      "label": "trajectory-831-linear-depth-alt",
+      "operations": 7307,
+      "depth": 1,
+      "linear_cost": 92
+    }
+  ],
+  "not_complete_decoder": true
+}
