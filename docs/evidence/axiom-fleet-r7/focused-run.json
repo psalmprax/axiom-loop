@@ -1,0 +1,118 @@
+{
+  "results": [
+    {
+      "label": "apedp",
+      "commit": "2c3b8466551beb7b1310564b41acaa24f0f3fe6e",
+      "argv": [
+        "env",
+        "PYTHONPATH=../dev-tools:.",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_equation_compression_loop.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "9b96fa83f62ab720950fbb322eb44ae53c7cee2419bd5a9599c5b28bcfa72f8d",
+      "receipts": [
+        {
+          "path": "benchmarks/equation_compression_loop/receipt.json",
+          "sha256": "982ecd5194f60b0b947aea562e34234035e08d99cb52e5f3941863615ad48cf6",
+          "bytes": 233445
+        }
+      ]
+    },
+    {
+      "label": "gtc",
+      "commit": "70475c03e73088ab409ca5854082ee1bf9bd472d",
+      "argv": [
+        "env",
+        "PYTHONPATH=src:.",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_verified_rank_refeed.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "010d426e3beabcaa85e459aac67b82e5704cb034d1b5e6f58cd1e0e5c04dff12",
+      "receipts": [
+        {
+          "path": "benchmarks/r45/verified_rank_refeed_receipt.json",
+          "sha256": "d81ef12c62e7cfb7bed4f793dd35c9c47602b53d9dc6c59a3607606410fd475a",
+          "bytes": 16061
+        }
+      ]
+    },
+    {
+      "label": "loop",
+      "commit": "6b984c3ebf6b8363cf86a853a4ce0fa6efe219a3",
+      "argv": [
+        "env",
+        "PYTHONPATH=.:../scientia/src",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_sequential_probe.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "68654c3017bfe7a0643f65394a3b19f32e7744d07778cc8ae93982b3b5f78c61",
+      "receipts": [
+        {
+          "path": "research/verified-probe-loop/receipt.json",
+          "sha256": "2998cab128194491031daf7cda2629049de35b2d9678a480f6b553b0c5962cbe",
+          "bytes": 11420
+        }
+      ]
+    },
+    {
+      "label": "metrology",
+      "commit": "1b69cfe18a0141ee6ece92ddbd0001e5153fb789",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "metrology.test_certificate_convergence"
+      ],
+      "returncode": 0,
+      "log_sha256": "920463c257e7be1b8d95c2f84d9954772856367c2d54498286ea75bad21bfe79",
+      "receipts": [
+        {
+          "path": "metrology/evidence/certificate-convergence/receipt.json",
+          "sha256": "e8be19897a81b38d333cd310838a0e571f3d29ee2246d6db651407a05d157f44",
+          "bytes": 249042
+        }
+      ]
+    },
+    {
+      "label": "scientia",
+      "commit": "04aafab041b04de5c32453433fa72202fbf42efc",
+      "argv": [
+        "env",
+        "PYTHONPATH=src",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_recursive_b64_improvement.py"
+      ],
+      "returncode": 0,
+      "log_sha256": "15c63bdcd9260bec25c9d95552f94ac4412519315bb5b6699f693995fe1f476b",
+      "receipts": [
+        {
+          "path": "docs/evidence/recursive-b64-r29/receipt.json.gz",
+          "sha256": "570acd2b97e6ad9f243c6d9dac8d834ba291b52067273f3ca0c8531d6d89c5d1",
+          "bytes": 87480
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

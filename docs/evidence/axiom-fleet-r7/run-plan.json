@@ -1,0 +1,93 @@
+{
+  "schema": "axiom-fleet-run/v1",
+  "jobs": [
+    {
+      "label": "gtc",
+      "cwd": "gtc/loop",
+      "commit": "70475c03e73088ab409ca5854082ee1bf9bd472d",
+      "argv": [
+        "env",
+        "PYTHONPATH=src:.",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_verified_rank_refeed.py"
+      ],
+      "receipts": [
+        "benchmarks/r45/verified_rank_refeed_receipt.json"
+      ]
+    },
+    {
+      "label": "scientia",
+      "cwd": "scientia",
+      "commit": "04aafab041b04de5c32453433fa72202fbf42efc",
+      "argv": [
+        "env",
+        "PYTHONPATH=src",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_recursive_b64_improvement.py"
+      ],
+      "receipts": [
+        "docs/evidence/recursive-b64-r29/receipt.json.gz"
+      ]
+    },
+    {
+      "label": "loop",
+      "cwd": "loop",
+      "commit": "6b984c3ebf6b8363cf86a853a4ce0fa6efe219a3",
+      "argv": [
+        "env",
+        "PYTHONPATH=.:../scientia/src",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_sequential_probe.py"
+      ],
+      "receipts": [
+        "research/verified-probe-loop/receipt.json"
+      ]
+    },
+    {
+      "label": "metrology",
+      "cwd": "metrology/repo",
+      "commit": "1b69cfe18a0141ee6ece92ddbd0001e5153fb789",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "metrology.test_certificate_convergence"
+      ],
+      "receipts": [
+        "metrology/evidence/certificate-convergence/receipt.json"
+      ]
+    },
+    {
+      "label": "apedp",
+      "cwd": "apedp/repo",
+      "commit": "2c3b8466551beb7b1310564b41acaa24f0f3fe6e",
+      "argv": [
+        "env",
+        "PYTHONPATH=../dev-tools:.",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_equation_compression_loop.py"
+      ],
+      "receipts": [
+        "benchmarks/equation_compression_loop/receipt.json"
+      ]
+    }
+  ]
+}

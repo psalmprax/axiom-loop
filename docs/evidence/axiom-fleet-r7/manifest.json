@@ -1,0 +1,659 @@
+{
+  "schema": "axiom-fleet/v1",
+  "projects": [
+    {
+      "repo": "psalmprax/axiom-gtc",
+      "baseline_identity": "R46 rank-84 runtime-mask projection, e441b61a67efc6b84c7fd6ba86efc340dde27efa",
+      "verified_candidate_identity": "c56849ff77020a9350b5e6d956039279a6d35971",
+      "scope": "R39+ 900Q static T-like 317207 complete-decoder control is not the same scope; no decoder promotion.",
+      "stopping_rule": "No strict exact rank decrease in complete bounded support search; maximum eight rounds.",
+      "limitations": "Generic full-weight extraction only, not a complete decoder, no official shot or real hardware claim. Rank-one search within incumbent product span; greedy quotient hyperplane basis search is truncated for degree12.",
+      "outcome": "retained",
+      "artifacts": {
+        "gtc": {
+          "path": "gtc.json",
+          "sha256": "d81ef12c62e7cfb7bed4f793dd35c9c47602b53d9dc6c59a3607606410fd475a",
+          "bytes": 16061,
+          "kind": "json"
+        },
+        "adapter": {
+          "path": "adapter-audit.json",
+          "sha256": "7af52c9e8f0041bc03f2bd1753cb56975ec63a14ddcb72ef0e5ec361e5ccd96b",
+          "bytes": 1372,
+          "kind": "json"
+        }
+      },
+      "metrics": [
+        {
+          "name": "runtime-mask projector rank",
+          "unit": "CCX",
+          "before": {
+            "artifact": "gtc",
+            "pointer": "/baseline_rank"
+          },
+          "after": {
+            "artifact": "gtc",
+            "pointer": "/candidate_rank"
+          },
+          "direction": "min",
+          "primary": true,
+          "preserve": true
+        },
+        {
+          "name": "complete generic extraction",
+          "unit": "CCX",
+          "before": {
+            "artifact": "gtc",
+            "pointer": "/exact_full_extraction/total/CCX"
+          },
+          "after": {
+            "artifact": "gtc",
+            "pointer": "/candidate_full_extraction/total/CCX"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        },
+        {
+          "name": "generic extraction width",
+          "unit": "qubits",
+          "before": {
+            "artifact": "gtc",
+            "pointer": "/exact_full_extraction/width"
+          },
+          "after": {
+            "artifact": "gtc",
+            "pointer": "/candidate_full_extraction/width"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "candidate not promoted",
+          "left": {
+            "artifact": "gtc",
+            "pointer": "/accepted"
+          },
+          "right": {
+            "literal": false
+          },
+          "op": "eq"
+        },
+        {
+          "name": "fixed-span plateau",
+          "left": {
+            "artifact": "gtc",
+            "pointer": "/refinement/12/plateau"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        },
+        {
+          "name": "phase errors",
+          "left": {
+            "artifact": "gtc",
+            "pointer": "/candidate_full_extraction/phase_errors"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "restoration errors",
+          "left": {
+            "artifact": "gtc",
+            "pointer": "/candidate_full_extraction/restoration_errors"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "matched full-weight cases",
+          "left": {
+            "artifact": "gtc",
+            "pointer": "/full_weight_cases"
+          },
+          "right": {
+            "literal": 16
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent receipt-chain audit",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/gtc/passed"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        }
+      ]
+    },
+    {
+      "repo": "psalmprax/non-neural-program-search",
+      "baseline_identity": "1140160f7e44f9bbe21e743f874175ab8034bc5b81ed24df43ce0d7ac0c4ef95",
+      "verified_candidate_identity": "c8af776001c10beea1e19a7878fc9ab5018d83a0",
+      "scope": "280 archived B64 occurrences with R28 incumbent and independent exact bit-vector semantics",
+      "stopping_rule": "All 189 structural groups exhausted declared finite strict-neighbour family.",
+      "limitations": "Only finite local neighbourhood and fixed 34-opcode B64 ABI; not a global shortestness proof. Timeout/unknown fails closed; incumbents are retained, not newly proved. Static instruction count is not measured execution or proof latency. No default production-search promotion; frozen accepted artifacts unchanged.",
+      "outcome": "improved",
+      "artifacts": {
+        "scientia": {
+          "path": "scientia.json.gz",
+          "sha256": "570acd2b97e6ad9f243c6d9dac8d834ba291b52067273f3ca0c8531d6d89c5d1",
+          "bytes": 87480,
+          "kind": "json"
+        },
+        "adapter": {
+          "path": "adapter-audit.json",
+          "sha256": "7af52c9e8f0041bc03f2bd1753cb56975ec63a14ddcb72ef0e5ec361e5ccd96b",
+          "bytes": 1372,
+          "kind": "json"
+        }
+      },
+      "metrics": [
+        {
+          "name": "archived occurrence instruction total",
+          "unit": "instructions",
+          "before": {
+            "artifact": "scientia",
+            "pointer": "/summary/occurrence_before"
+          },
+          "after": {
+            "artifact": "scientia",
+            "pointer": "/summary/occurrence_after"
+          },
+          "direction": "min",
+          "primary": true,
+          "preserve": true
+        },
+        {
+          "name": "distinct structural instruction total",
+          "unit": "instructions",
+          "before": {
+            "artifact": "scientia",
+            "pointer": "/summary/distinct_before"
+          },
+          "after": {
+            "artifact": "scientia",
+            "pointer": "/summary/distinct_after"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "all groups reached plateau",
+          "left": {
+            "artifact": "scientia",
+            "pointer": "/summary/plateau_groups"
+          },
+          "right": {
+            "artifact": "scientia",
+            "pointer": "/summary/distinct_groups"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "Bitwuzla complement control",
+          "left": {
+            "artifact": "scientia",
+            "pointer": "/negative_control/bitwuzla/status"
+          },
+          "right": {
+            "literal": "sat"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "cvc5 complement control",
+          "left": {
+            "artifact": "scientia",
+            "pointer": "/negative_control/cvc5/status"
+          },
+          "right": {
+            "literal": "sat"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent verified admissions",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/scientia/accepted"
+          },
+          "right": {
+            "artifact": "scientia",
+            "pointer": "/summary/accepted_rounds"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent receipt-chain audit",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/scientia/passed"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        }
+      ]
+    },
+    {
+      "repo": "psalmprax/axiom-loop",
+      "baseline_identity": "b574ad7af663c095883bc000ce8b9d85203bff75",
+      "verified_candidate_identity": "cd6dcc87dee9a77f3e0e000e9fc2b5b0898c3808",
+      "scope": "Exact classical sequential-probe planner; validation-selected, untouched length-five holdout",
+      "stopping_rule": "Finite ordered exact refinements exhausted; strict reduction required in total validation executions with no policy regressions.",
+      "limitations": "Finite candidate family, not a global search lower bound. Same classical interpreter policy: no neural/quantum advantage asserted. Judge agreement is on finite generated DSL probes, not all inputs. Elapsed time is descriptive, not selection criterion.",
+      "outcome": "improved",
+      "artifacts": {
+        "loop": {
+          "path": "loop.json",
+          "sha256": "2998cab128194491031daf7cda2629049de35b2d9678a480f6b553b0c5962cbe",
+          "bytes": 11420,
+          "kind": "json"
+        },
+        "adapter": {
+          "path": "adapter-audit.json",
+          "sha256": "7af52c9e8f0041bc03f2bd1753cb56975ec63a14ddcb72ef0e5ec361e5ccd96b",
+          "bytes": 1372,
+          "kind": "json"
+        }
+      },
+      "metrics": [
+        {
+          "name": "untouched holdout candidate evaluations",
+          "unit": "evaluations",
+          "before": {
+            "artifact": "adapter",
+            "pointer": "/loop/before"
+          },
+          "after": {
+            "artifact": "adapter",
+            "pointer": "/loop/after"
+          },
+          "direction": "min",
+          "primary": true,
+          "preserve": true
+        },
+        {
+          "name": "frozen validation executions",
+          "unit": "evaluations",
+          "before": {
+            "artifact": "loop",
+            "pointer": "/baseline/validation/executions"
+          },
+          "after": {
+            "artifact": "loop",
+            "pointer": "/rounds/2/validation/executions"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "selection frozen before holdout",
+          "left": {
+            "artifact": "loop",
+            "pointer": "/selection_frozen"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        },
+        {
+          "name": "heldout policy zero mismatch seed 1",
+          "left": {
+            "artifact": "loop",
+            "pointer": "/holdout/0/selected/mismatches"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "heldout policy zero mismatch seed 2",
+          "left": {
+            "artifact": "loop",
+            "pointer": "/holdout/1/selected/mismatches"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independently judged correct answers",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/loop/answers"
+          },
+          "right": {
+            "literal": 6088
+          },
+          "op": "eq"
+        },
+        {
+          "name": "holdout cases",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/loop/cases"
+          },
+          "right": {
+            "literal": 6144
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent receipt-chain audit",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/loop/passed"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        }
+      ]
+    },
+    {
+      "repo": "psalmprax/science",
+      "baseline_identity": "30aba52161d97f2228c16a1f6e3aa4241a47e64e23d655045bbd9edc383ccea2",
+      "verified_candidate_identity": "8d9ee6eed00252a9cf9248a9c5f14b3cf2a46d97",
+      "scope": "247 archived mathematical expressions, exact real/domain-preserving compression",
+      "stopping_rule": "No strictly cheaper independently proven expression among all one-subtree pairwise common-factor/denominator moves; positive integer powers 1..8 decomposable while proposing; measured cost is structurally distinct scalar arithmetic/function nodes; maximum accepted rounds bounded by the initial DAG cost.",
+      "limitations": "Synthetic archived reports; compression preserves even wrong formulas; not new law discovery. Exact real arithmetic proof, floating and finite numerical probes only; does not establish a floating-point universal error bound. No runtime or memory acceleration claimed from operation counts. Conservative opaque-atom domain preservation, limited grammar and proof resource caps; finite neighbourhood plateau is not a global optimum. No production or referee changes.",
+      "outcome": "improved",
+      "artifacts": {
+        "apedp": {
+          "path": "apedp.json",
+          "sha256": "982ecd5194f60b0b947aea562e34234035e08d99cb52e5f3941863615ad48cf6",
+          "bytes": 233445,
+          "kind": "json"
+        },
+        "adapter": {
+          "path": "adapter-audit.json",
+          "sha256": "7af52c9e8f0041bc03f2bd1753cb56975ec63a14ddcb72ef0e5ec361e5ccd96b",
+          "bytes": 1372,
+          "kind": "json"
+        }
+      },
+      "metrics": [
+        {
+          "name": "like-for-like shared expression DAG cost",
+          "unit": "operations",
+          "before": {
+            "artifact": "apedp",
+            "pointer": "/summary/baseline_dag_ops"
+          },
+          "after": {
+            "artifact": "apedp",
+            "pointer": "/summary/final_dag_ops"
+          },
+          "direction": "min",
+          "primary": true,
+          "preserve": true
+        },
+        {
+          "name": "like-for-like unshared expression tree cost",
+          "unit": "operations",
+          "before": {
+            "artifact": "apedp",
+            "pointer": "/summary/baseline_tree_ops"
+          },
+          "after": {
+            "artifact": "apedp",
+            "pointer": "/summary/final_tree_ops"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "exact equivalent cases",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/exact_equivalent"
+          },
+          "right": {
+            "artifact": "apedp",
+            "pointer": "/summary/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "finite plateaus",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/plateaux"
+          },
+          "right": {
+            "artifact": "apedp",
+            "pointer": "/summary/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "coefficient tamper rejects",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/negative_coefficient_rejections"
+          },
+          "right": {
+            "artifact": "apedp",
+            "pointer": "/summary/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "domain hole rejects",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/negative_domain_rejections"
+          },
+          "right": {
+            "artifact": "apedp",
+            "pointer": "/summary/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "floating domain discrepancies",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/float_domain_disagreements"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "high precision domain discrepancies",
+          "left": {
+            "artifact": "apedp",
+            "pointer": "/summary/high_domain_disagreements"
+          },
+          "right": {
+            "literal": 0
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent receipt-chain audit",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/apedp/passed"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        }
+      ]
+    },
+    {
+      "repo": "psalmprax/mag-grav",
+      "baseline_identity": "b48a39211219db8868259982551f63c4a7668950",
+      "verified_candidate_identity": "c6f5cf7de60c6b61ec8bca7b4bc4b9e1abf016db",
+      "scope": "synthetic generic affine-ledger certificates only",
+      "stopping_rule": "146 inconsistent models reached finite declared certificate-neighbourhood plateau.",
+      "limitations": "No physical results. No changes to bounds, decisions or coverage. Directed cohort deliberately exercises dense-to-sparse contradictions; report separately. Extra search time is not a replay time speedup. Work is deterministic product counts, not measured energy. Finite neighbourhood; no global minimality, optimality or change to unresolved decisions.",
+      "outcome": "improved",
+      "artifacts": {
+        "metrology": {
+          "path": "metrology.json",
+          "sha256": "e8be19897a81b38d333cd310838a0e571f3d29ee2246d6db651407a05d157f44",
+          "bytes": 249042,
+          "kind": "json"
+        },
+        "adapter": {
+          "path": "adapter-audit.json",
+          "sha256": "7af52c9e8f0041bc03f2bd1753cb56975ec63a14ddcb72ef0e5ec361e5ccd96b",
+          "bytes": 1372,
+          "kind": "json"
+        }
+      },
+      "metrics": [
+        {
+          "name": "ordinary 2D reference replay arithmetic",
+          "unit": "products",
+          "before": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/general_2d/work_before"
+          },
+          "after": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/general_2d/work_after"
+          },
+          "direction": "min",
+          "primary": true,
+          "preserve": true
+        },
+        {
+          "name": "directed dense stress replay arithmetic",
+          "unit": "products",
+          "before": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/directed_dense/work_before"
+          },
+          "after": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/directed_dense/work_after"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        },
+        {
+          "name": "large sparse reference replay arithmetic",
+          "unit": "products",
+          "before": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/sparse_large/work_before"
+          },
+          "after": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/sparse_large/work_after"
+          },
+          "direction": "min",
+          "primary": false,
+          "preserve": true
+        }
+      ],
+      "checks": [
+        {
+          "name": "all 264 decisions and tamper controls independently checked",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/metrology/cases"
+          },
+          "right": {
+            "literal": 264
+          },
+          "op": "eq"
+        },
+        {
+          "name": "all inconsistent plateaus",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/metrology/plateaus"
+          },
+          "right": {
+            "literal": 146
+          },
+          "op": "eq"
+        },
+        {
+          "name": "ordinary reference forgery rejects",
+          "left": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/general_2d/forgeries_rejected"
+          },
+          "right": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/general_2d/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "dense forgery rejects",
+          "left": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/directed_dense/forgeries_rejected"
+          },
+          "right": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/directed_dense/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "sparse forgery rejects",
+          "left": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/sparse_large/forgeries_rejected"
+          },
+          "right": {
+            "artifact": "metrology",
+            "pointer": "/cohorts/sparse_large/cases"
+          },
+          "op": "eq"
+        },
+        {
+          "name": "independent receipt-chain audit",
+          "left": {
+            "artifact": "adapter",
+            "pointer": "/metrology/passed"
+          },
+          "right": {
+            "literal": true
+          },
+          "op": "eq"
+        }
+      ]
+    }
+  ]
+}

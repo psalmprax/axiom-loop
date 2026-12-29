@@ -1,0 +1,229 @@
+{
+  "schema": "axiom-fleet-audit/v1",
+  "projects": [
+    {
+      "repo": "psalmprax/axiom-gtc",
+      "outcome": "retained",
+      "baseline_identity": "R46 rank-84 runtime-mask projection, e441b61a67efc6b84c7fd6ba86efc340dde27efa",
+      "verified_candidate_identity": "c56849ff77020a9350b5e6d956039279a6d35971",
+      "metrics": [
+        {
+          "name": "runtime-mask projector rank",
+          "unit": "CCX",
+          "before": "84",
+          "after": "84",
+          "direction": "min",
+          "improved": false,
+          "non_worse": true,
+          "gain_percent": "0"
+        },
+        {
+          "name": "complete generic extraction",
+          "unit": "CCX",
+          "before": "187362",
+          "after": "187362",
+          "direction": "min",
+          "improved": false,
+          "non_worse": true,
+          "gain_percent": "0"
+        },
+        {
+          "name": "generic extraction width",
+          "unit": "qubits",
+          "before": "889",
+          "after": "889",
+          "direction": "min",
+          "improved": false,
+          "non_worse": true,
+          "gain_percent": "0"
+        }
+      ],
+      "checks": [
+        "candidate not promoted",
+        "fixed-span plateau",
+        "phase errors",
+        "restoration errors",
+        "matched full-weight cases",
+        "independent receipt-chain audit"
+      ],
+      "scope": "R39+ 900Q static T-like 317207 complete-decoder control is not the same scope; no decoder promotion.",
+      "stopping_rule": "No strict exact rank decrease in complete bounded support search; maximum eight rounds.",
+      "limitations": "Generic full-weight extraction only, not a complete decoder, no official shot or real hardware claim. Rank-one search within incumbent product span; greedy quotient hyperplane basis search is truncated for degree12.",
+      "artifact_count": 2
+    },
+    {
+      "repo": "psalmprax/non-neural-program-search",
+      "outcome": "improved",
+      "baseline_identity": "1140160f7e44f9bbe21e743f874175ab8034bc5b81ed24df43ce0d7ac0c4ef95",
+      "verified_candidate_identity": "c8af776001c10beea1e19a7878fc9ab5018d83a0",
+      "metrics": [
+        {
+          "name": "archived occurrence instruction total",
+          "unit": "instructions",
+          "before": "771",
+          "after": "747",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "800/257"
+        },
+        {
+          "name": "distinct structural instruction total",
+          "unit": "instructions",
+          "before": "610",
+          "after": "590",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "200/61"
+        }
+      ],
+      "checks": [
+        "all groups reached plateau",
+        "Bitwuzla complement control",
+        "cvc5 complement control",
+        "independent verified admissions",
+        "independent receipt-chain audit"
+      ],
+      "scope": "280 archived B64 occurrences with R28 incumbent and independent exact bit-vector semantics",
+      "stopping_rule": "All 189 structural groups exhausted declared finite strict-neighbour family.",
+      "limitations": "Only finite local neighbourhood and fixed 34-opcode B64 ABI; not a global shortestness proof. Timeout/unknown fails closed; incumbents are retained, not newly proved. Static instruction count is not measured execution or proof latency. No default production-search promotion; frozen accepted artifacts unchanged.",
+      "artifact_count": 2
+    },
+    {
+      "repo": "psalmprax/axiom-loop",
+      "outcome": "improved",
+      "baseline_identity": "b574ad7af663c095883bc000ce8b9d85203bff75",
+      "verified_candidate_identity": "cd6dcc87dee9a77f3e0e000e9fc2b5b0898c3808",
+      "metrics": [
+        {
+          "name": "untouched holdout candidate evaluations",
+          "unit": "evaluations",
+          "before": "370924",
+          "after": "196942",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "4349550/92731"
+        },
+        {
+          "name": "frozen validation executions",
+          "unit": "evaluations",
+          "before": "180886",
+          "after": "83084",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "4890100/90443"
+        }
+      ],
+      "checks": [
+        "selection frozen before holdout",
+        "heldout policy zero mismatch seed 1",
+        "heldout policy zero mismatch seed 2",
+        "independently judged correct answers",
+        "holdout cases",
+        "independent receipt-chain audit"
+      ],
+      "scope": "Exact classical sequential-probe planner; validation-selected, untouched length-five holdout",
+      "stopping_rule": "Finite ordered exact refinements exhausted; strict reduction required in total validation executions with no policy regressions.",
+      "limitations": "Finite candidate family, not a global search lower bound. Same classical interpreter policy: no neural/quantum advantage asserted. Judge agreement is on finite generated DSL probes, not all inputs. Elapsed time is descriptive, not selection criterion.",
+      "artifact_count": 2
+    },
+    {
+      "repo": "psalmprax/science",
+      "outcome": "improved",
+      "baseline_identity": "30aba52161d97f2228c16a1f6e3aa4241a47e64e23d655045bbd9edc383ccea2",
+      "verified_candidate_identity": "8d9ee6eed00252a9cf9248a9c5f14b3cf2a46d97",
+      "metrics": [
+        {
+          "name": "like-for-like shared expression DAG cost",
+          "unit": "operations",
+          "before": "1947",
+          "after": "1874",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "7300/1947"
+        },
+        {
+          "name": "like-for-like unshared expression tree cost",
+          "unit": "operations",
+          "before": "2364",
+          "after": "1979",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "9625/591"
+        }
+      ],
+      "checks": [
+        "exact equivalent cases",
+        "finite plateaus",
+        "coefficient tamper rejects",
+        "domain hole rejects",
+        "floating domain discrepancies",
+        "high precision domain discrepancies",
+        "independent receipt-chain audit"
+      ],
+      "scope": "247 archived mathematical expressions, exact real/domain-preserving compression",
+      "stopping_rule": "No strictly cheaper independently proven expression among all one-subtree pairwise common-factor/denominator moves; positive integer powers 1..8 decomposable while proposing; measured cost is structurally distinct scalar arithmetic/function nodes; maximum accepted rounds bounded by the initial DAG cost.",
+      "limitations": "Synthetic archived reports; compression preserves even wrong formulas; not new law discovery. Exact real arithmetic proof, floating and finite numerical probes only; does not establish a floating-point universal error bound. No runtime or memory acceleration claimed from operation counts. Conservative opaque-atom domain preservation, limited grammar and proof resource caps; finite neighbourhood plateau is not a global optimum. No production or referee changes.",
+      "artifact_count": 2
+    },
+    {
+      "repo": "psalmprax/mag-grav",
+      "outcome": "improved",
+      "baseline_identity": "b48a39211219db8868259982551f63c4a7668950",
+      "verified_candidate_identity": "c6f5cf7de60c6b61ec8bca7b4bc4b9e1abf016db",
+      "metrics": [
+        {
+          "name": "ordinary 2D reference replay arithmetic",
+          "unit": "products",
+          "before": "516",
+          "after": "499",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "425/129"
+        },
+        {
+          "name": "directed dense stress replay arithmetic",
+          "unit": "products",
+          "before": "3331",
+          "after": "1284",
+          "direction": "min",
+          "improved": true,
+          "non_worse": true,
+          "gain_percent": "204700/3331"
+        },
+        {
+          "name": "large sparse reference replay arithmetic",
+          "unit": "products",
+          "before": "144",
+          "after": "144",
+          "direction": "min",
+          "improved": false,
+          "non_worse": true,
+          "gain_percent": "0"
+        }
+      ],
+      "checks": [
+        "all 264 decisions and tamper controls independently checked",
+        "all inconsistent plateaus",
+        "ordinary reference forgery rejects",
+        "dense forgery rejects",
+        "sparse forgery rejects",
+        "independent receipt-chain audit"
+      ],
+      "scope": "synthetic generic affine-ledger certificates only",
+      "stopping_rule": "146 inconsistent models reached finite declared certificate-neighbourhood plateau.",
+      "limitations": "No physical results. No changes to bounds, decisions or coverage. Directed cohort deliberately exercises dense-to-sparse contradictions; report separately. Extra search time is not a replay time speedup. Work is deterministic product counts, not measured energy. Finite neighbourhood; no global minimality, optimality or change to unresolved decisions.",
+      "artifact_count": 2
+    }
+  ],
+  "total_projects": 5,
+  "improved": 4,
+  "retained": 1,
+  "note": "Artifact and arithmetic audit; scientific proof, correctness, and generalization scope remain repository-specific."
+}

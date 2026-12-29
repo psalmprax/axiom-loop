@@ -1,0 +1,32 @@
+{
+  "baseline_and": 20,
+  "final_and": 20,
+  "exact_values": 64,
+  "negative_rejected": true,
+  "control_old": 2,
+  "control_final": 1,
+  "control_exact_values": 64,
+  "rounds": [
+    {
+      "round": 1,
+      "before": 20,
+      "after": 20,
+      "accepted": false,
+      "omissions_tested": 20,
+      "left_probes": 885000,
+      "exhaustive_calls": 212
+    },
+    {
+      "round": 2,
+      "before": 20,
+      "after": 20,
+      "accepted": false,
+      "omissions_tested": 20,
+      "left_probes": 885000,
+      "exhaustive_calls": 212
+    }
+  ],
+  "total_probes": 1770000,
+  "scope": "XAG AND scaffold only; no new native CCX reduction or full decoder improvement",
+  "source_sha": "99d469d4f3f80f9938f7637dceed52c3cd63744b178bb7957bbe719df7e118e9"
+}
