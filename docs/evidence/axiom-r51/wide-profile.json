@@ -1,0 +1,1190 @@
+{
+  "total_T": 333346,
+  "num_qubits": 890,
+  "tag_count": 352,
+  "exclusive": [
+    [
+      "held/emit_key_closing",
+      105749
+    ],
+    [
+      "held/emit_key_prefix",
+      90647
+    ],
+    [
+      "held/emit_scan",
+      44286
+    ],
+    [
+      "held/xform",
+      33600
+    ],
+    [
+      "held/fwalk",
+      30576
+    ],
+    [
+      "held/multi_div",
+      9912
+    ],
+    [
+      "held/finish_map",
+      7854
+    ],
+    [
+      "held/restore_divide",
+      4584
+    ],
+    [
+      "held/centre_fused",
+      4032
+    ],
+    [
+      "held/top_trace",
+      1344
+    ],
+    [
+      "held/scalar_div",
+      762
+    ],
+    [
+      "unmarked",
+      0
+    ],
+    [
+      "held/open_gauge",
+      0
+    ],
+    [
+      "held/close_gauge",
+      0
+    ]
+  ],
+  "inclusive": [
+    [
+      "held/fwalk",
+      313539
+    ],
+    [
+      "held/emit_key_closing",
+      105749
+    ],
+    [
+      "held/finish_map",
+      92664
+    ],
+    [
+      "held/emit_key_prefix",
+      90647
+    ],
+    [
+      "held/emit_scan",
+      44286
+    ],
+    [
+      "held/xform",
+      33600
+    ],
+    [
+      "held/multi_div",
+      9912
+    ],
+    [
+      "held/restore_divide",
+      4584
+    ],
+    [
+      "held/centre_fused",
+      4359
+    ],
+    [
+      "held/top_trace",
+      1344
+    ],
+    [
+      "held/scalar_div",
+      762
+    ],
+    [
+      "held/open_gauge",
+      0
+    ],
+    [
+      "held/close_gauge",
+      0
+    ]
+  ],
+  "calls": {
+    "held/open_gauge": 1,
+    "held/emit_key_prefix": 1,
+    "held/finish_map": 2,
+    "held/scalar_div": 5,
+    "held/fwalk": 18,
+    "held/xform": 96,
+    "held/multi_div": 24,
+    "held/centre_fused": 2,
+    "held/top_trace": 16,
+    "held/emit_scan": 1,
+    "held/restore_divide": 8,
+    "held/emit_key_closing": 1,
+    "held/close_gauge": 1
+  },
+  "events": [
+    {
+      "name": "held/open_gauge",
+      "start": 0,
+      "end": 10800437,
+      "static_T": 0
+    },
+    {
+      "name": "held/emit_key_prefix",
+      "start": 10800438,
+      "end": 20260494,
+      "static_T": 90647
+    },
+    {
+      "name": "held/scalar_div",
+      "start": 20264117,
+      "end": 20268315,
+      "static_T": 150
+    },
+    {
+      "name": "held/xform",
+      "start": 20399244,
+      "end": 20427309,
+      "static_T": 672
+    },
+    {
+      "name": "held/multi_div",
+      "start": 20457813,
+      "end": 20488687,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 20488688,
+      "end": 20515090,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 20527871,
+      "end": 20554273,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 20567054,
+      "end": 20593456,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 20690702,
+      "end": 20714720,
+      "static_T": 588
+    },
+    {
+      "name": "held/multi_div",
+      "start": 20737497,
+      "end": 20768371,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 20768592,
+      "end": 20791161,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 20800374,
+      "end": 20822943,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 20832156,
+      "end": 20854725,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 20930029,
+      "end": 20951120,
+      "static_T": 504
+    },
+    {
+      "name": "held/multi_div",
+      "start": 20967325,
+      "end": 20998199,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 20998448,
+      "end": 21017694,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 21023886,
+      "end": 21043132,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 21049324,
+      "end": 21068570,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 21124727,
+      "end": 21142004,
+      "static_T": 420
+    },
+    {
+      "name": "held/multi_div",
+      "start": 21152530,
+      "end": 21183404,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 21183657,
+      "end": 21199301,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 21203177,
+      "end": 21218821,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 21222697,
+      "end": 21238341,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 21279036,
+      "end": 21293101,
+      "static_T": 336
+    },
+    {
+      "name": "held/multi_div",
+      "start": 21299650,
+      "end": 21330524,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 21330721,
+      "end": 21342942,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 21345122,
+      "end": 21357343,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 21359523,
+      "end": 21371744,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 21400500,
+      "end": 21410781,
+      "static_T": 252
+    },
+    {
+      "name": "held/multi_div",
+      "start": 21414081,
+      "end": 21444955,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 21445244,
+      "end": 21453857,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 21454750,
+      "end": 21463363,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 21464256,
+      "end": 21472869,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 21493125,
+      "end": 21500053,
+      "static_T": 168
+    },
+    {
+      "name": "held/multi_div",
+      "start": 21501205,
+      "end": 21532079,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 21532140,
+      "end": 21537293,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 21537491,
+      "end": 21542644,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 21542842,
+      "end": 21547995,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 21563078,
+      "end": 21566245,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 21566461,
+      "end": 21597335,
+      "static_T": 657
+    },
+    {
+      "name": "held/xform",
+      "start": 21597512,
+      "end": 21599126,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 21599127,
+      "end": 21600741,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 21600742,
+      "end": 21602356,
+      "static_T": 42
+    },
+    {
+      "name": "held/scalar_div",
+      "start": 21602359,
+      "end": 21606557,
+      "static_T": 150
+    },
+    {
+      "name": "held/centre_fused",
+      "start": 21602358,
+      "end": 21670230,
+      "static_T": 2166
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21602357,
+      "end": 21670231,
+      "static_T": 2166
+    },
+    {
+      "name": "held/xform",
+      "start": 21670232,
+      "end": 21671718,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 21683581,
+      "end": 21686492,
+      "static_T": 84
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21548749,
+      "end": 21720928,
+      "static_T": 4122
+    },
+    {
+      "name": "held/xform",
+      "start": 21721652,
+      "end": 21726555,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 21780838,
+      "end": 21787386,
+      "static_T": 168
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21475293,
+      "end": 21823640,
+      "static_T": 6978
+    },
+    {
+      "name": "held/xform",
+      "start": 21825961,
+      "end": 21834053,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 21939686,
+      "end": 21949294,
+      "static_T": 252
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21377152,
+      "end": 21988715,
+      "static_T": 10536
+    },
+    {
+      "name": "held/xform",
+      "start": 21994033,
+      "end": 22005471,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 22159087,
+      "end": 22172231,
+      "static_T": 336
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21247529,
+      "end": 22215616,
+      "static_T": 14790
+    },
+    {
+      "name": "held/xform",
+      "start": 22224742,
+      "end": 22239283,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 22481918,
+      "end": 22497938,
+      "static_T": 420
+    },
+    {
+      "name": "held/fwalk",
+      "start": 21082967,
+      "end": 22546616,
+      "static_T": 19716
+    },
+    {
+      "name": "held/xform",
+      "start": 22560918,
+      "end": 22578897,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 22952491,
+      "end": 22972183,
+      "static_T": 504
+    },
+    {
+      "name": "held/fwalk",
+      "start": 20875557,
+      "end": 23027483,
+      "static_T": 25314
+    },
+    {
+      "name": "held/xform",
+      "start": 23048160,
+      "end": 23069168,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 23612356,
+      "end": 23634719,
+      "static_T": 588
+    },
+    {
+      "name": "held/fwalk",
+      "start": 20621710,
+      "end": 23697458,
+      "static_T": 31584
+    },
+    {
+      "name": "held/xform",
+      "start": 23725627,
+      "end": 23750205,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 24508138,
+      "end": 24534247,
+      "static_T": 672
+    },
+    {
+      "name": "held/fwalk",
+      "start": 20313128,
+      "end": 24605256,
+      "static_T": 38526
+    },
+    {
+      "name": "held/top_trace",
+      "start": 24671827,
+      "end": 24674812,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 24778219,
+      "end": 24781204,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 24885405,
+      "end": 24888390,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 24993341,
+      "end": 24996326,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 25101267,
+      "end": 25104252,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 25208971,
+      "end": 25211956,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 25316561,
+      "end": 25319546,
+      "static_T": 84
+    },
+    {
+      "name": "held/top_trace",
+      "start": 25422689,
+      "end": 25425674,
+      "static_T": 84
+    },
+    {
+      "name": "held/finish_map",
+      "start": 20260495,
+      "end": 25508334,
+      "static_T": 43632
+    },
+    {
+      "name": "held/emit_scan",
+      "start": 25508335,
+      "end": 30972293,
+      "static_T": 44286
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31032380,
+      "end": 31045348,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31051570,
+      "end": 31064538,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31101800,
+      "end": 31104785,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31184842,
+      "end": 31197810,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31204032,
+      "end": 31217000,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31254166,
+      "end": 31257151,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31338008,
+      "end": 31350976,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31357198,
+      "end": 31370166,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31407526,
+      "end": 31410511,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31491766,
+      "end": 31504734,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31510956,
+      "end": 31523924,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31561212,
+      "end": 31564197,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31645508,
+      "end": 31658476,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31664698,
+      "end": 31677666,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31715008,
+      "end": 31717993,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31799130,
+      "end": 31812098,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31818320,
+      "end": 31831288,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 31868646,
+      "end": 31871631,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31952148,
+      "end": 31965116,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 31971338,
+      "end": 31984306,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 32021590,
+      "end": 32024575,
+      "static_T": 84
+    },
+    {
+      "name": "held/multi_div",
+      "start": 32104862,
+      "end": 32117830,
+      "static_T": 291
+    },
+    {
+      "name": "held/multi_div",
+      "start": 32124052,
+      "end": 32137020,
+      "static_T": 291
+    },
+    {
+      "name": "held/top_trace",
+      "start": 32174104,
+      "end": 32177089,
+      "static_T": 84
+    },
+    {
+      "name": "held/scalar_div",
+      "start": 32217084,
+      "end": 32219952,
+      "static_T": 108
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 32283880,
+      "end": 32435484,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 32435509,
+      "end": 32463574,
+      "static_T": 672
+    },
+    {
+      "name": "held/xform",
+      "start": 33223269,
+      "end": 33249671,
+      "static_T": 630
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 33307006,
+      "end": 33458610,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 33458855,
+      "end": 33482873,
+      "static_T": 588
+    },
+    {
+      "name": "held/xform",
+      "start": 34027749,
+      "end": 34050318,
+      "static_T": 546
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 34092839,
+      "end": 34244443,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 34244716,
+      "end": 34265807,
+      "static_T": 504
+    },
+    {
+      "name": "held/xform",
+      "start": 34641157,
+      "end": 34660403,
+      "static_T": 462
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 34689965,
+      "end": 34841569,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 34841846,
+      "end": 34859123,
+      "static_T": 420
+    },
+    {
+      "name": "held/xform",
+      "start": 35103540,
+      "end": 35119184,
+      "static_T": 378
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 35138250,
+      "end": 35289854,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 35290075,
+      "end": 35304140,
+      "static_T": 336
+    },
+    {
+      "name": "held/xform",
+      "start": 35459578,
+      "end": 35471799,
+      "static_T": 294
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 35482900,
+      "end": 35634504,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 35634817,
+      "end": 35645098,
+      "static_T": 252
+    },
+    {
+      "name": "held/xform",
+      "start": 35752495,
+      "end": 35761108,
+      "static_T": 210
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 35766301,
+      "end": 35917905,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 35917990,
+      "end": 35924918,
+      "static_T": 168
+    },
+    {
+      "name": "held/xform",
+      "start": 35980805,
+      "end": 35985958,
+      "static_T": 126
+    },
+    {
+      "name": "held/restore_divide",
+      "start": 35987554,
+      "end": 36139158,
+      "static_T": 573
+    },
+    {
+      "name": "held/xform",
+      "start": 36139359,
+      "end": 36142526,
+      "static_T": 84
+    },
+    {
+      "name": "held/xform",
+      "start": 36155921,
+      "end": 36157535,
+      "static_T": 42
+    },
+    {
+      "name": "held/scalar_div",
+      "start": 36221186,
+      "end": 36246907,
+      "static_T": 177
+    },
+    {
+      "name": "held/centre_fused",
+      "start": 36157537,
+      "end": 36246908,
+      "static_T": 2193
+    },
+    {
+      "name": "held/fwalk",
+      "start": 36157536,
+      "end": 36246909,
+      "static_T": 2193
+    },
+    {
+      "name": "held/xform",
+      "start": 36246910,
+      "end": 36248396,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 36248397,
+      "end": 36249883,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 36249884,
+      "end": 36251370,
+      "static_T": 42
+    },
+    {
+      "name": "held/xform",
+      "start": 36485543,
+      "end": 36488454,
+      "static_T": 84
+    },
+    {
+      "name": "held/fwalk",
+      "start": 35986712,
+      "end": 36585226,
+      "static_T": 4311
+    },
+    {
+      "name": "held/xform",
+      "start": 36585950,
+      "end": 36590853,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 36591017,
+      "end": 36595920,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 36596084,
+      "end": 36600987,
+      "static_T": 126
+    },
+    {
+      "name": "held/xform",
+      "start": 36835908,
+      "end": 36842456,
+      "static_T": 168
+    },
+    {
+      "name": "held/fwalk",
+      "start": 35763532,
+      "end": 36942740,
+      "static_T": 7329
+    },
+    {
+      "name": "held/xform",
+      "start": 36945061,
+      "end": 36953153,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 36953957,
+      "end": 36962049,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 36962853,
+      "end": 36970945,
+      "static_T": 210
+    },
+    {
+      "name": "held/xform",
+      "start": 37208218,
+      "end": 37217826,
+      "static_T": 252
+    },
+    {
+      "name": "held/fwalk",
+      "start": 35477207,
+      "end": 37323663,
+      "static_T": 11049
+    },
+    {
+      "name": "held/xform",
+      "start": 37328981,
+      "end": 37340419,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 37342481,
+      "end": 37353919,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 37355981,
+      "end": 37367419,
+      "static_T": 294
+    },
+    {
+      "name": "held/xform",
+      "start": 37607791,
+      "end": 37620935,
+      "static_T": 336
+    },
+    {
+      "name": "held/fwalk",
+      "start": 35128372,
+      "end": 37734688,
+      "static_T": 15465
+    },
+    {
+      "name": "held/xform",
+      "start": 37743814,
+      "end": 37758355,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 37762113,
+      "end": 37776654,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 37780412,
+      "end": 37794953,
+      "static_T": 378
+    },
+    {
+      "name": "held/xform",
+      "start": 38039346,
+      "end": 38055366,
+      "static_T": 420
+    },
+    {
+      "name": "held/fwalk",
+      "start": 34674800,
+      "end": 38179270,
+      "static_T": 20553
+    },
+    {
+      "name": "held/xform",
+      "start": 38193572,
+      "end": 38211551,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 38217628,
+      "end": 38235607,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 38241684,
+      "end": 38259663,
+      "static_T": 462
+    },
+    {
+      "name": "held/xform",
+      "start": 38509757,
+      "end": 38529449,
+      "static_T": 504
+    },
+    {
+      "name": "held/fwalk",
+      "start": 34071150,
+      "end": 38666259,
+      "static_T": 26313
+    },
+    {
+      "name": "held/xform",
+      "start": 38686936,
+      "end": 38707944,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 38717024,
+      "end": 38738032,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 38747112,
+      "end": 38768120,
+      "static_T": 546
+    },
+    {
+      "name": "held/xform",
+      "start": 39024774,
+      "end": 39047137,
+      "static_T": 588
+    },
+    {
+      "name": "held/fwalk",
+      "start": 33277925,
+      "end": 39198620,
+      "static_T": 32745
+    },
+    {
+      "name": "held/xform",
+      "start": 39226789,
+      "end": 39251367,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 39264005,
+      "end": 39288583,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 39301221,
+      "end": 39325799,
+      "static_T": 630
+    },
+    {
+      "name": "held/xform",
+      "start": 39589886,
+      "end": 39615995,
+      "static_T": 672
+    },
+    {
+      "name": "held/fwalk",
+      "start": 32246101,
+      "end": 39784202,
+      "static_T": 39849
+    },
+    {
+      "name": "held/scalar_div",
+      "start": 39829015,
+      "end": 39854736,
+      "static_T": 177
+    },
+    {
+      "name": "held/finish_map",
+      "start": 30972294,
+      "end": 39856654,
+      "static_T": 49032
+    },
+    {
+      "name": "held/emit_key_closing",
+      "start": 39856655,
+      "end": 53920531,
+      "static_T": 105749
+    },
+    {
+      "name": "held/close_gauge",
+      "start": 53920532,
+      "end": 58271222,
+      "static_T": 0
+    }
+  ]
+}
