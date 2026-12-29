@@ -48,16 +48,44 @@ def structural(table):
     return min(range(len(table)),key=rank)
 
 
-def deploy(programs,queries,observe,*,predictor=None,weights=None,heuristic=None):
+def deploy(programs,queries,observe,*,predictor=None,weights=None,heuristic=None,planning="legacy"):
     if (len(programs)!=8 or not 2<=len(queries)<=128 or len(set(map(tuple,queries)))!=len(queries)
         or any(not 1<=len(q)<=9 or any(type(v) is not int or abs(v)>10 for v in q) for q in queries)
         or not callable(observe)):
         raise ValueError('eight hypotheses and distinct probes required')
+    if planning not in ('legacy','lazy','bounded','incremental'):raise ValueError('invalid planner')
     if (predictor is None)!=(weights is None):raise ValueError('incomplete policy')
     if heuristic not in (None,'longest','diverse','fixed') or (predictor is not None and heuristic is not None):
         raise ValueError('invalid heuristic')
     if any(not 1<=len(p)<=5 or any(type(i) is not int or not 0<=i<24 for i in p) for p in programs):
         raise ValueError('invalid program')
+    if planning != 'legacy':
+        from .verified_probe_plan import CachedPlan
+        plan=CachedPlan(programs,queries,bound=planning in ('bounded','incremental'),incremental=planning=='incremental')
+        work=0
+        if predictor is None and heuristic is None:
+            first=plan.first()
+        elif heuristic is not None:
+            first=0 if heuristic=='fixed' else max(range(len(queries)),
+                key=lambda j:(len(queries[j]),len(set(queries[j]))) if heuristic=='longest'
+                else (len(set(queries[j])),len(queries[j])))
+        else:
+            z=np.tanh(predictor.encode(context(programs,queries)))
+            scores=z@weights
+            if not np.isfinite(scores).all():raise ValueError('invalid weights')
+            first=int(scores.argmax());work=24
+        first_values=[plan.value(first,i) for i in range(8)]
+        value=observe(queries[first]);value=None if value is None else tuple(value)
+        live=[i for i in range(8) if first_values[i]==value]
+        if not live:
+            return dict(answer=None,actions=[first],executions=work+plan.executions,status='out_of_pool')
+        j,_=plan.second(first,live)
+        second_values={i:plan.value(j,i) for i in live}
+        value=observe(queries[j]);value=None if value is None else tuple(value)
+        live=[i for i in live if second_values[i]==value]
+        return dict(answer=programs[live[0]] if live else None,actions=[first,j],
+                    executions=work+plan.executions,
+                    status='sample_consistent' if live else 'out_of_pool',survivors=len(live))
     if predictor is None and heuristic is None:
         table=[[output(p,q) for p in programs] for q in queries]
         first=structural(table);work=8*len(queries)

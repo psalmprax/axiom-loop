@@ -1,0 +1,435 @@
+{
+  "accepted": true,
+  "baseline": {
+    "development": {
+      "executions": 60596,
+      "mismatches": 0,
+      "policies": {
+        "exact": {
+          "answers": 512,
+          "cases": 512,
+          "executions": 49152,
+          "judge_predictions": 16384,
+          "mismatches": 0,
+          "observation_calls": 1024
+        },
+        "longest": {
+          "answers": 512,
+          "cases": 512,
+          "executions": 11444,
+          "judge_predictions": 16384,
+          "mismatches": 0,
+          "observation_calls": 1024
+        }
+      },
+      "seconds": 0.8995685040000012
+    },
+    "validation": {
+      "executions": 180886,
+      "mismatches": 0,
+      "policies": {
+        "exact": {
+          "answers": 1531,
+          "cases": 1536,
+          "executions": 147456,
+          "judge_predictions": 49152,
+          "mismatches": 0,
+          "observation_calls": 3072
+        },
+        "longest": {
+          "answers": 1530,
+          "cases": 1536,
+          "executions": 33430,
+          "judge_predictions": 49152,
+          "mismatches": 0,
+          "observation_calls": 3072
+        }
+      },
+      "seconds": 3.026018679999993
+    }
+  },
+  "final_identity": "incremental",
+  "holdout": [
+    {
+      "baseline": {
+        "executions": 184560,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1519,
+            "cases": 1536,
+            "executions": 147456,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1518,
+            "cases": 1536,
+            "executions": 37104,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 4.580196540000031
+      },
+      "selected": {
+        "executions": 95557,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1519,
+            "cases": 1536,
+            "executions": 73366,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1518,
+            "cases": 1536,
+            "executions": 22191,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 1.0259191229999942
+      },
+      "spec": [
+        627233,
+        5,
+        192
+      ]
+    },
+    {
+      "baseline": {
+        "executions": 186364,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1528,
+            "cases": 1536,
+            "executions": 147456,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1523,
+            "cases": 1536,
+            "executions": 38908,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 4.2823593220000475
+      },
+      "selected": {
+        "executions": 101385,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1528,
+            "cases": 1536,
+            "executions": 77213,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1523,
+            "cases": 1536,
+            "executions": 24172,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 1.6310082609999768
+      },
+      "spec": [
+        627234,
+        5,
+        192
+      ]
+    }
+  ],
+  "identity": {
+    "baseline_commit": "b574ad7af663c095883bc000ce8b9d85203bff75",
+    "candidate_order": [
+      "lazy",
+      "bounded",
+      "incremental"
+    ],
+    "development": [
+      627231,
+      3,
+      64
+    ],
+    "files": {
+      "axiom_loop/investigation/sequential_probe.py": "9a23b2c0d103a4ef0113f0c92eb53d4f51a6acce86f8375bb8845ca598ba724e",
+      "axiom_loop/investigation/verified_probe_plan.py": "bf9bf261bd561f6d2ea283b66e851fe2e1355473a8f404fc4eb36b8ef4e2a934",
+      "axiom_loop/research/verify.py": "2f622732139f16b8897640ceb2457fa043db973f525f0a0efddea8f67030a795",
+      "scripts/bench_predictive_queries.py": "a954c521b8c02a5d27e6bf11d7bcd06767a6abaa6e9fc8e4763ecab049334222",
+      "scripts/bench_verified_probe_loop.py": "c0868cbe06c41112208dd0d853f932fee0e445c152dbc97e8913f86fbe21c638"
+    },
+    "holdout": [
+      [
+        627233,
+        5,
+        192
+      ],
+      [
+        627234,
+        5,
+        192
+      ]
+    ],
+    "independent_dsl_sha256": "17b0c2b88d246216d0a657e315ea4196f19318576ecf61988c1b2038ce6c9736",
+    "policies": [
+      "exact",
+      "longest"
+    ],
+    "validation": [
+      627232,
+      4,
+      192
+    ]
+  },
+  "incumbent": "incremental",
+  "limitations": [
+    "Finite candidate family, not a global search lower bound.",
+    "Same classical interpreter policy: no neural/quantum advantage asserted.",
+    "Judge agreement is on finite generated DSL probes, not all inputs.",
+    "Elapsed time is descriptive, not selection criterion."
+  ],
+  "plateau_criterion": "Finite ordered exact refinements exhausted; strict reduction required in total validation executions with no policy regressions.",
+  "rounds": [
+    {
+      "accepted": true,
+      "candidate": "lazy",
+      "development": {
+        "executions": 33720,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 26771,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          },
+          "longest": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 6949,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          }
+        },
+        "seconds": 0.28914601500002846
+      },
+      "incumbent": "lazy",
+      "incumbent_metrics": {
+        "executions": 83883,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64728,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 19155,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.8227638779999893
+      },
+      "validation": {
+        "executions": 83883,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64728,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 19155,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.8227638779999893
+      }
+    },
+    {
+      "accepted": false,
+      "candidate": "bounded",
+      "development": {
+        "executions": 33720,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 26771,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          },
+          "longest": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 6949,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          }
+        },
+        "seconds": 0.3085341760000233
+      },
+      "incumbent": "lazy",
+      "incumbent_metrics": {
+        "executions": 83883,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64728,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 19155,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.8227638779999893
+      },
+      "validation": {
+        "executions": 83883,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64728,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 19155,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.8697559099999808
+      }
+    },
+    {
+      "accepted": true,
+      "candidate": "incremental",
+      "development": {
+        "executions": 33464,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 26587,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          },
+          "longest": {
+            "answers": 512,
+            "cases": 512,
+            "executions": 6877,
+            "judge_predictions": 16384,
+            "mismatches": 0,
+            "observation_calls": 1024
+          }
+        },
+        "seconds": 0.27739285200004815
+      },
+      "incumbent": "incremental",
+      "incumbent_metrics": {
+        "executions": 83084,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64216,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 18868,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.9732352629999923
+      },
+      "validation": {
+        "executions": 83084,
+        "mismatches": 0,
+        "policies": {
+          "exact": {
+            "answers": 1531,
+            "cases": 1536,
+            "executions": 64216,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          },
+          "longest": {
+            "answers": 1530,
+            "cases": 1536,
+            "executions": 18868,
+            "judge_predictions": 49152,
+            "mismatches": 0,
+            "observation_calls": 3072
+          }
+        },
+        "seconds": 0.9732352629999923
+      }
+    }
+  ],
+  "selection_frozen": true
+}
