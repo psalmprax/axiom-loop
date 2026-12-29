@@ -1,0 +1,36 @@
+{
+ "build_stdout": "NARROW_CONVERTER {'extra_window': 11, 'extra_transpose': False, 'forward_frames': [17, 14, 11], 'transpose_frames': [17, 14]}\nBUILT {\"mode\": \"full\", \"closing_census\": {\"fused_crt_synthesis.py:emit_closing:unguarded\": 33}, \"np\": 1, \"num_qubits\": 889, \"static_toffoli_like\": 333740, \"seconds\": 236.8}",
+ "unretained_sha256": "e5f9cc1169db6630ca9d4210302a50808b1b280ae5707c62fe9a260ae1191a4f",
+ "build_seconds": 238.3,
+ "andmerge": {
+  "census": {
+   "all_blocked_same": 433,
+   "all_blocked": 3451,
+   "all_t2free": 3,
+   "chosen_t2free": 3,
+   "all_t1free": 1,
+   "chosen_t1free": 1
+  },
+  "toffolis_removed": 4
+ },
+ "rankmerge": {
+  "census": {},
+  "toffolis_removed": 0
+ },
+ "unretained_qubits": 889,
+ "unretained_static_toffoli_like": 333740,
+ "retention": {
+  "duplicate_pairs": 3940,
+  "pairs_considered": 3940,
+  "hosted": 52,
+  "hops": 0,
+  "on_extra": 0,
+  "extra_qubits": 0,
+  "toffolis_saved": 52,
+  "new_bits": 52
+ },
+ "qubits": 889,
+ "static_toffoli_like": 333684,
+ "output_sha256": "3c03fa53dd86be8e2ea3caa5d37597d371bc49426605a57a6ae8d31adc3c2ef3",
+ "seconds": 456.5
+}
