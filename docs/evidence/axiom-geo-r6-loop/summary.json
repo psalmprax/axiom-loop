@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "label": "primary",
+      "before": [
+        6922,
+        6664
+      ],
+      "after": [
+        6190,
+        6112
+      ],
+      "reduction_pct": 10.57497832996244,
+      "root_sha": "47c27a2565eacfc4eb67801ebf9558c365424945ce2cdaa4d384cdc05604ef17",
+      "final_sha": "089b1bfe85df2f6b559dd2e90077478bac96b5d082f973353b45effecff5fbec",
+      "rounds": 11,
+      "accepted": 6,
+      "depth": 1,
+      "wires": 288,
+      "ccx": 594,
+      "plateau_confirmed": true
+    },
+    {
+      "label": "second",
+      "before": [
+        6702,
+        6442
+      ],
+      "after": [
+        5998,
+        5880
+      ],
+      "reduction_pct": 10.5043270665473,
+      "root_sha": "e39561808d0aeb995bcbd2ac3d7d455e8db923d8f7639383235dde098b0c68b8",
+      "final_sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+      "rounds": 10,
+      "accepted": 5,
+      "depth": 1,
+      "wires": 288,
+      "ccx": 594,
+      "plateau_confirmed": true
+    },
+    {
+      "label": "fresh1",
+      "before": [
+        6859,
+        6625
+      ],
+      "after": [
+        5976,
+        5942
+      ],
+      "reduction_pct": 12.873596734217816,
+      "root_sha": "a2347a13e604fdb61bb85e2347abbe91051c0b04278e6ac4631292dfbfbb9106",
+      "final_sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+      "rounds": 16,
+      "accepted": 11,
+      "depth": 1,
+      "wires": 288,
+      "ccx": 594,
+      "plateau_confirmed": true
+    },
+    {
+      "label": "fresh2",
+      "before": [
+        6833,
+        6551
+      ],
+      "after": [
+        6196,
+        6094
+      ],
+      "reduction_pct": 9.322405971022977,
+      "root_sha": "53361f21acc46ec0fbfb6eed7efbedbdb121c839bd02435e95d8389988e49fe8",
+      "final_sha": "b1d41a161ee03cf2bdd34b467d3a4b4dc3e3d6310458e91745ff8ff5e698c2ce",
+      "rounds": 10,
+      "accepted": 5,
+      "depth": 1,
+      "wires": 288,
+      "ccx": 594,
+      "plateau_confirmed": true
+    },
+    {
+      "label": "fresh3",
+      "before": [
+        7033,
+        6769
+      ],
+      "after": [
+        6233,
+        6201
+      ],
+      "reduction_pct": 11.374946679937437,
+      "root_sha": "80575724070c1e428b5ce0a95c6b73d9a2c4afdf332deebc4a25c54244365ed0",
+      "final_sha": "3a77dea1f11150551c1c9bbd106b94fded6ebeea0471ce48f7c900a0f2841072",
+      "rounds": 9,
+      "accepted": 4,
+      "depth": 1,
+      "wires": 288,
+      "ccx": 594,
+      "plateau_confirmed": true
+    }
+  ],
+  "total_before": 34349,
+  "total_after": 30593,
+  "total_saved": 3756,
+  "reduction_pct": 10.934816151853038,
+  "cx_equivalent_before": 33051,
+  "cx_equivalent_after": 30229,
+  "cx_equivalent_reduction_pct": 8.538319566730205,
+  "accepted_rounds": 31,
+  "all_rounds": 56,
+  "deterministic_trials": 46495,
+  "random_trials": 13120,
+  "post_resynthesis_candidates": 159,
+  "checkpoint_native_shots": 7936,
+  "selected_final_native_shots": 10240,
+  "matched_r5_native_shots": 5120,
+  "all_converged": true,
+  "complete_decoder": false
+}

@@ -1,0 +1,169 @@
+{
+  "label": "fresh1",
+  "root_sha": "a2347a13e604fdb61bb85e2347abbe91051c0b04278e6ac4631292dfbfbb9106",
+  "final_sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+  "before": [
+    6859,
+    6625
+  ],
+  "after": [
+    5976,
+    5942
+  ],
+  "accepted_rounds": [
+    {
+      "round": 1,
+      "cost": [
+        6325,
+        6335
+      ],
+      "sha": "7d0776c852b4602f639b816b2a45c219a2ac7221baa5072bd7112842a79ca686",
+      "shots": 256
+    },
+    {
+      "round": 2,
+      "cost": [
+        6278,
+        6290
+      ],
+      "sha": "64e9d85ce7e2680d80a3897ad41a74dc3ac4c0a1e66605a7f760398c4070d9b8",
+      "shots": 256
+    },
+    {
+      "round": 3,
+      "cost": [
+        6258,
+        6286
+      ],
+      "sha": "69b959f5f47738b731273854ceb84970af7b5407697031472c6720a5a644fc9e",
+      "shots": 256
+    },
+    {
+      "round": 4,
+      "cost": [
+        6252,
+        6268
+      ],
+      "sha": "aab4741df8343435f3e53e63ab67b017d9e7bee42be8f94abc8a6b74aed3568a",
+      "shots": 256
+    },
+    {
+      "round": 5,
+      "cost": [
+        6243,
+        6259
+      ],
+      "sha": "d0f24ec71d03c36f9d49eafdadc3ba7030c82950fb38c8fd0ee7466fbb7804a3",
+      "shots": 256
+    },
+    {
+      "round": 8,
+      "cost": [
+        6180,
+        6130
+      ],
+      "sha": "e52a4af16fb14722d9fb8a39275280ea0d567c41502ae36faa687682ef4a8e04",
+      "shots": 256
+    },
+    {
+      "round": 9,
+      "cost": [
+        6108,
+        6082
+      ],
+      "sha": "93c95dacb85515c192cfc450dc0e13be4598a160205bb0d50b494276c19a8c10",
+      "shots": 256
+    },
+    {
+      "round": 10,
+      "cost": [
+        5995,
+        5969
+      ],
+      "sha": "ca15976c20b7d5c99214343c3769f4c137416804a125f3973f568800c22e5ab4",
+      "shots": 256
+    },
+    {
+      "round": 11,
+      "cost": [
+        5983,
+        5945
+      ],
+      "sha": "ecc1832d882ad481facb87ec6d8f14b6955e4475c541913c452c44f48fb32b22",
+      "shots": 256
+    },
+    {
+      "round": 12,
+      "cost": [
+        5978,
+        5944
+      ],
+      "sha": "b47b1b82822289d2ec472c5e736f28e9e4face4a1772c887762aeaa084369320",
+      "shots": 256
+    },
+    {
+      "round": 13,
+      "cost": [
+        5976,
+        5942
+      ],
+      "sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+      "shots": 256
+    }
+  ],
+  "all_rounds": 16,
+  "deterministic_trials": 10350,
+  "random_trials": 2880,
+  "post_resynthesis_candidates": 40,
+  "valid_final_plateau": true,
+  "root_depth": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 6859,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 6085,
+      "34": 180,
+      "49": 594
+    }
+  },
+  "final_depth": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 5976,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 5102,
+      "34": 280,
+      "49": 594
+    }
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 5976,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00016417400001955684
+  },
+  "matched_native": {
+    "shots": 1024,
+    "operations": 6859,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00018595799997456197
+  },
+  "checkpoint_shots": 2816,
+  "scope": "bounded-local fixed point, not globally minimal"
+}

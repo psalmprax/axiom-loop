@@ -1,0 +1,533 @@
+{
+  "label": "primary",
+  "root_sha": "47c27a2565eacfc4eb67801ebf9558c365424945ce2cdaa4d384cdc05604ef17",
+  "root_cost": [
+    6922,
+    6664
+  ],
+  "current_file": "round-006.kmb",
+  "current_sha": "089b1bfe85df2f6b559dd2e90077478bac96b5d082f973353b45effecff5fbec",
+  "current_cost": [
+    6190,
+    6112
+  ],
+  "stalls": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "before": [
+        6922,
+        6664
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6279,
+              6213
+            ]
+          }
+        ]
+      },
+      "after": [
+        6279,
+        6213
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-001.kmb",
+      "sha": "270de991f47018f71965cfd668df85b6e5ec181e588bb7acca050074f71d941a",
+      "native": {
+        "shots": 256,
+        "operations": 6279,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.780299997264592e-05
+      }
+    },
+    {
+      "round": 2,
+      "before": [
+        6279,
+        6213
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6259,
+              6187
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6224,
+              6158
+            ]
+          }
+        ]
+      },
+      "after": [
+        6224,
+        6158
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-002.kmb",
+      "sha": "231bc287d2725e3452a4cd7e222a2be342c8818d7a7d0821a0f8f3d96545b78a",
+      "native": {
+        "shots": 256,
+        "operations": 6224,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.826099998922473e-05
+      }
+    },
+    {
+      "round": 3,
+      "before": [
+        6224,
+        6158
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-pairs",
+            "cost": [
+              6223,
+              6157
+            ]
+          },
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6207,
+              6141
+            ]
+          }
+        ]
+      },
+      "after": [
+        6207,
+        6141
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-003.kmb",
+      "sha": "b1ddd5b2ce8200c126262af889d7cb1aa94650e122f7ce07612bc92455832d58",
+      "native": {
+        "shots": 256,
+        "operations": 6207,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.679900001747228e-05
+      }
+    },
+    {
+      "round": 4,
+      "before": [
+        6207,
+        6141
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6195,
+              6129
+            ]
+          }
+        ]
+      },
+      "after": [
+        6195,
+        6129
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-004.kmb",
+      "sha": "d71347dc311037d24cb1c525cdf27cb4f4de8e232b7c4890cce4adb76f0e6123",
+      "native": {
+        "shots": 256,
+        "operations": 6195,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.411000000459353e-05
+      }
+    },
+    {
+      "round": 5,
+      "before": [
+        6195,
+        6129
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6193,
+              6121
+            ]
+          }
+        ]
+      },
+      "after": [
+        6193,
+        6121
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-005.kmb",
+      "sha": "6ea4297c574a5f2848f661f2bd4c5ae2f787f2bdc9c4493b98dd0d786340d77a",
+      "native": {
+        "shots": 256,
+        "operations": 6193,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.5427000003428475e-05
+      }
+    },
+    {
+      "round": 6,
+      "before": [
+        6193,
+        6121
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6190,
+              6112
+            ]
+          }
+        ]
+      },
+      "after": [
+        6190,
+        6112
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-006.kmb",
+      "sha": "089b1bfe85df2f6b559dd2e90077478bac96b5d082f973353b45effecff5fbec",
+      "native": {
+        "shots": 256,
+        "operations": 6190,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 0.00015773399999829962
+      }
+    },
+    {
+      "round": 7,
+      "before": [
+        6190,
+        6112
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1786,
+        "random_trials": 320,
+        "distinct_trajectories": 2035,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        6190,
+        6112
+      ]
+    },
+    {
+      "round": 8,
+      "before": [
+        6190,
+        6112
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1786,
+        "random_trials": 320,
+        "distinct_trajectories": 2041,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        6190,
+        6112
+      ]
+    },
+    {
+      "round": 9,
+      "audit_version": 2,
+      "before": [
+        6190,
+        6112
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1786,
+        "random_trials": 320,
+        "distinct_trajectories": 2048,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": []
+      },
+      "after": [
+        6190,
+        6112
+      ]
+    },
+    {
+      "round": 10,
+      "audit_version": 2,
+      "before": [
+        6190,
+        6112
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1786,
+        "random_trials": 320,
+        "distinct_trajectories": 2033,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": []
+      },
+      "after": [
+        6190,
+        6112
+      ]
+    },
+    {
+      "round": 11,
+      "audit_version": 4,
+      "before": [
+        6190,
+        6112
+      ],
+      "accepted": false,
+      "confirmation": true,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1786,
+        "random_trials": 1280,
+        "distinct_trajectories": 2857,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 13,
+        "sweep_paths": [
+          {
+            "path": "RR",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          },
+          {
+            "path": "RL",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          },
+          {
+            "path": "LR",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          },
+          {
+            "path": "LL",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          },
+          {
+            "path": "RLR",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          },
+          {
+            "path": "LRL",
+            "cost": [
+              6190,
+              6112
+            ],
+            "improves": false
+          }
+        ],
+        "screened": []
+      },
+      "after": [
+        6190,
+        6112
+      ]
+    }
+  ],
+  "status": "converged_bounded_neighbourhood",
+  "config": {
+    "seed": 540000,
+    "random_trials": 320,
+    "shortlist": 5,
+    "plateau": 2
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 6190,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0002864059999865276
+  },
+  "final_sha": "089b1bfe85df2f6b559dd2e90077478bac96b5d082f973353b45effecff5fbec",
+  "audit_policy_history": [
+    {
+      "through_round": 8,
+      "previous_version": 1,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Always screen nonempty post-resynthesis shortlist; reopen plateau"
+    },
+    {
+      "through_round": 10,
+      "previous_version": 2,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Add bounded two/three-sweep lookahead"
+    },
+    {
+      "through_round": 10,
+      "previous_version": 3,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Mandatory 4x random / 2x shortlist confirmation"
+    }
+  ],
+  "audit_version": 4,
+  "lookahead_audit": {
+    "source_sha": "089b1bfe85df2f6b559dd2e90077478bac96b5d082f973353b45effecff5fbec",
+    "paths": [
+      {
+        "path": "RR",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      },
+      {
+        "path": "RL",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      },
+      {
+        "path": "LR",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      },
+      {
+        "path": "LL",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      },
+      {
+        "path": "RLR",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      },
+      {
+        "path": "LRL",
+        "cost": [
+          6190,
+          6112
+        ],
+        "improves": false
+      }
+    ],
+    "improvement": false
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "audit_version": 4,
+  "label": "primary",
+  "root_sha": "47c27a2565eacfc4eb67801ebf9558c365424945ce2cdaa4d384cdc05604ef17",
+  "root_cost": [
+    6922,
+    6664
+  ],
+  "current_file": "round-001.kmb",
+  "current_sha": "270de991f47018f71965cfd668df85b6e5ec181e588bb7acca050074f71d941a",
+  "current_cost": [
+    6279,
+    6213
+  ],
+  "stalls": 0,
+  "rounds": [
+    {
+      "round": 1,
+      "audit_version": 4,
+      "before": [
+        6922,
+        6664
+      ],
+      "accepted": true,
+      "confirmation": false,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6279,
+              6213
+            ]
+          }
+        ]
+      },
+      "after": [
+        6279,
+        6213
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-001.kmb",
+      "sha": "270de991f47018f71965cfd668df85b6e5ec181e588bb7acca050074f71d941a",
+      "native": {
+        "shots": 256,
+        "operations": 6279,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.644299992331071e-05
+      }
+    }
+  ],
+  "status": "budget_limit",
+  "config": {
+    "seed": 541899,
+    "random_trials": 1,
+    "shortlist": 1,
+    "plateau": 2
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 6279,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00023724599998331541
+  },
+  "final_sha": "270de991f47018f71965cfd668df85b6e5ec181e588bb7acca050074f71d941a"
+}

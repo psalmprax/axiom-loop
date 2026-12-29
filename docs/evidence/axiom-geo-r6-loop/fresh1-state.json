@@ -1,0 +1,764 @@
+{
+  "label": "fresh1",
+  "root_sha": "a2347a13e604fdb61bb85e2347abbe91051c0b04278e6ac4631292dfbfbb9106",
+  "root_cost": [
+    6859,
+    6625
+  ],
+  "current_file": "round-013.kmb",
+  "current_sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+  "current_cost": [
+    5976,
+    5942
+  ],
+  "stalls": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "before": [
+        6859,
+        6625
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "literal-linear",
+            "cost": [
+              6829,
+              6607
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6325,
+              6335
+            ]
+          }
+        ]
+      },
+      "after": [
+        6325,
+        6335
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-001.kmb",
+      "sha": "7d0776c852b4602f639b816b2a45c219a2ac7221baa5072bd7112842a79ca686",
+      "native": {
+        "shots": 256,
+        "operations": 6325,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.525399998556168e-05
+      }
+    },
+    {
+      "round": 2,
+      "before": [
+        6325,
+        6335
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6312,
+              6322
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6278,
+              6290
+            ]
+          }
+        ]
+      },
+      "after": [
+        6278,
+        6290
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-002.kmb",
+      "sha": "64e9d85ce7e2680d80a3897ad41a74dc3ac4c0a1e66605a7f760398c4070d9b8",
+      "native": {
+        "shots": 256,
+        "operations": 6278,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.7625999997080726e-05
+      }
+    },
+    {
+      "round": 3,
+      "before": [
+        6278,
+        6290
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6266,
+              6266
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6258,
+              6286
+            ]
+          }
+        ]
+      },
+      "after": [
+        6258,
+        6286
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-003.kmb",
+      "sha": "69b959f5f47738b731273854ceb84970af7b5407697031472c6720a5a644fc9e",
+      "native": {
+        "shots": 256,
+        "operations": 6258,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 0.00011535199999457291
+      }
+    },
+    {
+      "round": 4,
+      "before": [
+        6258,
+        6286
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6252,
+              6268
+            ]
+          }
+        ]
+      },
+      "after": [
+        6252,
+        6268
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-004.kmb",
+      "sha": "aab4741df8343435f3e53e63ab67b017d9e7bee42be8f94abc8a6b74aed3568a",
+      "native": {
+        "shots": 256,
+        "operations": 6252,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 0.00010807500001419612
+      }
+    },
+    {
+      "round": 5,
+      "before": [
+        6252,
+        6268
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-pairs",
+            "cost": [
+              6249,
+              6265
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6243,
+              6259
+            ]
+          }
+        ]
+      },
+      "after": [
+        6243,
+        6259
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-005.kmb",
+      "sha": "d0f24ec71d03c36f9d49eafdadc3ba7030c82950fb38c8fd0ee7466fbb7804a3",
+      "native": {
+        "shots": 256,
+        "operations": 6243,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.481300001657473e-05
+      }
+    },
+    {
+      "round": 6,
+      "before": [
+        6243,
+        6259
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1741,
+        "random_trials": 320,
+        "distinct_trajectories": 2003,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        6243,
+        6259
+      ]
+    },
+    {
+      "round": 7,
+      "before": [
+        6243,
+        6259
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1741,
+        "random_trials": 320,
+        "distinct_trajectories": 2006,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        6243,
+        6259
+      ]
+    },
+    {
+      "round": 8,
+      "audit_version": 2,
+      "before": [
+        6243,
+        6259
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1741,
+        "random_trials": 320,
+        "distinct_trajectories": 2014,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": [
+          {
+            "label": "walk-317-left",
+            "cost": [
+              6180,
+              6130
+            ]
+          }
+        ]
+      },
+      "after": [
+        6180,
+        6130
+      ],
+      "method": "walk-317-left",
+      "binary": "round-008.kmb",
+      "sha": "e52a4af16fb14722d9fb8a39275280ea0d567c41502ae36faa687682ef4a8e04",
+      "native": {
+        "shots": 256,
+        "operations": 6180,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 8.690600003546933e-05
+      }
+    },
+    {
+      "round": 9,
+      "audit_version": 2,
+      "before": [
+        6180,
+        6130
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6108,
+              6082
+            ]
+          }
+        ]
+      },
+      "after": [
+        6108,
+        6082
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-009.kmb",
+      "sha": "93c95dacb85515c192cfc450dc0e13be4598a160205bb0d50b494276c19a8c10",
+      "native": {
+        "shots": 256,
+        "operations": 6108,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.1397000024499e-05
+      }
+    },
+    {
+      "round": 10,
+      "audit_version": 2,
+      "before": [
+        6108,
+        6082
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              5995,
+              5969
+            ]
+          }
+        ]
+      },
+      "after": [
+        5995,
+        5969
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-010.kmb",
+      "sha": "ca15976c20b7d5c99214343c3769f4c137416804a125f3973f568800c22e5ab4",
+      "native": {
+        "shots": 256,
+        "operations": 5995,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.21370000430943e-05
+      }
+    },
+    {
+      "round": 11,
+      "audit_version": 2,
+      "before": [
+        5995,
+        5969
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              5990,
+              5968
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              5983,
+              5945
+            ]
+          }
+        ]
+      },
+      "after": [
+        5983,
+        5945
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-011.kmb",
+      "sha": "ecc1832d882ad481facb87ec6d8f14b6955e4475c541913c452c44f48fb32b22",
+      "native": {
+        "shots": 256,
+        "operations": 5983,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.065200000193727e-05
+      }
+    },
+    {
+      "round": 12,
+      "audit_version": 2,
+      "before": [
+        5983,
+        5945
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              5978,
+              5944
+            ]
+          }
+        ]
+      },
+      "after": [
+        5978,
+        5944
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-012.kmb",
+      "sha": "b47b1b82822289d2ec472c5e736f28e9e4face4a1772c887762aeaa084369320",
+      "native": {
+        "shots": 256,
+        "operations": 5978,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.193400002985072e-05
+      }
+    },
+    {
+      "round": 13,
+      "audit_version": 2,
+      "before": [
+        5978,
+        5944
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              5976,
+              5942
+            ]
+          }
+        ]
+      },
+      "after": [
+        5976,
+        5942
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-013.kmb",
+      "sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+      "native": {
+        "shots": 256,
+        "operations": 5976,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.195800000341478e-05
+      }
+    },
+    {
+      "round": 14,
+      "audit_version": 2,
+      "before": [
+        5976,
+        5942
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1709,
+        "random_trials": 320,
+        "distinct_trajectories": 1966,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": []
+      },
+      "after": [
+        5976,
+        5942
+      ]
+    },
+    {
+      "round": 15,
+      "audit_version": 2,
+      "before": [
+        5976,
+        5942
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1709,
+        "random_trials": 320,
+        "distinct_trajectories": 1968,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": []
+      },
+      "after": [
+        5976,
+        5942
+      ]
+    },
+    {
+      "round": 16,
+      "audit_version": 4,
+      "before": [
+        5976,
+        5942
+      ],
+      "accepted": false,
+      "confirmation": true,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1709,
+        "random_trials": 1280,
+        "distinct_trajectories": 2756,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 13,
+        "sweep_paths": [
+          {
+            "path": "RR",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          },
+          {
+            "path": "RL",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          },
+          {
+            "path": "LR",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          },
+          {
+            "path": "LL",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          },
+          {
+            "path": "RLR",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          },
+          {
+            "path": "LRL",
+            "cost": [
+              5976,
+              5942
+            ],
+            "improves": false
+          }
+        ],
+        "screened": []
+      },
+      "after": [
+        5976,
+        5942
+      ]
+    }
+  ],
+  "status": "converged_bounded_neighbourhood",
+  "config": {
+    "seed": 540002,
+    "random_trials": 320,
+    "shortlist": 5,
+    "plateau": 2
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 5976,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00019374500004687434
+  },
+  "final_sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+  "audit_policy_history": [
+    {
+      "through_round": 7,
+      "previous_version": 1,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Always screen nonempty post-resynthesis shortlist; reopen plateau"
+    },
+    {
+      "through_round": 15,
+      "previous_version": 2,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Add bounded two/three-sweep lookahead"
+    },
+    {
+      "through_round": 15,
+      "previous_version": 3,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Mandatory 4x random / 2x shortlist confirmation"
+    }
+  ],
+  "audit_version": 4,
+  "lookahead_audit": {
+    "source_sha": "a6cdbc697c602d6eda23352f6c2dfb8b6842cd56a39f96234ef50a14072900f0",
+    "paths": [
+      {
+        "path": "RR",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      },
+      {
+        "path": "RL",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      },
+      {
+        "path": "LR",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      },
+      {
+        "path": "LL",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      },
+      {
+        "path": "RLR",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      },
+      {
+        "path": "LRL",
+        "cost": [
+          5976,
+          5942
+        ],
+        "improves": false
+      }
+    ],
+    "improvement": false
+  }
+}

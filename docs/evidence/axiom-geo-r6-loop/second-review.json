@@ -1,0 +1,115 @@
+{
+  "label": "second",
+  "root_sha": "e39561808d0aeb995bcbd2ac3d7d455e8db923d8f7639383235dde098b0c68b8",
+  "final_sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+  "before": [
+    6702,
+    6442
+  ],
+  "after": [
+    5998,
+    5880
+  ],
+  "accepted_rounds": [
+    {
+      "round": 1,
+      "cost": [
+        6076,
+        5934
+      ],
+      "sha": "d375b948cdad80e5c0451deb9949386d7f02c524b92f8a3339c49854c13d444d",
+      "shots": 256
+    },
+    {
+      "round": 2,
+      "cost": [
+        6041,
+        5917
+      ],
+      "sha": "0bf8704478ab74482687f079974514e9bddb2c1cfba61a8ffa857bc19a959d6c",
+      "shots": 256
+    },
+    {
+      "round": 3,
+      "cost": [
+        6023,
+        5899
+      ],
+      "sha": "5699192a70dbf0d7aad5ed793f8391d25a06d4cc9d56a6efa4531148d88c96e0",
+      "shots": 256
+    },
+    {
+      "round": 4,
+      "cost": [
+        6010,
+        5892
+      ],
+      "sha": "84df433578f4c3fe15f2502126d7b7320ca6337080ccac1ddb16d2c699ffff33",
+      "shots": 256
+    },
+    {
+      "round": 5,
+      "cost": [
+        5998,
+        5880
+      ],
+      "sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+      "shots": 256
+    }
+  ],
+  "all_rounds": 10,
+  "deterministic_trials": 8735,
+  "random_trials": 2560,
+  "post_resynthesis_candidates": 30,
+  "valid_final_plateau": true,
+  "root_depth": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 6702,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 5941,
+      "34": 167,
+      "49": 594
+    }
+  },
+  "final_depth": {
+    "status": "SCOPED_STREAMING_REACTION_DEPTH",
+    "reaction_depth": 1,
+    "instructions": 5998,
+    "qubits": 288,
+    "bits": 0,
+    "max_guard_depth": 0,
+    "buffer_bytes": 786432,
+    "opcodes": {
+      "33": 5166,
+      "34": 238,
+      "49": 594
+    }
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 5998,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.000348305999978038
+  },
+  "matched_native": {
+    "shots": 1024,
+    "operations": 6702,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.0001805499999818494
+  },
+  "checkpoint_shots": 1280,
+  "scope": "bounded-local fixed point, not globally minimal"
+}

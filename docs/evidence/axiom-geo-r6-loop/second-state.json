@@ -1,0 +1,500 @@
+{
+  "label": "second",
+  "root_sha": "e39561808d0aeb995bcbd2ac3d7d455e8db923d8f7639383235dde098b0c68b8",
+  "root_cost": [
+    6702,
+    6442
+  ],
+  "current_file": "round-005.kmb",
+  "current_sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+  "current_cost": [
+    5998,
+    5880
+  ],
+  "stalls": 3,
+  "rounds": [
+    {
+      "round": 1,
+      "before": [
+        6702,
+        6442
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6076,
+              5934
+            ]
+          }
+        ]
+      },
+      "after": [
+        6076,
+        5934
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-001.kmb",
+      "sha": "d375b948cdad80e5c0451deb9949386d7f02c524b92f8a3339c49854c13d444d",
+      "native": {
+        "shots": 256,
+        "operations": 6076,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 4.505799998355542e-05
+      }
+    },
+    {
+      "round": 2,
+      "before": [
+        6076,
+        5934
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6071,
+              5929
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6041,
+              5917
+            ]
+          }
+        ]
+      },
+      "after": [
+        6041,
+        5917
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-002.kmb",
+      "sha": "0bf8704478ab74482687f079974514e9bddb2c1cfba61a8ffa857bc19a959d6c",
+      "native": {
+        "shots": 256,
+        "operations": 6041,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 5.961299999057701e-05
+      }
+    },
+    {
+      "round": 3,
+      "before": [
+        6041,
+        5917
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-pairs",
+            "cost": [
+              6040,
+              5916
+            ]
+          },
+          {
+            "label": "sweep-right-linear",
+            "cost": [
+              6023,
+              5899
+            ]
+          }
+        ]
+      },
+      "after": [
+        6023,
+        5899
+      ],
+      "method": "sweep-right-linear",
+      "binary": "round-003.kmb",
+      "sha": "5699192a70dbf0d7aad5ed793f8391d25a06d4cc9d56a6efa4531148d88c96e0",
+      "native": {
+        "shots": 256,
+        "operations": 6023,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.378499998049847e-05
+      }
+    },
+    {
+      "round": 4,
+      "before": [
+        6023,
+        5899
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-right-pairs",
+            "cost": [
+              6022,
+              5898
+            ]
+          },
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              6010,
+              5892
+            ]
+          }
+        ]
+      },
+      "after": [
+        6010,
+        5892
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-004.kmb",
+      "sha": "84df433578f4c3fe15f2502126d7b7320ca6337080ccac1ddb16d2c699ffff33",
+      "native": {
+        "shots": 256,
+        "operations": 6010,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 8.79179999913049e-05
+      }
+    },
+    {
+      "round": 5,
+      "before": [
+        6010,
+        5892
+      ],
+      "accepted": true,
+      "report": {
+        "phase": "structural",
+        "complete_neighbourhood": false,
+        "deterministic_trials": 0,
+        "random_trials": 0,
+        "screened": [
+          {
+            "label": "sweep-left-linear",
+            "cost": [
+              5998,
+              5880
+            ]
+          }
+        ]
+      },
+      "after": [
+        5998,
+        5880
+      ],
+      "method": "sweep-left-linear",
+      "binary": "round-005.kmb",
+      "sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+      "native": {
+        "shots": 256,
+        "operations": 5998,
+        "wires": 288,
+        "active_t": 594,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "simulator_seconds": 6.645999999932428e-05
+      }
+    },
+    {
+      "round": 6,
+      "before": [
+        5998,
+        5880
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1747,
+        "random_trials": 320,
+        "distinct_trajectories": 2007,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        5998,
+        5880
+      ]
+    },
+    {
+      "round": 7,
+      "before": [
+        5998,
+        5880
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1747,
+        "random_trials": 320,
+        "distinct_trajectories": 2001,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 0,
+        "screened": []
+      },
+      "after": [
+        5998,
+        5880
+      ]
+    },
+    {
+      "round": 8,
+      "audit_version": 2,
+      "before": [
+        5998,
+        5880
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1747,
+        "random_trials": 320,
+        "distinct_trajectories": 2012,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 7,
+        "screened": []
+      },
+      "after": [
+        5998,
+        5880
+      ]
+    },
+    {
+      "round": 9,
+      "audit_version": 2,
+      "before": [
+        5998,
+        5880
+      ],
+      "accepted": false,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1747,
+        "random_trials": 320,
+        "distinct_trajectories": 2013,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 9,
+        "screened": []
+      },
+      "after": [
+        5998,
+        5880
+      ]
+    },
+    {
+      "round": 10,
+      "audit_version": 4,
+      "before": [
+        5998,
+        5880
+      ],
+      "accepted": false,
+      "confirmation": true,
+      "report": {
+        "phase": "coordinate",
+        "complete_neighbourhood": true,
+        "deterministic_trials": 1747,
+        "random_trials": 1280,
+        "distinct_trajectories": 2818,
+        "raw_wins": 0,
+        "best_raw": null,
+        "shortlist_tested": 14,
+        "sweep_paths": [
+          {
+            "path": "RR",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          },
+          {
+            "path": "RL",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          },
+          {
+            "path": "LR",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          },
+          {
+            "path": "LL",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          },
+          {
+            "path": "RLR",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          },
+          {
+            "path": "LRL",
+            "cost": [
+              5998,
+              5880
+            ],
+            "improves": false
+          }
+        ],
+        "screened": []
+      },
+      "after": [
+        5998,
+        5880
+      ]
+    }
+  ],
+  "status": "converged_bounded_neighbourhood",
+  "config": {
+    "seed": 540001,
+    "random_trials": 320,
+    "shortlist": 5,
+    "plateau": 2
+  },
+  "final_native": {
+    "shots": 1024,
+    "operations": 5998,
+    "wires": 288,
+    "active_t": 594,
+    "value_errors": 0,
+    "phase_errors": 0,
+    "restoration_errors": 0,
+    "simulator_seconds": 0.00016329699997186253
+  },
+  "final_sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+  "audit_policy_history": [
+    {
+      "through_round": 7,
+      "previous_version": 1,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Always screen nonempty post-resynthesis shortlist; reopen plateau"
+    },
+    {
+      "through_round": 9,
+      "previous_version": 2,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Add bounded two/three-sweep lookahead"
+    },
+    {
+      "through_round": 9,
+      "previous_version": 3,
+      "previous_status": "converged_bounded_neighbourhood",
+      "reason": "Mandatory 4x random / 2x shortlist confirmation"
+    }
+  ],
+  "audit_version": 4,
+  "lookahead_audit": {
+    "source_sha": "99aa93c865777d465c89b98c3d27b6ec68caabc8bc9dc5ce600c4bc05a671930",
+    "paths": [
+      {
+        "path": "RR",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      },
+      {
+        "path": "RL",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      },
+      {
+        "path": "LR",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      },
+      {
+        "path": "LL",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      },
+      {
+        "path": "RLR",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      },
+      {
+        "path": "LRL",
+        "cost": [
+          5998,
+          5880
+        ],
+        "improves": false
+      }
+    ],
+    "improvement": false
+  }
+}
