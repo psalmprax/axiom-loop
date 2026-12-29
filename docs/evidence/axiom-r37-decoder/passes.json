@@ -1,0 +1,252 @@
+[
+  {
+    "pass": 1,
+    "proof_file": "pairs-01.tsv.gz",
+    "proof_sha256": "8e4147408f4b0a9fd4c6b8a115cdfb4942ff29145c847bee1cffa882f063c5bf",
+    "compressed_proof_sha256": "e367e321f6449fdbb9d27edc2bb977f794beadc6851aa2cb8b0aeea564221df2",
+    "verification": {
+      "pairs": 122675,
+      "exact_intersections": 3170159,
+      "local_truth_tables": 6,
+      "removed_by_opcode": {
+        "17": 180,
+        "33": 245162,
+        "34": 8
+      }
+    },
+    "splice": {
+      "source_sha256": "622fe6c6681884c867029f79848a19ddd369c9a8a29a3146b73d03a3f437038c",
+      "candidate_sha256": "703367958ebdcf0a6d39ba54654c2ea27f6ede82b77a3990d678918bdecdb6a5",
+      "proof_sha256": "65467a5cbca06457b5eb5842da324b6473ce975b1c3b52b943dbb79d2ee46282",
+      "qubits": 900,
+      "source_operations": 170108587,
+      "candidate_operations": 169863237,
+      "saved": 245350,
+      "removed_by_opcode": {
+        "33": 245162,
+        "17": 180,
+        "34": 8
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 2,
+    "proof_file": "pairs-02.tsv.gz",
+    "proof_sha256": "c8e1bb040f3fdabf7dad0e0fcb73491d4a5dd98d9aadf3b40bc27c247b61dba7",
+    "compressed_proof_sha256": "f293530a7ec58d21f794ad4bb42e697b9cc6cd66b0075a9dd912c058e08a7c04",
+    "verification": {
+      "pairs": 3451,
+      "exact_intersections": 273144,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 6890,
+        "34": 12
+      }
+    },
+    "splice": {
+      "source_sha256": "703367958ebdcf0a6d39ba54654c2ea27f6ede82b77a3990d678918bdecdb6a5",
+      "candidate_sha256": "32584c1632a7948f8ef52183059486837a38c3e61838224e83663cc37c0d349c",
+      "proof_sha256": "c823e697965d6dbae38f72e9ccb0534ee880c6274d8dee65e28e42b05ae3eb87",
+      "qubits": 900,
+      "source_operations": 169863237,
+      "candidate_operations": 169856335,
+      "saved": 6902,
+      "removed_by_opcode": {
+        "33": 6890,
+        "34": 12
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 3,
+    "proof_file": "pairs-03.tsv.gz",
+    "proof_sha256": "38166ff7b53a1bb6a63e7175dac8b6d4742d16c93295c1362fe2f9b405ac4e84",
+    "compressed_proof_sha256": "ab2e6116539c40ceba12694d5ae588839120fa85450e24a73442f1f8341005a6",
+    "verification": {
+      "pairs": 2922,
+      "exact_intersections": 231444,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 5834,
+        "34": 10
+      }
+    },
+    "splice": {
+      "source_sha256": "32584c1632a7948f8ef52183059486837a38c3e61838224e83663cc37c0d349c",
+      "candidate_sha256": "2b16cc8446d924cdb22ed14bdf29f310fade2629ded541eacec7228658850b6f",
+      "proof_sha256": "2f48f97a6cbd79ec425e8442307ecae68d47097fe766f71d06b8c101beca791c",
+      "qubits": 900,
+      "source_operations": 169856335,
+      "candidate_operations": 169850491,
+      "saved": 5844,
+      "removed_by_opcode": {
+        "33": 5834,
+        "34": 10
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 4,
+    "proof_file": "pairs-04.tsv.gz",
+    "proof_sha256": "5dd3e6223050bf9500639008d719d18fc3f210dc68f3a910346c25620a036e6a",
+    "compressed_proof_sha256": "bbc88f9f70843c9fd9256cf3de25163faf4d10037f896fabe2870db7de18b519",
+    "verification": {
+      "pairs": 3298,
+      "exact_intersections": 245590,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 6570,
+        "34": 26
+      }
+    },
+    "splice": {
+      "source_sha256": "2b16cc8446d924cdb22ed14bdf29f310fade2629ded541eacec7228658850b6f",
+      "candidate_sha256": "cfaaf819942dd92fb7c8e3cd8e1638c803e069475f64c854112946b3962c96cf",
+      "proof_sha256": "f675712c8d76d668d94f9629604ca428942735d7d96d58df20d00987570d1fe6",
+      "qubits": 900,
+      "source_operations": 169850491,
+      "candidate_operations": 169843895,
+      "saved": 6596,
+      "removed_by_opcode": {
+        "33": 6570,
+        "34": 26
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 5,
+    "proof_file": "pairs-05.tsv.gz",
+    "proof_sha256": "d3ebcc36e0199db7077cd7c48bae0c9807d9d1d1cef45aa7175543ca61541f44",
+    "compressed_proof_sha256": "884c7b78ba627b3d8f266f4dbe58f0587257b3ac9e46795aa3714b642698393f",
+    "verification": {
+      "pairs": 3769,
+      "exact_intersections": 304378,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 7518,
+        "34": 20
+      }
+    },
+    "splice": {
+      "source_sha256": "cfaaf819942dd92fb7c8e3cd8e1638c803e069475f64c854112946b3962c96cf",
+      "candidate_sha256": "76e9ba56e7ce8ac4d4e21d284b00c163476565a03e8e060923ae358d687fb4a3",
+      "proof_sha256": "d079be33aee1c52a1711912e396dc4ba894c15dcbb045f2338a1461df32052ca",
+      "qubits": 900,
+      "source_operations": 169843895,
+      "candidate_operations": 169836357,
+      "saved": 7538,
+      "removed_by_opcode": {
+        "33": 7518,
+        "34": 20
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 6,
+    "proof_file": "pairs-06.tsv.gz",
+    "proof_sha256": "c2522d1852bd2d25b54e7cba937c6c8ade1c56fa17db401ccb32e2b72d981fa3",
+    "compressed_proof_sha256": "8749c30daf1516bd9b92e4cc5e47409269037933b1549fe6774be5f5978f0dc7",
+    "verification": {
+      "pairs": 3519,
+      "exact_intersections": 271324,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 7030,
+        "34": 8
+      }
+    },
+    "splice": {
+      "source_sha256": "76e9ba56e7ce8ac4d4e21d284b00c163476565a03e8e060923ae358d687fb4a3",
+      "candidate_sha256": "688995795c21d995a8198f7853ef522985038db277769a4ce45962466a89ea25",
+      "proof_sha256": "cb7012f7884d6320c7a01f7af2af9bd3dfa6f6f950214321a6d414402d3acb26",
+      "qubits": 900,
+      "source_operations": 169836357,
+      "candidate_operations": 169829319,
+      "saved": 7038,
+      "removed_by_opcode": {
+        "33": 7030,
+        "34": 8
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 7,
+    "proof_file": "pairs-07.tsv.gz",
+    "proof_sha256": "f088d1d8266d186cae4eed62a31977ba19c7762c1f61453e824d4df2258d4f2e",
+    "compressed_proof_sha256": "0aa0ba89616e7bf2477f610e68005ce34d41d00cd191c79a97a4532f18e92e25",
+    "verification": {
+      "pairs": 3754,
+      "exact_intersections": 310658,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 7484,
+        "34": 24
+      }
+    },
+    "splice": {
+      "source_sha256": "688995795c21d995a8198f7853ef522985038db277769a4ce45962466a89ea25",
+      "candidate_sha256": "c6ce7a8a5e516355d57b4592d6968b71165a202a27a1f1d0decad766954d1e00",
+      "proof_sha256": "2a572d8e74f9de2c0328502443286d4c1aaf73307e2c5106355e6599f52bc790",
+      "qubits": 900,
+      "source_operations": 169829319,
+      "candidate_operations": 169821811,
+      "saved": 7508,
+      "removed_by_opcode": {
+        "33": 7484,
+        "34": 24
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  },
+  {
+    "pass": 8,
+    "proof_file": "pairs-08.tsv.gz",
+    "proof_sha256": "b1ec9a4d0be33ed780e63ee708eb696713ed1526cab732860e444ee2b0cae230",
+    "compressed_proof_sha256": "7e9fd0fffc2db720d7673ae9c81320df628bd60d1b788e0aff2836d3b965b375",
+    "verification": {
+      "pairs": 3773,
+      "exact_intersections": 302320,
+      "local_truth_tables": 2,
+      "removed_by_opcode": {
+        "33": 7540,
+        "34": 6
+      }
+    },
+    "splice": {
+      "source_sha256": "c6ce7a8a5e516355d57b4592d6968b71165a202a27a1f1d0decad766954d1e00",
+      "candidate_sha256": "70be9a990ea9fb886132df460b72ab9a4803a5fd35a7ef3b50b6066fef5673ae",
+      "proof_sha256": "4c897d3d49ac86fa1af5fa7a950582ca0252e687bf814fe43568c92fd30c2248",
+      "qubits": 900,
+      "source_operations": 169821811,
+      "candidate_operations": 169814265,
+      "saved": 7546,
+      "removed_by_opcode": {
+        "33": 7540,
+        "34": 6
+      },
+      "source_three_operand": 317271,
+      "candidate_three_operand": 317271,
+      "registered_and_nonquantum_columns_byte_identical": true
+    }
+  }
+]
