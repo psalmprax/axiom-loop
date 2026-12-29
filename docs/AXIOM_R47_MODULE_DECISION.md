@@ -1,0 +1,11 @@
+# R47 module-level research admission record
+
+R39+ is the frozen complete comparator (`runs/axiom_r39plus/R39PLUS_FROZEN_BENCHMARK.json`). The newest R46 architectural investigation is published as the [R47 GTC commit 9aec2e8](https://github.com/psalmprax/axiom-gtc/commit/9aec2e8bb2e1db1c077830f0e4c5d1a9279e86d9) with detailed [frontier report](https://github.com/psalmprax/axiom-gtc/blob/9aec2e8bb2e1db1c077830f0e4c5d1a9279e86d9/docs/AXIOM_R47_FULL_DECODER_FRONTIER.md).
+
+- Original Kickmix independently replayed the paired generic extraction + nontrivial diagonal marker + restoration: 166,872 CCX, 889Q, 12,241,979 native instructions, 64 signed cases exact, official module reaction depth 1,364. Saves 20,490 CCX against R46 extraction. The forward phase-credit half is not standalone zero-phase semantics.
+- Original Kickmix independently replayed optimized normalized root scan: 3,067,081 native instructions (86.73% less), 2,733,106 CX (87.18% less), 45,045 CCX, 851Q, official module reaction depth 11. All 64 matched cases exact; full root-stage KMB delta/binary parts retained in GTC. Root stage already presupposes a normalized evaluator.
+- Actual signed reversible synthesis + inverse now 70,887 CCX at 889Q, with scaled output, not normalized. Half-Bézout chart at 888Q and 46,074 CCX, not yet integrated with normalization/root. Planning sum 328,878 CCX is 11,671 over R39+ before missing pieces; no complete decoder claim.
+- Dynamic extraction all weights tested, 924Q/190,617 CCX. Six forced legal cases falsify historical word synthesis; constrained Padé reference passes. Compact 841-bit radix information bound is not native implementation. Arbitrary dense runtime mask controls reject specialized trace-dual phase; transfer tree exceeds width.
+- All-years focused literature screen (eight exhausted API result sets, 1,643 unique abstracts, 1993–2026) supplements previous 24,715-item 2026 screen. Not the entire archive.
+
+These are opt-in research modules. Do not promote any as a full decoder, an official competition score, or universal advantage. The next acceptance target remains joint normalization + synthesis in an integrated coherent decoder, including forced zero-chart and low-weight cases, then exact native verification against the R39+ frozen comparator.
