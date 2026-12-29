@@ -1,0 +1,21 @@
+{
+  "source_raw_sha256": "85580d99b0d71753e4a07f346e532c00eee9e886ff7943755fc2df0b12872af7",
+  "source_ops": 168219242,
+  "source_width": 900,
+  "source_static_T_like": 317271,
+  "literal_scanned": 317271,
+  "literal_merge_proposals": 0,
+  "affine_partitions": [
+    {"cap": 500, "blocks":18626, "eligible":12411, "nonlinear":5224, "large":991, "rank_terms":229315, "merges":0, "shared_factor_groups":16, "dependent_factor_bound":0, "shared_output_groups":13, "quadratic_saving_bound":0},
+    {"cap": 1500, "blocks":11650, "eligible":4199, "nonlinear":5192, "large":2259, "rank_terms":153836, "merges":0, "shared_factor_groups":1437, "dependent_factor_bound":0, "shared_output_groups":204, "quadratic_saving_bound":0},
+    {"cap": 5000, "blocks":8703, "eligible":1963, "nonlinear":5052, "large":1688, "rank_terms":61922, "merges":0, "shared_factor_groups":361, "dependent_factor_bound":0, "shared_output_groups":97, "quadratic_saving_bound":0},
+    {"cap": 20000, "blocks":7418, "eligible":1739, "nonlinear":4944, "large":735, "rank_terms":51869, "merges":0, "shared_factor_groups":343, "dependent_factor_bound":0, "shared_output_groups":97, "quadratic_saving_bound":0}
+  ],
+  "reuse_proposals_falsified": 13,
+  "valid_syndrome_trajectories": 512,
+  "valid_syndrome_weights": [1,35],
+  "mismatch_range_per_proposal": [12,46],
+  "test_functions_passed": 4,
+  "candidate_emitted": false,
+  "scope": "bounded affine and literal tensor contractions; not global optimum or official simulator validation"
+}

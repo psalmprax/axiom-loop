@@ -11,7 +11,7 @@ int main(int argc,char**argv){try{
   auto a=e.q[0],b=e.q[1],t=e.q[2];W x=v[a],y=v[b],z=v[t];
   if(e.k==3){static_t++;count+=__builtin_popcountll(g);}
   switch(e.base){
-   case 0:break;case 16:phase^=g&x;break;case 32:phase^=g&x&y;break;case 48:phase^=g&x&y&z;break;
+   case 0:phase^=g;break;case 16:phase^=g&x;break;case 32:phase^=g&x&y;break;case 48:phase^=g&x&y&z;break;
    case 17:v[a]^=g;break;case 33:v[b]^=g&x;break;case 49:v[t]^=g&x&y;break;
    case 34:{W d=(x^y)&g;v[a]^=d;v[b]^=d;break;}case 50:{W d=(y^z)&g&x;v[b]^=d;v[t]^=d;break;}
    case 80:{W mask=rng();phase^=mask&x&g;v[a]&=~g;bits[cl]=(bits[cl]&~g)|(mask&g);break;}

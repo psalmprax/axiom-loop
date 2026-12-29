@@ -1,0 +1,83 @@
+{
+  "source_sha256": "85580d99b0d71753e4a07f346e532c00eee9e886ff7943755fc2df0b12872af7",
+  "candidate_sha256": "521dec6766c39784bacb02aec59be4422d690435cc522aafb9a6683ba24f2707",
+  "candidate_raw_bytes": 989516528,
+  "candidate_gzip_sha256": "53098db9009a603936b77e43d5ebaf1b70b5bba0c6ab68787441b86703ce450e",
+  "candidate_gzip_bytes": 98664409,
+  "source_event_count": 168219242,
+  "linear_delta_sha256": "7e15b570f46db5da171d26477579a32ae158e2fbdd6ae7dc151556565bba21d3",
+  "linear_delta_gzip_sha256": "7bc3505d750cbba50d735563deed45beb7bd3126c857f65d4ba0442ebffb3bc9",
+  "linear_parts": [
+    {
+      "name": "safe.lcx.gz.part-00",
+      "sha256": "089516010266747a64a69f65b3d37985a28ff98bb21f81a2b9e15c44f8366b30",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-01",
+      "sha256": "597cdbef6f0ed3cd6511fcf54c8370f72c386d26f1e1340e6ebd4a32d457693b",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-02",
+      "sha256": "149a93bf2f5f150bf3f382ee09a88f8e8b390c5e8c6271998d59a1781155be9f",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-03",
+      "sha256": "c786e51e9690fe627f11aaf2ee665e509b3c522878ee3917bb8b75e389b5a621",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-04",
+      "sha256": "5c49f515d5e3ff5c59c09a1eee79d2c436053ff59845bdd032fa47357e2a258a",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-05",
+      "sha256": "f40b5a7c9d1588e7169c18755ee8cd2538f5c4c66a73129c88103858bf5347db",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-06",
+      "sha256": "0cbc65ce0403b6b41b99ac4c600e39b25796b6a1bbe1ef0cb0bd587a11a9c983",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-07",
+      "sha256": "bc3a2106b108dc5415de44d3137bffb504b0e21a987da8c88dfb8a6fd6a9be1d",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-08",
+      "sha256": "9db3b1417041081fb3a4411210d2cbdb69fdfcb0acf24398378e86953532e1bf",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-09",
+      "sha256": "e5ada5dc88f0753d9d4b5124dfd8812cebe3c6db7d0ab09c1def39e777f1bac8",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-10",
+      "sha256": "e795cc824ff1af934e6720d74826891808ab782bcebe533e19ea698c79eae9ca",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-11",
+      "sha256": "5892785cdcd06277dee98e68ea66b80e3c696ba64f0ba85dca178d5926c7f30e",
+      "bytes": 600000
+    },
+    {
+      "name": "safe.lcx.gz.part-12",
+      "sha256": "460446abf84d548fd908b448433ba91c4283088d7f741f7581ac658aac0ee4d8",
+      "bytes": 177838
+    }
+  ],
+  "classical_patch_sha256": "f285e10ec93eacd61070364fe84107ddc374d214ae877a8feef418331bc47dbd",
+  "classical_patch_gzip_sha256": "593a727d306efaaf47a8911e389f9d357e217c5cd4e3365f24b0af525fa35fe9",
+  "classical_mask_sha256": "8f9abdf3927f3898123024e7d56ba9531b4649e753e3a757b0d55be37d2e34fd",
+  "classical_count": 24442,
+  "zero_ccx_plan_sha256": "42cf951520a55be84e1c0891906a5bcac7b09cc99b7f103e7e146f10c85881a9",
+  "proofs": "Independent linear matrix verifier; corrected classical taint proof; prior guarded-zero proof; exact assembly readback. A full binary can be reconstructed from frozen R39 and these deltas."
+}
