@@ -240,7 +240,7 @@ def place_roots(d,e,needed):
     if len(roots)!=needed:raise ValueError("insufficient places")
     return p,tuple(roots)
 
-def interp_terms(p,d,arr):
+def interp_terms(p,d,arr,*,rational_points=None):
     n=p.bit_length()-1;r=n//d;pd=modulus(d);embed=subfield_embedding(p,pd);beta=2 if n>1 else 1
     base=[pmul(fpow(beta,j,p),t,p)for j in range(r)for t in embed];BI=inverse_cols(base)
     longbase=[pmul(fpow(beta,j,p),t,p)for j in range(2*r-1)for t in embed]
@@ -250,6 +250,9 @@ def interp_terms(p,d,arr):
             # Infinity is a legitimate last point (leading coefficient).
             al=list(range(1<<d))
             if m>len(al):al.append(None)
+            if rational_points is not None:
+                al=list(rational_points)
+                if len(al)!=m or len(set(al))!=m or any(x is not None and (not isinstance(x,int)or not 0<=x<1<<d)for x in al):raise ValueError("distinct rational places")
             for x in al[:m]:places.append((pd,d,x,tuple(1<<j for j in range(d))))
         else:
             pe,roots=place_roots(d,e,m);em=subfield_embedding(pe,pd)

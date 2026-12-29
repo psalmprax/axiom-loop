@@ -128,12 +128,13 @@ def _reduce_rows(a,off):
     if a!=[1<<i for i in range(len(a))]:raise AssertionError("frame restoration")
     return g
 
-def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532):
+def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532,weights=(1,1,1),slack=0,pivot_slack=0):
     """Keep arbitrary invertible product-coordinate bases, not just one
     parity pivot. Greedily choose a product and transform one basis vector
     in each register; update every remaining mask exactly. The final inverse
     frame is synthesized and the complete function checked separately."""
     if any(a>>n or b>>m or w>>k or min(a,b,w)<=0 for a,b,w in terms):raise ValueError("term range")
+    if len(weights)!=3 or min(weights)<=0 or min(slack,pivot_slack)<0:raise ValueError("positive chart weights and nonnegative search slack")
     rng=Random(seed);best=None;score=None;offs=(0,n,n+m)
     for rep in range(restarts):
         order=list(range(len(terms)))
@@ -141,7 +142,11 @@ def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532):
         rows=[list(t)for t in terms];frames=[[1<<i for i in range(d)]for d in (n,m,k)]
         ops=[]
         while order:
-            q=min(range(len(order)),key=lambda i:sum(v.bit_count()for v in rows[order[i]]))
+            def next_cost(i):return sum(w*v.bit_count()for w,v in zip(weights,rows[order[i]]))
+            q=min(range(len(order)),key=next_cost)
+            if slack:
+                threshold=next_cost(q)+slack
+                q=rng.choice([i for i in range(len(order))if next_cost(i)<=threshold])
             idx=order.pop(q);piv=[]
             for j in range(3):
                 mask=rows[idx][j]
@@ -150,7 +155,11 @@ def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532):
                 def cost(p):
                     others=mask^(1<<p)
                     return sum((rows[i][j]^others).bit_count()-rows[i][j].bit_count()for i in order if rows[i][j]>>p&1)
-                p=min(bits(mask),key=cost);piv.append(p);other=mask^(1<<p)
+                p=min(bits(mask),key=cost)
+                if pivot_slack:
+                    threshold=cost(p)+pivot_slack
+                    p=rng.choice([i for i in bits(mask)if cost(i)<=threshold])
+                piv.append(p);other=mask^(1<<p)
                 for i in bits(other):
                     frames[j][p]^=frames[j][i]
                     ops.append((33,offs[j]+p,offs[j]+i)if j==2 else (33,offs[j]+i,offs[j]+p))
@@ -163,7 +172,8 @@ def adaptive_gate_list(terms,n,m,k,*,restarts=3,seed=532):
         # Apply its matrix (reverse of row elimination) to current coordinates.
         inv_rows=[sum(((c>>i)&1)<<j for j,c in enumerate(frames[2]))for i in range(k)]
         ops+=list(reversed(_reduce_rows(inv_rows,offs[2])))
-        if score is None or len(ops)<score:score=len(ops);best=ops
+        cost=sum(1 if g[0]==49 else weights[0 if g[1]<n else 1 if g[1]<n+m else 2]for g in ops)
+        if score is None or cost<score:score=cost;best=ops
     if best is None:best=[]
     return best,dict(qubits=n+m+k,ccx=sum(g[0]==49 for g in best),cx=sum(g[0]==33 for g in best),swap=sum(g[0]==34 for g in best),operations=len(best))
 
