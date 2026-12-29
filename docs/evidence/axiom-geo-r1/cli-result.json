@@ -1,0 +1,60 @@
+{
+  "kind": "boolean",
+  "input_bits": 3,
+  "target": [
+    40
+  ],
+  "searched_rule": "balanced",
+  "baseline": {
+    "input_bits": 3,
+    "gates": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "outputs": [
+      48
+    ]
+  },
+  "certificate": {
+    "input_bits": 3,
+    "gates": [
+      [
+        2,
+        12
+      ]
+    ],
+    "outputs": [
+      16
+    ]
+  },
+  "cost": {
+    "input_qubits": 3,
+    "output_qubits": 1,
+    "temporary_product_qubits": 1,
+    "scratch_qubits": 2,
+    "total_qubits": 7,
+    "toffoli_like": 1,
+    "measurement_bits": 1
+  },
+  "search": {
+    "rule": "balanced",
+    "products": 21,
+    "distinct_extensions": 7,
+    "states": 1,
+    "duplicate_charts": 0,
+    "refused": false,
+    "reason": null,
+    "symmetry_checks": 0,
+    "symmetry_generators": 0,
+    "orbit_refusals": 0
+  },
+  "improved": true,
+  "atlas_hit": false,
+  "verified": true
+}

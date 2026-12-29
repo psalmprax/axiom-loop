@@ -1,0 +1,35 @@
+{
+  "kind": "atlas",
+  "policy": {
+    "rule": "balanced",
+    "training_count": 1,
+    "verified_cost": 1,
+    "refusals": 0,
+    "search_products": 21
+  },
+  "atlas": {
+    "version": 1,
+    "rules": [
+      {
+        "certificate": {
+          "input_bits": 3,
+          "gates": [
+            [
+              2,
+              12
+            ]
+          ],
+          "outputs": [
+            16
+          ]
+        },
+        "target": [
+          40
+        ]
+      }
+    ]
+  },
+  "indexed_charts": 7,
+  "transforms": 168,
+  "verified": true
+}

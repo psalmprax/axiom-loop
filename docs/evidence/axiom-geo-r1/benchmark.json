@@ -1,0 +1,746 @@
+{
+  "train_seed": 530110,
+  "heldout_seed": 530211,
+  "budget": {
+    "beam": 8,
+    "max_gates": 4,
+    "max_dimension": 8,
+    "products_cap": 150000
+  },
+  "training": [
+    {
+      "rule": "orbit",
+      "training_count": 8,
+      "verified_cost": 20,
+      "refusals": 0,
+      "search_products": 41016
+    },
+    {
+      "rule": "balanced",
+      "training_count": 8,
+      "verified_cost": 20,
+      "refusals": 0,
+      "search_products": 44922
+    },
+    {
+      "rule": "low_degree",
+      "training_count": 8,
+      "verified_cost": 25,
+      "refusals": 2,
+      "search_products": 56640
+    },
+    {
+      "rule": "target",
+      "training_count": 8,
+      "verified_cost": 28,
+      "refusals": 4,
+      "search_products": 3630
+    }
+  ],
+  "winner": "orbit",
+  "test_cases": 16,
+  "baseline_total": 81,
+  "selected_total": 48,
+  "fixed_total": 48,
+  "direct_total": 62,
+  "wins": 13,
+  "ties": 3,
+  "hidden_reference_total": 44,
+  "hidden_wins": 4,
+  "hidden_ties": 10,
+  "hidden_losses": 2,
+  "refusals": 2,
+  "rows": [
+    {
+      "target": [
+        21862,
+        60795
+      ],
+      "baseline": 5,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            4,
+            16
+          ],
+          [
+            10,
+            20
+          ]
+        ],
+        "outputs": [
+          54,
+          101
+        ]
+      },
+      "symmetries": 10
+    },
+    {
+      "target": [
+        48195,
+        37683
+      ],
+      "baseline": 4,
+      "hidden_reference": 3,
+      "selected": 3,
+      "direct": 4,
+      "fixed": 3,
+      "refused": false,
+      "products": 7731,
+      "direct_products": 105,
+      "fixed_products": 9684,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            2,
+            8
+          ],
+          [
+            16,
+            32
+          ],
+          [
+            4,
+            32
+          ]
+        ],
+        "outputs": [
+          157,
+          69
+        ]
+      },
+      "symmetries": 4
+    },
+    {
+      "target": [
+        33515,
+        21910,
+        5310
+      ],
+      "baseline": 5,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            12,
+            16
+          ],
+          [
+            2,
+            28
+          ]
+        ],
+        "outputs": [
+          125,
+          62,
+          78
+        ]
+      },
+      "symmetries": 6
+    },
+    {
+      "target": [
+        50441,
+        59314
+      ],
+      "baseline": 5,
+      "hidden_reference": 4,
+      "selected": 3,
+      "direct": 5,
+      "fixed": 3,
+      "refused": false,
+      "products": 5778,
+      "direct_products": 570,
+      "fixed_products": 5778,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            6,
+            18
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            10,
+            22
+          ]
+        ],
+        "outputs": [
+          239,
+          216
+        ]
+      },
+      "symmetries": 4
+    },
+    {
+      "target": [
+        7453,
+        32125
+      ],
+      "baseline": 3,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            6,
+            8
+          ],
+          [
+            2,
+            12
+          ]
+        ],
+        "outputs": [
+          99,
+          67
+        ]
+      },
+      "symmetries": 10
+    },
+    {
+      "target": [
+        18921,
+        60355
+      ],
+      "baseline": 6,
+      "hidden_reference": 3,
+      "selected": 6,
+      "direct": 6,
+      "fixed": 6,
+      "refused": true,
+      "products": 19449,
+      "direct_products": 105,
+      "fixed_products": 19449,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            32
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            2,
+            128
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            2,
+            512
+          ]
+        ],
+        "outputs": [
+          335,
+          1293
+        ]
+      },
+      "symmetries": 3
+    },
+    {
+      "target": [
+        25401,
+        18615,
+        33060
+      ],
+      "baseline": 5,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            4,
+            10
+          ],
+          [
+            10,
+            18
+          ]
+        ],
+        "outputs": [
+          69,
+          49,
+          118
+        ]
+      },
+      "symmetries": 6
+    },
+    {
+      "target": [
+        33166,
+        55316
+      ],
+      "baseline": 5,
+      "hidden_reference": 4,
+      "selected": 3,
+      "direct": 5,
+      "fixed": 3,
+      "refused": false,
+      "products": 5778,
+      "direct_products": 570,
+      "fixed_products": 5778,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            12,
+            20
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            6,
+            10
+          ]
+        ],
+        "outputs": [
+          212,
+          234
+        ]
+      },
+      "symmetries": 4
+    },
+    {
+      "target": [
+        45611,
+        61610
+      ],
+      "baseline": 6,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            10,
+            16
+          ],
+          [
+            6,
+            26
+          ]
+        ],
+        "outputs": [
+          95,
+          34
+        ]
+      },
+      "symmetries": 6
+    },
+    {
+      "target": [
+        46740,
+        34986
+      ],
+      "baseline": 7,
+      "hidden_reference": 3,
+      "selected": 3,
+      "direct": 7,
+      "fixed": 3,
+      "refused": false,
+      "products": 7731,
+      "direct_products": 105,
+      "fixed_products": 7731,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            2,
+            4
+          ],
+          [
+            16,
+            34
+          ],
+          [
+            8,
+            34
+          ]
+        ],
+        "outputs": [
+          236,
+          66
+        ]
+      },
+      "symmetries": 4
+    },
+    {
+      "target": [
+        5355,
+        10260,
+        23193
+      ],
+      "baseline": 4,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            12,
+            16
+          ],
+          [
+            2,
+            12
+          ]
+        ],
+        "outputs": [
+          93,
+          108,
+          55
+        ]
+      },
+      "symmetries": 8
+    },
+    {
+      "target": [
+        57041,
+        42544
+      ],
+      "baseline": 5,
+      "hidden_reference": 4,
+      "selected": 3,
+      "direct": 5,
+      "fixed": 3,
+      "refused": false,
+      "products": 5778,
+      "direct_products": 570,
+      "fixed_products": 5778,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            6,
+            18
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        "outputs": [
+          215,
+          234
+        ]
+      },
+      "symmetries": 4
+    },
+    {
+      "target": [
+        62220,
+        53550
+      ],
+      "baseline": 2,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "outputs": [
+          52,
+          118
+        ]
+      },
+      "symmetries": 12
+    },
+    {
+      "target": [
+        56780,
+        26646
+      ],
+      "baseline": 8,
+      "hidden_reference": 3,
+      "selected": 8,
+      "direct": 8,
+      "fixed": 8,
+      "refused": true,
+      "products": 19449,
+      "direct_products": 105,
+      "fixed_products": 19449,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            2,
+            16
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            2,
+            64
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            2,
+            256
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            2,
+            1024
+          ],
+          [
+            4,
+            1024
+          ]
+        ],
+        "outputs": [
+          244,
+          7918
+        ]
+      },
+      "symmetries": 2
+    },
+    {
+      "target": [
+        19735,
+        780,
+        16660
+      ],
+      "baseline": 5,
+      "hidden_reference": 2,
+      "selected": 2,
+      "direct": 2,
+      "fixed": 2,
+      "refused": false,
+      "products": 570,
+      "direct_products": 570,
+      "fixed_products": 570,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            8,
+            20
+          ],
+          [
+            2,
+            28
+          ]
+        ],
+        "outputs": [
+          97,
+          52,
+          92
+        ]
+      },
+      "symmetries": 6
+    },
+    {
+      "target": [
+        59249,
+        50698
+      ],
+      "baseline": 6,
+      "hidden_reference": 4,
+      "selected": 3,
+      "direct": 6,
+      "fixed": 3,
+      "refused": false,
+      "products": 5778,
+      "direct_products": 570,
+      "fixed_products": 5778,
+      "certificate": {
+        "input_bits": 4,
+        "gates": [
+          [
+            10,
+            20
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            6,
+            26
+          ]
+        ],
+        "outputs": [
+          197,
+          224
+        ]
+      },
+      "symmetries": 6
+    }
+  ],
+  "seconds": 3.385603584000023,
+  "unstructured_holdout": [
+    {
+      "target": [
+        64178,
+        50373,
+        3336
+      ],
+      "cost": 11,
+      "baseline": 11,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        47062,
+        22388,
+        58755
+      ],
+      "cost": 10,
+      "baseline": 10,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        6330,
+        27064,
+        15940
+      ],
+      "cost": 11,
+      "baseline": 11,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        15227,
+        64717,
+        14689
+      ],
+      "cost": 11,
+      "baseline": 11,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        19113,
+        45543,
+        20718
+      ],
+      "cost": 10,
+      "baseline": 10,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        50363,
+        26095,
+        50334
+      ],
+      "cost": 9,
+      "baseline": 9,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        55859,
+        26692,
+        6804
+      ],
+      "cost": 11,
+      "baseline": 11,
+      "refused": true,
+      "tamper_rejected": true
+    },
+    {
+      "target": [
+        61892,
+        55422,
+        13765
+      ],
+      "cost": 3,
+      "baseline": 9,
+      "refused": false,
+      "tamper_rejected": true
+    }
+  ]
+}
