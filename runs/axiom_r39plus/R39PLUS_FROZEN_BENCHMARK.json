@@ -1,0 +1,52 @@
+{
+  "schema": "axiom.complete_research_benchmark/v1",
+  "name": "R39+",
+  "adopted": "2026-12-29",
+  "status": "FROZEN_COMPLETE_RESEARCH_COMPARATOR",
+  "admission_scope": "user-selected complete research comparator. Matched official simulator-core score components, not unmodified full CLI, leaderboard or universal correctness.",
+  "source_loop_commit": "ece79cc8311b16ffb3a789e8800d82c8895f18d3",
+  "raw_kmb_sha256": "521dec6766c39784bacb02aec59be4422d690435cc522aafb9a6683ba24f2707",
+  "gzip_sha256": "53098db9009a603936b77e43d5ebaf1b70b5bba0c6ab68787441b86703ce450e",
+  "raw_bytes": 989516528,
+  "gzip_bytes": 98664409,
+  "allocated_qubits": 900,
+  "classical_bits": 106028,
+  "instructions": 163877475,
+  "static_T_like": 317207,
+  "executed_CX_matched_shots": 167415205878,
+  "active_T_like_mean": 315394.6872558594,
+  "local_score": 762519716997.3185,
+  "official_core_matched_shots": 4096,
+  "value_errors": 0,
+  "phase_errors": 0,
+  "seed": 39004537,
+  "scoped_reaction_depth": 19604,
+  "official_reaction_depth": null,
+  "low_weight_stress": {
+    "cases": 192,
+    "restoration_errors": 90,
+    "exclusive_phase_errors": 1,
+    "scope": "weights 1\u201317 all 90 tested fail restoration; official reference sample all 192 pass"
+  },
+  "historical_R39": {
+    "raw_kmb_sha256": "85580d99b0d71753e4a07f346e532c00eee9e886ff7943755fc2df0b12872af7",
+    "static_T_like": 317271,
+    "allocated_qubits": 900,
+    "local_score": 762519716997.3185
+  },
+  "R46_partial_reference": {
+    "extraction_CCX": 187362,
+    "root_CCX": 45045,
+    "subtotal_CCX": 232407,
+    "extraction_width": 889,
+    "root_width": 851,
+    "remaining_if_comparable_to_R39plus": 84800,
+    "scope": "partial stages only, generic full-weight extractor, normalization and integrated full KMB not established"
+  },
+  "receipt_sha256": {
+    "runs/axiom_r39plus/r39plus-safe-cost.json": "b255ee527f422a9ffe0370b8f3f0a10ce3b647a2d5323da295aa7aa84439108c",
+    "docs/evidence/axiom-r39plus-replay/r39plus-safe-core-receipt.json": "aac68a0b7a8d1a741a5b2d1dfd5d4aa1c916882b41bcb1ae6fe099439e190569",
+    "runs/axiom_r39plus/delta-manifest.json": "641d946b20c83a5169ec9d32ad0736248a6a2aaf184786afba32ab1ece4783a8"
+  },
+  "promotion_gate": "Independent whole-circuit correctness, full official distribution and low-weight stress; compare actual native CCX/CCZ, depth, width and control overhead. No automatic stage or competition submission."
+}
