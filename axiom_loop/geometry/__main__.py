@@ -7,6 +7,8 @@ from .engine import GeometryEngine,verify_receipt
 def run(problem):
     e=GeometryEngine();k=problem['kind']
     if k=='boolean':return e.boolean(problem['input_bits'],problem['target'],**problem.get('budget',{}))
+    if k=='field_tensor':return e.field_tensor(problem['table'],limit=problem.get('limit',4096))
+    if k=='paired_tensor':return e.paired_tensor(problem['table'],problem['full_rank_masks'])
     if k=='atlas':return e.train_atlas(problem['panel'],**problem.get('budget',{}))
     if k=='invariant':return e.invariant(problem['transformations'],field=problem.get('field','Q'),max_trials=problem.get('max_trials',10000))
     if k=='signed_permutation':return e.signed_permutation(problem['input_bits'],problem['permutation'],problem['phase'],problem['old_cost'])

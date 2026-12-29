@@ -7,6 +7,9 @@ from .normal_forms import normal_form,evaluate
 from .rules import Policy,apply_policy,learn
 from .reversible import compile_certificate
 from .transfer import RuleAtlas
+from .field_geometry import discover_tensor,verify_field,verify_terms
+from .paired_geometry import recover_pair,verify_pair
+from .algebra_geometry import discover_product_algebra,verify_product_algebra
 
 class GeometryEngine:
     """Discover within explicit grammars; retain ambiguity and honest refusals."""
@@ -44,6 +47,15 @@ class GeometryEngine:
         return dict(kind='signed_permutation',input_bits=n,original_cost=old_cost,certificate=c,
                     improved=c is not None,verified=c is not None,
                     refusal=None if c is not None else 'no smaller normal form in supported grammar')
+    def field_tensor(self,table,*,limit=4096):
+        result=discover_tensor(table,limit=limit)
+        if not result['recognized']:
+            alternative=discover_product_algebra(table,limit=limit)
+            if alternative is not None:result=alternative
+        return dict(kind='field_tensor',verified=bool(result['recognized']),**result)
+    def paired_tensor(self,table,full_rank_masks):
+        c=recover_pair(table,full_rank_masks)
+        return dict(kind='paired_tensor',verified=c is not None and verify_pair(table,c),certificate=c)
     def train_atlas(self,panel,**budget):
         policies=learn(panel,**budget);p=policies[0];atlas=RuleAtlas()
         for n,t in panel:
@@ -66,6 +78,12 @@ def verify_receipt(problem,receipt):
         n=problem['input_bits'];nf=c['normal']
         if c['cost']!=len(nf['phase_products'])+len(nf['translations'])or c['cost']>=problem['old_cost']:return False
         return all(evaluate(n,nf,x)==(problem['permutation'][x],problem['phase']>>x&1)for x in range(1<<n))
+    if kind=='field_tensor':
+        if receipt.get('geometry')=='product_fields':return verify_product_algebra(problem['table'],receipt)
+        return receipt.get('recognized',False) and verify_field(problem['table'],receipt['certificate']) and verify_terms(problem['table'],receipt['terms'])
+    if kind=='paired_tensor':
+        c=receipt.get('certificate')
+        return c is not None and verify_pair(problem['table'],c)
     if kind=='atlas':
         rules=receipt['atlas']['rules'];panel=problem['panel']
         if len(rules)!=len(panel):return False
