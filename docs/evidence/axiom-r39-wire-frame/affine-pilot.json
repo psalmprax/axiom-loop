@@ -1,0 +1,85 @@
+{
+  "source_sha256": "85580d99b0d71753e4a07f346e532c00eee9e886ff7943755fc2df0b12872af7",
+  "witness_id": 2556,
+  "wire": 868,
+  "range": [
+    153067906,
+    153073476
+  ],
+  "events": 5570,
+  "certified_initial_zeros": [
+    85,
+    95,
+    139,
+    242,
+    270,
+    273,
+    325,
+    489,
+    495,
+    498,
+    503,
+    683,
+    810,
+    829,
+    834,
+    835,
+    857,
+    860,
+    868
+  ],
+  "observations": [
+    {
+      "source_position": 153067906,
+      "constraint_rank": 19,
+      "target_relation": [
+        868
+      ]
+    },
+    {
+      "source_position": 153067948,
+      "constraint_rank": 19,
+      "target_relation": [
+        4,
+        21,
+        517,
+        777,
+        868
+      ]
+    },
+    {
+      "source_position": 153067991,
+      "constraint_rank": 19,
+      "target_relation": [
+        4,
+        21,
+        517,
+        777,
+        868
+      ]
+    },
+    {
+      "source_position": 153069036,
+      "constraint_rank": 1,
+      "target_relation": []
+    },
+    {
+      "source_position": 153073193,
+      "constraint_rank": 29,
+      "target_relation": []
+    }
+  ],
+  "first_lost_target_constraint": {
+    "at": 153067991,
+    "operation": [
+      80,
+      [
+        517
+      ],
+      99568,
+      null
+    ]
+  },
+  "admitted_width_change": false,
+  "scope": "sound conservative affine projection; no row at a cut is not proof no nonlinear or affine representation exists"
+}

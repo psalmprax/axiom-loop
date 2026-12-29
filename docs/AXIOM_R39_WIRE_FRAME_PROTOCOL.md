@@ -1,0 +1,5 @@
+# R39 frozen-revision protocol
+
+Use the preferred R38 complete KMB SHA 5a0615fb8470599093a337c754985288d4c47eb6cb2435d5212ba66ff57c3479, with its frozen source/width/depth receipts. Do not overwrite that input or the official submission.
+
+Test a global wire-frame representation: omit only SWAPs that execute unconditionally outside every classical condition scope, update the logical-to-physical mapping, translate all subsequent operand columns, and restore the exact original ordering at the terminal boundary. Classical and condition columns and register declarations must be byte-identical. An independent direct event verifier must check every retained source instruction against the inverse frame, every omitted SWAP and the final identity permutation. Report exact gate/width/depth changes, reaction-depth model limitations, and fresh native scratch pressure. The width target is 889, not estimated from eliminated SWAP count. Reject any unsupported/malformed input. Prefer candidates with no static costed-gate or reaction-depth regression. A further exact commuting/clean-identity pass is an explicitly exploratory follow-up only, not a preregistered primary result.
