@@ -1,5 +1,10 @@
 name: Representation acceptance regeneration
 on:
+  push:
+    branches: [stage]
+    paths:
+      - '.github/workflows/representation-refresh.yml'
+      - 'scripts/build_representation_checkpoint.py'
   workflow_dispatch:
     inputs:
       run_dir:
@@ -20,8 +25,8 @@ jobs:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
-      RUN_DIR: ${{ inputs.run_dir }}
-      WEIGHTS: ${{ inputs.weights }}
+      RUN_DIR: ${{ inputs.run_dir || 'runs/representation-fresh' }}
+      WEIGHTS: ${{ inputs.weights || 'fresh' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,7 +72,7 @@ jobs:
           name: regenerated-acceptance
           path: |
             ${{ runner.temp }}/acceptance.json
-            ${{ inputs.run_dir }}/provenance.json
-            ${{ inputs.run_dir }}/pool.json
-            ${{ inputs.run_dir }}/models/fresh/
+            ${{ env.RUN_DIR }}/provenance.json
+            ${{ env.RUN_DIR }}/pool.json
+            ${{ env.RUN_DIR }}/models/fresh/
           if-no-files-found: warn
