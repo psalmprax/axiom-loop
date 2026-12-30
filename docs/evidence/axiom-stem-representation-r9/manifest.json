@@ -1,0 +1,40 @@
+{
+  "archive": "AXIOM-STEM-R9-Certified-Representation-Optimization.zip",
+  "sha256": "5b0fa1ed330b6f2c62734e0da91b69701ae088e813a45bd51b7db08c25b2ffff",
+  "bytes": 2409656,
+  "files": 161,
+  "parts": [
+    {
+      "name": "r9.zip.part000",
+      "bytes": 480000,
+      "sha256": "7a881f3bfbaa5c730be9b54b79e6d6eca18aa8ce13bab56b88b756ba6c67e418"
+    },
+    {
+      "name": "r9.zip.part001",
+      "bytes": 480000,
+      "sha256": "a0800133ab798e748c9c5614dd6843239385e5dfb3cdb4579746846011a48e5a"
+    },
+    {
+      "name": "r9.zip.part002",
+      "bytes": 480000,
+      "sha256": "f079258f25bf74e1c9c9db1ce8c7e837747138a1b7ea3624dd6192e5018b62fb"
+    },
+    {
+      "name": "r9.zip.part003",
+      "bytes": 480000,
+      "sha256": "c3489eef5563e55d7a4c8279c61b9b9e24f9a40d1e4f010768a1990601377fec"
+    },
+    {
+      "name": "r9.zip.part004",
+      "bytes": 480000,
+      "sha256": "af132c3c48fd1e89778c918ac1cd04f6f39339dbb1c26da4f841f093e324e9dc"
+    },
+    {
+      "name": "r9.zip.part005",
+      "bytes": 9656,
+      "sha256": "c49f563da12ab6c5123162150b37f7e7140357f6c01b10578d09084b46155eac"
+    }
+  ],
+  "reconstruct": "cat r9.zip.part* > AXIOM-STEM-R9-Certified-Representation-Optimization.zip",
+  "representation_policy_sha256": "f0b5d8f47189b83f6cd401df455cdae30c6d632e0f328423e68c9d3ade4dbdb1"
+}
