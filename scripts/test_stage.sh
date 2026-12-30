@@ -14,6 +14,8 @@ for project in non-neural-program-search mag-grav axiom-gtc; do
     printf '%s %s\n' "$project" "$(git -C "$dest" rev-parse HEAD)"
 done
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONHASHSEED=0
+"$PYTHON" -c 'import sys, numpy as np; print(sys.version); print("NumPy", np.__version__); np.show_config()'
 export PYTHONPATH="$PWD:$tmp/non-neural-program-search/src:$tmp/mag-grav:$tmp/axiom-gtc/src"
 "$PYTHON" scripts/verify_stage.py
 "$PYTHON" "$tmp/axiom-gtc/benchmarks/cross_project.py" --full --plan cpu \
