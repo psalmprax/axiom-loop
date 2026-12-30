@@ -1,0 +1,40 @@
+name: Publish validated acceptance receipt
+on:
+  push:
+    branches: [stage]
+    paths: ['.github/workflows/publish-validated-acceptance.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: stage
+      - name: Retrieve successful benchmark evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh run view 52788675390 --json conclusion --jq .conclusion)" = success
+          gh run download 52788675390 -n regenerated-acceptance -D "$RUNNER_TEMP/validated"
+          python - <<'PY'
+          import json, pathlib, os, shutil
+          p = pathlib.Path(os.environ["RUNNER_TEMP"]) / "validated"
+          files = list(p.rglob("acceptance.json"))
+          assert len(files) == 1
+          r = json.loads(files[0].read_text())
+          assert r["about"]["source"] == "ddc220e672b262f2a8c205c52ca23c404c7b9296040dc6b6cc9cace45821b3ed"
+          assert not r["about"]["quick"]
+          assert len(r["targets"]) == 9
+          shutil.copyfile(files[0], "runs/representation/acceptance.json")
+          PY
+      - name: Publish measured receipt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs/representation/acceptance.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated acceptance receipt from run 52788675390"
+          git push origin HEAD:stage
