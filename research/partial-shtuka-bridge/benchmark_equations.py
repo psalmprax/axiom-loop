@@ -11,10 +11,14 @@ import audit_scalable
 import hecke_algebra
 import source_operators
 import reversible_field
+import local_factors
+import certified_schedule
+import tower_circuit
 
 def main():
     modules=(reversible_linear,optimal_linear,representation,semilinear,local_global,
-             general_semilinear,scalable_linear,hecke_algebra,source_operators,reversible_field)
+             general_semilinear,scalable_linear,hecke_algebra,source_operators,reversible_field,
+             local_factors,tower_circuit,certified_schedule)
     out={m.__name__:m.benchmark() for m in modules}
     out["audit_scalable"]=audit_scalable.audit()
     out["scope"]="Restricted algebraic experiments; not native decoder or quantum advantage"

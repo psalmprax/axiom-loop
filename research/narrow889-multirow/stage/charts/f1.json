@@ -1,0 +1,449 @@
+{
+  "source_sha256": "0323d463dde56f7213a1ef462ea15a02943814d2a8736347a993042d6b3e6606",
+  "candidate_sha256": "a8bdf9564c08f115aa0bc3b8d7701f443243a53b37489ae1fcb7914d83d2ff8a",
+  "power": 1,
+  "label_multiplier": 2,
+  "label_inverse_multiplier": 2048,
+  "field_modulus": 4179,
+  "F_columns": [
+    1,
+    4,
+    16,
+    64,
+    256,
+    1024,
+    83,
+    332,
+    1328,
+    1171,
+    543,
+    2172
+  ],
+  "F_inverse_columns": [
+    1,
+    77,
+    2,
+    154,
+    4,
+    308,
+    8,
+    616,
+    16,
+    1232,
+    32,
+    2464
+  ],
+  "dual_columns": [
+    3,
+    12,
+    50,
+    202,
+    808,
+    3232,
+    642,
+    2568,
+    2080,
+    128,
+    512,
+    2048
+  ],
+  "dual_inverse_columns": [
+    1601,
+    1600,
+    3202,
+    3200,
+    3908,
+    2304,
+    2248,
+    512,
+    400,
+    1024,
+    800,
+    2048
+  ],
+  "q_word_schedule": [
+    [
+      11,
+      8
+    ],
+    [
+      11,
+      7
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      10,
+      7
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      4
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "mask_word_schedule": [
+    [
+      9,
+      8
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      8,
+      7
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "virtual_output_permutation": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "virtualized": false,
+  "schedule_receipt_sha256": null,
+  "all4096_schedule_maps_and_inverse": true,
+  "all144_virtual_pairing_basis_checks": true,
+  "qubits": 889,
+  "classical_bits": 55262,
+  "source_ops": 55505510,
+  "candidate_ops": 55831220,
+  "source_static_T": 334768,
+  "candidate_static_T": 334768,
+  "prefix_quantum_CX": 3150,
+  "prefix_classical_XOR": 159705,
+  "all4096_field_values_and_inverse": true,
+  "all144_pairing_basis_checks": true,
+  "all4095_label_permutation_checks": true,
+  "all_raw_operand_remap_counts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 8996364,
+    "9": 3214761,
+    "10": 0,
+    "11": 0
+  },
+  "register_metadata_exact": true,
+  "all_operand_columns_inverse_readback": true,
+  "scope": "Fixed Frobenius automorphism bridge, exact full native conjugate; different input chart may inherit/redistribute decoder failures. No score or superiority claim pending actual matched verifier."
+}

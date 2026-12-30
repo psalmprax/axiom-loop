@@ -1,5 +1,15 @@
 # Representation tools: the roadmap's twenty workstreams
 
+## Current acceptance evidence
+
+See [the checked-in report](../runs/representation/acceptance.json) for the measured
+verdicts. The g10-c0 results below are historical. The fresh benchmark builds a new
+checkpoint on disjoint data. It has no promoted rules ledger, so no certified-rule
+speedup can be inferred. The regeneration job now uses a rewind-capable GTC commit.
+It requires bit-identical prefix probes and agreement on the search results, and
+uploads its own report for review. The previous report remains identifiable by its
+source fingerprint and model digest.
+
 The roadmap asks one question in twenty forms: when do two different
 mathematical descriptions say the same thing, and which one is cheaper to work
 with? `axiom_loop/representation` answers it with small tools that share one

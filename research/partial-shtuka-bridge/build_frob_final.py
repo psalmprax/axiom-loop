@@ -1,4 +1,4 @@
-"""Complete native fixed Frobenius bridge conjugation of Integrated R39+.
+"""Complete native fixed Frobenius bridge conjugation of Integrated R39+ or 889Q multirow.
 Exact GF(2^12) F(x)=x^2, nonzero labels j->2j modulo4095, inverse-dual mask.
 All raw classical operands (targets and guards) relabelled; external ABI unchanged.
 """
@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 Q=4096;M=4095;D=12;N=70
 PIN='1f0d4f672f78b054763acd2f974cebe701a58d15186b941cd9482cf68d13d5ca'
+MULTIROW='0323d463dde56f7213a1ef462ea15a02943814d2a8736347a993042d6b3e6606'
 def mul(a,b):
  c=0
  while b:
@@ -54,7 +55,9 @@ def matrices(k):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('receipt',type=Path);p.add_argument('--power',type=int,default=1);p.add_argument('--virtualize',action='store_true');p.add_argument('--schedule',type=Path);a=p.parse_args();k=a.power%12;assert 0<k<12
- ident=sha(a.source);assert ident==PIN,'wrong source exact SHA';assert not a.out.exists()
+ with a.source.open('rb') as raw:
+  native_width=struct.unpack_from('<I',raw.read(24),20)[0]
+ ident=sha(a.source);assert (ident,native_width) in {(PIN,900),(MULTIROW,889)},'wrong source exact SHA';assert not a.out.exists()
  f,fi,du,dui,t,ti,dest=matrices(k);qo=lin_ops(f);co=lin_ops(du);loc=list(range(D))
  if a.virtualize:
   from virtual_basis import check
@@ -72,7 +75,7 @@ def main():
  for i in range(D):
   for j in range(D):assert (run_word(1<<i,qo)&run_word(1<<j,co)).bit_count()%2==int(i==j)
  with a.source.open('rb') as src,mmap.mmap(src.fileno(),0,access=mmap.ACCESS_READ)as m:
-  nq,nb,nreg=struct.unpack_from('<3I',m,20);assert nq==900;regs={};pos=104
+  nq,nb,nreg=struct.unpack_from('<3I',m,20);assert nq==native_width;regs={};pos=104
   for _ in range(nreg):
    tag,z=struct.unpack_from('<QQ',m,pos);assert tag==0;rec=m[pos+16:pos+16+z];name,n=struct.unpack_from('<II',rec);assert z==8+name+4*n
    key=rec[8:8+name].decode();vals=struct.unpack_from('<'+'I'*n,rec,8+name);assert key not in regs;regs[key]=vals;pos+=16+z

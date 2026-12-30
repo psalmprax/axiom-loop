@@ -4,6 +4,7 @@ on:
     branches: [stage]
     paths:
       - '.github/workflows/representation-refresh.yml'
+      - 'axiom_loop/representation/**'
       - 'scripts/build_representation_checkpoint.py'
       - 'tests/test_representation_acceptance.py'
   workflow_dispatch:
@@ -50,7 +51,7 @@ jobs:
           git clone --quiet https://github.com/psalmprax/mag-grav.git "$RUNNER_TEMP/maggrav"
           git -C "$RUNNER_TEMP/maggrav" checkout --detach b1b6cd877390f53f95b438b810139f47ee56f1c1
           git clone --quiet https://github.com/psalmprax/axiom-gtc.git "$RUNNER_TEMP/gtc"
-          git -C "$RUNNER_TEMP/gtc" checkout --detach f7335357b61a80d74629677d79a3abc11eb0ad80
+          git -C "$RUNNER_TEMP/gtc" checkout --detach eed94a2069f0011530ac3030bf68c30ec777ab29
           cmake -S "$RUNNER_TEMP/gtc/native" -B "$RUNNER_TEMP/build" -DCMAKE_BUILD_TYPE=Release
           cmake --build "$RUNNER_TEMP/build" --target axiom_gtc_native -j 2
           export AXIOM_LOOP_NNPS="$RUNNER_TEMP/nnps" AXIOM_LOOP_MAGGRAV="$RUNNER_TEMP/maggrav"
@@ -65,6 +66,16 @@ jobs:
       - name: Regenerate and validate
         run: |
           python -m axiom_loop.representation.acceptance "$RUNNER_TEMP/acceptance.json" --run "$RUN_DIR" --weights "$WEIGHTS"
+          python - "$RUNNER_TEMP/acceptance.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path(sys.argv[1]).read_text())
+          search = report["targets"]["tensor acceleration"]["measured"]["search"]
+          run = search["with rewind"]
+          if not run or not run["reuse"] or not run["rewind"]:
+              raise SystemExit("Native prefix reuse unavailable or failed equivalence probes")
+          print(json.dumps(search, indent=2))
+          PY
           cp "$RUNNER_TEMP/acceptance.json" runs/representation/acceptance.json
           python -m pytest -q tests/test_representation_acceptance.py
       - uses: actions/upload-artifact@v4
