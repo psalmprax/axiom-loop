@@ -1,0 +1,211 @@
+{
+  "candidate_sha256": "1f0d4f672f78b054763acd2f974cebe701a58d15186b941cd9482cf68d13d5ca",
+  "baseline_sha256": "8057dc5b5706ec0b346de93fbb91add898363744589d980693d053252ef1739a",
+  "width_delta": 0,
+  "static_T_delta": 0,
+  "static_operations": {
+    "NEG": 65,
+    "BIT_INVERT": 45780888,
+    "BIT_STORE0": 261225,
+    "BIT_STORE1": 7513677,
+    "X": 162209,
+    "Z": 71220,
+    "HMR": 90213,
+    "CX": 42552447,
+    "CZ": 1525973,
+    "SWAP": 96468,
+    "CCX": 310734,
+    "CCZ": 6473,
+    "POP_CONDITION": 31476231,
+    "PUSH_CONDITION": 31476231
+  },
+  "baseline_static_operations": {
+    "NEG": 65,
+    "BIT_INVERT": 45780888,
+    "BIT_STORE0": 261225,
+    "BIT_STORE1": 7513677,
+    "X": 162209,
+    "Z": 71220,
+    "HMR": 90213,
+    "CX": 42559531,
+    "CZ": 1525973,
+    "SWAP": 96446,
+    "CCX": 310734,
+    "CCZ": 6473,
+    "POP_CONDITION": 31476231,
+    "PUSH_CONDITION": 31476231
+  },
+  "ops_delta": -7062,
+  "score": 762519716997.3185,
+  "baseline_score": 762519716997.3185,
+  "score_improved": false,
+  "all_error_indices_identical": true,
+  "all_error_digests_identical": true,
+  "rows": [
+    {
+      "scope": "stress",
+      "sim_seed": 130315073,
+      "identical_error_indices": true,
+      "identical_error_digest": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 237,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 121,
+        "official_value": 237,
+        "official_phase": 9,
+        "union": 246
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 0,
+        "CZ": 0,
+        "CX": -4037880,
+        "PUSH_CONDITION": 0,
+        "HMR": 0,
+        "BIT_STORE0": 0,
+        "CCX": 0,
+        "SWAP": 12540,
+        "Z": 0,
+        "CCZ": 0,
+        "BIT_STORE1": 0,
+        "POP_CONDITION": 0,
+        "NEG": 0,
+        "X": 0
+      }
+    },
+    {
+      "scope": "stress",
+      "sim_seed": 130315074,
+      "identical_error_indices": true,
+      "identical_error_digest": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 237,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 134,
+        "official_value": 237,
+        "official_phase": 11,
+        "union": 248
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 0,
+        "CZ": 0,
+        "CX": -4037880,
+        "PUSH_CONDITION": 0,
+        "HMR": 0,
+        "BIT_STORE0": 0,
+        "CCX": 0,
+        "SWAP": 12540,
+        "Z": 0,
+        "CCZ": 0,
+        "BIT_STORE1": 0,
+        "POP_CONDITION": 0,
+        "NEG": 0,
+        "X": 0
+      }
+    },
+    {
+      "scope": "official",
+      "sim_seed": 8337709868915331194296006383785035625789478398314205301893759103946844613343,
+      "identical_error_indices": true,
+      "identical_error_digest": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 0,
+        "CZ": 0,
+        "CX": -14508032,
+        "PUSH_CONDITION": 0,
+        "HMR": 0,
+        "BIT_STORE0": 0,
+        "CCX": 0,
+        "SWAP": 45056,
+        "Z": 0,
+        "CCZ": 0,
+        "BIT_STORE1": 0,
+        "POP_CONDITION": 0,
+        "NEG": 0,
+        "X": 0
+      }
+    },
+    {
+      "scope": "official",
+      "sim_seed": 38581547945279891472559173152027469615102723015558144559572822704784483132631,
+      "identical_error_indices": true,
+      "identical_error_digest": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 0,
+        "CZ": 0,
+        "CX": -14508032,
+        "PUSH_CONDITION": 0,
+        "HMR": 0,
+        "BIT_STORE0": 0,
+        "CCX": 0,
+        "SWAP": 45056,
+        "Z": 0,
+        "CCZ": 0,
+        "BIT_STORE1": 0,
+        "POP_CONDITION": 0,
+        "NEG": 0,
+        "X": 0
+      }
+    }
+  ],
+  "scope": "Exact matched receiver-visible errors only, existing low-weight errors retained; no universal or leaderboard claim"
+}
