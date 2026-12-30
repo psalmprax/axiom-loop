@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/representation-refresh.yml'
       - 'scripts/build_representation_checkpoint.py'
+      - 'tests/test_representation_acceptance.py'
   workflow_dispatch:
     inputs:
       run_dir:
