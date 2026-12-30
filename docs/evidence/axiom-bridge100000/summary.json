@@ -1,0 +1,54 @@
+{
+  "cases": 16000,
+  "counts": {
+    "counterexample": 7174,
+    "pass": 7826,
+    "refused": 1000
+  },
+  "outcomes_by_mode": {
+    "existential": {
+      "counterexample": 4174,
+      "pass": 3826,
+      "refused": 0
+    },
+    "specified": {
+      "counterexample": 3000,
+      "pass": 4000,
+      "refused": 1000
+    }
+  },
+  "metrics": {
+    "independent_solves": 29478,
+    "independent_inconsistent": 1000,
+    "literal_pairs": 74608,
+    "heldout": 15652,
+    "tamper": 9826
+  },
+  "obstructions": {
+    "s2 constant prime3 obstruction": 919,
+    "s4 constant prime3 obstruction": 2567,
+    "s1 positive twist forces wrong prime3 constant": 532,
+    "s2 polynomial low-coefficient ideal obstruction": 156,
+    "cubic dyadic orbit obstruction": 1000,
+    "nonconstant cubic denominator": 1000,
+    "prime3 cubic constant congruence": 1000,
+    "specified cubic prime2 coefficient violates integral Frobenius/support": 1000
+  },
+  "prior400": {
+    "old-impossible/impossible": 191,
+    "old-undecided/admitted": 208,
+    "old-undecided/impossible": 1
+  },
+  "new_prior_obstruction": [
+    {
+      "prior_id": 63,
+      "reason": "s2 polynomial low-coefficient ideal obstruction",
+      "witness": [
+        3,
+        -13715,
+        2,
+        -13
+      ]
+    }
+  ]
+}

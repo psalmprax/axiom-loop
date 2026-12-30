@@ -1,0 +1,31 @@
+{
+  "ids": [
+    32000,
+    47999
+  ],
+  "cases": 16000,
+  "distinct_semantic_inputs": 16000,
+  "families": {
+    "tree": 2000,
+    "trivial_cycle": 2000,
+    "scalar_cycle": 2000,
+    "linear_holonomy": 2000,
+    "mixed_kernel": 1500,
+    "triangle_defect": 1500,
+    "reverse_defect": 1000,
+    "singular_edge": 1000,
+    "disconnected": 1000,
+    "valid_morphism": 1000,
+    "invalid_morphism": 1000
+  },
+  "status": {
+    "pass": 7500,
+    "counterexample": 4000,
+    "refused": 4500
+  },
+  "valid_groupoid_data_excluding_morphism_objects": 10500,
+  "effective_full_gluing": 6500,
+  "valid_groupoid_data_not_effective_full_gluing": 4000,
+  "seconds": 203.524931325,
+  "scope": "finite graph groupoid semilinear module equalizer, scalar-kernel effective gluing, direct full-chart oracle; not absolute shtuka or scheme \u010cech descent"
+}

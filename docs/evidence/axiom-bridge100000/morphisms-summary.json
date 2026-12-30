@@ -1,0 +1,38 @@
+{
+  "ids": [
+    16000,
+    31999
+  ],
+  "unique_mathematical_inputs": 16000,
+  "counts": {
+    "refused": 8304,
+    "pass": 7104,
+    "counterexample": 592
+  },
+  "families": {
+    "single": {
+      "refused": 2699,
+      "pass": 2101,
+      "counterexample": 200
+    },
+    "coupled": {
+      "refused": 3200,
+      "pass": 2800
+    },
+    "determinant": {
+      "refused": 2237,
+      "pass": 763
+    },
+    "tensor": {
+      "refused": 168,
+      "pass": 1440,
+      "counterexample": 392
+    }
+  },
+  "newton_nonzero_terms": 158066,
+  "characters": 20000,
+  "forced_half_integer_third_order": 200,
+  "admitted_nonsplit_rank2": 972,
+  "seconds": 3.213066028999947,
+  "cases_sha256": "acd49561b1680042853b9989a01aa93a3be3da07bd1cbc0d2c8837d05e8a68eb"
+}

@@ -1,0 +1,105 @@
+{
+  "exact_unique_cases": 100000,
+  "unique_input_hashes": 100000,
+  "prior_input_hashes_checked": 11000,
+  "no_prior_raw_input_collision": true,
+  "concurrent_specialists": 6,
+  "no_duplicated_input_or_case_id": true,
+  "statuses": {
+    "counterexample": 22766,
+    "pass": 52430,
+    "refused": 24804
+  },
+  "tracks": [
+    {
+      "track": "extension",
+      "id_range": [
+        0,
+        15999
+      ],
+      "cases": 16000,
+      "statuses": {
+        "counterexample": 7174,
+        "pass": 7826,
+        "refused": 1000
+      },
+      "file_sha256": "77f1c6f264588211d155264240adda5049b266c92b20ca9e89b8403aff48085b"
+    },
+    {
+      "track": "morphisms",
+      "id_range": [
+        16000,
+        31999
+      ],
+      "cases": 16000,
+      "statuses": {
+        "refused": 8304,
+        "pass": 7104,
+        "counterexample": 592
+      },
+      "file_sha256": "acd49561b1680042853b9989a01aa93a3be3da07bd1cbc0d2c8837d05e8a68eb"
+    },
+    {
+      "track": "descent",
+      "id_range": [
+        32000,
+        47999
+      ],
+      "cases": 16000,
+      "statuses": {
+        "pass": 7500,
+        "counterexample": 4000,
+        "refused": 4500
+      },
+      "file_sha256": "42ca6c86683d68fb3d66ba5453c3f0da76a5edc4337cae494900b83454b8301c"
+    },
+    {
+      "track": "lattice",
+      "id_range": [
+        48000,
+        63999
+      ],
+      "cases": 16000,
+      "statuses": {
+        "pass": 12000,
+        "refused": 2000,
+        "counterexample": 2000
+      },
+      "file_sha256": "0bf4d3414c98446fb0b25e1b85543e28fd94f52bc7780910a9fdbc0eafdd6f6f"
+    },
+    {
+      "track": "engine",
+      "id_range": [
+        64000,
+        81999
+      ],
+      "cases": 18000,
+      "statuses": {
+        "pass": 9000,
+        "counterexample": 3000,
+        "refused": 6000
+      },
+      "file_sha256": "dc9510ac62a8b7489fcf75d4282c6074a39523f785406f5ca29958df1b6cae75"
+    },
+    {
+      "track": "stem",
+      "id_range": [
+        82000,
+        99999
+      ],
+      "cases": 18000,
+      "statuses": {
+        "pass": 9000,
+        "counterexample": 6000,
+        "refused": 3000
+      },
+      "file_sha256": "5b1341875e08f5ebe477a037e9dac38e7eead44103d04b95ed0e27c0e29d459f"
+    }
+  ],
+  "full_aggregate_sha256": "9a8a82fe9bd0e37c8e7e99b6c799248db65890d237b4a4b5fbf88eb410472e0d",
+  "full_archive": {
+    "name": "AXIOM-Partial-Bridge-Swarm100000-Research.zip",
+    "sha256": "a3b8b7a35073b4e5fc63854c56ddc71a1779a819f0c89e02cccfa32b2ffeb891",
+    "bytes": 25330471
+  }
+}
