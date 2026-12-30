@@ -1,0 +1,29 @@
+# R10 weighted additive DQI chart, exact host route, and native coherent moment component
+
+## Why ordinary geometry changes failed
+The R7 all-order guard checks legal high-weight words by the exact polynomial recurrence. First candidate portfolio retains regular current chart, then tries Frobenius powers and multiplicative subgroups of orders3/5/7/13. Fresh 125 words ×2 views ×2 masks=500 lanes under each of two native HMR seeds. Among 172 high-weight views, 132 have a regular Frobenius chart, 40 do not. All 40 remain without a regular chart after 300 scale/Frobenius candidates each, two structural families (weight35 double8 and all17). Of 12,000 attempted statuses for these 40 views, 11,960 reach zero pivot32,40 zero pivot0. Host Frobenius guard corrects51 union failures per seed without new ones, scaling adds none. All-order guard cannot be replaced by only first-pivot or nonzero stored-head tests.
+
+For monic D of degree35, N=Ω, U=z²V and V product of33 degree2 nodes, final prefix kernel dimension becomes2 precisely when both top Lagrange coefficients β0=Σ 1/(e x³ D'(x)²), β1=Σ1/(e x² D'(x)²) vanish (see algebra proof). Scaling x→c x and Frobenius act on β0,β1 by nonzero scalar/power, so simultaneous zero is invariant. This is a geometric obstruction, not random failed search.
+
+## Weighted translation (new chart)
+Let b∈GF4096, b≠0 and D(b)≠0 (no support x=b). Transform physical root and nonzero error magnitude x' = x+b, e' = e x/(x+b). Then
+ S'_k = Σ e' (x')^k = Σ e x (x+b)^(k−1)
+      = Σ_{j=0}^{k−1} binom(k−1,j) b^(k−1−j) S_{j+1}.
+Only the available first70 syndromes are needed, no missing S0. This linear transformation is involutive in characteristic2 (both physical location and weighted magnitudes invert). Locator D'(z) in translated coordinates is D(z+b), not the derivative notation D'(x) used above. Evaluation of exact high-weight guard and support exclusion uses the syndrome-derived locator, never expected phase/decoder result. Mask must be transported by inverse dual of primal magnitude multiplication: m'_{x+b}=M_((x+b)/x)^T m_x. On b-index placeholder (absent support) retain identity. The other nonzero roots form a bijection under addition; signed phase e·m exactly preserved, with x↦x+b and congruent field coordinates. All masks transformed, not only nonzero support. Each selected transformed word is independently regenerated from literal roots/magnitudes; every syndrome, locator, expected phase checked; mask shift is involutive.
+
+In translated coordinates the final β1(b) = Σ_x [1/(e x D_derivative(x)²)]/(b+x) = P(b)/D(b) where P nonzero degree≤34 (nonzero residue at each root). β0(b) is derivative of β1(b) in characteristic2. Away from support, simultaneous zero iff P(b)=P_derivative(b)=0, at most17 distinct b. At most35 values b lie on support. Thus any fixed 53 distinct b contain one legal shift removing the **final-prefix rank obstruction**. This does not guarantee all earlier pivots regular. Prior scaling/Frob obstruction is avoided by changing the weighted origin, not merely multiplying the roots. Full coherent all-order selection and scan integration remain outstanding.
+
+## Actual fresh host evidence
+New 125 words using seed10061011 ×2 views ×2 masks =500 actual R13 lanes each two HMR seeds. 172 high-weight views,132 regular via Frobenius, all172 regular after weighted additive chart (40 extra, all shift b1; 30 direct shift,10 combine Frob). All 500 lanes in both seeds zero value/phase/union vs direct123 union (80 value), Frobenius73 union (60 value). Removes all observed failures, no new. Raw mean T reported for unmodified underlying R13 only, not charged host routing/coherent guard. Not a complete transformed native KMB.
+
+Fresh forbidden-root holdout: 40 distinct structural weight35 words, required supports include either b1,b2 or all12 basis shifts, fixed53 candidate portfolio. 281 illegal support shifts refused, all40 find valid regular chart, none via Frobenius. 120 native lanes per seed, direct85 union (60 value), shift zero all, no new. Both two simulator seeds reproduce. Combined translation tests 620 lanes per seed, 1240 total; corrects208 direct failing lanes per seed, without new failures. The 53 bound applies only to terminal rank, finite all-pivot coverage is empirical.
+
+## Actual coherent controlled translation moment component
+With b=1, split the 70 moments into even-index vector E and odd-index vector O (each35 GF words). Let B=T35 Lucas/binomial transform (B²=I). T70(E,O)=(B E, B E+B O). Change coordinates (a,bv)=(E+O+B O, B O), then T70 conjugates to (a,bv+a). Hence controlled additive translation requires 35 field-word controlled XORs=420CCX without scratch, plus reversible unconditional CX chart and inverse. Use three-step E^=O, O←B O, E^=O, reverse after controlled O^=E. For general nonzero scalar b, T_b=diag(b^i) T_1 diag(b^−i), charge exact scalar linear maps. Direct polynomial chart alternative monic p_j=(z²+z)^j,q_j=z p_j also conjugates to pair updates but costs more CX.
+|Controlled component|Width|CCX|Literal ops|CX|
+|---|---:|---:|---:|---:|
+|b1 direct polynomial chart|841|420|10884|10464|
+|b1 even/odd chart|841|420|4140|3720|
+|b4 even/odd chart|841|420|14172|13752|
+|b53 even/odd chart|841|420|14484|14064|
+B1 chart −61.96% instructions vs direct polynomial coordinate chart. No scratch, selector retained. Exact independent Lucas formula and inverse on all840 binary basis columns plus512 random word vectors, with both selector values and two seeds. 16,224 native lanes for each chart family (3 b values), zero phase/value/selector. Exact signed modes in native Kickmix (no physical quantum device). Undo has same cost, b1 roundtrip 840CCX. This is **not** a coherent legal selector: guard calculation, flag lifetime inside889Q decoder, full primal/dual scan adaptation/native phase correction still need work. Do not rank it as complete decoder or claim all-order universality.

@@ -1,0 +1,58 @@
+# AXIOM-STEM R10 — weighted additive chart breakthrough and remaining complete integration
+
+## Executive conclusion
+R10 establishes a **new-to-project structural obstruction and viable alternative geometry**, rather than simply more random coordinate trials. Actual unmodified R13, when re-encoded by a syndrome-only host guard with a weighted additive shift and inverse-dual masks, corrects every observed failure in two new adversarial panels. Coherent moment transport, partial chart guard, terminal packing and isolated signed mask cells are now real native circuit components. Their simultaneous integration inside the complete 889Q decoder remains unverified, so R39+ is still the complete score benchmark. No competition submission or stage changes. No world-first novelty claim or physical quantum advantage.
+
+## 1. Why multiplication, Frobenius and changing quadratic nodes could not solve it
+For legal weight35, with U=z²V and deg V=66, final-prefix rank defect determined by
+ β0=Σ 1/(e_i x_i³ D_derivative(x_i)²),
+ β1=Σ 1/(e_i x_i² D_derivative(x_i)²).
+Both zero is invariant under root scale/magnitude scale and Frobenius. V cancels, so changing order or any quadratic-node set inside this same architecture cannot remove the defect. R7/R8/fresh 2,448 high-weight views exact syndrome-only guard vs original recurrence:1800 regular,96 first-pivot0,24 pivot2,528 final-pivot32. 20 independent literal prefix rank checks and all1800 regular +528 defect terminal packs/inverses. No head-value zero proxy: genuine regular zero stored heads exist. All-order predicate can be characterized by full row rank of each i×(i+1) structured Hankel matrix after eliminating identity columns; literal recomputation expensive. Normalized jet full cost estimated2,491 variable GF products, host7.34s vs given-locator literal8.45s (not equal-scope latency). Exact in-place chart exchange design reduces nominal live data, not a fully compiled guard.
+
+Fresh scale/Frob actual host panel 500 lanes×2 seeds: initial direct126 union/seed, Frob75 (51 repaired, zero new); expanding to scale subgroups3/5/7/13 provides no additional regular charts. 172 high views,132 regular via Frobenius,40 unavailable even after300 chart choices each; 11,960/12,000 alternative statuses last pivot32,40 first pivot0. This independent failure motivated a different geometry.
+
+## 2. Weighted additive translation
+x' = x+b; e'=e x/(x+b) with x=b forbidden. Then S'_k = Σ_{j=0}^{k−1} binom(k−1,j)b^(k−1−j)S_{j+1}, exact linear involution over GF4096 without missing S0. Matching dual mask m'_{x+b}=M_((x+b)/x)^T m_x preserves signed phase. If ρ_i=1/(e_i x_i D_derivative(x_i)^2), β1(b)=Σρ_i/(x_i+b)=P(b)/D(b), deg P≤34, and β0(b)=(P/D)_derivative. At most17 repeated roots of nonzero P and35 forbidden support shifts. Any53 distinct b guarantee one legal shift removing the **last-prefix obstruction**; not a guarantee of earlier pivots. Independent 99 full w35 sweeps across ALL4096 additive shifts;48 initial defects, actual maximum nonsupport double-root excluded shifts1, theorem≤17;1270 exact coefficient/shift/involution/syndrome checks and297 scale/Frob β covariance.
+
+Actual native R13 host-routed fresh panels (no decoder-output-based choice):
+|Panel, per seed|Direct union|Frob guard|Weighted additive route|Value/phase errors after|
+|---|---:|---:|---:|---:|
+|500 lanes fresh genera/adverse|123|73|0|0/0|
+|120 lanes forced forbidden shift roots|85|structural obstruction|0|0/0|
+Two independent native HMR seeds for each: total1240 candidate lanes; all208 original failing lanes per seed fixed, zero new. First panel high172 views, all172 regular after new shift (40 extra vs Frob); all those shifts b1. Forbidden holdout 40 distinct structural words support either b1,b2 or all12 basis shifts: 281 illegal shifts explicitly rejected, all40 find valid regular alternative. This is actual native execution of **unmodified** R13 on externally re-encoded input and masks. No coherent guard/phase cost included in host route or official score; no full native replacement.
+
+## 3. Native coherent components
+|Component|Qubits|CCX/Toffoli-like|Literal instructions forward|Verification|
+|---|---:|---:|---:|---|
+|Controlled additive shift b1, direct polynomial chart|841|420|10884|exact signed tests|
+|Controlled shift b1, fast even/odd chart|841|420|4140|exact signed tests|
+|Controlled shift b4, fast chart|841|420|14172|same|
+|Controlled shift b53, fast chart|841|420|14484|same|
+|Division-free first-two-pivot guard|889|405|20765|3966 signed native lanes zero errors|
+|Strict reciprocal last-terminal packing guard|879|93|1163|9732 signed native lanes zero errors|
+|Isolated coherent scan root-cell (Frob and weighted additive)|37 local|12 (11CCX+1CCZ)|see receipt|6144 native signed lanes zero errors|
+
+Moment chart conjugation T70(E,O)=(B E,B E+B O), B=T35, involutive; pre a=E+O+B O,bv=B O, then controlled bv XOR a then restore basis, 420 CCX with no scratch. Fast b1 lowers CX10464→3720, instruction10884→4140 (61.96%). Exact all840 binary basis columns +512 random word vectors, both selector values, two native seeds and three b each =16,224 tests per chart family, zero phase/value/selector errors. Roundtrip840 CCX. Selector held, not created or retired within this component.
+
+Division-free first-two guard uses P1 numerator, four rank42 GF12 products each direction, exact actual rank48 residue map; 1177 literal quadratic basis inputs,144 rank42 coefficients, exact signed HMR branch witnesses. 40 legal later-pivot negative controls show first-two guard is not all-order. Existing full R13 prefix90,972 T and closing106,923 T; direct full guard compute-uncompute ~197,895T before routing, far from feasible score.
+
+Reciprocal terminal: after32 successes and weight35 last-numerator residue zero, N=κq_last, D cubic, κ nonzero; pack (κ,D0..D3,0,0) in fixed seven-word layout (five payload words), no nonlinear quotient needed for defect. Native strict branch packing forward879Q/93CCX/1163 instructions, roundtrip186CCX/2241 ops (72 literal SWAP each forward and85 signed mask ops). 982 legal preterminal states incl220 actual defects; 640 additional arbitrary/adverse rows, 1622×3 seeds×2 modes zero errors. Normal payload, normal divide and terminal consumer remain separate. Both branch pack and reciprocal inverse mathematical proof; native all-order combined guard/consumer not delivered. 8 HMR/correction/clear tamper refusals.
+
+Mask: actual full R13 audit 49,140 input mask bits,3,233,085 guard uses and9,006,230 in-place input-mask writes; naive Z replacement is invalid. Isolated signed cell uses immutable branch mask loads/difference and one clean parity ancilla; source preserved, no measurement of quantum selector. 589,824 Frobenius pairing,49,152 inverse,1,179,360 gauge coefficient,49,140 weighted additive basis checks,49,128 wrong multiplier mismatches. 6,144 actual-layout native shots zero output-phase/source-mask/scratch/selector errors. 37Q per isolated cell,49,165 classical,12 T-like; ≤4095 extra CCZ in particular schedule but not integrated known R13 gauge and live workspace. Charge all costs if integrated. Complete action not synthesized.
+
+## 4. Independent complete KMB rewrite
+Actual R13 complete candidate raw hash 1c7970beb45dec67e206fe7f0e5bd1302a37c8d5da834784362f1157da1aae36, 889Q static334,768→334,742 (−26), adds48CX, literal57,372,776→57,372,798 (+22). Deterministic independent splice script, 2,264 operator commutation checks,392 exhaustive group truth states, exact channel equivalence at selected nonlinear products and tags/measurements retained. R39+ broad34.4M pair checks zero savings, exact nonlinear truth screen83,378 small windows admitted zero 0/1-T candidates; R13 7,995 admitted zero. Preserve existing benchmark; new complete R13 variant only small local saving, not integrated shift. Raw binary rebuilt from authorized frozen R13 and supplied delta; no duplicate hundreds of MB raw archive.
+Frozen score rerun both4096/4096, zero value/phase under identical 39004537 seed, R39+762519716997.3185, R13 788449095741.254. Scope official batch score components not unmodified CLI nor leaderboard.
+
+## 5. Virtual quantum QEC and actual hybrid model
+QEC: exact ≤2 physical-location Bayesian posterior using literal Stim categorical probabilities (exclude mutually exclusive same-location pairs). 1,600 exact small oracle checks; archived actual R40-116/R38-124/BB72-144 physical circuits both axes and two noise profiles, 1,920 matched shots, modeled candidate admitted1,692 with228 lazy R40 fallbacks; failures candidate0/R40 0/split3. Independent actual R9 physical fault cases 306, exact detector/logical parity31,824; all pass. Three interleaved full setup+decode trials per case low noise6/6 wins median1.83× (1.62–2.78×), higher correlated noise6/6 losses median0.666×. Explicit high-order posterior counterexample logical0 vs full logical1; high noise tail≥3 physical faults57–64%. No accuracy superiority, physical threshold, hardware or generic quantum advantage. Low-noise opt-in only.
+
+Actual R10 hybrid correction: frozen 22 archived arms, fit correction channels only on disjoint dev,24,049 verifier-observed counterexamples,12/22 calibrated corrections admitted,10 retain R9. Independent 19,360 actual selected words/154,880 posterior entries, max2.22e−16; 24 unseen structural tasks rank7–10,288 certified projected plans/11,520 grid checks. Frozen test8025→8078/10560 (+53 hits) but NLL .476492→.484416 and cost+14.84%; stress2396→2394/3520, NLL .663043→.674160 cost+11.39%; fresh3621→3641/5280, NLL .662242→.670865 cost+1.82%. Not admitted: R9 stays model-inference incumbent, exact symbolic100% and faster, no quantum-specific improvement or new weights.
+
+## Admission / next integration
+R8/R9 prior exact lattice, STEM, and tensor evidence retained with explicit unchanged scope. R10 domain evidence and application gate both verified. Actual matched host-route system error and native moment kernel scopes tested; no complete coherent candidate that beats R39+, no new model benchmark. Promotion refusal enforced. Full integration still needs all-order in-place projective chart/flag, branch scan and terminal arithmetic interface, and net complete cost proof. No claims of universal correction, absolute shtuka solution or physical quantum speedup.
+
+Sources, native component KMX, detailed proofs and exact receipts included. Full original R39+/R13 native KMB and archived actual GTC weights referenced by hashes; required R6–R9 original archives for full reproduction. Compact repository archive references full downloadable evidence when large raw LLM probability receipts are omitted; full archive is required for complete admission replay.
+Additional independently verified full R13 local-rewrite replay: matched 2,048 official standard +192 all-weight strata each. Original R13 and full candidate both have zero value/phase errors in both panels, identical error signatures, candidate standard mean T334209.6997 (26 less than source). Matched local score candidate1,983,039,406,009.32 versus R39+1,918,111,436,527.83 (candidate 3.38% worse). R39+ standard0/0, stress90 value+2 exclusive phase. This alternative complete R13 binary has a genuine tiny CCX reduction and survives these tests but does not beat R39+ and does not integrate weighted additive chart. Different shot budget explains score differences from 4096 panel; never compare across budgets.
+
+Compact repository archive: [manifest and ordered parts](evidence/axiom-stem-weighted-chart-r10/manifest.json). Full probability/correction receipts delivered in separate full archive, omitted from compact only; verify their SHA256 using manifest.

@@ -1,0 +1,56 @@
+{
+  "archive": "AXIOM-STEM-R10-Compact-Repository-Evidence.zip",
+  "sha256": "cabb7f5cc67c84781d61582764df8a7ba44a581f3db6399107d579b2ac5b8cee",
+  "bytes": 2588215,
+  "files": 198,
+  "parts": [
+    {
+      "name": "r10.zip.part000",
+      "bytes": 480000,
+      "sha256": "eb2341c52fd4b6f913727f17621da06ba80d18fe556d4d6f62301b5d42a01601"
+    },
+    {
+      "name": "r10.zip.part001",
+      "bytes": 480000,
+      "sha256": "f608dce5b253593ba9835db0067856928faa301c81bc516fba60560271c7dc83"
+    },
+    {
+      "name": "r10.zip.part002",
+      "bytes": 480000,
+      "sha256": "5b65837030beca77cda089abc2f68765e30161231557360182606c4f04af8265"
+    },
+    {
+      "name": "r10.zip.part003",
+      "bytes": 480000,
+      "sha256": "d78d0674ba4e8fb94820da7d05f66dace50983a78d870a569fc8ca4600dcf995"
+    },
+    {
+      "name": "r10.zip.part004",
+      "bytes": 480000,
+      "sha256": "8708b45940f36ee95bcd9512addf3ef08dac14bc496a9560a3c19d1128673668"
+    },
+    {
+      "name": "r10.zip.part005",
+      "bytes": 188215,
+      "sha256": "92f9584c0a075d0974fe553a62343a4e2f1d2b23928cd1a1adabff21d8a83224"
+    }
+  ],
+  "reconstruct": "cat r10.zip.part* > AXIOM-STEM-R10-Compact-Repository-Evidence.zip",
+  "full_archive": "AXIOM-STEM-R10-Weighted-Additive-Chart-Validation.zip",
+  "full_archive_sha256": "44fa4ca1d87af0cf9f863f5afec78422f04a4c4120480995cf51171db2ceeb3f",
+  "full_archive_bytes": 17091215,
+  "full_archive_files": 200,
+  "omitted_from_compact": [
+    {
+      "path": "llm/frozen.json",
+      "sha256": "9036d7198440de78c9e45b2ccebf218d0fe387fe36289aea148b4937907584fb",
+      "bytes": 21222180
+    },
+    {
+      "path": "llm/receipt.json",
+      "sha256": "f1e53e6c3178a7a1c632c5ef22442ec55aa8f89e4413e21319e6251b0b01f16f",
+      "bytes": 43535195
+    }
+  ],
+  "representation_policy_sha256": "ad0970dc0f1e66933a57d0c6091845adebf441ff25b83b96733f889188db53d3"
+}
