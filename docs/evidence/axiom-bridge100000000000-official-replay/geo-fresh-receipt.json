@@ -1,0 +1,47 @@
+{
+  "scope": "fresh preselected matched sampler and native simulator, 4096 per decoder, official-core statistical estimate, not full official CLI/leaderboard",
+  "seed_sequence": 301230112743,
+  "circuit_sha256": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09",
+  "native_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "width": 900,
+  "static_T": 317207,
+  "instructions": 161250044,
+  "batches": [
+    {
+      "shots": 2048,
+      "input_rng": 12079921000710187459144074956177824028307466184753906782988390718431609039003,
+      "sim_seed": 13395162874401978468403945943245385903933062158692643834945883754811706362042,
+      "value_errors": 0,
+      "raw_phase_errors": 0,
+      "exclusive_phase_errors": 0,
+      "mask_errors": 0,
+      "ancilla_errors": 0,
+      "active_T_total": 645936099,
+      "native_seconds": 17.372493412999916,
+      "value_error_indices": [],
+      "raw_phase_error_indices": [],
+      "mask_error_indices": []
+    },
+    {
+      "shots": 2048,
+      "input_rng": 79558084088375442699250709135818493083363204280020012908105292080171396069545,
+      "sim_seed": 95065805422858917142844481907082889931029231729465011519084652514301519925487,
+      "value_errors": 0,
+      "raw_phase_errors": 0,
+      "exclusive_phase_errors": 0,
+      "mask_errors": 0,
+      "ancilla_errors": 0,
+      "active_T_total": 645907675,
+      "native_seconds": 10.524038744999984,
+      "value_error_indices": [],
+      "raw_phase_error_indices": [],
+      "mask_error_indices": []
+    }
+  ],
+  "total_shots": 4096,
+  "official_failure_count": 0,
+  "effective_error": 0.021427937912299865,
+  "pass": true,
+  "partial_core_score": 762512123417.7656
+}
