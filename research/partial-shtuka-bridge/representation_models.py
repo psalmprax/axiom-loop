@@ -23,7 +23,7 @@ def rank(F, matrix):
     return k
 
 
-def intertwiners(F, left, right, budget=100000):
+def exhaustive_intertwiners(F, left, right, budget=100000):
     """Enumerate Hom between two generator representations."""
     if not left or len(left)!=len(right):
         raise ValueError("matching nonempty generator lists required")
@@ -72,3 +72,20 @@ def tensor_transfer(F,left,right):
     if len(left)!=len(right):
         raise ValueError("generator mismatch")
     return tuple(tensor(F,a,b) for a,b in zip(left,right))
+
+
+def intertwiners(F, left, right, budget=100000):
+    """Enumerate the exact Hom space, bounding output rather than ambient search."""
+    from linear_discovery import hom_basis
+    basis=hom_basis(F,left,right)
+    m,n=len(right[0]),len(left[0])
+    if F.q**len(basis)>budget:
+        raise ValueError("Hom output budget")
+    elems=tuple(product(range(F.p),repeat=F.n))
+    for coefficients in product(elems,repeat=len(basis)):
+        x=[[F.zero]*n for _ in range(m)]
+        for c,B in zip(coefficients,basis):
+            for i in range(m):
+                for j in range(n):
+                    x[i][j]=F.add(x[i][j],F.mul(c,B[i][j]))
+        yield tuple(tuple(row) for row in x)
