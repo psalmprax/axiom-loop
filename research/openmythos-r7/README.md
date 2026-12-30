@@ -1,0 +1,1 @@
+Research-only prototype, not production import. See [R7 research report](../../docs/AXIOM_STEM_ABSOLUTE_GEOMETRY_R7.md). Requires pinned AXIOM-GTC source c56849ff77020a9350b5e6d956039279a6d35971 and archived R46 weights, NumPy/SciPy. Full source, checkpoints and receipts in evidence archive.
