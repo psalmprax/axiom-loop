@@ -1,0 +1,77 @@
+{
+  "start_id": 48000000,
+  "end_id_inclusive": 63999999,
+  "executed": 16000000,
+  "unique_semantic_inputs": 16000000,
+  "failures": 0,
+  "statuses": {
+    "pass": 323030,
+    "refused": 15631232,
+    "counterexample": 45738,
+    "failed": 0
+  },
+  "status_meaning": "all computations passed exact oracle; semantic classifications even admitted, nonintegral refused, bilinear-only parity obstruction counterexample; proper even not necessarily unimodular",
+  "counts": {
+    "n": 16000000,
+    "even": 323030,
+    "lagrangian": 199192,
+    "proper_even": 123838,
+    "bilinear_only": 45738,
+    "nonintegral": 15631232,
+    "zero_labels": 4000,
+    "max_order": 7921
+  },
+  "independent_exact_checks": {
+    "start_id": 48000000,
+    "end_id_inclusive": 63999999,
+    "cases": 16000000,
+    "failures": 0,
+    "block_hashes": 64,
+    "complete_fibers": 3999,
+    "partial_fibers": 1,
+    "divisor_formula_checks": 3999,
+    "split_unitary_divisor_checks": 89,
+    "counts": {
+      "n": 16000000,
+      "even": 323030,
+      "lagrangian": 199192,
+      "proper_even": 123838,
+      "bilinear_only": 45738,
+      "nonintegral": 15631232,
+      "zero_labels": 4000,
+      "max_order": 7921
+    },
+    "independent_dual_denominator_checks": 16000000,
+    "independent_maximal_minor_checks": 16000000,
+    "literal_hnf_gram_checks": 16000000,
+    "hyperbolic_unimodular_basis_checks": 199192
+  },
+  "independent_full_replay": {
+    "cases": 16000000,
+    "independent_executable": true,
+    "exact_block_hashes_match": 64,
+    "all_literal_dual_pairing_and_hnf_outputs_equal": true,
+    "failures": 0,
+    "counts": {
+      "n": 16000000,
+      "even": 323030,
+      "lagrangian": 199192,
+      "proper_even": 123838,
+      "bilinear_only": 45738,
+      "nonintegral": 15631232,
+      "zero_labels": 4000,
+      "max_order": 7921
+    }
+  },
+  "supplemental_normal_forms": {
+    "supplemental_not_in_case_count": 498736,
+    "square_determinant": 44352,
+    "nonsquare_obstruction": 454384,
+    "primitive_null_normal_forms": 44352,
+    "explicit_hyperbolic_unimodular_overlattices": 44352,
+    "failures": 0
+  },
+  "block_manifest_sha256": "6b7c316400d154d3451f60d731bd7272d891e2dbb287d51aad92cb94a130006e",
+  "case_id_bijection": "48000000+(m*(m-1)/2)^2+t*m^2+a*m+b",
+  "complete_domain": "all m=1..88, plus first664944 cases m=89"
+}

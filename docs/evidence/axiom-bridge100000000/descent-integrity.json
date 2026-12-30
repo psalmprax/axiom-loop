@@ -1,0 +1,648 @@
+{
+  "actual_status_codes_verified": 16000000,
+  "block_count": 1600,
+  "all_block_status_counts_match": true,
+  "exact_id_interval": [
+    32000000,
+    47999999
+  ],
+  "packed_combined_status_sha256": "d7b8b9419fae506062498fdcad9ec5796f6ec9c0d0d20c1dc5cf399d1684d0c3",
+  "status_counts": {
+    "pass": 4008832,
+    "refused": 6994192,
+    "counterexample": 4996976,
+    "failed": 0
+  },
+  "independent_python_samples": 18,
+  "sample_checks": [
+    {
+      "id": 32000000,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 4,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 33000000,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 5,
+          "fr": 2,
+          "tor": 1,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 34000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": false,
+          "valid": false,
+          "triangles": 1
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 34000064,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 1,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 35000000,
+      "status": 2,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": false
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 35000064,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 5,
+          "fr": 2,
+          "tor": 1,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 36000000,
+      "status": 2,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 0,
+          "tor": 3,
+          "effective": false
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 37000000,
+      "status": 2,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 8,
+          "fr": 2,
+          "tor": 4,
+          "effective": false
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 38000000,
+      "status": 2,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 10,
+          "fr": 3,
+          "tor": 4,
+          "effective": false
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 39000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": false,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": false,
+          "triangles": 0
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 40000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": false,
+          "linear": false,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": false,
+          "triangles": 0
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 41000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": false,
+          "triangle": true,
+          "valid": false,
+          "triangles": 0
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 42000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": false,
+          "rev": false,
+          "triangle": true,
+          "valid": false,
+          "triangles": 0
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 43000000,
+      "status": 2,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": false,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 0,
+          "fr": 0,
+          "tor": 0,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 44000000,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": false,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 45000000,
+      "status": 0,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 1,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 46000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 1,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    },
+    {
+      "id": 47000000,
+      "status": 1,
+      "independent_python_direct": [
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 1,
+          "dim": 4,
+          "fr": 1,
+          "tor": 2,
+          "effective": true
+        },
+        {
+          "covered": true,
+          "complete": true,
+          "type": true,
+          "linear": true,
+          "invert": true,
+          "rev": true,
+          "triangle": true,
+          "valid": true,
+          "triangles": 0,
+          "dim": 3,
+          "fr": 1,
+          "tor": 1,
+          "effective": true
+        }
+      ]
+    }
+  ],
+  "scope": "Ledger and independent Python sample audit; full candidate/direct-oracle execution in C++ separately"
+}

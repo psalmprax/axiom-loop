@@ -1,0 +1,136 @@
+{
+  "scope": "actual archived older sparse 8-qubit hybrid causal language model and parameter-matched classical checkpoints, independent NumPy FP64 forward, full frozen test and fresh held-out atomic two-token edits; no training or claim on R40/R46 model performance",
+  "source_zip_sha256": "e92397d85a1415a004bc8aefb37fd57c3d8bb947a078d3ac2c336b9f04096166",
+  "corpus_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+  "arms": [
+    {
+      "seed": 261226,
+      "mode": "hybrid",
+      "weights_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+      "archived_test": {
+        "nll": 1.9899167212417697,
+        "perplexity": 7.314924559109245,
+        "accuracy": 0.41059830741979925,
+        "targets": 20324
+      },
+      "fresh_inference": {
+        "targets": 20324,
+        "hits": 8345,
+        "accuracy": 0.41059830741979925,
+        "nll": 1.9899167158906204,
+        "seconds": 0.39340194499982317
+      },
+      "batch_edit_replay": {
+        "three_negative_cache_controls_rejected": true,
+        "two_edit_sequences": 256,
+        "logits_compared": 165888,
+        "max_logit_error": 3.6637359812630166e-15,
+        "independent_scalar_quantum_feature_error": 1.1102230246251565e-15,
+        "changed_predictions": 962,
+        "full_quantum_anchor_evaluations": 1536,
+        "saved_quantum_anchor_evaluations": 576,
+        "full_attention_dot_products_per_head_sum": 1179648,
+        "saved_attention_dot_products_per_head_sum": 371712,
+        "baseline_seconds": 0.09909102900064681,
+        "incremental_seconds": 0.09328986000036821
+      }
+    },
+    {
+      "seed": 261226,
+      "mode": "classical",
+      "weights_sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+      "archived_test": {
+        "nll": 1.9999520875234211,
+        "perplexity": 7.388702079434413,
+        "accuracy": 0.40779374138949026,
+        "targets": 20324
+      },
+      "fresh_inference": {
+        "targets": 20324,
+        "hits": 8288,
+        "accuracy": 0.40779374138949026,
+        "nll": 1.999952080332118,
+        "seconds": 0.2964497670000128
+      },
+      "batch_edit_replay": {
+        "three_negative_cache_controls_rejected": true,
+        "two_edit_sequences": 256,
+        "logits_compared": 165888,
+        "max_logit_error": 3.774758283725532e-15,
+        "independent_scalar_quantum_feature_error": 0.0,
+        "changed_predictions": 913,
+        "full_quantum_anchor_evaluations": 0,
+        "saved_quantum_anchor_evaluations": 0,
+        "full_attention_dot_products_per_head_sum": 1179648,
+        "saved_attention_dot_products_per_head_sum": 371712,
+        "baseline_seconds": 0.0985613419998117,
+        "incremental_seconds": 0.1044698249997964
+      }
+    },
+    {
+      "seed": 261227,
+      "mode": "hybrid",
+      "weights_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "archived_test": {
+        "nll": 1.9896910450117187,
+        "perplexity": 7.313273940771304,
+        "accuracy": 0.39731352096044087,
+        "targets": 20324
+      },
+      "fresh_inference": {
+        "targets": 20324,
+        "hits": 8075,
+        "accuracy": 0.39731352096044087,
+        "nll": 1.9896910413754418,
+        "seconds": 0.37420094600020093
+      },
+      "batch_edit_replay": {
+        "three_negative_cache_controls_rejected": true,
+        "two_edit_sequences": 256,
+        "logits_compared": 165888,
+        "max_logit_error": 7.549516567451064e-15,
+        "independent_scalar_quantum_feature_error": 1.3322676295501878e-15,
+        "changed_predictions": 967,
+        "full_quantum_anchor_evaluations": 1536,
+        "saved_quantum_anchor_evaluations": 576,
+        "full_attention_dot_products_per_head_sum": 1179648,
+        "saved_attention_dot_products_per_head_sum": 371712,
+        "baseline_seconds": 0.11246456099934221,
+        "incremental_seconds": 0.09640358299930085
+      }
+    },
+    {
+      "seed": 261227,
+      "mode": "classical",
+      "weights_sha256": "cdf7546595be175d6a2d944329eca5b06bde549a51ab0468f0f8bc3036deaa0d",
+      "archived_test": {
+        "nll": 1.9825498520049671,
+        "perplexity": 7.261234473143129,
+        "accuracy": 0.40730171226136586,
+        "targets": 20324
+      },
+      "fresh_inference": {
+        "targets": 20324,
+        "hits": 8278,
+        "accuracy": 0.40730171226136586,
+        "nll": 1.9825498541690207,
+        "seconds": 0.26071237099995415
+      },
+      "batch_edit_replay": {
+        "three_negative_cache_controls_rejected": true,
+        "two_edit_sequences": 256,
+        "logits_compared": 165888,
+        "max_logit_error": 3.885780586188048e-15,
+        "independent_scalar_quantum_feature_error": 0.0,
+        "changed_predictions": 944,
+        "full_quantum_anchor_evaluations": 0,
+        "saved_quantum_anchor_evaluations": 0,
+        "full_attention_dot_products_per_head_sum": 1179648,
+        "saved_attention_dot_products_per_head_sum": 371712,
+        "baseline_seconds": 0.06685021200064512,
+        "incremental_seconds": 0.07134253000094759
+      }
+    }
+  ],
+  "seconds": 2.8078858852386475
+}

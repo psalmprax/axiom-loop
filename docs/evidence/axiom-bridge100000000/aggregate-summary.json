@@ -1,0 +1,118 @@
+{
+  "scope": "six concurrent specialist workers and root integration; 100M exact computational inputs, not 100M AI agents; typed injective generators and disjoint ID ranges; distinct raw typed inputs, not pairwise mathematical inequivalence; global compact ledger audit, no prior raw million-record hash-set comparison",
+  "total_cases": 100000000,
+  "counts": {
+    "pass": 37026228,
+    "counterexample": 29768348,
+    "refused": 33205424,
+    "failed": 0
+  },
+  "tracks": [
+    {
+      "track": "extension",
+      "start": 0,
+      "end_exclusive": 16000000,
+      "blocks": 160,
+      "cases": 16000000,
+      "counts": {
+        "pass": 4894366,
+        "counterexample": 11105634,
+        "refused": 0,
+        "failed": 0
+      },
+      "ledger": "extension/ledger.tsv",
+      "ledger_sha256": "31bfd110195674a1167d46ab014120e71d5bf71d0f6467f9abad35af8a3d2035",
+      "summary_sha256": "73a92a3f4a4ae9a7e891f0ee1c4dd225a7de6c39012a93066b3b46f5056eb887",
+      "block_digest_chain_sha256": "d862bfe9b48ceca0aa4a1d47a73c1bfa4bd07b5de43c11e66805405027ee6189"
+    },
+    {
+      "track": "morphisms",
+      "start": 16000000,
+      "end_exclusive": 32000000,
+      "blocks": 160,
+      "cases": 16000000,
+      "counts": {
+        "pass": 8000000,
+        "counterexample": 4020000,
+        "refused": 3980000,
+        "failed": 0
+      },
+      "ledger": "morphisms/blocks.jsonl",
+      "ledger_sha256": "14b07b3ef919247d6ecfc73d25fc23a42838da8466e8712cafc94b23d0279624",
+      "summary_sha256": "608b989542f54477a2ad6c69ac4578c661f12c12e559192625b36a132547faae",
+      "block_digest_chain_sha256": "51b65d77414e48b654cbe476aaac036e60c32b6e7195515e0affb26a4d973a64"
+    },
+    {
+      "track": "descent",
+      "start": 32000000,
+      "end_exclusive": 48000000,
+      "blocks": 1600,
+      "cases": 16000000,
+      "counts": {
+        "pass": 4008832,
+        "counterexample": 4996976,
+        "refused": 6994192,
+        "failed": 0
+      },
+      "ledger": "descent/audit-blocks.jsonl",
+      "ledger_sha256": "87799027b7fd6855df6a7bc2b969058e4dd52965df52752fabd81d6adabdd324",
+      "summary_sha256": "19065f2ea059a4d8894f3108caddf083e82e27cca00eeba26f487c88568c44c8",
+      "block_digest_chain_sha256": "fc54a46589d87505ec7f70dc2275536c79852e3d40261ef55a87e8dc1db2a1f1"
+    },
+    {
+      "track": "lattice",
+      "start": 48000000,
+      "end_exclusive": 64000000,
+      "blocks": 64,
+      "cases": 16000000,
+      "counts": {
+        "pass": 323030,
+        "counterexample": 45738,
+        "refused": 15631232,
+        "failed": 0
+      },
+      "ledger": "lattice/blocks.jsonl",
+      "ledger_sha256": "6b7c316400d154d3451f60d731bd7272d891e2dbb287d51aad92cb94a130006e",
+      "summary_sha256": "f117387eb3194a400d4c0cbd815f91946f9fa4c35db6f3f22324d1672809bb54",
+      "block_digest_chain_sha256": "9d5a8a60e529c6de4ed8865bdd12ec6c2b6c3d8e50deb0915e23f2acc1330a76"
+    },
+    {
+      "track": "engine",
+      "start": 64000000,
+      "end_exclusive": 82000000,
+      "blocks": 180,
+      "cases": 18000000,
+      "counts": {
+        "pass": 10800000,
+        "counterexample": 3600000,
+        "refused": 3600000,
+        "failed": 0
+      },
+      "ledger": "engine/blocks.tsv",
+      "ledger_sha256": "286fb782c9b2a67bee157af13725922de29a9866e4adf7c9e37617f181d3fd7b",
+      "summary_sha256": "d0ffddc0b4971db6929013f05c723ff6c937404f2338d2ec313f24169a71d5a8",
+      "block_digest_chain_sha256": "331cee8ec3713483b695304de0acdec4259e9b9105bb64e6cc85f0d184ae0265"
+    },
+    {
+      "track": "stem",
+      "start": 82000000,
+      "end_exclusive": 100000000,
+      "blocks": 1800,
+      "cases": 18000000,
+      "counts": {
+        "pass": 9000000,
+        "counterexample": 6000000,
+        "refused": 3000000,
+        "failed": 0
+      },
+      "ledger": "stem/ledger.jsonl",
+      "ledger_sha256": "c00b0425bedefd80f65cca2f760bea75e4c533bf9c781cc0712d7fa96788aa51",
+      "summary_sha256": "2e2dc26fd7746a8cc464e5fad3e7ffe049400791196465f7291594c819f1bffe",
+      "block_digest_chain_sha256": "96e0237ba8247acc5f14c08d182c8262149f7fcff76ad387b48c826ec8733482"
+    }
+  ],
+  "all_case_ids_disjoint_contiguous": true,
+  "all_block_counts_exact": true,
+  "all_selected_input_bound_block_digests_unique_within_track": true,
+  "total_blocks": 3964
+}

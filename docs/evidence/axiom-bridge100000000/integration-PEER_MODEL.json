@@ -1,0 +1,127 @@
+{
+  "source_zip_sha256": "e92397d85a1415a004bc8aefb37fd57c3d8bb947a078d3ac2c336b9f04096166",
+  "corpus_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+  "arms": [
+    {
+      "seed": 261226,
+      "mode": "hybrid",
+      "weights_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+      "source_hashes_present": {
+        "src/axiom_gtc/sparse_causal_quantum_ffn.py": true,
+        "src/axiom_gtc/native_torch_quantum_features.py": true,
+        "src/axiom_gtc/hybrid_quantum_transformer.py": true
+      },
+      "source_files_absent": [
+        "benchmarks/hybrid_quantum_transformer.py",
+        "benchmarks/sparse_causal_qtransformer.py"
+      ],
+      "fresh_frozen_score": {
+        "targets": 20324,
+        "hits": 8345,
+        "accuracy": 0.41059830741979925,
+        "nll": 1.9899167158906204,
+        "seconds": 0.3264658600000985
+      },
+      "all_first_offsets": 23,
+      "edit_sequences": 92,
+      "chained_sequences": 28,
+      "logits_compared": 59616,
+      "max_logit_error": 3.552713678800501e-15,
+      "max_cached_state_error": 5.329070518200751e-15,
+      "quantum_anchors_total": 552,
+      "quantum_anchors_saved": 288,
+      "negative_controls": 3
+    },
+    {
+      "seed": 261226,
+      "mode": "classical",
+      "weights_sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+      "source_hashes_present": {
+        "src/axiom_gtc/sparse_causal_quantum_ffn.py": true,
+        "src/axiom_gtc/native_torch_quantum_features.py": true,
+        "src/axiom_gtc/hybrid_quantum_transformer.py": true
+      },
+      "source_files_absent": [
+        "benchmarks/hybrid_quantum_transformer.py",
+        "benchmarks/sparse_causal_qtransformer.py"
+      ],
+      "fresh_frozen_score": {
+        "targets": 20324,
+        "hits": 8288,
+        "accuracy": 0.40779374138949026,
+        "nll": 1.999952080332118,
+        "seconds": 0.21373505899964584
+      },
+      "all_first_offsets": 23,
+      "edit_sequences": 92,
+      "chained_sequences": 28,
+      "logits_compared": 59616,
+      "max_logit_error": 3.1086244689504383e-15,
+      "max_cached_state_error": 5.329070518200751e-15,
+      "quantum_anchors_total": 0,
+      "quantum_anchors_saved": 0,
+      "negative_controls": 3
+    },
+    {
+      "seed": 261227,
+      "mode": "hybrid",
+      "weights_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "source_hashes_present": {
+        "src/axiom_gtc/sparse_causal_quantum_ffn.py": true,
+        "src/axiom_gtc/native_torch_quantum_features.py": true,
+        "src/axiom_gtc/hybrid_quantum_transformer.py": true
+      },
+      "source_files_absent": [
+        "benchmarks/hybrid_quantum_transformer.py",
+        "benchmarks/sparse_causal_qtransformer.py"
+      ],
+      "fresh_frozen_score": {
+        "targets": 20324,
+        "hits": 8075,
+        "accuracy": 0.39731352096044087,
+        "nll": 1.9896910413754418,
+        "seconds": 0.31368944599989845
+      },
+      "all_first_offsets": 23,
+      "edit_sequences": 92,
+      "chained_sequences": 28,
+      "logits_compared": 59616,
+      "max_logit_error": 3.774758283725532e-15,
+      "max_cached_state_error": 6.217248937900877e-15,
+      "quantum_anchors_total": 552,
+      "quantum_anchors_saved": 288,
+      "negative_controls": 3
+    },
+    {
+      "seed": 261227,
+      "mode": "classical",
+      "weights_sha256": "cdf7546595be175d6a2d944329eca5b06bde549a51ab0468f0f8bc3036deaa0d",
+      "source_hashes_present": {
+        "src/axiom_gtc/sparse_causal_quantum_ffn.py": true,
+        "src/axiom_gtc/native_torch_quantum_features.py": true,
+        "src/axiom_gtc/hybrid_quantum_transformer.py": true
+      },
+      "source_files_absent": [
+        "benchmarks/hybrid_quantum_transformer.py",
+        "benchmarks/sparse_causal_qtransformer.py"
+      ],
+      "fresh_frozen_score": {
+        "targets": 20324,
+        "hits": 8278,
+        "accuracy": 0.40730171226136586,
+        "nll": 1.9825498541690207,
+        "seconds": 0.22551275999967402
+      },
+      "all_first_offsets": 23,
+      "edit_sequences": 92,
+      "chained_sequences": 28,
+      "logits_compared": 59616,
+      "max_logit_error": 4.6629367034256575e-15,
+      "max_cached_state_error": 7.882583474838611e-15,
+      "quantum_anchors_total": 0,
+      "quantum_anchors_saved": 0,
+      "negative_controls": 3
+    }
+  ],
+  "scope": "peer replay: source/checkpoint identity, frozen score, all 23 possible first-edit offsets; no new model training"
+}

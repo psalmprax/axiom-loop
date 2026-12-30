@@ -1,0 +1,34 @@
+{
+  "circuit_sha256": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09",
+  "native_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "verifier_sha256": "f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65",
+  "width": 900,
+  "static_T": 317207,
+  "instructions": 161250044,
+  "batches": [
+    {
+      "shots": 2048,
+      "input_rng": 24592560083177183127404820836212950319568462292215939789216864062684487605195,
+      "sim_seed": 8337709868915331194296006383785035625789478398314205301893759103946844613343,
+      "value_errors": 0,
+      "raw_phase_errors": 0,
+      "mask_errors": 0,
+      "ancilla_errors": 0,
+      "active_T_total": 645937431,
+      "native_seconds": 13.022260643999743
+    },
+    {
+      "shots": 2048,
+      "input_rng": 104780516603285425638894382320004538325295818924056810651164272571374782627533,
+      "sim_seed": 38581547945279891472559173152027469615102723015558144559572822704784483132631,
+      "value_errors": 0,
+      "raw_phase_errors": 0,
+      "mask_errors": 0,
+      "ancilla_errors": 0,
+      "active_T_total": 645919208,
+      "native_seconds": 15.851791651999974
+    }
+  ],
+  "prior_verified_official_score": 762519716997.3185,
+  "scope": "unchanged frozen native decoder, actual official sampler and simulator, no new candidate"
+}
