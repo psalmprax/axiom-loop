@@ -1,0 +1,173 @@
+{
+  "candidate_sha256": "8057dc5b5706ec0b346de93fbb91add898363744589d980693d053252ef1739a",
+  "baseline_sha256": "521dec6766c39784bacb02aec59be4422d690435cc522aafb9a6683ba24f2707",
+  "static_T_delta": 0,
+  "ops_delta": -2546359,
+  "score": 762519716997.3185,
+  "baseline_score": 762519716997.3185,
+  "score_improved": false,
+  "all_error_indices_identical": true,
+  "rows": [
+    {
+      "scope": "stress",
+      "sim_seed": 130315073,
+      "identical_error_indices": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 237,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 121,
+        "official_value": 237,
+        "official_phase": 9,
+        "union": 246
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 415175,
+        "BIT_STORE1": -516078,
+        "NEG": 0,
+        "X": 0,
+        "SWAP": 1560090,
+        "CX": -20189970,
+        "PUSH_CONDITION": -115717410,
+        "POP_CONDITION": -115717410,
+        "CCX": 0,
+        "CZ": 0,
+        "Z": 0,
+        "CCZ": 0,
+        "HMR": 0,
+        "BIT_STORE0": -31628106
+      }
+    },
+    {
+      "scope": "stress",
+      "sim_seed": 130315074,
+      "identical_error_indices": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 237,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 134,
+        "official_value": 237,
+        "official_phase": 11,
+        "union": 248
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 415185,
+        "BIT_STORE1": -516078,
+        "NEG": 0,
+        "X": 0,
+        "SWAP": 1560090,
+        "CX": -20189970,
+        "PUSH_CONDITION": -115717410,
+        "POP_CONDITION": -115717410,
+        "CCX": 0,
+        "CZ": 0,
+        "Z": 0,
+        "CCZ": 0,
+        "HMR": 0,
+        "BIT_STORE0": -31628171
+      }
+    },
+    {
+      "scope": "official",
+      "sim_seed": 8337709868915331194296006383785035625789478398314205301893759103946844613343,
+      "identical_error_indices": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 3980387,
+        "BIT_STORE1": -4461316,
+        "NEG": 0,
+        "X": 0,
+        "SWAP": 5605376,
+        "CX": -72542208,
+        "PUSH_CONDITION": -415770624,
+        "POP_CONDITION": -415770624,
+        "CCX": 0,
+        "CZ": 0,
+        "Z": 0,
+        "CCZ": 0,
+        "HMR": 0,
+        "BIT_STORE0": -119523202
+      }
+    },
+    {
+      "scope": "official",
+      "sim_seed": 38581547945279891472559173152027469615102723015558144559572822704784483132631,
+      "identical_error_indices": true,
+      "mismatch_indices": {
+        "syndrome": [],
+        "ancilla": [],
+        "mask": [],
+        "raw_phase": [],
+        "official_value": [],
+        "official_phase": [],
+        "union": []
+      },
+      "active_T_delta": 0,
+      "metrics": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_operation_deltas": {
+        "BIT_INVERT": 3977812,
+        "BIT_STORE1": -4463868,
+        "NEG": 0,
+        "X": 0,
+        "SWAP": 5605376,
+        "CX": -72542208,
+        "PUSH_CONDITION": -415770624,
+        "POP_CONDITION": -415770624,
+        "CCX": 0,
+        "CZ": 0,
+        "Z": 0,
+        "CCZ": 0,
+        "HMR": 0,
+        "BIT_STORE0": -119517007
+      }
+    }
+  ],
+  "scope": "Exact matched receiver-visible errors only, existing low-weight errors retained; no universal or leaderboard claim"
+}
