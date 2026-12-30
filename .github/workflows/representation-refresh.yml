@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   regenerate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       OMP_NUM_THREADS: '1'
@@ -26,8 +26,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -e . pytest numpy scipy sympy torch
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-test.txt
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          python -m pip install -r requirements-test.txt
+      - name: Verify source imports
+        run: python -c "from axiom_loop.representation import acceptance; print(acceptance.source())"
       - name: Require actual checkpoint
         run: |
           test -f "$RUN_DIR/pool.json"
