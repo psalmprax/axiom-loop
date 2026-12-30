@@ -1,0 +1,126 @@
+{
+  "old_sha256": "59fdf99a208a911ab1b5d153ee21423307698391ef2946f52d7cb260b9976b25",
+  "new_sha256": "817e7444ee34985cc4ff65a7813fa8b4b5c1353435be1a239d072a0ed9aede1d",
+  "old_ops": 161452745,
+  "new_ops": 161383324,
+  "old_static_T": 317207,
+  "new_static_T": 317207,
+  "old_score": 762519788417.6936,
+  "new_score": 762519788417.6936,
+  "old_active_T": 315394.716796875,
+  "new_active_T": 315394.716796875,
+  "all_matched_indices_and_error_digests_exact": true,
+  "width": 900,
+  "stress": [
+    {
+      "exact": {
+        "shots": true,
+        "sim_seed": true,
+        "counts": true,
+        "indices": true,
+        "groups": true,
+        "input_sha256": true,
+        "error_sha256": true
+      },
+      "counts": {
+        "syndrome": 213,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 110,
+        "official_value": 213,
+        "official_phase": 9,
+        "union": 222
+      },
+      "shot_count": 570,
+      "old_active_T": 164479744,
+      "new_active_T": 164479744,
+      "operation_delta": {
+        "SWAP": -2404260,
+        "CX": 41823948
+      }
+    },
+    {
+      "exact": {
+        "shots": true,
+        "sim_seed": true,
+        "counts": true,
+        "indices": true,
+        "groups": true,
+        "input_sha256": true,
+        "error_sha256": true
+      },
+      "counts": {
+        "syndrome": 213,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 127,
+        "official_value": 213,
+        "official_phase": 11,
+        "union": 224
+      },
+      "shot_count": 570,
+      "old_active_T": 164480478,
+      "new_active_T": 164480478,
+      "operation_delta": {
+        "SWAP": -2404260,
+        "CX": 41832550
+      }
+    }
+  ],
+  "official": [
+    {
+      "exact": {
+        "shots": true,
+        "sim_seed": true,
+        "counts": true,
+        "indices": true,
+        "groups": true,
+        "input_sha256": true,
+        "error_sha256": true
+      },
+      "counts": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_count": 2048,
+      "old_active_T": 645937200,
+      "new_active_T": 645937200,
+      "operation_delta": {
+        "SWAP": -8638464,
+        "CX": 150282890
+      }
+    },
+    {
+      "exact": {
+        "shots": true,
+        "sim_seed": true,
+        "counts": true,
+        "indices": true,
+        "groups": true,
+        "input_sha256": true,
+        "error_sha256": true
+      },
+      "counts": {
+        "syndrome": 0,
+        "ancilla": 0,
+        "mask": 0,
+        "raw_phase": 0,
+        "official_value": 0,
+        "official_phase": 0,
+        "union": 0
+      },
+      "shot_count": 2048,
+      "old_active_T": 645919560,
+      "new_active_T": 645919560,
+      "operation_delta": {
+        "SWAP": -8638464,
+        "CX": 150286432
+      }
+    }
+  ]
+}
