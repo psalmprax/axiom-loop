@@ -1,0 +1,16 @@
+name: Hecke algebra regression
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/partial-shtuka-bridge/hecke_algebra.py'
+      - '.github/workflows/hecke-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/partial-shtuka-bridge/hecke_algebra.py
