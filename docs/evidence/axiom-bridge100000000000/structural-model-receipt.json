@@ -1,0 +1,132 @@
+{
+  "scope": "actual archived older sparse 8-qubit hybrid causal language model and two matched classical arms; fresh frozen inference plus atomic variable-length insertion/deletion/splice reuse; no training/general QPU speed/accuracy improvement",
+  "archive_sha256": "e92397d85a1415a004bc8aefb37fd57c3d8bb947a078d3ac2c336b9f04096166",
+  "corpus_sha256": "d241af228e7dbb1a5a19c336132bf1569cba0199cfd99e73d03e23338f6277e0",
+  "arms": [
+    {
+      "seed": 261226,
+      "mode": "hybrid",
+      "weights_sha256": "f4bcae894ef90bd121d20709437ca6c4fa9806aa0f3f76826d3bdc69d8450ffc",
+      "fresh_frozen_test": {
+        "targets": 20324,
+        "hits": 8345,
+        "accuracy": 0.41059830741979925,
+        "nll": 1.9899167158906204,
+        "seconds": 0.35457841400000234
+      },
+      "archive_test": {
+        "nll": 1.9899167212417697,
+        "perplexity": 7.314924559109245,
+        "accuracy": 0.41059830741979925,
+        "targets": 20324
+      },
+      "structural_splice_sequences": 256,
+      "logits_compared": 113184,
+      "max_logit_error": 3.552713678800501e-15,
+      "max_cached_layer_error": 7.105427357601002e-15,
+      "quantum_anchor_evaluations_saved": 520,
+      "quantum_anchor_evaluations_full": 1152,
+      "attention_dot_products_saved": 241344,
+      "attention_dot_products_full": 562688,
+      "fresh_and_incremental_seconds": [
+        0.09523760900009393,
+        0.08122221300021693
+      ],
+      "negative_controls": 5
+    },
+    {
+      "seed": 261226,
+      "mode": "classical",
+      "weights_sha256": "3dff7d63e5a8a9389d7b5954187b9f9d76b93185035adba738d9a4628471e3b3",
+      "fresh_frozen_test": {
+        "targets": 20324,
+        "hits": 8288,
+        "accuracy": 0.40779374138949026,
+        "nll": 1.999952080332118,
+        "seconds": 0.254807765999999
+      },
+      "archive_test": {
+        "nll": 1.9999520875234211,
+        "perplexity": 7.388702079434413,
+        "accuracy": 0.40779374138949026,
+        "targets": 20324
+      },
+      "structural_splice_sequences": 256,
+      "logits_compared": 113184,
+      "max_logit_error": 2.886579864025407e-15,
+      "max_cached_layer_error": 5.329070518200751e-15,
+      "quantum_anchor_evaluations_saved": 0,
+      "quantum_anchor_evaluations_full": 0,
+      "attention_dot_products_saved": 241344,
+      "attention_dot_products_full": 562688,
+      "fresh_and_incremental_seconds": [
+        0.04740951299987728,
+        0.04830174500000339
+      ],
+      "negative_controls": 5
+    },
+    {
+      "seed": 261227,
+      "mode": "hybrid",
+      "weights_sha256": "4f4f912917cecd3b95686b8603ef78c638d1c655c49fb0b7b4bd753fb1dc5f3e",
+      "fresh_frozen_test": {
+        "targets": 20324,
+        "hits": 8075,
+        "accuracy": 0.39731352096044087,
+        "nll": 1.9896910413754418,
+        "seconds": 0.39650168899999017
+      },
+      "archive_test": {
+        "nll": 1.9896910450117187,
+        "perplexity": 7.313273940771304,
+        "accuracy": 0.39731352096044087,
+        "targets": 20324
+      },
+      "structural_splice_sequences": 256,
+      "logits_compared": 113184,
+      "max_logit_error": 3.9968028886505635e-15,
+      "max_cached_layer_error": 5.329070518200751e-15,
+      "quantum_anchor_evaluations_saved": 520,
+      "quantum_anchor_evaluations_full": 1152,
+      "attention_dot_products_saved": 241344,
+      "attention_dot_products_full": 562688,
+      "fresh_and_incremental_seconds": [
+        0.11495907599987731,
+        0.08762821099986695
+      ],
+      "negative_controls": 5
+    },
+    {
+      "seed": 261227,
+      "mode": "classical",
+      "weights_sha256": "cdf7546595be175d6a2d944329eca5b06bde549a51ab0468f0f8bc3036deaa0d",
+      "fresh_frozen_test": {
+        "targets": 20324,
+        "hits": 8278,
+        "accuracy": 0.40730171226136586,
+        "nll": 1.9825498541690207,
+        "seconds": 0.5126561239999887
+      },
+      "archive_test": {
+        "nll": 1.9825498520049671,
+        "perplexity": 7.261234473143129,
+        "accuracy": 0.40730171226136586,
+        "targets": 20324
+      },
+      "structural_splice_sequences": 256,
+      "logits_compared": 113184,
+      "max_logit_error": 4.551914400963142e-15,
+      "max_cached_layer_error": 5.773159728050814e-15,
+      "quantum_anchor_evaluations_saved": 0,
+      "quantum_anchor_evaluations_full": 0,
+      "attention_dot_products_saved": 241344,
+      "attention_dot_products_full": 562688,
+      "fresh_and_incremental_seconds": [
+        0.12360946100005776,
+        0.13708082399989507
+      ],
+      "negative_controls": 5
+    }
+  ],
+  "seconds": 2.821073293685913
+}

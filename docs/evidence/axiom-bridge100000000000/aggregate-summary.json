@@ -1,0 +1,131 @@
+{
+  "scope": "six disjoint typed mathematical research domains; exact theorem/compressed residue counts; NOT 100B independent agents or individual executions. Actual complete typed inputs counted separately, additional comparisons and peer tests not added; typed domains injective by specialist proofs, not pairwise mathematical inequivalence.",
+  "analytic_inputs": 100000000000,
+  "analytic_counts": {
+    "pass": 39696197482,
+    "counterexample": 36972521664,
+    "refused": 23331280854
+  },
+  "actual_distinct_complete_inputs": 333632604,
+  "analytic_only_not_individually_executed": 99666367396,
+  "unexpected_disagreements_reported": 0,
+  "tracks": [
+    {
+      "track": "extension",
+      "start": 0,
+      "end_exclusive": 16000000000,
+      "analytic_domain": 16000000000,
+      "analytic_counts": {
+        "pass": 5505762191,
+        "counterexample": 10494237809,
+        "refused": 0
+      },
+      "distinct_complete_inputs_actually_executed": 80000,
+      "not_individually_executed": 15999920000,
+      "summary": "extension/coverage.json",
+      "summary_sha256": "74d997acc687179395abdcff1e03c063a315d2183a5afed467ae835f4f2ec0fb",
+      "separate_additional_checks": {
+        "prefixes": 16000000,
+        "residue_class_replay_iterations": 512000000,
+        "literal_prime_checks": 466725,
+        "prior171_sparse_maps_replayed": 171
+      }
+    },
+    {
+      "track": "morphisms",
+      "start": 16000000000,
+      "end_exclusive": 32000000000,
+      "analytic_domain": 16000000000,
+      "analytic_counts": {
+        "pass": 8000000000,
+        "counterexample": 4000000000,
+        "refused": 4000000000
+      },
+      "distinct_complete_inputs_actually_executed": 160000,
+      "not_individually_executed": 15999840000,
+      "summary": "morphisms/summary.json",
+      "summary_sha256": "c56af58dc4cfaf2f2580735b9e58fdea809960fcd5fc6315038f9f7bf60006ee",
+      "separate_additional_checks": {
+        "exact_diagonal_trace_comparisons": 6720000,
+        "joint_coefficients_checked": 4480000
+      }
+    },
+    {
+      "track": "descent",
+      "start": 32000000000,
+      "end_exclusive": 48000000000,
+      "analytic_domain": 16000000000,
+      "analytic_counts": {
+        "pass": 4000000000,
+        "counterexample": 12000000000,
+        "refused": 0
+      },
+      "distinct_complete_inputs_actually_executed": 16000000,
+      "not_individually_executed": 15984000000,
+      "summary": "descent/summary.json",
+      "summary_sha256": "f583bc5c89c4a94552ffe750d6d89c4c6028f4df0f0472804061558470f44782",
+      "separate_additional_checks": {
+        "catalogue_checked": 4096,
+        "additional_binary_matrix_controls": 1156631
+      }
+    },
+    {
+      "track": "lattice",
+      "start": 48000000000,
+      "end_exclusive": 64000000000,
+      "analytic_domain": 16000000000,
+      "analytic_counts": {
+        "pass": 24760,
+        "counterexample": 27387,
+        "refused": 15999947853
+      },
+      "distinct_complete_inputs_actually_executed": 262345158,
+      "not_individually_executed": 15737654842,
+      "summary": "lattice/summary.json",
+      "summary_sha256": "a55cdf9f953deb74473b52d1c200b9f170b49a9ae646bca1a8ad4ffe3b7fb7b3",
+      "separate_additional_checks": {
+        "direct_matrix_cases_replayed": 262301460,
+        "literal_admitted_basis_tests": 52147
+      }
+    },
+    {
+      "track": "engine",
+      "start": 64000000000,
+      "end_exclusive": 82000000000,
+      "analytic_domain": 18000000000,
+      "analytic_counts": {
+        "pass": 18000000000,
+        "counterexample": 0,
+        "refused": 0
+      },
+      "distinct_complete_inputs_actually_executed": 18000600,
+      "not_individually_executed": 17981999400,
+      "summary": "engine/analytical-coverage.json",
+      "summary_sha256": "726e579f4e8d5c1688bc00bc1cfa8f57183ecc71761f9fde216b4d42c6fc9fa3",
+      "separate_additional_checks": {
+        "general_cases_outside_analytic_domain": 4800,
+        "native_independent_literal_checks": 35160,
+        "native_ledger_sha256": "7adfe0cea992693f7ebc3980b289679dc1cfd596fe26f151dd3702f12f31184f"
+      }
+    },
+    {
+      "track": "stem",
+      "start": 82000000000,
+      "end_exclusive": 100000000000,
+      "analytic_domain": 18000000000,
+      "analytic_counts": {
+        "pass": 4190410531,
+        "counterexample": 10478256468,
+        "refused": 3331333001
+      },
+      "distinct_complete_inputs_actually_executed": 37046846,
+      "not_individually_executed": 17962953154,
+      "summary": "stem/summary.json",
+      "summary_sha256": "a70d56d5ed1bd5372536b20f6814600a39a76e67aca6f4129482c3bd1fdd6489",
+      "separate_additional_checks": {
+        "reduced_class_rows": 6000000,
+        "separate_python_exact_trials": 2400
+      }
+    }
+  ]
+}

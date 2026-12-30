@@ -1,0 +1,58 @@
+{
+  "native_blocks": 180,
+  "native_actual": {
+    "actual_executed": 18000000,
+    "failed": 0,
+    "full_literal_checks": 35160,
+    "hostile_scope_refused": 17580,
+    "reused_nodes": 90000000,
+    "rebuilt_nodes": 72000000,
+    "fresh_work": 666000000,
+    "rebuilt_work": 342000000
+  },
+  "native_unique_actual_samples": 18000000,
+  "analytical": {
+    "domain_tags": [
+      "boolean",
+      "counting",
+      "probability",
+      "rational",
+      "amplitude",
+      "minplus"
+    ],
+    "parameter_interval_per_domain": [
+      0,
+      3000000000
+    ],
+    "full_prefix_classes_per_domain": 45776,
+    "low_assignments_per_full_class": 65536,
+    "partial_prefix_index": 45776,
+    "partial_low_interval": [
+      0,
+      24064
+    ],
+    "full_classes_total": 274656,
+    "partial_classes_total": 6,
+    "analytical_cases_total": 18000000000,
+    "analytical_admitted": 18000000000,
+    "analytical_refused": 0,
+    "analytical_failed": 0,
+    "not_individually_executed": 17981999400,
+    "native_sample_pattern": "i=1000k, k=0..2999999; last i=2999999999",
+    "additional_analytical_general_samples": "i=29999*j*1000+1, j=0..99 per domain",
+    "native_actual_samples": 18000000,
+    "generic_actual_analytical_samples": 600,
+    "all_analytical_unique_actual_executed": 18000600
+  },
+  "general_actual_cases": 5400,
+  "general_statuses": {
+    "pass": 3600,
+    "refused": 600,
+    "counterexample": 1200
+  },
+  "general_examples_replayed": 18,
+  "type_sensitive_metadata_tamper_checks": 13,
+  "combined_unique_actual_cases": 18005400,
+  "native_ledger_sha256": "7adfe0cea992693f7ebc3980b289679dc1cfd596fe26f151dd3702f12f31184f",
+  "general_cases_sha256": "72037d5eb99b857af8412d1c4e53d3bfe9f7b142544f629ab8edef5eebd91ed4"
+}

@@ -1,0 +1,33 @@
+{
+  "domain_tags": [
+    "boolean",
+    "counting",
+    "probability",
+    "rational",
+    "amplitude",
+    "minplus"
+  ],
+  "parameter_interval_per_domain": [
+    0,
+    3000000000
+  ],
+  "full_prefix_classes_per_domain": 45776,
+  "low_assignments_per_full_class": 65536,
+  "partial_prefix_index": 45776,
+  "partial_low_interval": [
+    0,
+    24064
+  ],
+  "full_classes_total": 274656,
+  "partial_classes_total": 6,
+  "analytical_cases_total": 18000000000,
+  "analytical_admitted": 18000000000,
+  "analytical_refused": 0,
+  "analytical_failed": 0,
+  "not_individually_executed": 17981999400,
+  "native_sample_pattern": "i=1000k, k=0..2999999; last i=2999999999",
+  "additional_analytical_general_samples": "i=29999*j*1000+1, j=0..99 per domain",
+  "native_actual_samples": 18000000,
+  "generic_actual_analytical_samples": 600,
+  "all_analytical_unique_actual_executed": 18000600
+}
