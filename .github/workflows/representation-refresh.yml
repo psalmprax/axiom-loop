@@ -5,11 +5,11 @@ on:
       run_dir:
         description: Existing benchmark run directory
         required: true
-        default: runs/exp1/self-s0
+        default: runs/representation-fresh
       weights:
         description: Existing checkpoint tag
         required: true
-        default: g10-c0
+        default: fresh
 permissions:
   contents: read
 jobs:
@@ -37,6 +37,21 @@ jobs:
           python -m pip install -r requirements-test.txt
       - name: Verify source imports
         run: python -c "from axiom_loop.representation import acceptance; print(acceptance.source())"
+      - name: Generate fresh checkpoint and prepare pinned native engine
+        run: |
+          git clone --quiet https://github.com/psalmprax/non-neural-program-search.git "$RUNNER_TEMP/nnps"
+          git -C "$RUNNER_TEMP/nnps" checkout --detach d20f8c8bcba2c65c2f7dceb7d9c636a78b75caf4
+          git clone --quiet https://github.com/psalmprax/mag-grav.git "$RUNNER_TEMP/maggrav"
+          git -C "$RUNNER_TEMP/maggrav" checkout --detach b1b6cd877390f53f95b438b810139f47ee56f1c1
+          git clone --quiet https://github.com/psalmprax/axiom-gtc.git "$RUNNER_TEMP/gtc"
+          git -C "$RUNNER_TEMP/gtc" checkout --detach f7335357b61a80d74629677d79a3abc11eb0ad80
+          cmake -S "$RUNNER_TEMP/gtc/native" -B "$RUNNER_TEMP/build" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/build" --target axiom_gtc_native -j 2
+          export AXIOM_LOOP_NNPS="$RUNNER_TEMP/nnps" AXIOM_LOOP_MAGGRAV="$RUNNER_TEMP/maggrav"
+          export AXIOM_GTC_SRC="$RUNNER_TEMP/gtc/src" AXIOM_GTC_LIB="$RUNNER_TEMP/build/libaxiom_gtc_native.so"
+          export PYTHONPATH="$PWD:$AXIOM_LOOP_NNPS/src:$AXIOM_LOOP_MAGGRAV:$AXIOM_GTC_SRC"
+          for key in AXIOM_LOOP_NNPS AXIOM_LOOP_MAGGRAV AXIOM_GTC_SRC AXIOM_GTC_LIB PYTHONPATH; do echo "$key=${!key}" >> "$GITHUB_ENV"; done
+          python -m scripts.build_representation_checkpoint "$RUN_DIR"
       - name: Require actual checkpoint
         run: |
           test -f "$RUN_DIR/pool.json"
@@ -50,5 +65,9 @@ jobs:
         if: always()
         with:
           name: regenerated-acceptance
-          path: ${{ runner.temp }}/acceptance.json
+          path: |
+            ${{ runner.temp }}/acceptance.json
+            ${{ inputs.run_dir }}/provenance.json
+            ${{ inputs.run_dir }}/pool.json
+            ${{ inputs.run_dir }}/models/fresh/
           if-no-files-found: warn
