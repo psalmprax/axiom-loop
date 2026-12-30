@@ -1,0 +1,45 @@
+name: Representation acceptance regeneration
+on:
+  workflow_dispatch:
+    inputs:
+      run_dir:
+        description: Existing benchmark run directory
+        required: true
+        default: runs/exp1/self-s0
+      weights:
+        description: Existing checkpoint tag
+        required: true
+        default: g10-c0
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      RUN_DIR: ${{ inputs.run_dir }}
+      WEIGHTS: ${{ inputs.weights }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e . pytest numpy scipy sympy torch
+      - name: Require actual checkpoint
+        run: |
+          test -f "$RUN_DIR/pool.json"
+          test -f "$RUN_DIR/models/$WEIGHTS/model.safetensors"
+      - name: Regenerate and validate
+        run: |
+          python -m axiom_loop.representation.acceptance "$RUNNER_TEMP/acceptance.json" --run "$RUN_DIR" --weights "$WEIGHTS"
+          cp "$RUNNER_TEMP/acceptance.json" runs/representation/acceptance.json
+          python -m pytest -q tests/test_representation_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regenerated-acceptance
+          path: ${{ runner.temp }}/acceptance.json
+          if-no-files-found: warn
