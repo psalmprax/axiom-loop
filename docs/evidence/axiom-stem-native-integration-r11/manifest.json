@@ -1,0 +1,73 @@
+{
+  "archive": "AXIOM-STEM-R11-Full-Native-Integration-Validation.zip",
+  "sha256": "e8db450fe3eb7043938b1aaeae0db2863ad249ad89b24fa706a0d61a3ff06f41",
+  "bytes": 3804856,
+  "parts": [
+    {
+      "name": "r11.zip.part000",
+      "bytes": 480000,
+      "sha256": "fce7842e2c9f5f0bb9377e53b2ce322e145c559e45b213241cdce40b524290eb"
+    },
+    {
+      "name": "r11.zip.part001",
+      "bytes": 480000,
+      "sha256": "9f9db40540ac33b8b23ba70a5039bdc59ec843f7b2ba8f12efd75134312f9695"
+    },
+    {
+      "name": "r11.zip.part002",
+      "bytes": 480000,
+      "sha256": "ba50cf7973c5a7052fc9896611d490cd38cd7670e0f488ba93c1601ec7f7827d"
+    },
+    {
+      "name": "r11.zip.part003",
+      "bytes": 480000,
+      "sha256": "abd9fe9a8e1b34dfca71e15263cc5be8beb1716509dbab72249bb1dd7eab83b0"
+    },
+    {
+      "name": "r11.zip.part004",
+      "bytes": 480000,
+      "sha256": "741c945a812db149658734b1b7ca29ea27c830fbb54507e4119fcf8e9cdbf60a"
+    },
+    {
+      "name": "r11.zip.part005",
+      "bytes": 480000,
+      "sha256": "7d1ca2f0a01bfbe33bcbf22266537d5dbe0a7896cbe57a55318ca19af1a2423d"
+    },
+    {
+      "name": "r11.zip.part006",
+      "bytes": 480000,
+      "sha256": "a1e2bd5c271f8de58d9856e9cb514b716778b1fc1096d62b82ffc58797924c92"
+    },
+    {
+      "name": "r11.zip.part007",
+      "bytes": 444856,
+      "sha256": "c03f72231a30fd3a700e767afd88ed55b6c41da1c40c562f93a77a192dfdc2a0"
+    }
+  ],
+  "external_artifacts": {
+    "raw_files": [
+      {
+        "path": "raw-artifacts/R39plus.kmb",
+        "sha256": "521dec6766c39784bacb02aec59be4422d690435cc522aafb9a6683ba24f2707",
+        "description": "Frozen R39+ original; user Library AXIOM-R39plus-900Q-decoder.kmb.gz, decompress."
+      },
+      {
+        "path": "raw-artifacts/R11-fixed-b1.kmb",
+        "sha256": "fb487d965e1f71bbc804634503e6672c88340542985f431cbb975c044fe4dca2",
+        "description": "R11 experimental fixed chart. Rebuild exactly using fixed-chart/build_fixed.py and frozen R13 original or decompress delivered R11 experimental .kmb.gz.",
+        "gzip_sha256": "f3061bf86ad18209f4241777169ccfb50f247d54b1bcac5d4616d691e722ffb7"
+      },
+      {
+        "path": "raw-artifacts/R11-retained-selector-890.kmb",
+        "sha256": "334bc63e658ffbfc8b3d82262bd898d6e7ba07e2a6971ba048d6847b4251f709",
+        "description": "Experimental complete selector, rejected. Delivered separately as gzip.",
+        "gzip_sha256": "5cbad9e906f3d63603aa87cd6203436dc304e5e1e9b9a0d4edacc07eb49e13ae"
+      },
+      {
+        "path": "raw-artifacts/R11-r13-source-combined.kmb",
+        "sha256": "68669069023f3943c0b2ce8a416413a467c96e42de1041528efac6877db91e5a",
+        "description": "Optimized R13 source; reconstruct from pinned public generator and source evidence. No claimed R39+ improvement."
+      }
+    ]
+  }
+}
