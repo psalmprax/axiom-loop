@@ -1,0 +1,62 @@
+{
+  "baseline_sha256": "1f0d4f672f78b054763acd2f974cebe701a58d15186b941cd9482cf68d13d5ca",
+  "candidate_sha256": "7e24aae3879289d676b09d0da416cc902bccf24351e9236fce30d60978efce80",
+  "checks": {
+    "width": true,
+    "static_T": true,
+    "instructions_saved": true,
+    "same_panel": true,
+    "official_score": true,
+    "official_pass": true,
+    "same_verifier": true,
+    "same_simulator": true,
+    "stress_130315073": true,
+    "stress_130315074": true,
+    "official_8337709868915331194296006383785035625789478398314205301893759103946844613343": true,
+    "official_38581547945279891472559173152027469615102723015558144559572822704784483132631": true
+  },
+  "all_pass": true,
+  "rows": [
+    {
+      "panel": "stress",
+      "shots": 570,
+      "seed": 130315073,
+      "identical": true,
+      "active_delta": {
+        "CX": -2912130,
+        "SWAP": 296400
+      }
+    },
+    {
+      "panel": "stress",
+      "shots": 570,
+      "seed": 130315074,
+      "identical": true,
+      "active_delta": {
+        "CX": -2912130,
+        "SWAP": 296400
+      }
+    },
+    {
+      "panel": "official",
+      "shots": 2048,
+      "seed": 8337709868915331194296006383785035625789478398314205301893759103946844613343,
+      "identical": true,
+      "active_delta": {
+        "CX": -10463232,
+        "SWAP": 1064960
+      }
+    },
+    {
+      "panel": "official",
+      "shots": 2048,
+      "seed": 38581547945279891472559173152027469615102723015558144559572822704784483132631,
+      "identical": true,
+      "active_delta": {
+        "CX": -10463232,
+        "SWAP": 1064960
+      }
+    }
+  ],
+  "decision": "resource-improvement only; score ties, no correction of prior errors"
+}
