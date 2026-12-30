@@ -295,14 +295,14 @@ def run(run_dir=None, weights=None, quick=False):
         m["native_precision"] = neural.native_precision(network, rows[:256])
         best = m["search"]["with rewind"] or m["search"]["continue or start over"]
         every = best["rules"]["model at every step"]
-        own = best["rules"]["the run's certified rules"]
+        own = best["rules"].get("the run's certified rules")
         native = [v for v in m["native_precision"].values() if isinstance(v, dict)]
         forms = {"low rank at a tolerance": m["model"]["met"], "low rank at a fixed rank": m["fixed_ranks"]["met"],
                  "8-bit weights in PyTorch": bool(m["eight_bit"] and m["eight_bit"]["meets_target"]),
                  "lower precision in the native engine": any(v.get("meets_target") for v in native)}
         tensor["met"] = bool(best["reuse"] and every["speed"] >= neural.TARGET["speedup"])
         tensor["met_by"] = "reusing the cached prompt, not a different tensor form" if tensor["met"] else None
-        tensor["met_under_the_run_s_certified_rules"] = bool(best["reuse"] and own["speed"] >= neural.TARGET["speedup"])
+        tensor["met_under_the_run_s_certified_rules"] = None if own is None else bool(best["reuse"] and own["speed"] >= neural.TARGET["speedup"])
         tensor["tensor_forms_that_meet_it"] = sorted(name for name, ok in forms.items() if ok)
         tensor["evidence"] = ("the loop's own search on newly drawn tasks with a trained checkpoint, identical results "
                               "required; and stopwatch and predictions of that checkpoint for the approximate forms")
