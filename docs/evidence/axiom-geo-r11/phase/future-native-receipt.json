@@ -1,0 +1,279 @@
+{
+  "splice": {
+    "start": 284,
+    "old_child_ops": 346,
+    "new_child_ops": 297,
+    "wire_map": {
+      "q5": "q17",
+      "q1": "q13",
+      "q4": "q16",
+      "q0": "q12",
+      "q3": "q15",
+      "q2": "q14",
+      "q6": "q18",
+      "q7": "q19",
+      "q8": "q20",
+      "q9": "q21",
+      "q10": "q22",
+      "q11": "q23",
+      "b0": "b6",
+      "b1": "b7",
+      "b2": "b8",
+      "b3": "b9",
+      "b4": "b10",
+      "b5": "b11",
+      "b6": "b0",
+      "b7": "b1",
+      "b8": "b2",
+      "b9": "b3",
+      "b10": "b10",
+      "b11": "b11"
+    }
+  },
+  "simulator_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "old-child": {
+    "n": 6,
+    "qubits": 12,
+    "bits": 12,
+    "static_t": 20,
+    "reaction_depth": 8,
+    "kmb_sha256": "6a0151a011393377180326a04645ccaf962fecff833fa3a76bd0477133ff7b45",
+    "results": [
+      {
+        "seed": 91021,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91022,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91023,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91024,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proof": {
+      "domain": 64,
+      "hmr_outcome_variables": 12,
+      "total_formal_branches": 4096,
+      "phase_coefficients": 13,
+      "source_value_errors": 0,
+      "scratch_value_errors": 0,
+      "phase_coefficient_errors": 0,
+      "inputs_with_unpaid_phase": 0,
+      "gate_counts": {
+        "APPEND_TO_REGISTER": 6,
+        "REGISTER": 1,
+        "CX": 250,
+        "CCX": 20,
+        "HMR": 12,
+        "CZ": 12,
+        "X": 4,
+        "BIT_STORE0": 12,
+        "BIT_INVERT": 32,
+        "SWAP": 4
+      },
+      "verified": true
+    }
+  },
+  "new-child": {
+    "n": 6,
+    "qubits": 12,
+    "bits": 10,
+    "static_t": 20,
+    "reaction_depth": 7,
+    "kmb_sha256": "e3d6dca4b5d9f0aeb8a4976bea5612c5b7b0ccb3e4c7993736ff11bda8f85785",
+    "results": [
+      {
+        "seed": 91021,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91022,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91023,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91024,
+        "shots": 64,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proof": {
+      "domain": 64,
+      "hmr_outcome_variables": 12,
+      "total_formal_branches": 4096,
+      "phase_coefficients": 13,
+      "source_value_errors": 0,
+      "scratch_value_errors": 0,
+      "phase_coefficient_errors": 0,
+      "inputs_with_unpaid_phase": 0,
+      "gate_counts": {
+        "BIT_STORE0": 9,
+        "CX": 210,
+        "CCX": 20,
+        "HMR": 12,
+        "CZ": 12,
+        "X": 4,
+        "BIT_INVERT": 24,
+        "Z": 1,
+        "SWAP": 5
+      },
+      "verified": true
+    }
+  },
+  "old-parent": {
+    "n": 12,
+    "qubits": 24,
+    "bits": 18,
+    "static_t": 65,
+    "reaction_depth": 10,
+    "kmb_sha256": "9a35d491a889e7e7653bbc4ed7bf44ffbbe414cd54738b04f056302a1bbc9acb",
+    "results": [
+      {
+        "seed": 91021,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91022,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91023,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91024,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proof": {
+      "domain": 4096,
+      "hmr_outcome_variables": 30,
+      "total_formal_branches": 1073741824,
+      "phase_coefficients": 31,
+      "source_value_errors": 0,
+      "scratch_value_errors": 0,
+      "phase_coefficient_errors": 0,
+      "inputs_with_unpaid_phase": 0,
+      "gate_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 1,
+        "CX": 1130,
+        "SWAP": 24,
+        "CCX": 65,
+        "HMR": 30,
+        "CZ": 92,
+        "X": 4,
+        "BIT_STORE0": 18,
+        "BIT_INVERT": 47,
+        "Z": 60
+      },
+      "verified": true
+    }
+  },
+  "new-parent": {
+    "n": 12,
+    "qubits": 24,
+    "bits": 18,
+    "static_t": 65,
+    "reaction_depth": 9,
+    "kmb_sha256": "bf66ba48c99d76f74b5bb2bcb92a83a5d51f5552b14998aacc6fccb70d258e74",
+    "results": [
+      {
+        "seed": 91021,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91022,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91023,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 91024,
+        "shots": 4096,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proof": {
+      "domain": 4096,
+      "hmr_outcome_variables": 30,
+      "total_formal_branches": 1073741824,
+      "phase_coefficients": 31,
+      "source_value_errors": 0,
+      "scratch_value_errors": 0,
+      "phase_coefficient_errors": 0,
+      "inputs_with_unpaid_phase": 0,
+      "gate_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 1,
+        "CX": 1090,
+        "SWAP": 25,
+        "CCX": 65,
+        "BIT_STORE0": 15,
+        "HMR": 30,
+        "CZ": 92,
+        "X": 4,
+        "BIT_INVERT": 39,
+        "Z": 61
+      },
+      "verified": true
+    }
+  }
+}
