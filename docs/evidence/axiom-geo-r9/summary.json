@@ -1,0 +1,773 @@
+{
+  "total_lowering_trials": 1504,
+  "verified": 1332,
+  "refused": 172,
+  "low_distinct_charts": 44,
+  "low_trials": 264,
+  "rows": [
+    {
+      "panel": "receipt.json",
+      "chart": "baseline20",
+      "attempts": 36,
+      "verified": 36,
+      "best": {
+        "variant": "original",
+        "seed": 91022,
+        "cap": 16,
+        "overwrite": true,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 555,
+        "phase_terms": 29,
+        "hmr": 18,
+        "phase_coefficients": 18,
+        "counts": {
+          "allocated": 18,
+          "ccx": 20,
+          "closure_checks": 48,
+          "retirement_trials": 134,
+          "overwrite": 2,
+          "retired": 18,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "receipt.json",
+      "chart": "hyperplanes",
+      "attempts": 36,
+      "verified": 36,
+      "best": {
+        "variant": "gauge-92003",
+        "seed": 91022,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 832,
+        "phase_terms": 57,
+        "hmr": 17,
+        "phase_coefficients": 17,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 950,
+          "closure_checks": 347,
+          "retired": 17,
+          "mixed_retirement": 8,
+          "overwrite": 2
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "receipt.json",
+      "chart": "hyperplanes-portfolio-wide",
+      "attempts": 36,
+      "verified": 36,
+      "best": {
+        "variant": "original",
+        "seed": 91021,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 807,
+        "phase_terms": 58,
+        "hmr": 16,
+        "phase_coefficients": 16,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 924,
+          "closure_checks": 277,
+          "retired": 16,
+          "mixed_retirement": 7,
+          "overwrite": 3
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 36,
+      "verified": 36,
+      "best": {
+        "variant": "original",
+        "seed": 91021,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 674,
+        "phase_terms": 45,
+        "hmr": 14,
+        "phase_coefficients": 14,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "closure_checks": 170,
+          "overwrite": 5,
+          "retirement_trials": 404,
+          "retired": 14,
+          "mixed_retirement": 3
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "ordered/receipt.json",
+      "chart": "baseline20",
+      "attempts": 48,
+      "verified": 48,
+      "best": {
+        "variant": "original-ordered-91073",
+        "seed": 91022,
+        "cap": 16,
+        "overwrite": true,
+        "guard_intermediate": true,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 564,
+        "phase_terms": 25,
+        "hmr": 17,
+        "phase_coefficients": 17,
+        "counts": {
+          "allocated": 17,
+          "ccx": 20,
+          "closure_checks": 49,
+          "overwrite": 3,
+          "retirement_trials": 135,
+          "retired": 17,
+          "mixed_retirement": 6
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "ordered/receipt.json",
+      "chart": "hyperplanes",
+      "attempts": 48,
+      "verified": 48,
+      "best": {
+        "variant": "original-ordered-91073",
+        "seed": 91021,
+        "cap": 64,
+        "overwrite": true,
+        "guard_intermediate": true,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 792,
+        "phase_terms": 55,
+        "hmr": 17,
+        "phase_coefficients": 17,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 1182,
+          "closure_checks": 379,
+          "retired": 17,
+          "mixed_retirement": 8,
+          "overwrite": 2
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "ordered/receipt.json",
+      "chart": "hyperplanes-portfolio-wide",
+      "attempts": 48,
+      "verified": 47,
+      "best": {
+        "variant": "original-ordered-91071",
+        "seed": 91021,
+        "cap": 64,
+        "overwrite": true,
+        "guard_intermediate": true,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 737,
+        "phase_terms": 51,
+        "hmr": 15,
+        "phase_coefficients": 15,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1004,
+          "closure_checks": 317,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 4
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "ordered/receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 48,
+      "verified": 47,
+      "best": {
+        "variant": "original-ordered-91074",
+        "seed": 91022,
+        "cap": 64,
+        "overwrite": true,
+        "guard_intermediate": true,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 601,
+        "phase_terms": 36,
+        "hmr": 13,
+        "phase_coefficients": 13,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 252,
+          "overwrite": 6,
+          "retirement_trials": 651,
+          "retired": 13,
+          "mixed_retirement": 4,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "final-only/receipt.json",
+      "chart": "baseline20",
+      "attempts": 36,
+      "verified": 0,
+      "best": null
+    },
+    {
+      "panel": "final-only/receipt.json",
+      "chart": "hyperplanes",
+      "attempts": 36,
+      "verified": 0,
+      "best": null
+    },
+    {
+      "panel": "final-only/receipt.json",
+      "chart": "hyperplanes-portfolio-wide",
+      "attempts": 36,
+      "verified": 0,
+      "best": null
+    },
+    {
+      "panel": "final-only/receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 36,
+      "verified": 0,
+      "best": null
+    },
+    {
+      "panel": "guided-review/receipt.json",
+      "chart": "guide1",
+      "attempts": 108,
+      "verified": 107,
+      "best": {
+        "variant": "order-94001",
+        "seed": 91024,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "phase_terms": 40,
+        "cx": 630,
+        "phase_coefficients": 12,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 292,
+          "overwrite": 7,
+          "retirement_trials": 794,
+          "retired": 12,
+          "mixed_retirement": 7
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "guided-review/receipt.json",
+      "chart": "guide2",
+      "attempts": 108,
+      "verified": 108,
+      "best": {
+        "variant": "order-94001",
+        "seed": 91021,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "phase_terms": 36,
+        "cx": 573,
+        "phase_coefficients": 14,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 436,
+          "closure_checks": 173,
+          "retired": 14,
+          "mixed_retirement": 7,
+          "overwrite": 5
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "guided-review/receipt.json",
+      "chart": "guide0",
+      "attempts": 108,
+      "verified": 107,
+      "best": {
+        "variant": "order-94002",
+        "seed": 91023,
+        "cap": 64,
+        "overwrite": true,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "phase_terms": 45,
+        "cx": 746,
+        "phase_coefficients": 15,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1029,
+          "closure_checks": 343,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 4
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "baseline20",
+      "attempts": 32,
+      "verified": 32,
+      "best": {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 401,
+        "phase_terms": 16,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "hyperplanes",
+      "attempts": 32,
+      "verified": 32,
+      "best": {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 757,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1038,
+          "closure_checks": 300,
+          "retired": 15,
+          "mixed_retirement": 10,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "hyperplanes-portfolio-wide",
+      "attempts": 32,
+      "verified": 32,
+      "best": {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 720,
+        "phase_terms": 49,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 940,
+          "closure_checks": 280,
+          "retired": 14,
+          "mixed_retirement": 7,
+          "overwrite": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 32,
+      "verified": 32,
+      "best": {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 571,
+        "phase_terms": 33,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 206,
+          "overwrite": 6,
+          "retirement_trials": 600,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "guide1",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 634,
+        "phase_terms": 37,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 181,
+          "overwrite": 7,
+          "retirement_trials": 564,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "refined/receipt.json",
+      "chart": "guide2",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 544,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 355,
+          "closure_checks": 129,
+          "retired": 12,
+          "mixed_retirement": 7,
+          "overwrite": 5,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "relax-review/receipt.json",
+      "chart": "baseline20",
+      "attempts": 84,
+      "verified": 76,
+      "best": {
+        "stage": 0,
+        "seed": 91024,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 401,
+        "phase_terms": 16,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "relax-review/receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 80,
+      "verified": 64,
+      "best": {
+        "stage": 0,
+        "seed": 91024,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 571,
+        "phase_terms": 33,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 206,
+          "overwrite": 6,
+          "retirement_trials": 600,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "baseline20",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 401,
+        "phase_terms": 16,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "hyperplanes",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 737,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1028,
+          "closure_checks": 295,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 2,
+          "reexpression_trials": 56,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "hyperplanes-portfolio-wide",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 720,
+        "phase_terms": 49,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 940,
+          "closure_checks": 280,
+          "retired": 14,
+          "mixed_retirement": 7,
+          "reexpression_trials": 109,
+          "overwrite": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "hyperplanes-prefer",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 564,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 205,
+          "overwrite": 6,
+          "retirement_trials": 595,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2,
+          "reexpression_trials": 24
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "guide1",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 634,
+        "phase_terms": 37,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 181,
+          "overwrite": 7,
+          "retirement_trials": 564,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "reexpression_trials": 19,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "guide2",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 561,
+        "phase_terms": 32,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 355,
+          "closure_checks": 125,
+          "retired": 12,
+          "mixed_retirement": 6,
+          "overwrite": 5,
+          "direct_output": 2,
+          "reexpression_trials": 16
+        },
+        "status": "verified"
+      }
+    },
+    {
+      "panel": "reexpress-review/receipt.json",
+      "chart": "guide0",
+      "attempts": 16,
+      "verified": 16,
+      "best": {
+        "parent": "guided-review",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 738,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "reexpression_trials": 12,
+          "retirement_trials": 779,
+          "closure_checks": 264,
+          "retired": 13,
+          "mixed_retirement": 8,
+          "overwrite": 4,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    }
+  ]
+}

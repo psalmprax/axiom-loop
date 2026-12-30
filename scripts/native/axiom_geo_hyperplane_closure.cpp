@@ -12,6 +12,8 @@
 #include <random>
 #include <map>
 #include <tuple>
+#include <unordered_map>
+#include <functional>
 #include <stdexcept>
 using U=uint64_t;using V=std::vector<U>;
 static int hi(U x){return 63-__builtin_clzll(x);}
@@ -83,6 +85,20 @@ static Attempt actual(const Q& q,const V& target,U seed,U cap,const Net* prefer=
  for(U x:target)n.out.push_back(b.red(x).second);
  return {n,b.rank,probes,true,false};
 }
+static int frontier(const Net& z){
+ int n=z.gates.size();U all=(U(1)<<n)-1;std::unordered_map<U,int> mem;
+ std::function<int(U)> solve=[&](U mask)->int{
+  if(mask==all)return 0;
+  auto it=mem.find(mask);if(it!=mem.end())return it->second;
+  int best=n;
+  for(int i=0;i<n;i++)if(!(mask>>i&1)&&!(((z.gates[i].first|z.gates[i].second)>>7)&~mask)){
+   U u=mask|(U(1)<<i);B b;
+   for(int j=0;j<n;j++)if(!(u>>j&1)){b.add((z.gates[j].first>>7)&u);b.add((z.gates[j].second>>7)&u);}
+   best=std::min(best,std::max(b.rank,solve(u)));
+  }
+  mem[mask]=best;return best;
+ };return solve(0);
+}
 static U parity_cost(const Net& n){U z=0;for(auto [a,b]:n.gates)z+=4*(pc(a)+pc(b));for(U m:n.out)z+=pc(m);return z;}
 static void emit(std::ostream& f,const Net& n){f<<"{\"gates\":[";for(size_t i=0;i<n.gates.size();i++){if(i)f<<",";f<<"["<<n.gates[i].first<<","<<n.gates[i].second<<"]";}f<<"],\"output_masks\":[";for(size_t i=0;i<n.out.size();i++){if(i)f<<",";f<<n.out[i];}f<<"]}";}
 int main(int argc,char**argv){try{
@@ -100,17 +116,18 @@ int main(int argc,char**argv){try{
  std::cerr<<"all "<<hs.size()<<" relaxed survivors "<<survivors.size()<<"\n";
  // Deterministic: smaller relaxed closure first, then sparse functional.
  std::sort(survivors.begin(),survivors.end(),[](auto a,auto b){return std::tuple(a.second,pc(a.first),a.first)<std::tuple(b.second,pc(b.first),b.first);});
- U cap=std::stoull(argv[3]),limit=std::stoull(argv[4]),probes=0;int tested=0,stalls=0;Net best=root;
+ U cap=std::stoull(argv[3]),limit=std::stoull(argv[4]),probes=0;int tested=0,stalls=0;Net best=root;bool width=argc==6&&(std::string(argv[5])=="width"||std::string(argv[5])=="widthprefer");int bestfront=width?frontier(root):0;
  std::ofstream f(argv[2]);f<<"{\"baseline_and\":"<<n<<",\"source_rank\":"<<v.size()<<",\"hyperplanes\":"<<hs.size()<<",\"relaxed_survivors\":"<<survivors.size()<<",\"relaxed_histogram\":{";
  bool first=true;for(auto [k,count]:histogram){if(!first)f<<",";first=false;f<<"\""<<k<<"\":"<<count;}f<<"},\"cap\":"<<cap<<",\"actual\":[";
- for(auto [h,rel]:survivors){if(U(tested)>=limit)break;Q q(basis(hyperplane(v,h)));auto a=actual(q,t,83001+h,cap,argc==6&&std::string(argv[5])=="prefer"?&root:nullptr);probes+=a.probes;
- if(tested++)f<<",";f<<"{\"h\":"<<h<<",\"relaxed_rank\":"<<rel<<",\"actual_rank\":"<<a.rank<<",\"probes\":"<<a.probes<<",\"complete\":"<<(a.complete?"true":"false")<<",\"exact_stall\":"<<(a.exact_stall?"true":"false")<<"}";f.flush();
+ for(auto [h,rel]:survivors){if(U(tested)>=limit)break;Q q(basis(hyperplane(v,h)));auto a=actual(q,t,83001+h,cap,argc==6&&(std::string(argv[5])=="prefer"||std::string(argv[5])=="widthprefer")?&root:nullptr);probes+=a.probes;
+ if(tested++)f<<",";f<<"{\"h\":"<<h<<",\"relaxed_rank\":"<<rel<<",\"actual_rank\":"<<a.rank<<",\"probes\":"<<a.probes<<",\"complete\":"<<(a.complete?"true":"false")<<",\"exact_stall\":"<<(a.exact_stall?"true":"false");if(width&&a.complete){f<<",\"frontier\":"<<frontier(a.net)<<",\"network\":";emit(f,a.net);}f<<"}";f.flush();
  if(a.exact_stall)stalls++;
  if(a.complete){
  V av=values(a.net);for(int j=0;j<o;j++)if(lin(av,a.net.out[j])!=t[j])throw std::runtime_error("bad result");
- if(std::pair(a.net.gates.size(),parity_cost(a.net))<std::pair(best.gates.size(),parity_cost(best))){best=a.net;std::cerr<<"improved "<<best.gates.size()<<" parity "<<parity_cost(best)<<" h "<<h<<"\n";if(argc==5)break;}
+ int newfront=width?frontier(a.net):0;
+ if(std::tuple(a.net.gates.size(),newfront,parity_cost(a.net))<std::tuple(best.gates.size(),bestfront,parity_cost(best))){best=a.net;bestfront=newfront;std::cerr<<"improved "<<best.gates.size()<<" parity "<<parity_cost(best)<<" h "<<h<<"\n";if(argc==5)break;}
  }
  if(tested%100==0)std::cerr<<"tested "<<tested<<" probes "<<probes<<"\n";
  }
  f<<"],\"actual_tested\":"<<tested<<",\"exact_stalls\":"<<stalls<<",\"probes\":"<<probes<<",\"final_and\":"<<best.gates.size()<<",\"final\":";emit(f,best);f<<"}\n";
- }catch(const std::exception&e){std::cerr<<e.what()<<"\n";return 1;}}
+ return 0; }catch(const std::exception&e){std::cerr<<e.what()<<"\n";return 1;}}

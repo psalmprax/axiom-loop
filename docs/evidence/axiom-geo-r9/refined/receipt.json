@@ -1,0 +1,7966 @@
+{
+  "baseline20": {
+    "candidate": {
+      "parent": "ordered",
+      "seed": 91024,
+      "cap": 16,
+      "q2t": 8000,
+      "qubits": 20,
+      "ccx": 20,
+      "cx": 401,
+      "phase_terms": 16,
+      "counts": {
+        "allocated": 8,
+        "ccx": 20,
+        "closure_checks": 21,
+        "overwrite": 3,
+        "direct_output": 9,
+        "retirement_trials": 42,
+        "retired": 8,
+        "mixed_retirement": 6,
+        "joint_phase_align": 1
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 20,
+      "toffoli_like": 20,
+      "measurement_bits": 8,
+      "peak_live_products": 8,
+      "phase_terms": 16,
+      "counts": {
+        "allocated": 8,
+        "ccx": 20,
+        "closure_checks": 21,
+        "overwrite": 3,
+        "direct_output": 9,
+        "retirement_trials": 42,
+        "retired": 8,
+        "mixed_retirement": 6,
+        "joint_phase_align": 1
+      },
+      "seed": 91024,
+      "limit": 32,
+      "max_products": 16,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "depth": 11,
+      "sha256": "522229e3220b1d9763549069a03f458ae9b8068058b4cc5f275708c24eff8d29",
+      "phase_coefficients": 8,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 401,
+        "CCX": 20,
+        "X": 4,
+        "HMR": 8,
+        "CZ": 16
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          60,
+          94,
+          0
+        ],
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          56,
+          12241,
+          0
+        ],
+        [
+          96,
+          10754,
+          0
+        ],
+        [
+          13758,
+          61656,
+          0
+        ],
+        [
+          88,
+          1513,
+          0
+        ],
+        [
+          15048,
+          162022,
+          0
+        ],
+        [
+          3958,
+          165950,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          1061180,
+          165950,
+          0
+        ],
+        [
+          6532,
+          61656,
+          0
+        ],
+        [
+          1059000,
+          162022,
+          0
+        ],
+        [
+          15536,
+          165950,
+          0
+        ],
+        [
+          1061600,
+          61656,
+          0
+        ],
+        [
+          1052240,
+          162022,
+          0
+        ]
+      ],
+      "outputs": [
+        111476736,
+        90767360,
+        12910592,
+        96468992,
+        84475904,
+        83886080
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 8,
+        "kind": "overwrite",
+        "h": 30336,
+        "pivot": 7,
+        "before": 10403473883639353440,
+        "after": 11559227249968519520,
+        "product": 3461596376079730944,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          1459590863234679060,
+          14222431810538715744,
+          13848780169145916010,
+          9838263505978427528,
+          12858200535159281700,
+          6026819471234863200
+        ]
+      },
+      {
+        "stage": 11,
+        "kind": "overwrite",
+        "h": 49280,
+        "pivot": 7,
+        "before": 11559227249968519520,
+        "after": 8098650775379746064,
+        "product": 14992113758003790960,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          1459590863234679060,
+          14222431810538715744,
+          13848780169145916010,
+          9838263505978427528,
+          12858200535159281700,
+          6026819471234863200,
+          11559077586650634592
+        ]
+      },
+      {
+        "stage": 12,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 15488,
+        "pivot": 11,
+        "products": 1,
+        "target": 9838263505978427528,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          17936895516645987736,
+          1459590863234679060,
+          14222431810538715744,
+          5240018121873560290,
+          4249438488138649772,
+          15792743903634135272,
+          11559077586650634592
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "retire",
+        "before": 7,
+        "after": 6,
+        "h": 12160,
+        "pivot": 8,
+        "products": 1,
+        "target": 1459590863234679060,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          17054328425461404812,
+          15069528451526589300,
+          6699608641493816310,
+          3366594526199337400,
+          15792743903634135272,
+          12982635254551402612
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            60,
+            94
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "overwrite",
+        "h": 14976,
+        "pivot": 7,
+        "before": 17054328425461404812,
+        "after": 17594439055953483156,
+        "product": 1765732395902075160,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15069528451526589300,
+          12706044092469544826,
+          3366594526199337400,
+          4000953146274565220,
+          6378980135294897400
+        ]
+      },
+      {
+        "stage": 16,
+        "kind": "retire",
+        "before": 6,
+        "after": 5,
+        "h": 3456,
+        "pivot": 8,
+        "products": 2,
+        "target": 15069528451526589300,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2669993919390920416,
+          12706044092469544826,
+          18417808958912768716,
+          16620400252906583824,
+          6378980135294897400
+        ],
+        "linear": 1664,
+        "factors": [
+          [
+            16,
+            64
+          ],
+          [
+            10,
+            36
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "retire",
+        "before": 5,
+        "after": 4,
+        "h": 1536,
+        "pivot": 10,
+        "products": 2,
+        "target": 16620400252906583824,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2669993919390920416,
+          12706044092469544826,
+          1819091763651911132,
+          6378980135294897400
+        ],
+        "linear": 136,
+        "factors": [
+          [
+            26,
+            80
+          ],
+          [
+            36,
+            16
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 4,
+        "after": 3,
+        "h": 1024,
+        "pivot": 10,
+        "products": 3,
+        "target": 6378980135294897400,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2669993919390920416,
+          12706044092469544826,
+          1819091763651911132
+        ],
+        "linear": 24,
+        "factors": [
+          [
+            16,
+            674
+          ],
+          [
+            6,
+            42
+          ],
+          [
+            10,
+            456
+          ]
+        ]
+      },
+      {
+        "stage": 20,
+        "kind": "retire",
+        "before": 3,
+        "after": 2,
+        "h": 896,
+        "pivot": 7,
+        "products": 3,
+        "target": 2669993919390920416,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          10761728006514190746,
+          4337827363056268092
+        ],
+        "linear": 32,
+        "factors": [
+          [
+            2,
+            384
+          ],
+          [
+            132,
+            152
+          ],
+          [
+            144,
+            64
+          ]
+        ]
+      },
+      {
+        "stage": 20,
+        "kind": "retire",
+        "before": 2,
+        "after": 1,
+        "h": 384,
+        "pivot": 8,
+        "products": 2,
+        "target": 4337827363056268092,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          12207668259685046950
+        ],
+        "linear": 92,
+        "factors": [
+          [
+            8,
+            80
+          ],
+          [
+            68,
+            96
+          ]
+        ]
+      },
+      {
+        "stage": 20,
+        "kind": "retire",
+        "before": 1,
+        "after": 0,
+        "h": 128,
+        "pivot": 7,
+        "products": 2,
+        "target": 12207668259685046950,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "linear": 70,
+        "factors": [
+          [
+            8,
+            116
+          ],
+          [
+            68,
+            80
+          ]
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 48,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 5,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 412,
+        "phase_terms": 23,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 34,
+          "retired": 8,
+          "mixed_retirement": 3
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 409,
+        "phase_terms": 20,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 51,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 5,
+          "direct_output": 9,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 397,
+        "phase_terms": 21,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 37,
+          "retired": 8,
+          "mixed_retirement": 4
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 416,
+        "phase_terms": 21,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 47,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 4,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 402,
+        "phase_terms": 18,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 37,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 417,
+        "phase_terms": 22,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 46,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 4,
+          "direct_output": 9,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 415,
+        "phase_terms": 20,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 39,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 407,
+        "phase_terms": 21,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 47,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 4,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 430,
+        "phase_terms": 20,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 36,
+          "retired": 8,
+          "mixed_retirement": 4
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 46,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 5,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 418,
+        "phase_terms": 21,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 38,
+          "retired": 8,
+          "mixed_retirement": 5,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 436,
+        "phase_terms": 24,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 45,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 5,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 405,
+        "phase_terms": 18,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 8820,
+        "qubits": 21,
+        "ccx": 20,
+        "cx": 428,
+        "phase_terms": 21,
+        "counts": {
+          "allocated": 9,
+          "ccx": 20,
+          "closure_checks": 22,
+          "retirement_trials": 50,
+          "overwrite": 2,
+          "retired": 9,
+          "mixed_retirement": 5,
+          "direct_output": 9
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 411,
+        "phase_terms": 20,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 36,
+          "retired": 8,
+          "mixed_retirement": 4
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 410,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 410,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 405,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 405,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 409,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 409,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 401,
+        "phase_terms": 16,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 401,
+        "phase_terms": 16,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 402,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 402,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 19,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 407,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 407,
+        "phase_terms": 17,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 6,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 18,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8000,
+        "qubits": 20,
+        "ccx": 20,
+        "cx": 406,
+        "phase_terms": 18,
+        "counts": {
+          "allocated": 8,
+          "ccx": 20,
+          "closure_checks": 21,
+          "overwrite": 3,
+          "direct_output": 9,
+          "retirement_trials": 42,
+          "retired": 8,
+          "mixed_retirement": 5
+        },
+        "status": "verified"
+      }
+    ]
+  },
+  "hyperplanes": {
+    "candidate": {
+      "parent": "ordered",
+      "seed": 91021,
+      "cap": 64,
+      "q2t": 11875,
+      "qubits": 25,
+      "ccx": 19,
+      "cx": 757,
+      "phase_terms": 52,
+      "counts": {
+        "allocated": 15,
+        "ccx": 19,
+        "retirement_trials": 1038,
+        "closure_checks": 300,
+        "retired": 15,
+        "mixed_retirement": 10,
+        "overwrite": 2,
+        "direct_output": 2
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 25,
+      "toffoli_like": 19,
+      "measurement_bits": 15,
+      "peak_live_products": 13,
+      "phase_terms": 52,
+      "counts": {
+        "allocated": 15,
+        "ccx": 19,
+        "retirement_trials": 1038,
+        "closure_checks": 300,
+        "retired": 15,
+        "mixed_retirement": 10,
+        "overwrite": 2,
+        "direct_output": 2
+      },
+      "seed": 91021,
+      "limit": 32,
+      "max_products": 64,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "depth": 16,
+      "sha256": "67de76cfbb1543652306f139b0b0b4901f260396454f4ecdf2aa9882b60af827",
+      "phase_coefficients": 15,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 757,
+        "CCX": 19,
+        "HMR": 15,
+        "CZ": 52
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          26,
+          106,
+          0
+        ],
+        [
+          96,
+          7170,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          88,
+          48696,
+          0
+        ],
+        [
+          10958,
+          84030,
+          0
+        ],
+        [
+          11700,
+          84030,
+          0
+        ],
+        [
+          392000,
+          84030,
+          0
+        ],
+        [
+          801816,
+          380518,
+          0
+        ],
+        [
+          1665264,
+          269526,
+          0
+        ],
+        [
+          67450,
+          1342626,
+          0
+        ],
+        [
+          1553774,
+          7290826,
+          0
+        ],
+        [
+          4428034,
+          3167064,
+          0
+        ],
+        [
+          22981958,
+          8050968,
+          0
+        ]
+      ],
+      "outputs": [
+        47382690,
+        57896516,
+        15374090,
+        8325934,
+        52634730,
+        36586082
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 13,
+        "kind": "retire",
+        "before": 13,
+        "after": 12,
+        "h": 33536,
+        "pivot": 8,
+        "products": 1,
+        "target": 10403473883639353440,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787213825867123210,
+          9863362720567660920,
+          6125082411626703360,
+          9838263505978427528,
+          14106118458865090560,
+          25514170090782810,
+          149680870522880,
+          12858200535159281700,
+          14992113758003790960,
+          9829686936428643654,
+          13889470910169186660,
+          1063158613350515818
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            8,
+            22
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "overwrite",
+        "h": 632320,
+        "pivot": 9,
+        "before": 6125082411626703360,
+        "after": 14168722916251968036,
+        "product": 10493880177059301412,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787213825867123210,
+          9863362720567660920,
+          15963046850442306184,
+          14106118458865090560,
+          25514170090782810,
+          6124933023153433088,
+          12858200535159281700,
+          9587629279841136240,
+          15954769345337372486,
+          13889470910169186660,
+          1063158613350515818
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "retire",
+        "before": 12,
+        "after": 11,
+        "h": 285312,
+        "pivot": 7,
+        "products": 1,
+        "target": 5787213825867123210,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          10732423417751447598,
+          15963046850442306184,
+          10633931450588989962,
+          5767691999684201040,
+          6124933023153433088,
+          16294534805782139438,
+          9587629279841136240,
+          15954769345337372486,
+          13889470910169186660,
+          6814308457826324064
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            10,
+            66
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "retire",
+        "before": 11,
+        "after": 10,
+        "h": 242432,
+        "pivot": 15,
+        "products": 2,
+        "target": 15954769345337372486,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          5303973776596698984,
+          63781264463236558,
+          10633931450588989962,
+          5767691999684201040,
+          9829836340173112646,
+          4560856845052427624,
+          9587629279841136240,
+          2138059751032991266,
+          9510462495610741030
+        ],
+        "linear": 512,
+        "factors": [
+          [
+            2,
+            20
+          ],
+          [
+            16,
+            32
+          ]
+        ]
+      },
+      {
+        "stage": 15,
+        "kind": "retire",
+        "before": 11,
+        "after": 10,
+        "h": 242944,
+        "pivot": 10,
+        "products": 2,
+        "target": 10633931450588989962,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          15711036395285810530,
+          63781264463236558,
+          5767691999684201040,
+          2015862494790717260,
+          12454770134314399586,
+          9587629279841136240,
+          10248145822941684776,
+          1182374193358678828,
+          18145939755968641674
+        ],
+        "linear": 1170,
+        "factors": [
+          [
+            4,
+            18
+          ],
+          [
+            10,
+            32
+          ]
+        ]
+      },
+      {
+        "stage": 15,
+        "kind": "retire",
+        "before": 10,
+        "after": 9,
+        "h": 82176,
+        "pivot": 14,
+        "products": 6,
+        "target": 10248145822941684776,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          6066465282084907338,
+          63781264463236558,
+          5767691999684201040,
+          2015862494790717260,
+          12454770134314399586,
+          9587629279841136240,
+          1182374193358678828,
+          8497147102637432482
+        ],
+        "linear": 22566,
+        "factors": [
+          [
+            9232,
+            2048
+          ],
+          [
+            24,
+            32804
+          ],
+          [
+            546,
+            16384
+          ],
+          [
+            74,
+            520
+          ],
+          [
+            4364,
+            4224
+          ],
+          [
+            4104,
+            320
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "retire",
+        "before": 10,
+        "after": 9,
+        "h": 86528,
+        "pivot": 14,
+        "products": 6,
+        "target": 1182374193358678828,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          6066465282084907338,
+          1191830646835881698,
+          5767691999684201040,
+          2015862494790717260,
+          13596534824193989710,
+          9587629279841136240,
+          8497147102637432482,
+          1755496861225689406
+        ],
+        "linear": 7960,
+        "factors": [
+          [
+            268,
+            528
+          ],
+          [
+            17410,
+            1216
+          ],
+          [
+            1044,
+            8260
+          ],
+          [
+            17440,
+            5124
+          ],
+          [
+            49412,
+            320
+          ],
+          [
+            256,
+            3072
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "overwrite",
+        "h": 82176,
+        "pivot": 8,
+        "before": 6066465282084907338,
+        "after": 6230837872391162210,
+        "product": 164390182492315688,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          1191830646835881698,
+          5767691999684201040,
+          2015862494790717260,
+          13596534824193989710,
+          9587629279841136240,
+          2439689091346380776,
+          1755496861225689406
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 4608,
+        "pivot": 12,
+        "products": 6,
+        "target": 13596534824193989710,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          6230837872391162210,
+          12410411812046781100,
+          5767691999684201040,
+          2015862494790717260,
+          9587629279841136240,
+          2439689091346380776,
+          1755496861225689406
+        ],
+        "linear": 6144,
+        "factors": [
+          [
+            8578,
+            2560
+          ],
+          [
+            552,
+            20480
+          ],
+          [
+            8,
+            9348
+          ],
+          [
+            4,
+            1072
+          ],
+          [
+            16,
+            8288
+          ],
+          [
+            16416,
+            16448
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 18688,
+        "pivot": 8,
+        "products": 6,
+        "target": 6230837872391162210,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          12410411812046781100,
+          5767691999684201040,
+          5584932249782289966,
+          9587629279841136240,
+          2439689091346380776,
+          5630806924225587292
+        ],
+        "linear": 8634,
+        "factors": [
+          [
+            8208,
+            5154
+          ],
+          [
+            10242,
+            448
+          ],
+          [
+            516,
+            2176
+          ],
+          [
+            4136,
+            128
+          ],
+          [
+            12324,
+            4160
+          ],
+          [
+            32,
+            8192
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 7,
+        "after": 6,
+        "h": 9216,
+        "pivot": 13,
+        "products": 5,
+        "target": 5630806924225587292,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          12410411812046781100,
+          5767691999684201040,
+          262633032754867826,
+          9587629279841136240,
+          2439689091346380776
+        ],
+        "linear": 7546,
+        "factors": [
+          [
+            258,
+            400
+          ],
+          [
+            4100,
+            1816
+          ],
+          [
+            2368,
+            1552
+          ],
+          [
+            32,
+            6224
+          ],
+          [
+            2064,
+            7168
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 6,
+        "after": 5,
+        "h": 1024,
+        "pivot": 10,
+        "products": 4,
+        "target": 262633032754867826,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          12410411812046781100,
+          5767691999684201040,
+          9587629279841136240,
+          2439689091346380776
+        ],
+        "linear": 2792,
+        "factors": [
+          [
+            228,
+            1280
+          ],
+          [
+            2122,
+            546
+          ],
+          [
+            50,
+            2068
+          ],
+          [
+            264,
+            2352
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 5,
+        "after": 4,
+        "h": 3072,
+        "pivot": 10,
+        "products": 3,
+        "target": 9587629279841136240,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          12410411812046781100,
+          5767691999684201040,
+          11877573612037216664
+        ],
+        "linear": 16,
+        "factors": [
+          [
+            66,
+            552
+          ],
+          [
+            16,
+            424
+          ],
+          [
+            72,
+            384
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 4,
+        "after": 3,
+        "h": 1024,
+        "pivot": 10,
+        "products": 4,
+        "target": 11877573612037216664,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          12410411812046781100,
+          5767691999684201040
+        ],
+        "linear": 976,
+        "factors": [
+          [
+            56,
+            128
+          ],
+          [
+            86,
+            512
+          ],
+          [
+            260,
+            272
+          ],
+          [
+            264,
+            320
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 3,
+        "after": 2,
+        "h": 256,
+        "pivot": 8,
+        "products": 2,
+        "target": 12410411812046781100,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9863362720567660920,
+          5767691999684201040
+        ],
+        "linear": 268,
+        "factors": [
+          [
+            2,
+            96
+          ],
+          [
+            4,
+            88
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 2,
+        "after": 1,
+        "h": 128,
+        "pivot": 7,
+        "products": 2,
+        "target": 9863362720567660920,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5767691999684201040
+        ],
+        "linear": 208,
+        "factors": [
+          [
+            4,
+            50
+          ],
+          [
+            66,
+            104
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 1,
+        "after": 0,
+        "h": 128,
+        "pivot": 7,
+        "products": 2,
+        "target": 5767691999684201040,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "linear": 40,
+        "factors": [
+          [
+            16,
+            106
+          ],
+          [
+            34,
+            40
+          ]
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 749,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 608,
+          "closure_checks": 87,
+          "retired": 17,
+          "mixed_retirement": 4,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 774,
+        "phase_terms": 61,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 666,
+          "closure_checks": 245,
+          "retired": 16,
+          "mixed_retirement": 7,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 756,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 511,
+          "closure_checks": 66,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 824,
+        "phase_terms": 58,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 854,
+          "closure_checks": 295,
+          "retired": 16,
+          "mixed_retirement": 8,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 749,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 590,
+          "closure_checks": 86,
+          "retired": 17,
+          "mixed_retirement": 4,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 787,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 669,
+          "closure_checks": 243,
+          "retired": 16,
+          "mixed_retirement": 8,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 756,
+        "phase_terms": 59,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 732,
+          "closure_checks": 75,
+          "retired": 17,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 788,
+        "phase_terms": 56,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 779,
+          "closure_checks": 281,
+          "retired": 16,
+          "mixed_retirement": 10,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 756,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 526,
+          "closure_checks": 72,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 796,
+        "phase_terms": 58,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 882,
+          "closure_checks": 300,
+          "retired": 16,
+          "mixed_retirement": 8,
+          "overwrite": 1,
+          "direct_output": 2,
+          "joint_phase_align": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 756,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 526,
+          "closure_checks": 74,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 802,
+        "phase_terms": 57,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 837,
+          "closure_checks": 294,
+          "retired": 16,
+          "mixed_retirement": 9,
+          "overwrite": 1,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 788,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 560,
+          "closure_checks": 87,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 781,
+        "phase_terms": 58,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 679,
+          "closure_checks": 249,
+          "retired": 16,
+          "mixed_retirement": 8,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 764,
+        "phase_terms": 60,
+        "counts": {
+          "allocated": 17,
+          "ccx": 19,
+          "retirement_trials": 641,
+          "closure_checks": 98,
+          "retired": 17,
+          "mixed_retirement": 4,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 731,
+        "phase_terms": 60,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 836,
+          "closure_checks": 287,
+          "retired": 16,
+          "mixed_retirement": 7,
+          "overwrite": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 721,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 646,
+          "closure_checks": 92,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 757,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1038,
+          "closure_checks": 300,
+          "retired": 15,
+          "mixed_retirement": 10,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 721,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 636,
+          "closure_checks": 88,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 779,
+        "phase_terms": 57,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1009,
+          "closure_checks": 293,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 724,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 708,
+          "closure_checks": 97,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 751,
+        "phase_terms": 59,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1002,
+          "closure_checks": 295,
+          "retired": 15,
+          "mixed_retirement": 8,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 735,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 647,
+          "closure_checks": 96,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 799,
+        "phase_terms": 61,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1017,
+          "closure_checks": 295,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 735,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 641,
+          "closure_checks": 100,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 797,
+        "phase_terms": 61,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 900,
+          "closure_checks": 297,
+          "retired": 15,
+          "mixed_retirement": 10,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 735,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 631,
+          "closure_checks": 103,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 734,
+        "phase_terms": 54,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1021,
+          "closure_checks": 297,
+          "retired": 15,
+          "mixed_retirement": 10,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 735,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 655,
+          "closure_checks": 97,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 817,
+        "phase_terms": 60,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 947,
+          "closure_checks": 300,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 726,
+        "phase_terms": 45,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 713,
+          "closure_checks": 98,
+          "overwrite": 3,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 804,
+        "phase_terms": 58,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1010,
+          "closure_checks": 294,
+          "retired": 15,
+          "mixed_retirement": 11,
+          "overwrite": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    ]
+  },
+  "hyperplanes-portfolio-wide": {
+    "candidate": {
+      "parent": "ordered",
+      "seed": 91021,
+      "cap": 64,
+      "q2t": 10051,
+      "qubits": 23,
+      "ccx": 19,
+      "cx": 720,
+      "phase_terms": 49,
+      "counts": {
+        "allocated": 14,
+        "ccx": 19,
+        "retirement_trials": 940,
+        "closure_checks": 280,
+        "retired": 14,
+        "mixed_retirement": 7,
+        "overwrite": 4,
+        "direct_output": 1
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 23,
+      "toffoli_like": 19,
+      "measurement_bits": 14,
+      "peak_live_products": 11,
+      "phase_terms": 49,
+      "counts": {
+        "allocated": 14,
+        "ccx": 19,
+        "retirement_trials": 940,
+        "closure_checks": 280,
+        "retired": 14,
+        "mixed_retirement": 7,
+        "overwrite": 4,
+        "direct_output": 1
+      },
+      "seed": 91021,
+      "limit": 32,
+      "max_products": 64,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "depth": 17,
+      "sha256": "1e33478ce6168c3ce63e695532887d90dc51766def97189f68e17899d858a761",
+      "phase_coefficients": 14,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 720,
+        "CCX": 19,
+        "HMR": 14,
+        "CZ": 49
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          96,
+          1410,
+          0
+        ],
+        [
+          26,
+          106,
+          0
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          56,
+          53336,
+          0
+        ],
+        [
+          129772,
+          22156,
+          0
+        ],
+        [
+          151990,
+          109664,
+          0
+        ],
+        [
+          88,
+          54712,
+          0
+        ],
+        [
+          589120,
+          62590,
+          0
+        ],
+        [
+          42440,
+          589974,
+          0
+        ],
+        [
+          1102458,
+          632158,
+          0
+        ],
+        [
+          7343294,
+          5816906,
+          0
+        ],
+        [
+          12344378,
+          3607640,
+          0
+        ],
+        [
+          5383956,
+          25659400,
+          0
+        ]
+      ],
+      "outputs": [
+        52564962,
+        26451980,
+        5653510,
+        21436238,
+        18940670,
+        20313728
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 11,
+        "kind": "retire",
+        "before": 11,
+        "after": 10,
+        "h": 124032,
+        "pivot": 7,
+        "products": 1,
+        "target": 6125082411626703360,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9838263505978427528,
+          5787213825867123210,
+          10863713644890073600,
+          149680870522880,
+          25514170090782810,
+          14222431810538715744,
+          5584901427423357720,
+          8579844520114922052,
+          10738176219939646704,
+          4773816704524747040
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            16,
+            34
+          ]
+        ]
+      },
+      {
+        "stage": 12,
+        "kind": "retire",
+        "before": 11,
+        "after": 10,
+        "h": 226944,
+        "pivot": 7,
+        "products": 1,
+        "target": 9838263505978427528,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787213825867123210,
+          2182876415688712840,
+          9838114119416711304,
+          25514170090782810,
+          5613933646326575848,
+          14197886767594251152,
+          18417808958912768716,
+          10738176219939646704,
+          14612080210503174568,
+          2957380772672672268
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "overwrite",
+        "h": 227200,
+        "pivot": 7,
+        "before": 5787213825867123210,
+        "after": 9250077353363246714,
+        "product": 14992113758003790960,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5628218435323177090,
+          15625327945216459394,
+          5767691999684201040,
+          5613933646326575848,
+          10761728006514190746,
+          12666765354816151750,
+          14219546486836209402,
+          14612080210503174568,
+          8744559414166657030
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "overwrite",
+        "h": 228992,
+        "pivot": 7,
+        "before": 9250077353363246714,
+        "after": 9245580047875186410,
+        "product": 4510512512503952,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5628218435323177090,
+          6378980135294897400,
+          15011646584839472170,
+          14823126140577823890,
+          1515380746619758560,
+          3429354375675424444,
+          4975099251485616256,
+          14612080210503174568,
+          17943478003047175804
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "retire",
+        "before": 10,
+        "after": 9,
+        "h": 111360,
+        "pivot": 9,
+        "products": 6,
+        "target": 6378980135294897400,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9245580047875186410,
+          1629672470128141434,
+          15011646584839472170,
+          14823126140577823890,
+          5584752023850068760,
+          8579694841730310724,
+          4975099251485616256,
+          10542426631497581904,
+          11638069506515868292
+        ],
+        "linear": 11216,
+        "factors": [
+          [
+            128,
+            3072
+          ],
+          [
+            2128,
+            32768
+          ],
+          [
+            4128,
+            24584
+          ],
+          [
+            8224,
+            256
+          ],
+          [
+            24,
+            8192
+          ],
+          [
+            2052,
+            8
+          ]
+        ]
+      },
+      {
+        "stage": 16,
+        "kind": "retire",
+        "before": 11,
+        "after": 10,
+        "h": 219520,
+        "pivot": 8,
+        "products": 1,
+        "target": 1629672470128141434,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          10868070370610690704,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          4975099251485616256,
+          9571269955772522794,
+          11638069506515868292,
+          10860503612183847998,
+          6471055503520306936
+        ],
+        "linear": 32768,
+        "factors": [
+          [
+            2632,
+            4118
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "overwrite",
+        "h": 200832,
+        "pivot": 7,
+        "before": 10868070370610690704,
+        "after": 15481234202712792016,
+        "product": 4614852682033684800,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          15265019121141420560,
+          9571269955772522794,
+          11638069506515868292,
+          10860503612183847998,
+          14924624435751726184
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "overwrite",
+        "h": 180224,
+        "pivot": 14,
+        "before": 11638069506515868292,
+        "after": 12793726046444656884,
+        "product": 1157082606510015088,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15481234202712792016,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          15265019121141420560,
+          9571269955772522794,
+          3979766932445314746,
+          14924624435751726184
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 10,
+        "after": 9,
+        "h": 53248,
+        "pivot": 12,
+        "products": 6,
+        "target": 15265019121141420560,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15481234202712792016,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          9571269955772522794,
+          7085371733599914724,
+          16492963532968668330,
+          14924624435751726184
+        ],
+        "linear": 35524,
+        "factors": [
+          [
+            384,
+            1024
+          ],
+          [
+            8710,
+            32768
+          ],
+          [
+            4114,
+            8224
+          ],
+          [
+            112,
+            544
+          ],
+          [
+            20552,
+            32
+          ],
+          [
+            4160,
+            4224
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 45056,
+        "pivot": 15,
+        "products": 6,
+        "target": 14924624435751726184,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15481234202712792016,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          5462041206536539458,
+          12486976350223705740,
+          16492963532968668330
+        ],
+        "linear": 20480,
+        "factors": [
+          [
+            8,
+            8224
+          ],
+          [
+            64,
+            6146
+          ],
+          [
+            6,
+            5122
+          ],
+          [
+            16,
+            17666
+          ],
+          [
+            34,
+            16386
+          ],
+          [
+            770,
+            640
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 8192,
+        "pivot": 13,
+        "products": 5,
+        "target": 12486976350223705740,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15481234202712792016,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          5462041206536539458,
+          16492963532968668330
+        ],
+        "linear": 4504,
+        "factors": [
+          [
+            1094,
+            12288
+          ],
+          [
+            8228,
+            11408
+          ],
+          [
+            8264,
+            2272
+          ],
+          [
+            8256,
+            816
+          ],
+          [
+            48,
+            2336
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 7,
+        "after": 6,
+        "h": 4224,
+        "pivot": 12,
+        "products": 5,
+        "target": 5462041206536539458,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          11319082921538279058,
+          15011646584839472170,
+          14823126140577823890,
+          6565337974727413602,
+          7029258626597291582,
+          16492963532968668330
+        ],
+        "linear": 6476,
+        "factors": [
+          [
+            8,
+            690
+          ],
+          [
+            2326,
+            1024
+          ],
+          [
+            2100,
+            4352
+          ],
+          [
+            4192,
+            128
+          ],
+          [
+            64,
+            6144
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 3482769346103123040,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          8378997762340058184,
+          10224534887508131368,
+          17082917856738429000,
+          2228073332107668480,
+          3798271733522147456
+        ],
+        "factors": [
+          [
+            2060,
+            1284
+          ],
+          [
+            2086,
+            224
+          ],
+          [
+            516,
+            1584
+          ],
+          [
+            2192,
+            1024
+          ],
+          [
+            2064,
+            2560
+          ]
+        ],
+        "linear": 2596,
+        "products": 5
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 3798271733522147456,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          8378997762340058184,
+          10224534887508131368,
+          17082917856738429000,
+          2228073332107668480
+        ],
+        "factors": [
+          [
+            260,
+            360
+          ],
+          [
+            18,
+            256
+          ],
+          [
+            520,
+            544
+          ]
+        ],
+        "linear": 768,
+        "products": 3
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 2228073332107668480,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          8378997762340058184,
+          10224534887508131368,
+          17082917856738429000
+        ],
+        "factors": [
+          [
+            324,
+            304
+          ],
+          [
+            10,
+            912
+          ],
+          [
+            402,
+            64
+          ],
+          [
+            16,
+            384
+          ]
+        ],
+        "linear": 256,
+        "products": 4
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 17082917856738429000,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          8378997762340058184,
+          10224534887508131368
+        ],
+        "factors": [
+          [
+            16,
+            64
+          ],
+          [
+            10,
+            36
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 10224534887508131368,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          8378997762340058184
+        ],
+        "factors": [
+          [
+            6,
+            82
+          ],
+          [
+            18,
+            40
+          ]
+        ],
+        "linear": 2,
+        "products": 2
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 8378997762340058184,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "factors": [
+          [
+            10,
+            100
+          ],
+          [
+            12,
+            16
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 993,
+          "closure_checks": 170,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 793,
+        "phase_terms": 56,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 871,
+          "closure_checks": 240,
+          "retired": 15,
+          "mixed_retirement": 8,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 931,
+          "closure_checks": 165,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 757,
+        "phase_terms": 58,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1049,
+          "closure_checks": 320,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 948,
+          "closure_checks": 170,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 799,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 704,
+          "closure_checks": 203,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 661,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 1070,
+          "closure_checks": 186,
+          "retired": 14,
+          "mixed_retirement": 3,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 733,
+        "phase_terms": 55,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1021,
+          "closure_checks": 324,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 972,
+          "closure_checks": 170,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 820,
+        "phase_terms": 63,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 776,
+          "closure_checks": 245,
+          "retired": 16,
+          "mixed_retirement": 8,
+          "overwrite": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 987,
+          "closure_checks": 167,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 755,
+        "phase_terms": 54,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 892,
+          "closure_checks": 287,
+          "retired": 15,
+          "mixed_retirement": 10,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 744,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 1005,
+          "closure_checks": 118,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "overwrite": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 697,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1050,
+          "closure_checks": 319,
+          "retired": 15,
+          "mixed_retirement": 8,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 666,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 976,
+          "closure_checks": 175,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 772,
+        "phase_terms": 56,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 999,
+          "closure_checks": 302,
+          "retired": 15,
+          "mixed_retirement": 9,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 718,
+        "phase_terms": 54,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 1017,
+          "closure_checks": 89,
+          "overwrite": 2,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 720,
+        "phase_terms": 49,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 940,
+          "closure_checks": 280,
+          "retired": 14,
+          "mixed_retirement": 7,
+          "overwrite": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 12844,
+        "qubits": 26,
+        "ccx": 19,
+        "cx": 700,
+        "phase_terms": 46,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 861,
+          "closure_checks": 77,
+          "overwrite": 2,
+          "retired": 16,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 838,
+        "phase_terms": 60,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 715,
+          "closure_checks": 280,
+          "retired": 16,
+          "mixed_retirement": 6,
+          "overwrite": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 702,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 792,
+          "closure_checks": 81,
+          "overwrite": 3,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 808,
+        "phase_terms": 57,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 715,
+          "closure_checks": 283,
+          "retired": 16,
+          "mixed_retirement": 7,
+          "overwrite": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 702,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 785,
+          "closure_checks": 80,
+          "overwrite": 3,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 761,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 752,
+          "closure_checks": 274,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 759,
+        "phase_terms": 62,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 924,
+          "closure_checks": 89,
+          "overwrite": 2,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "joint_phase_align": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 751,
+        "phase_terms": 52,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 739,
+          "closure_checks": 277,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 718,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 988,
+          "closure_checks": 92,
+          "overwrite": 2,
+          "retired": 16,
+          "mixed_retirement": 3,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 768,
+        "phase_terms": 55,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 1001,
+          "closure_checks": 291,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 702,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 800,
+          "closure_checks": 69,
+          "overwrite": 3,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 753,
+        "phase_terms": 51,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 937,
+          "closure_checks": 282,
+          "retired": 14,
+          "mixed_retirement": 7,
+          "overwrite": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 711,
+        "phase_terms": 57,
+        "counts": {
+          "allocated": 16,
+          "ccx": 19,
+          "retirement_trials": 1028,
+          "closure_checks": 89,
+          "overwrite": 2,
+          "retired": 16,
+          "mixed_retirement": 4,
+          "direct_output": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 763,
+        "phase_terms": 57,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "retirement_trials": 891,
+          "closure_checks": 286,
+          "retired": 15,
+          "mixed_retirement": 7,
+          "overwrite": 3,
+          "joint_phase_align": 1,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    ]
+  },
+  "hyperplanes-prefer": {
+    "candidate": {
+      "parent": "ordered",
+      "seed": 91024,
+      "cap": 64,
+      "q2t": 8379,
+      "qubits": 21,
+      "ccx": 19,
+      "cx": 571,
+      "phase_terms": 33,
+      "counts": {
+        "allocated": 11,
+        "ccx": 19,
+        "closure_checks": 206,
+        "overwrite": 6,
+        "retirement_trials": 600,
+        "retired": 11,
+        "mixed_retirement": 4,
+        "direct_output": 2,
+        "joint_phase_align": 1
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 21,
+      "toffoli_like": 19,
+      "measurement_bits": 11,
+      "peak_live_products": 9,
+      "phase_terms": 33,
+      "counts": {
+        "allocated": 11,
+        "ccx": 19,
+        "closure_checks": 206,
+        "overwrite": 6,
+        "retirement_trials": 600,
+        "retired": 11,
+        "mixed_retirement": 4,
+        "direct_output": 2,
+        "joint_phase_align": 1
+      },
+      "seed": 91024,
+      "limit": 32,
+      "max_products": 64,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "depth": 13,
+      "sha256": "5bf886fc011664dccc506722831c4f4822371fdd868498cb758bc5072c536efc",
+      "phase_coefficients": 11,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 571,
+        "CCX": 19,
+        "X": 4,
+        "HMR": 11,
+        "CZ": 33
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          60,
+          94,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          88,
+          1513,
+          0
+        ],
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          56,
+          14289,
+          0
+        ],
+        [
+          96,
+          12802,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          75440,
+          35390,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          266960,
+          93798,
+          0
+        ],
+        [
+          341088,
+          123992,
+          0
+        ],
+        [
+          75198,
+          123992,
+          0
+        ],
+        [
+          79432,
+          93798,
+          0
+        ],
+        [
+          5110,
+          35390,
+          0
+        ],
+        [
+          9058468,
+          2209278,
+          0
+        ],
+        [
+          31571254,
+          95600,
+          0
+        ]
+      ],
+      "outputs": [
+        43256756,
+        56897270,
+        21112130,
+        19408194,
+        11141120,
+        655360
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 9,
+        "kind": "overwrite",
+        "h": 47232,
+        "pivot": 7,
+        "before": 5787213825867123210,
+        "after": 5787363506400791050,
+        "product": 149680870522880,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          1459590863234679060,
+          9838263505978427528,
+          10403473883639353440,
+          9250077353363246714,
+          383081191425351690,
+          10633931450588989962,
+          3461596376079730944
+        ]
+      },
+      {
+        "stage": 10,
+        "kind": "overwrite",
+        "h": 33792,
+        "pivot": 10,
+        "before": 10403473883639353440,
+        "after": 12858200535159281700,
+        "product": 2454762110769989700,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787363506400791050,
+          1459590863234679060,
+          9838263505978427528,
+          9250077353363246714,
+          383081191425351690,
+          10633931450588989962,
+          3461596376079730944
+        ]
+      },
+      {
+        "stage": 11,
+        "kind": "overwrite",
+        "h": 41984,
+        "pivot": 10,
+        "before": 12858200535159281700,
+        "after": 4248021802737040642,
+        "product": 9837409768386946342,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787363506400791050,
+          1459590863234679060,
+          9838263505978427528,
+          9250077353363246714,
+          383081191425351690,
+          2441743827034051118,
+          3461596376079730944
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "overwrite",
+        "h": 66560,
+        "pivot": 10,
+        "before": 4248021802737040642,
+        "after": 3455394595452956568,
+        "product": 1513216351752573594,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5787363506400791050,
+          1459590863234679060,
+          9838263505978427528,
+          9250077353363246714,
+          383081191425351690,
+          2441743827034051118,
+          3461596376079730944,
+          1765732395902075160
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 54912,
+        "pivot": 9,
+        "products": 1,
+        "target": 9838263505978427528,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          1459590863234679060,
+          12068678998206424848,
+          9250077353363246714,
+          10221045629971474562,
+          2441743827034051118,
+          13295337590733111688,
+          10379016803235662224
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 16384,
+        "pivot": 14,
+        "products": 2,
+        "target": 10379016803235662224,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          1459590863234679060,
+          12068678998206424848,
+          9250077353363246714,
+          10221045629971474562,
+          2441743827034051118,
+          13295337590733111688
+        ],
+        "linear": 260,
+        "factors": [
+          [
+            2,
+            100
+          ],
+          [
+            4,
+            88
+          ]
+        ]
+      },
+      {
+        "stage": 16,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 2816,
+        "pivot": 8,
+        "products": 1,
+        "target": 1459590863234679060,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          12915494369302013444,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688,
+          11637920102941268612,
+          2526568600568121880
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            60,
+            94
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "overwrite",
+        "h": 49408,
+        "pivot": 8,
+        "before": 12915494369302013444,
+        "after": 12957592332806653540,
+        "product": 67430986841448544,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688,
+          11637920102941268612,
+          10388996691562408988
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "overwrite",
+        "h": 49152,
+        "pivot": 14,
+        "before": 10388996691562408988,
+        "after": 4082989939264562740,
+        "product": 12142989671249644072,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          12957592332806653540,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688,
+          11637920102941268612
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 16640,
+        "pivot": 8,
+        "products": 5,
+        "target": 12957592332806653540,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688,
+          11637920102941268612,
+          10050675529123602512
+        ],
+        "linear": 7768,
+        "factors": [
+          [
+            64,
+            1410
+          ],
+          [
+            4102,
+            10368
+          ],
+          [
+            20,
+            2352
+          ],
+          [
+            2184,
+            2066
+          ],
+          [
+            2178,
+            544
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 7,
+        "after": 6,
+        "h": 4096,
+        "pivot": 12,
+        "products": 5,
+        "target": 11637920102941268612,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688,
+          10050675529123602512
+        ],
+        "linear": 1580,
+        "factors": [
+          [
+            676,
+            4360
+          ],
+          [
+            4164,
+            7682
+          ],
+          [
+            144,
+            1674
+          ],
+          [
+            4170,
+            4744
+          ],
+          [
+            8,
+            4096
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 6,
+        "after": 5,
+        "h": 4096,
+        "pivot": 12,
+        "products": 4,
+        "target": 10050675529123602512,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          9250077353363246714,
+          11068142477100738966,
+          2441743827034051118,
+          13295337590733111688
+        ],
+        "linear": 1980,
+        "factors": [
+          [
+            2120,
+            528
+          ],
+          [
+            134,
+            56
+          ],
+          [
+            3332,
+            128
+          ],
+          [
+            1032,
+            3328
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 5,
+        "after": 4,
+        "h": 2432,
+        "pivot": 11,
+        "products": 4,
+        "target": 13295337590733111688,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          6943099141494342410,
+          4097263289075077106,
+          11068142477100738966,
+          2441743827034051118
+        ],
+        "linear": 930,
+        "factors": [
+          [
+            36,
+            1024
+          ],
+          [
+            16,
+            448
+          ],
+          [
+            10,
+            800
+          ],
+          [
+            8,
+            64
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 4,
+        "after": 3,
+        "h": 128,
+        "pivot": 7,
+        "products": 3,
+        "target": 6943099141494342410,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          4097263289075077106,
+          11068142477100738966,
+          2441743827034051118
+        ],
+        "linear": 912,
+        "factors": [
+          [
+            6,
+            324
+          ],
+          [
+            32,
+            592
+          ],
+          [
+            524,
+            528
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 3,
+        "after": 2,
+        "h": 128,
+        "pivot": 7,
+        "products": 3,
+        "target": 4097263289075077106,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          11068142477100738966,
+          2441743827034051118
+        ],
+        "linear": 50,
+        "factors": [
+          [
+            4,
+            162
+          ],
+          [
+            10,
+            312
+          ],
+          [
+            296,
+            320
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 2,
+        "after": 1,
+        "h": 128,
+        "pivot": 7,
+        "products": 2,
+        "target": 11068142477100738966,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2441743827034051118
+        ],
+        "linear": 30,
+        "factors": [
+          [
+            78,
+            32
+          ],
+          [
+            22,
+            64
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 1,
+        "after": 0,
+        "h": 128,
+        "pivot": 7,
+        "products": 3,
+        "target": 2441743827034051118,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "linear": 6,
+        "factors": [
+          [
+            90,
+            4
+          ],
+          [
+            8,
+            112
+          ],
+          [
+            16,
+            64
+          ]
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 599,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 103,
+          "overwrite": 4,
+          "retirement_trials": 456,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 601,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 128,
+          "overwrite": 5,
+          "retirement_trials": 348,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 652,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "closure_checks": 105,
+          "overwrite": 3,
+          "retirement_trials": 573,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 613,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 129,
+          "overwrite": 5,
+          "retirement_trials": 340,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 610,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 105,
+          "overwrite": 4,
+          "retirement_trials": 449,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 629,
+        "phase_terms": 42,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 130,
+          "overwrite": 5,
+          "retirement_trials": 345,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 608,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 104,
+          "overwrite": 4,
+          "retirement_trials": 452,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 605,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 127,
+          "overwrite": 5,
+          "retirement_trials": 345,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 597,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 98,
+          "overwrite": 4,
+          "retirement_trials": 454,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 601,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 128,
+          "overwrite": 5,
+          "retirement_trials": 344,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 607,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 102,
+          "overwrite": 4,
+          "retirement_trials": 454,
+          "joint_phase_align": 2,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 625,
+        "phase_terms": 40,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 129,
+          "overwrite": 5,
+          "retirement_trials": 349,
+          "joint_phase_align": 1,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 612,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 105,
+          "overwrite": 4,
+          "retirement_trials": 452,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 606,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 129,
+          "overwrite": 5,
+          "retirement_trials": 348,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 10051,
+        "qubits": 23,
+        "ccx": 19,
+        "cx": 593,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 99,
+          "overwrite": 4,
+          "retirement_trials": 458,
+          "retired": 13,
+          "mixed_retirement": 2,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "axiom-geo-r9",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 9196,
+        "qubits": 22,
+        "ccx": 19,
+        "cx": 588,
+        "phase_terms": 38,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "closure_checks": 129,
+          "overwrite": 5,
+          "retirement_trials": 346,
+          "retired": 12,
+          "mixed_retirement": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 691,
+        "phase_terms": 43,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 161,
+          "overwrite": 2,
+          "retirement_trials": 1043,
+          "direct_output": 2,
+          "retired": 15,
+          "mixed_retirement": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 569,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 209,
+          "overwrite": 6,
+          "retirement_trials": 598,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 680,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 117,
+          "overwrite": 4,
+          "retirement_trials": 782,
+          "direct_output": 2,
+          "retired": 13,
+          "mixed_retirement": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 601,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 207,
+          "overwrite": 6,
+          "retirement_trials": 594,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 691,
+        "phase_terms": 43,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 181,
+          "overwrite": 2,
+          "retirement_trials": 1062,
+          "direct_output": 2,
+          "retired": 15,
+          "mixed_retirement": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 614,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 205,
+          "overwrite": 6,
+          "retirement_trials": 590,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 680,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 117,
+          "overwrite": 4,
+          "retirement_trials": 783,
+          "direct_output": 2,
+          "retired": 13,
+          "mixed_retirement": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 571,
+        "phase_terms": 33,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 206,
+          "overwrite": 6,
+          "retirement_trials": 600,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 691,
+        "phase_terms": 43,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 168,
+          "overwrite": 2,
+          "retirement_trials": 1044,
+          "direct_output": 2,
+          "retired": 15,
+          "mixed_retirement": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 550,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 207,
+          "overwrite": 6,
+          "retirement_trials": 593,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 680,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 113,
+          "overwrite": 4,
+          "retirement_trials": 784,
+          "direct_output": 2,
+          "retired": 13,
+          "mixed_retirement": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 600,
+        "phase_terms": 39,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 208,
+          "overwrite": 6,
+          "retirement_trials": 604,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 680,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 121,
+          "overwrite": 4,
+          "retirement_trials": 783,
+          "direct_output": 2,
+          "retired": 13,
+          "mixed_retirement": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 577,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 206,
+          "overwrite": 6,
+          "retirement_trials": 592,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 10944,
+        "qubits": 24,
+        "ccx": 19,
+        "cx": 680,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 13,
+          "ccx": 19,
+          "closure_checks": 114,
+          "overwrite": 4,
+          "retirement_trials": 788,
+          "direct_output": 2,
+          "retired": 13,
+          "mixed_retirement": 1,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "ordered",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 576,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 209,
+          "overwrite": 6,
+          "retirement_trials": 604,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    ]
+  },
+  "guide1": {
+    "candidate": {
+      "parent": "guided-review",
+      "seed": 91025,
+      "cap": 64,
+      "q2t": 8379,
+      "qubits": 21,
+      "ccx": 19,
+      "cx": 634,
+      "phase_terms": 37,
+      "counts": {
+        "allocated": 11,
+        "ccx": 19,
+        "closure_checks": 181,
+        "overwrite": 7,
+        "retirement_trials": 564,
+        "retired": 11,
+        "mixed_retirement": 4,
+        "direct_output": 1
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 21,
+      "toffoli_like": 19,
+      "measurement_bits": 11,
+      "peak_live_products": 9,
+      "phase_terms": 37,
+      "counts": {
+        "allocated": 11,
+        "ccx": 19,
+        "closure_checks": 181,
+        "overwrite": 7,
+        "retirement_trials": 564,
+        "retired": 11,
+        "mixed_retirement": 4,
+        "direct_output": 1
+      },
+      "seed": 91025,
+      "limit": 32,
+      "max_products": 64,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "depth": 12,
+      "sha256": "fc91261ae685f7f622ab0eb07d2f185bd65938380c69686ee36627ee54cef2ee",
+      "phase_coefficients": 11,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 634,
+        "CCX": 19,
+        "HMR": 11,
+        "CZ": 37
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          60,
+          94,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          56,
+          8144,
+          0
+        ],
+        [
+          88,
+          3632,
+          0
+        ],
+        [
+          96,
+          4482,
+          0
+        ],
+        [
+          13768,
+          62814,
+          0
+        ],
+        [
+          15934,
+          95328,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          11524,
+          95328,
+          0
+        ],
+        [
+          529720,
+          62814,
+          0
+        ],
+        [
+          538684,
+          98622,
+          0
+        ],
+        [
+          101064,
+          3062,
+          0
+        ],
+        [
+          4564036,
+          9914516,
+          0
+        ],
+        [
+          3802898,
+          30896946,
+          0
+        ]
+      ],
+      "outputs": [
+        52044966,
+        22181686,
+        3538944,
+        28736704,
+        16938806,
+        25590976
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 8,
+        "kind": "overwrite",
+        "h": 30336,
+        "pivot": 7,
+        "before": 6125082411626703360,
+        "after": 10738176219939646704,
+        "product": 13836465845167720176,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9838263505978427528,
+          383081191425351690,
+          14222431810538715744,
+          1459590863234679060,
+          10863713644890073600,
+          8579844520114922052
+        ]
+      },
+      {
+        "stage": 10,
+        "kind": "overwrite",
+        "h": 49280,
+        "pivot": 7,
+        "before": 10738176219939646704,
+        "after": 10738026556586896624,
+        "product": 149680870522880,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          9838263505978427528,
+          383081191425351690,
+          14222431810538715744,
+          1459590863234679060,
+          10863713644890073600,
+          8579844520114922052,
+          4975099251485616256
+        ]
+      },
+      {
+        "stage": 11,
+        "kind": "overwrite",
+        "h": 34688,
+        "pivot": 7,
+        "before": 10738026556586896624,
+        "after": 13120409046284134120,
+        "product": 2526568600568121880,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2129545984292299896,
+          10400456490079489274,
+          5793063032061073040,
+          1459590863234679060,
+          10863713644890073600,
+          8579844520114922052,
+          4975099251485616256
+        ]
+      },
+      {
+        "stage": 12,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 29440,
+        "pivot": 8,
+        "products": 2,
+        "target": 2129545984292299896,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13120409046284134120,
+          10221045629971474562,
+          5793063032061073040,
+          1459590863234679060,
+          10037961488643559032,
+          7682034753172801084,
+          6378980135294897400,
+          11637920102941268612
+        ],
+        "linear": 770,
+        "factors": [
+          [
+            10,
+            64
+          ],
+          [
+            20,
+            8
+          ]
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "overwrite",
+        "h": 56576,
+        "pivot": 8,
+        "before": 10221045629971474562,
+        "after": 10761728006514190746,
+        "product": 1765732395902075160,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13120409046284134120,
+          5793063032061073040,
+          11068142477100738966,
+          474692234653247226,
+          16664553583023238846,
+          6378980135294897400,
+          3195937754876948998
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "overwrite",
+        "h": 32896,
+        "pivot": 7,
+        "before": 13120409046284134120,
+        "after": 1594635653209815740,
+        "product": 11543928911329500244,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          10761728006514190746,
+          5793063032061073040,
+          11068142477100738966,
+          474692234653247226,
+          16664553583023238846,
+          6378980135294897400,
+          3195937754876948998
+        ]
+      },
+      {
+        "stage": 15,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 39424,
+        "pivot": 15,
+        "products": 5,
+        "target": 3674976098863976960,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          1594635653209815740,
+          10761728006514190746,
+          7162196104453555344,
+          11068142477100738966,
+          3861363169099396346,
+          15295421129104473278,
+          6378980135294897400,
+          3195937754876948998
+        ],
+        "linear": 6676,
+        "factors": [
+          [
+            44,
+            144
+          ],
+          [
+            5394,
+            16384
+          ],
+          [
+            1026,
+            5188
+          ],
+          [
+            8704,
+            1088
+          ],
+          [
+            2336,
+            64
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "overwrite",
+        "h": 72320,
+        "pivot": 7,
+        "before": 1594635653209815740,
+        "after": 1599146084115835436,
+        "product": 4510512512503952,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          10761728006514190746,
+          8450006092915310124,
+          11068142477100738966,
+          2573554254493797958,
+          14007611939643508226,
+          6378980135294897400,
+          3195937754876948998,
+          13889470910169186660
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "overwrite",
+        "h": 114816,
+        "pivot": 7,
+        "before": 1599146084115835436,
+        "after": 450226251940915292,
+        "product": 1157082606510015088,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          10761728006514190746,
+          8450006092915310124,
+          11068142477100738966,
+          2573554254493797958,
+          14007611939643508226,
+          6378980135294897400,
+          4209474290562455594,
+          15487912997387496264
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 32896,
+        "pivot": 15,
+        "products": 5,
+        "target": 15487912997387496264,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15046412779165680404,
+          10761728006514190746,
+          8450006092915310124,
+          11068142477100738966,
+          2573554254493797958,
+          14007611939643508226,
+          6378980135294897400,
+          4209474290562455594
+        ],
+        "linear": 3784,
+        "factors": [
+          [
+            4352,
+            8704
+          ],
+          [
+            3076,
+            320
+          ],
+          [
+            264,
+            2816
+          ],
+          [
+            768,
+            17920
+          ],
+          [
+            50,
+            512
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 16512,
+        "pivot": 14,
+        "products": 5,
+        "target": 4209474290562455594,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          16907803984734772030,
+          10761728006514190746,
+          8450006092915310124,
+          11068142477100738966,
+          2573554254493797958,
+          14007611939643508226,
+          6378980135294897400
+        ],
+        "linear": 13756,
+        "factors": [
+          [
+            8224,
+            4480
+          ],
+          [
+            10,
+            8344
+          ],
+          [
+            132,
+            5768
+          ],
+          [
+            64,
+            1560
+          ],
+          [
+            3208,
+            144
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 11631052139605453376,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912,
+          2398312016483901000,
+          17082917856738429000,
+          15929588708478436488,
+          12138960567385095176,
+          10554617150443905056
+        ],
+        "factors": [
+          [
+            134,
+            548
+          ],
+          [
+            2,
+            7252
+          ],
+          [
+            92,
+            5120
+          ],
+          [
+            36,
+            1320
+          ],
+          [
+            256,
+            1024
+          ]
+        ],
+        "linear": 36,
+        "products": 5
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 10554617150443905056,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912,
+          2398312016483901000,
+          17082917856738429000,
+          15929588708478436488,
+          12138960567385095176
+        ],
+        "factors": [
+          [
+            10,
+            3112
+          ],
+          [
+            2052,
+            3720
+          ],
+          [
+            88,
+            1152
+          ],
+          [
+            464,
+            2048
+          ]
+        ],
+        "linear": 2056,
+        "products": 4
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 12138960567385095176,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912,
+          2398312016483901000,
+          17082917856738429000,
+          15929588708478436488
+        ],
+        "factors": [
+          [
+            42,
+            256
+          ],
+          [
+            6,
+            560
+          ],
+          [
+            32,
+            512
+          ]
+        ],
+        "linear": 0,
+        "products": 3
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 15929588708478436488,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912,
+          2398312016483901000,
+          17082917856738429000
+        ],
+        "factors": [
+          [
+            4,
+            50
+          ],
+          [
+            66,
+            32
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 17082917856738429000,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912,
+          2398312016483901000
+        ],
+        "factors": [
+          [
+            16,
+            64
+          ],
+          [
+            10,
+            36
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 2398312016483901000,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          13838553018991774912
+        ],
+        "factors": [
+          [
+            10,
+            116
+          ],
+          [
+            36,
+            16
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      },
+      {
+        "stage": 19,
+        "kind": "closure_retire",
+        "target": 13838553018991774912,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "factors": [
+          [
+            2,
+            96
+          ],
+          [
+            4,
+            88
+          ]
+        ],
+        "linear": 0,
+        "products": 2
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "guided-review",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 712,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 150,
+          "overwrite": 3,
+          "retirement_trials": 1101,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 629,
+        "phase_terms": 45,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 259,
+          "overwrite": 7,
+          "retirement_trials": 759,
+          "retired": 11,
+          "mixed_retirement": 6,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 712,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 162,
+          "overwrite": 3,
+          "retirement_trials": 1102,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 630,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 256,
+          "overwrite": 7,
+          "retirement_trials": 742,
+          "retired": 11,
+          "mixed_retirement": 6,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 687,
+        "phase_terms": 45,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "closure_checks": 135,
+          "overwrite": 4,
+          "retirement_trials": 895,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 642,
+        "phase_terms": 44,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 251,
+          "overwrite": 7,
+          "retirement_trials": 727,
+          "retired": 11,
+          "mixed_retirement": 6,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 655,
+        "phase_terms": 48,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "closure_checks": 149,
+          "overwrite": 4,
+          "retirement_trials": 954,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 618,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 255,
+          "overwrite": 7,
+          "retirement_trials": 741,
+          "retired": 11,
+          "mixed_retirement": 7,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 712,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 162,
+          "overwrite": 3,
+          "retirement_trials": 1134,
+          "retired": 15,
+          "mixed_retirement": 2,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 634,
+        "phase_terms": 37,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 181,
+          "overwrite": 7,
+          "retirement_trials": 564,
+          "retired": 11,
+          "mixed_retirement": 4,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 698,
+        "phase_terms": 54,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 156,
+          "overwrite": 3,
+          "retirement_trials": 1066,
+          "retired": 15,
+          "mixed_retirement": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 614,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 254,
+          "overwrite": 7,
+          "retirement_trials": 752,
+          "retired": 11,
+          "mixed_retirement": 6,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 687,
+        "phase_terms": 47,
+        "counts": {
+          "allocated": 15,
+          "ccx": 19,
+          "closure_checks": 183,
+          "overwrite": 3,
+          "retirement_trials": 1270,
+          "retired": 15,
+          "mixed_retirement": 3,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 592,
+        "phase_terms": 42,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 255,
+          "overwrite": 7,
+          "retirement_trials": 743,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 687,
+        "phase_terms": 45,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "closure_checks": 137,
+          "overwrite": 4,
+          "retirement_trials": 919,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "direct_output": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 617,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 11,
+          "ccx": 19,
+          "closure_checks": 266,
+          "overwrite": 7,
+          "retirement_trials": 770,
+          "retired": 11,
+          "mixed_retirement": 5,
+          "direct_output": 1
+        },
+        "status": "verified"
+      }
+    ]
+  },
+  "guide2": {
+    "candidate": {
+      "parent": "guided-review",
+      "seed": 91027,
+      "cap": 64,
+      "q2t": 8379,
+      "qubits": 21,
+      "ccx": 19,
+      "cx": 544,
+      "phase_terms": 34,
+      "counts": {
+        "allocated": 12,
+        "ccx": 19,
+        "retirement_trials": 355,
+        "closure_checks": 129,
+        "retired": 12,
+        "mixed_retirement": 7,
+        "overwrite": 5,
+        "direct_output": 2,
+        "joint_phase_align": 1
+      },
+      "status": "verified"
+    },
+    "native": {
+      "total_qubits": 21,
+      "toffoli_like": 19,
+      "measurement_bits": 12,
+      "peak_live_products": 9,
+      "phase_terms": 34,
+      "counts": {
+        "allocated": 12,
+        "ccx": 19,
+        "retirement_trials": 355,
+        "closure_checks": 129,
+        "retired": 12,
+        "mixed_retirement": 7,
+        "overwrite": 5,
+        "direct_output": 2,
+        "joint_phase_align": 1
+      },
+      "seed": 91027,
+      "limit": 32,
+      "max_products": 64,
+      "overwrite": true,
+      "early": true,
+      "phase_budget": 1000,
+      "certified": true,
+      "parity_mode": "inplace",
+      "guard_intermediate": true,
+      "direct_outputs": true,
+      "shots": 16384,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "restoration_errors": 0,
+      "active_toffoli": [
+        19,
+        19,
+        19,
+        19
+      ],
+      "depth": 12,
+      "sha256": "cf31527918a49765d6f81ee016e6dc87cf6db2fe6d5097c697cc21435e536805",
+      "phase_coefficients": 12,
+      "literal_counts": {
+        "APPEND_TO_REGISTER": 12,
+        "REGISTER": 2,
+        "CX": 544,
+        "CCX": 19,
+        "X": 2,
+        "HMR": 12,
+        "CZ": 34
+      }
+    },
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          26,
+          106,
+          0
+        ],
+        [
+          16,
+          34,
+          0
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          32,
+          76,
+          0
+        ],
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          88,
+          16225,
+          0
+        ],
+        [
+          56,
+          9560,
+          0
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          96,
+          6658,
+          0
+        ],
+        [
+          78158,
+          151614,
+          0
+        ],
+        [
+          78416,
+          56542,
+          0
+        ],
+        [
+          12000,
+          167136,
+          0
+        ],
+        [
+          13110,
+          167136,
+          0
+        ],
+        [
+          870948,
+          2240886,
+          0
+        ],
+        [
+          7880,
+          49686,
+          0
+        ],
+        [
+          163264,
+          11774,
+          0
+        ],
+        [
+          31670792,
+          110912,
+          0
+        ]
+      ],
+      "outputs": [
+        51405378,
+        48326206,
+        29688956,
+        6895434,
+        2883584,
+        17575422
+      ]
+    },
+    "ledger": [
+      {
+        "stage": 9,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 1152,
+        "pivot": 7,
+        "products": 1,
+        "target": 10403473883639353440,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          25514170090782810,
+          6125082411626703360,
+          12858200535159281700,
+          14106118458865090560,
+          9838263505978427528,
+          1765732395902075160,
+          14992113758003790960,
+          13836465845167720176
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            8,
+            22
+          ]
+        ]
+      },
+      {
+        "stage": 11,
+        "kind": "overwrite",
+        "h": 107904,
+        "pivot": 7,
+        "before": 25514170090782810,
+        "after": 25382375951040602,
+        "product": 149680870522880,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          6150244737828825690,
+          12858200535159281700,
+          14094477930822107226,
+          9838263505978427528,
+          1765732395902075160,
+          15011646584839472170,
+          13836465845167720176,
+          5767691999684201040
+        ]
+      },
+      {
+        "stage": 12,
+        "kind": "overwrite",
+        "h": 67072,
+        "pivot": 9,
+        "before": 12858200535159281700,
+        "after": 4187100199661378914,
+        "product": 9829686936428643654,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          25382375951040602,
+          6150244737828825690,
+          8207850188074915966,
+          9838263505978427528,
+          1765732395902075160,
+          15011646584839472170,
+          13836465845167720176,
+          5767691999684201040
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "overwrite",
+        "h": 66048,
+        "pivot": 9,
+        "before": 4187100199661378914,
+        "after": 3394472992360550392,
+        "product": 1513216351752573594,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          25382375951040602,
+          6150244737828825690,
+          8207850188074915966,
+          9838263505978427528,
+          1765732395902075160,
+          15011646584839472170,
+          13836465845167720176,
+          5767691999684201040
+        ]
+      },
+      {
+        "stage": 13,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 65024,
+        "pivot": 11,
+        "products": 1,
+        "target": 9838263505978427528,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          25382375951040602,
+          6150244737828825690,
+          12075029914563528560,
+          17969552500102828278,
+          10379016803235662224,
+          6403165944093904034,
+          5227985273140579960,
+          15601170426494091992
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      {
+        "stage": 14,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 23936,
+        "pivot": 14,
+        "products": 2,
+        "target": 15601170426494091992,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          10221045629971474562,
+          12075029914563528560,
+          2441743827034051118,
+          5227501671712459592,
+          9250077353363246714,
+          5227985273140579960
+        ],
+        "linear": 266,
+        "factors": [
+          [
+            10,
+            96
+          ],
+          [
+            72,
+            16
+          ]
+        ]
+      },
+      {
+        "stage": 16,
+        "kind": "retire",
+        "before": 9,
+        "after": 8,
+        "h": 49152,
+        "pivot": 14,
+        "products": 1,
+        "target": 11637920102941268612,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          10221045629971474562,
+          12075029914563528560,
+          2441743827034051118,
+          5227501671712459592,
+          9250077353363246714,
+          5227985273140579960,
+          650385769502052524
+        ],
+        "linear": 0,
+        "factors": [
+          [
+            2358,
+            9440
+          ]
+        ]
+      },
+      {
+        "stage": 16,
+        "kind": "retire",
+        "before": 8,
+        "after": 7,
+        "h": 512,
+        "pivot": 9,
+        "products": 5,
+        "target": 12075029914563528560,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          10221045629971474562,
+          2441743827034051118,
+          5227501671712459592,
+          9250077353363246714,
+          5227985273140579960,
+          650385769502052524
+        ],
+        "linear": 10940,
+        "factors": [
+          [
+            352,
+            2048
+          ],
+          [
+            1028,
+            12288
+          ],
+          [
+            44,
+            4160
+          ],
+          [
+            34,
+            68
+          ],
+          [
+            64,
+            640
+          ]
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "overwrite",
+        "h": 24576,
+        "pivot": 13,
+        "before": 650385769502052524,
+        "after": 9881779859230527720,
+        "product": 9233927366804766788,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          15625327945216459394,
+          10221045629971474562,
+          2441743827034051118,
+          5227501671712459592,
+          9250077353363246714,
+          5227985273140579960
+        ]
+      },
+      {
+        "stage": 17,
+        "kind": "retire",
+        "before": 7,
+        "after": 6,
+        "h": 10624,
+        "pivot": 13,
+        "products": 3,
+        "target": 9881779859230527720,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5907441332776276586,
+          358969336939526250,
+          2441743827034051118,
+          5227501671712459592,
+          683916251756600978,
+          5227985273140579960
+        ],
+        "linear": 3482,
+        "factors": [
+          [
+            6,
+            1026
+          ],
+          [
+            578,
+            528
+          ],
+          [
+            584,
+            544
+          ]
+        ]
+      },
+      {
+        "stage": 18,
+        "kind": "overwrite",
+        "h": 10624,
+        "pivot": 7,
+        "before": 5907441332776276586,
+        "after": 5902940234832085754,
+        "product": 4510512512503952,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          6124933023153433088,
+          2441743827034051118,
+          5227501671712459592,
+          6378980135294897400,
+          5227985273140579960
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 6,
+        "after": 5,
+        "h": 128,
+        "pivot": 7,
+        "products": 5,
+        "target": 5902940234832085754,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          6124933023153433088,
+          2441743827034051118,
+          5227501671712459592,
+          6378980135294897400,
+          5227985273140579960
+        ],
+        "linear": 2600,
+        "factors": [
+          [
+            172,
+            2562
+          ],
+          [
+            1042,
+            102
+          ],
+          [
+            1286,
+            384
+          ],
+          [
+            516,
+            576
+          ],
+          [
+            1280,
+            512
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 5,
+        "after": 4,
+        "h": 2176,
+        "pivot": 7,
+        "products": 4,
+        "target": 6124933023153433088,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2441743827034051118,
+          5227501671712459592,
+          6378980135294897400,
+          2129545984292299896
+        ],
+        "linear": 1796,
+        "factors": [
+          [
+            22,
+            768
+          ],
+          [
+            10,
+            1124
+          ],
+          [
+            12,
+            512
+          ],
+          [
+            4,
+            192
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 4,
+        "after": 3,
+        "h": 1536,
+        "pivot": 9,
+        "products": 3,
+        "target": 6378980135294897400,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2441743827034051118,
+          5227501671712459592,
+          4975099251485616256
+        ],
+        "linear": 4,
+        "factors": [
+          [
+            12,
+            352
+          ],
+          [
+            10,
+            424
+          ],
+          [
+            144,
+            160
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 3,
+        "after": 2,
+        "h": 512,
+        "pivot": 9,
+        "products": 4,
+        "target": 4975099251485616256,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          2441743827034051118,
+          5227501671712459592
+        ],
+        "linear": 404,
+        "factors": [
+          [
+            136,
+            96
+          ],
+          [
+            16,
+            36
+          ],
+          [
+            6,
+            132
+          ],
+          [
+            4,
+            256
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 2,
+        "after": 1,
+        "h": 128,
+        "pivot": 7,
+        "products": 2,
+        "target": 2441743827034051118,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320,
+          5227501671712459592
+        ],
+        "linear": 150,
+        "factors": [
+          [
+            78,
+            32
+          ],
+          [
+            22,
+            64
+          ]
+        ]
+      },
+      {
+        "stage": 19,
+        "kind": "retire",
+        "before": 1,
+        "after": 0,
+        "h": 128,
+        "pivot": 7,
+        "products": 3,
+        "target": 5227501671712459592,
+        "retained": [
+          18446744073709551615,
+          12297829382473034410,
+          14757395258967641292,
+          17361641481138401520,
+          18374966859414961920,
+          18446462603027742720,
+          18446744069414584320
+        ],
+        "linear": 116,
+        "factors": [
+          [
+            12,
+            84
+          ],
+          [
+            98,
+            100
+          ],
+          [
+            32,
+            64
+          ]
+        ]
+      }
+    ],
+    "attempts": [
+      {
+        "parent": "guided-review",
+        "seed": 91021,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 620,
+        "phase_terms": 46,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 841,
+          "closure_checks": 161,
+          "retired": 14,
+          "mixed_retirement": 3,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91021,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 553,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 355,
+          "closure_checks": 127,
+          "retired": 12,
+          "mixed_retirement": 6,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91022,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 621,
+        "phase_terms": 44,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 840,
+          "closure_checks": 152,
+          "retired": 14,
+          "mixed_retirement": 3,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91022,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 547,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 355,
+          "closure_checks": 127,
+          "retired": 12,
+          "mixed_retirement": 6,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91023,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 650,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 600,
+          "closure_checks": 110,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91023,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 558,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 356,
+          "closure_checks": 130,
+          "retired": 12,
+          "mixed_retirement": 6,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91024,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 650,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 607,
+          "closure_checks": 109,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91024,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 580,
+        "phase_terms": 36,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 358,
+          "closure_checks": 128,
+          "retired": 12,
+          "mixed_retirement": 6,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 632,
+        "phase_terms": 38,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 602,
+          "closure_checks": 113,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91025,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 578,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 356,
+          "closure_checks": 126,
+          "retired": 12,
+          "mixed_retirement": 7,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91026,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 632,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 655,
+          "closure_checks": 118,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91026,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 554,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 360,
+          "closure_checks": 126,
+          "retired": 12,
+          "mixed_retirement": 7,
+          "overwrite": 5,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 650,
+        "phase_terms": 50,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 612,
+          "closure_checks": 113,
+          "retired": 14,
+          "mixed_retirement": 1,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91027,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 544,
+        "phase_terms": 34,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 355,
+          "closure_checks": 129,
+          "retired": 12,
+          "mixed_retirement": 7,
+          "overwrite": 5,
+          "direct_output": 2,
+          "joint_phase_align": 1
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91028,
+        "cap": 16,
+        "q2t": 11875,
+        "qubits": 25,
+        "ccx": 19,
+        "cx": 632,
+        "phase_terms": 41,
+        "counts": {
+          "allocated": 14,
+          "ccx": 19,
+          "retirement_trials": 656,
+          "closure_checks": 115,
+          "retired": 14,
+          "mixed_retirement": 2,
+          "overwrite": 3,
+          "direct_output": 2
+        },
+        "status": "verified"
+      },
+      {
+        "parent": "guided-review",
+        "seed": 91028,
+        "cap": 64,
+        "q2t": 8379,
+        "qubits": 21,
+        "ccx": 19,
+        "cx": 561,
+        "phase_terms": 35,
+        "counts": {
+          "allocated": 12,
+          "ccx": 19,
+          "retirement_trials": 356,
+          "closure_checks": 124,
+          "retired": 12,
+          "mixed_retirement": 7,
+          "overwrite": 5,
+          "direct_output": 2
+        },
+        "status": "verified"
+      }
+    ]
+  }
+}
