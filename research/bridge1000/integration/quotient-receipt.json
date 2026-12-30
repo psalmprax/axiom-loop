@@ -1,0 +1,3585 @@
+{
+  "checks": 25,
+  "all_valid_partitions_refine_quotient": true,
+  "tamper_rejections": 25,
+  "cumulative_states": 100,
+  "quotient_states": 85,
+  "rows": [
+    {
+      "input": {
+        "states": 2,
+        "observations": [
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "7fb425927bac957ec5c3703d3c1cfe19db8a48430113339bdfd0b795fb4edcb4",
+        "projection": [
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "e6265427e62b306e82a5dba1d89a681e5b9794a40bd61e9830038543ed7f9c7d"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 3,
+        "observations": [
+          1,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 3,
+      "partition": [
+        0,
+        1,
+        2
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "db4d6949defe67e01e5bf9ba15f9ceb3f4d102013bd6a16717cc8efb52aacdf0",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "quotient": {
+          "states": 3,
+          "observations": [
+            1,
+            0,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                1,
+                2,
+                0,
+                2,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "c8183ecd8329e37e497907487a255f92f99e5f101b4b21882b6d55327a73fa70"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 4,
+        "observations": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              0,
+              2,
+              3,
+              0,
+              1,
+              3,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              0,
+              2,
+              0,
+              2,
+              0,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "valid_partitions": 2,
+      "receipt": {
+        "input_sha256": "1a702b64d6d26239d824cf09bfe394f010313f55e2fa1b4246b83051585e9a13",
+        "projection": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 2,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "d296e4af4b370ea4ff9583471f2d9eb216b03adb36ea944a97fc2d19f00b6149"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 5,
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              3,
+              4,
+              0,
+              1,
+              3,
+              4,
+              0,
+              1,
+              2,
+              4,
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              4,
+              1,
+              3,
+              0,
+              3,
+              1,
+              4,
+              2,
+              0,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "b9075643583eca418a0e782522c4ab019641d22875086f295371a0662f5b25f5",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "quotient": {
+          "states": 5,
+          "observations": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                3,
+                4,
+                0,
+                1,
+                3,
+                4,
+                0,
+                1,
+                2,
+                4,
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                4,
+                1,
+                3,
+                0,
+                3,
+                1,
+                4,
+                2,
+                0,
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "418a0409e05e2a33ba2ebb31125b9f02ae4e3ddd04ee63c7713112849d0e2512"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 6,
+        "observations": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              3,
+              4,
+              5,
+              0,
+              1,
+              3,
+              4,
+              5,
+              0,
+              1,
+              2,
+              4,
+              5,
+              0,
+              1,
+              2,
+              3,
+              5,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              4,
+              0,
+              2,
+              4,
+              0,
+              3,
+              0,
+              3,
+              0,
+              3,
+              0,
+              4,
+              2,
+              0,
+              4,
+              2,
+              0,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 6,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "97025aa328d415c8f7ec0a440733e6a946caf218cab98b984161e2a5f7db4ad3",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "quotient": {
+          "states": 6,
+          "observations": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                1,
+                2,
+                3,
+                4,
+                5,
+                0,
+                2,
+                3,
+                4,
+                5,
+                0,
+                1,
+                3,
+                4,
+                5,
+                0,
+                1,
+                2,
+                4,
+                5,
+                0,
+                1,
+                2,
+                3,
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                0,
+                2,
+                4,
+                0,
+                2,
+                4,
+                0,
+                3,
+                0,
+                3,
+                0,
+                3,
+                0,
+                4,
+                2,
+                0,
+                4,
+                2,
+                0,
+                5,
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "deda28e0b7622e23cae73e9f26a08ed34e1583f86fed598e6c9bcef81be7ac33"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 2,
+        "observations": [
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "7fb425927bac957ec5c3703d3c1cfe19db8a48430113339bdfd0b795fb4edcb4",
+        "projection": [
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "e6265427e62b306e82a5dba1d89a681e5b9794a40bd61e9830038543ed7f9c7d"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 3,
+        "observations": [
+          0,
+          1,
+          2
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 3,
+      "partition": [
+        0,
+        1,
+        2
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "38db4f81f6d11ca15e95031b185e5748e4fc49dea69bd72175a9f1845291f33b",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "quotient": {
+          "states": 3,
+          "observations": [
+            0,
+            1,
+            2
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                1,
+                2,
+                0,
+                2,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "8124cf29d3d273ca53f7367d071543069c268a8905e34d88d8593d5e0cdc550b"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 4,
+        "observations": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              0,
+              2,
+              3,
+              0,
+              1,
+              3,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              0,
+              2,
+              0,
+              2,
+              0,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 4,
+      "partition": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "f42d94d029f918a0ed2ee5878a294b5084ffad3e9319d332cb7c070f893f154c",
+        "projection": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "quotient": {
+          "states": 4,
+          "observations": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                1,
+                2,
+                3,
+                0,
+                2,
+                3,
+                0,
+                1,
+                3,
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                0,
+                2,
+                0,
+                2,
+                0,
+                3,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "f4d9e2f07dbf4045376dfb420aa8c73a58b807f7b49105bae08b595747b5242c"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 5,
+        "observations": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              3,
+              4,
+              0,
+              1,
+              3,
+              4,
+              0,
+              1,
+              2,
+              4,
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              4,
+              1,
+              3,
+              0,
+              3,
+              1,
+              4,
+              2,
+              0,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "b9075643583eca418a0e782522c4ab019641d22875086f295371a0662f5b25f5",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "quotient": {
+          "states": 5,
+          "observations": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                3,
+                4,
+                0,
+                1,
+                3,
+                4,
+                0,
+                1,
+                2,
+                4,
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                4,
+                1,
+                3,
+                0,
+                3,
+                1,
+                4,
+                2,
+                0,
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "418a0409e05e2a33ba2ebb31125b9f02ae4e3ddd04ee63c7713112849d0e2512"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 6,
+        "observations": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              3,
+              4,
+              5,
+              0,
+              1,
+              3,
+              4,
+              5,
+              0,
+              1,
+              2,
+              4,
+              5,
+              0,
+              1,
+              2,
+              3,
+              5,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              4,
+              0,
+              2,
+              4,
+              0,
+              3,
+              0,
+              3,
+              0,
+              3,
+              0,
+              4,
+              2,
+              0,
+              4,
+              2,
+              0,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "valid_partitions": 2,
+      "receipt": {
+        "input_sha256": "264f4e4dfa44760210e7b6dde0c81b6b121b7399695d75844d3dc62d8a08000b",
+        "projection": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 4,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "a14e13eb673a4a8b96105373c2e06a6fbd069ec15449ba124397709c32fc428c"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 2,
+        "observations": [
+          1,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "8977afff05f9afbe96a08bf071131998775721c689a80ed07ed95ff9e6f7283a",
+        "projection": [
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            1,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "36b2aeb55f43d69cd8e62bbf15bbad505d536b683a9cffa9a216934ef5db0883"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 3,
+        "observations": [
+          0,
+          1,
+          2
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              0,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 3,
+      "partition": [
+        0,
+        1,
+        2
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "38db4f81f6d11ca15e95031b185e5748e4fc49dea69bd72175a9f1845291f33b",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "quotient": {
+          "states": 3,
+          "observations": [
+            0,
+            1,
+            2
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                1,
+                2,
+                0,
+                2,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                0,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "8124cf29d3d273ca53f7367d071543069c268a8905e34d88d8593d5e0cdc550b"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 4,
+        "observations": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              0,
+              2,
+              3,
+              0,
+              1,
+              3,
+              0,
+              1,
+              2
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              0,
+              2,
+              0,
+              2,
+              0,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "valid_partitions": 2,
+      "receipt": {
+        "input_sha256": "1a702b64d6d26239d824cf09bfe394f010313f55e2fa1b4246b83051585e9a13",
+        "projection": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 2,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "d296e4af4b370ea4ff9583471f2d9eb216b03adb36ea944a97fc2d19f00b6149"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 5,
+        "observations": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              3,
+              4,
+              0,
+              1,
+              3,
+              4,
+              0,
+              1,
+              2,
+              4,
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              0,
+              2,
+              4,
+              1,
+              3,
+              0,
+              3,
+              1,
+              4,
+              2,
+              0,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "1f595a05d25f6d98ea731023165bc6b32624cfc4024014e519ef325588f4fd09",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "quotient": {
+          "states": 5,
+          "observations": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                3,
+                4,
+                0,
+                1,
+                3,
+                4,
+                0,
+                1,
+                2,
+                4,
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                3,
+                4,
+                0,
+                2,
+                4,
+                1,
+                3,
+                0,
+                3,
+                1,
+                4,
+                2,
+                0,
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "0fe8933df1fdaff2ec6e03409f1fff209de162251da7d82fd9532ac538e69fcf"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 6,
+        "observations": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              3,
+              4,
+              5,
+              0,
+              1,
+              3,
+              4,
+              5,
+              0,
+              1,
+              2,
+              4,
+              5,
+              0,
+              1,
+              2,
+              3,
+              5,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              0,
+              2,
+              4,
+              0,
+              2,
+              4,
+              0,
+              3,
+              0,
+              3,
+              0,
+              3,
+              0,
+              4,
+              2,
+              0,
+              4,
+              2,
+              0,
+              5,
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "valid_partitions": 2,
+      "receipt": {
+        "input_sha256": "264f4e4dfa44760210e7b6dde0c81b6b121b7399695d75844d3dc62d8a08000b",
+        "projection": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 4,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "a14e13eb673a4a8b96105373c2e06a6fbd069ec15449ba124397709c32fc428c"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 2,
+        "observations": [
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              1,
+              1,
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "2bf1e198c1dc6ae672e24d1d87f0d8cf3918cf6f1dbe6817af0ae3415a7e061f",
+        "projection": [
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                1,
+                1,
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "dbfe98638c72ef153a2c1389c3292111a6bcff41166a2834430c6a8f7f8578e7"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 3,
+        "observations": [
+          1,
+          1,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              1,
+              0,
+              2,
+              2,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              2,
+              0,
+              2,
+              1,
+              2,
+              2,
+              1,
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      "quotient_states": 3,
+      "partition": [
+        0,
+        1,
+        2
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "edb8887c0692c6d1e48625041acf983f250a7b384e7e5068154efef0e1ce7795",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "chain": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "quotient": {
+          "states": 3,
+          "observations": [
+            1,
+            1,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                1,
+                1,
+                0,
+                2,
+                2,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                2,
+                0,
+                2,
+                1,
+                2,
+                2,
+                1,
+                2,
+                0
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "0bbd9f7a818d62206d5eb7c44781b54590a26ac38ca1c18ba246a44635b451ff"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 4,
+        "observations": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              3,
+              3,
+              1,
+              0,
+              3,
+              1,
+              0,
+              1,
+              3,
+              2,
+              3,
+              2,
+              2,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              3,
+              3,
+              3,
+              1,
+              0,
+              3,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "quotient_states": 4,
+      "partition": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "7ff1870691d7dd4755d5bba325444e83c8c696950bdc89037497157858e954b5",
+        "projection": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "chain": [
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "quotient": {
+          "states": 4,
+          "observations": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                3,
+                3,
+                1,
+                0,
+                3,
+                1,
+                0,
+                1,
+                3,
+                2,
+                3,
+                2,
+                2,
+                0,
+                2,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                3,
+                3,
+                3,
+                1,
+                0,
+                3,
+                2,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "54c56dd8ebf3d9b3057caf8881f7d2c7ec47c9ed9b120640c0062a6c2cd8c99a"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 5,
+        "observations": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              4,
+              2,
+              3,
+              4,
+              1,
+              1,
+              3,
+              3,
+              1,
+              1,
+              4,
+              2,
+              3,
+              1,
+              1,
+              3,
+              0,
+              4,
+              2,
+              4,
+              0,
+              3,
+              0,
+              3,
+              2
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              4,
+              3,
+              0,
+              2,
+              2,
+              3,
+              1,
+              4,
+              3,
+              3,
+              0,
+              4,
+              2,
+              2,
+              1,
+              4,
+              3,
+              2,
+              3,
+              3,
+              0,
+              1,
+              4,
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "quotient_states": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "d4982f2162fc2f8a5f6639c4e8b6a335b991c7dd3b97803b26249d9778590407",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "chain": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "quotient": {
+          "states": 5,
+          "observations": [
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                4,
+                2,
+                3,
+                4,
+                1,
+                1,
+                3,
+                3,
+                1,
+                1,
+                4,
+                2,
+                3,
+                1,
+                1,
+                3,
+                0,
+                4,
+                2,
+                4,
+                0,
+                3,
+                0,
+                3,
+                2
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                4,
+                3,
+                0,
+                2,
+                2,
+                3,
+                1,
+                4,
+                3,
+                3,
+                0,
+                4,
+                2,
+                2,
+                1,
+                4,
+                3,
+                2,
+                3,
+                3,
+                0,
+                1,
+                4,
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "3dae09eacb0015fd02bd0f0f6d8202d4c81c756448bd71fb0d22fec8513140e0"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 6,
+        "observations": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              1,
+              3,
+              3,
+              5,
+              0,
+              2,
+              0,
+              1,
+              1,
+              4,
+              2,
+              4,
+              3,
+              4,
+              0,
+              5,
+              4,
+              4,
+              5,
+              5,
+              5,
+              3,
+              3,
+              4,
+              1,
+              4,
+              4,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4,
+              2,
+              5,
+              4
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              3,
+              5,
+              0,
+              0,
+              2,
+              0,
+              3,
+              3,
+              5,
+              5,
+              1,
+              4,
+              4,
+              3,
+              0,
+              3,
+              5,
+              1,
+              1,
+              4,
+              1,
+              3,
+              1,
+              1,
+              4,
+              5,
+              2,
+              1,
+              1,
+              3,
+              4,
+              5,
+              1,
+              0,
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "quotient_states": 6,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "3c39d18dd54f9d47052cb35ba4394f696c907e3db46a2b2c0da5fc55ffb9e92e",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "quotient": {
+          "states": 6,
+          "observations": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                1,
+                3,
+                3,
+                5,
+                0,
+                2,
+                0,
+                1,
+                1,
+                4,
+                2,
+                4,
+                3,
+                4,
+                0,
+                5,
+                4,
+                4,
+                5,
+                5,
+                5,
+                3,
+                3,
+                4,
+                1,
+                4,
+                4,
+                2,
+                2,
+                2,
+                3,
+                3,
+                4,
+                2,
+                5,
+                4
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                3,
+                5,
+                0,
+                0,
+                2,
+                0,
+                3,
+                3,
+                5,
+                5,
+                1,
+                4,
+                4,
+                3,
+                0,
+                3,
+                5,
+                1,
+                1,
+                4,
+                1,
+                3,
+                1,
+                1,
+                4,
+                5,
+                2,
+                1,
+                1,
+                3,
+                4,
+                5,
+                1,
+                0,
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "40a09ad4e7677d69cd68925724c681e81b61a4d7fdfb614fe3b05ae1c1a3b6fa"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 2,
+        "observations": [
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 2,
+      "partition": [
+        0,
+        1
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "13bcff03c8cd94b6ad62e738571ead49979c201f3428674dcbc0316c2cdc0484",
+        "projection": [
+          0,
+          1
+        ],
+        "chain": [
+          [
+            0,
+            1
+          ]
+        ],
+        "quotient": {
+          "states": 2,
+          "observations": [
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0,
+                0,
+                1,
+                1
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "48dba4e2cebc79c9968871df9372270e501386f632509aa2cc756f5a83f00708"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 3,
+        "observations": [
+          1,
+          1,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              1,
+              0,
+              1,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              2,
+              0,
+              0,
+              1,
+              0,
+              1,
+              2,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 3,
+      "partition": [
+        0,
+        1,
+        2
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "4adc5f75a53ea1d28dcc8a3abfa1c50de51db92e2f40584df730121c255f8f5e",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "chain": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "quotient": {
+          "states": 3,
+          "observations": [
+            1,
+            1,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                1,
+                0,
+                1,
+                0,
+                2,
+                0,
+                2,
+                0,
+                2
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                2,
+                0,
+                0,
+                1,
+                0,
+                1,
+                2,
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "760ab88fa2a5d9fb1aca6a68d66fd3c41ba547ddb3dd6ba1ae620c31e774f395"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 4,
+        "observations": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              0,
+              0,
+              2,
+              3,
+              1,
+              0,
+              1,
+              3,
+              2,
+              1,
+              3,
+              2,
+              0,
+              0,
+              2,
+              1
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              0,
+              1,
+              3,
+              1,
+              1,
+              3,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0,
+              1,
+              3,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "quotient_states": 1,
+      "partition": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "valid_partitions": 2,
+      "receipt": {
+        "input_sha256": "f481dac0c14dfccc84e04f6e862484900b157fdf94c6bc1528567c9ac5c29823",
+        "projection": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "chain": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "quotient": {
+          "states": 1,
+          "observations": [
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                0
+              ]
+            }
+          ]
+        },
+        "saved_states": 3,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "ea87dd71e1d427db9bc454a6b13a60efd99d58c82a8201ac32e15e48d523e78d"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 5,
+        "observations": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              1,
+              4,
+              4,
+              0,
+              3,
+              4,
+              4,
+              2,
+              2,
+              4,
+              3,
+              0,
+              4,
+              0,
+              1,
+              1,
+              4,
+              0,
+              3,
+              0,
+              0,
+              4,
+              4,
+              1,
+              0
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              4,
+              3,
+              4,
+              2,
+              4,
+              1,
+              4,
+              1,
+              0,
+              1,
+              3,
+              3,
+              1,
+              0,
+              4,
+              0,
+              4,
+              1,
+              4,
+              0,
+              4,
+              1,
+              4,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "quotient_states": 5,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "b74775b0adf245348fcef31f72bfd826cee394dc993d20bb114821d73af753dc",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "quotient": {
+          "states": 5,
+          "observations": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                1,
+                4,
+                4,
+                0,
+                3,
+                4,
+                4,
+                2,
+                2,
+                4,
+                3,
+                0,
+                4,
+                0,
+                1,
+                1,
+                4,
+                0,
+                3,
+                0,
+                0,
+                4,
+                4,
+                1,
+                0
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                4,
+                3,
+                4,
+                2,
+                4,
+                1,
+                4,
+                1,
+                0,
+                1,
+                3,
+                3,
+                1,
+                0,
+                4,
+                0,
+                4,
+                1,
+                4,
+                0,
+                4,
+                1,
+                4,
+                3,
+                3
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "e70c86fba1987b38f2f4866b92799cb06c6a4e0fdf5f21ac17106255daf43d2c"
+      },
+      "tamper_rejected": true
+    },
+    {
+      "input": {
+        "states": 6,
+        "observations": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "operations": [
+          {
+            "name": "a",
+            "arity": 2,
+            "table": [
+              3,
+              0,
+              2,
+              0,
+              1,
+              4,
+              5,
+              4,
+              1,
+              5,
+              4,
+              5,
+              1,
+              0,
+              2,
+              3,
+              1,
+              4,
+              0,
+              0,
+              0,
+              1,
+              0,
+              5,
+              2,
+              4,
+              4,
+              5,
+              3,
+              4,
+              1,
+              0,
+              4,
+              5,
+              3,
+              3
+            ]
+          },
+          {
+            "name": "m",
+            "arity": 2,
+            "table": [
+              2,
+              2,
+              3,
+              2,
+              5,
+              5,
+              4,
+              4,
+              3,
+              0,
+              5,
+              3,
+              4,
+              4,
+              0,
+              2,
+              5,
+              3,
+              0,
+              2,
+              1,
+              1,
+              5,
+              3,
+              3,
+              0,
+              4,
+              0,
+              0,
+              0,
+              1,
+              5,
+              5,
+              3,
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "quotient_states": 6,
+      "partition": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "valid_partitions": 1,
+      "receipt": {
+        "input_sha256": "ab936eaddbb462de7754ee855d986d8b566784ece353c0020969f1659bc07420",
+        "projection": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "chain": [
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "quotient": {
+          "states": 6,
+          "observations": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "operations": [
+            {
+              "name": "a",
+              "arity": 2,
+              "table": [
+                3,
+                0,
+                2,
+                0,
+                1,
+                4,
+                5,
+                4,
+                1,
+                5,
+                4,
+                5,
+                1,
+                0,
+                2,
+                3,
+                1,
+                4,
+                0,
+                0,
+                0,
+                1,
+                0,
+                5,
+                2,
+                4,
+                4,
+                5,
+                3,
+                4,
+                1,
+                0,
+                4,
+                5,
+                3,
+                3
+              ]
+            },
+            {
+              "name": "m",
+              "arity": 2,
+              "table": [
+                2,
+                2,
+                3,
+                2,
+                5,
+                5,
+                4,
+                4,
+                3,
+                0,
+                5,
+                3,
+                4,
+                4,
+                0,
+                2,
+                5,
+                3,
+                0,
+                2,
+                1,
+                1,
+                5,
+                3,
+                3,
+                0,
+                4,
+                0,
+                0,
+                0,
+                1,
+                5,
+                5,
+                3,
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        "saved_states": 0,
+        "scope": "observational quotient; original representative not reconstructible in general",
+        "certificate_sha256": "bcfc5429a74355a0f3d0568b83a2da33ce109b07343053568b04ca96311d845d"
+      },
+      "tamper_rejected": true
+    }
+  ]
+}
