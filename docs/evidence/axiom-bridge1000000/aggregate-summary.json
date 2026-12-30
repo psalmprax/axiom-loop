@@ -1,0 +1,101 @@
+{
+  "scope": "six actual specialist workers with disjoint computational case IDs; not one million LLM agents, proof of no canonical raw-input collision, not proof of mathematical inequivalence",
+  "total": 1000000,
+  "unique_canonical_inputs": 1000000,
+  "prior_case_count": 111000,
+  "prior_unique_raw_inputs": 111000,
+  "cross_version_raw_input_overlap": 0,
+  "counts": {
+    "pass": 505359,
+    "counterexample": 269898,
+    "refused": 224743,
+    "failed": 0
+  },
+  "tracks": {
+    "extension": {
+      "range": [
+        0,
+        159999
+      ],
+      "cases": 160000,
+      "counts": {
+        "pass": 88185,
+        "counterexample": 71815
+      },
+      "cases_gzip_sha256": "041f8d8afb5b81623cf35d6a35572f9d90d610bb3baf138a6f3d0a177a573c5e",
+      "cases_gzip_bytes": 4216774
+    },
+    "morphisms": {
+      "range": [
+        160000,
+        319999
+      ],
+      "cases": 160000,
+      "counts": {
+        "pass": 67174,
+        "refused": 70743,
+        "counterexample": 22083
+      },
+      "cases_gzip_sha256": "aebfcd2d4078e9350e9afb4317ecc7111a24413eaea2eacb44dcf2922883e9f0",
+      "cases_gzip_bytes": 8650185
+    },
+    "descent": {
+      "range": [
+        320000,
+        479999
+      ],
+      "cases": 160000,
+      "counts": {
+        "pass": 50000,
+        "counterexample": 60000,
+        "refused": 50000
+      },
+      "cases_gzip_sha256": "d6076e48fd0d3f789a9b7dad92e0286994c38a6fc282f6329d91cc6b270c7042",
+      "cases_gzip_bytes": 31332540
+    },
+    "lattice": {
+      "range": [
+        480000,
+        639999
+      ],
+      "cases": 160000,
+      "counts": {
+        "pass": 120000,
+        "refused": 20000,
+        "counterexample": 20000
+      },
+      "cases_gzip_sha256": "e87cda04a028ab9153e3b76d02be5dd62f8a239a6619e545dcf49272011b54da",
+      "cases_gzip_bytes": 22484763
+    },
+    "engine": {
+      "range": [
+        640000,
+        819999
+      ],
+      "cases": 180000,
+      "counts": {
+        "pass": 90000,
+        "counterexample": 36000,
+        "refused": 54000
+      },
+      "cases_gzip_sha256": "320e9dce42179805b3b2c86393c15f084370ba869a6def04bf75ba8779283487",
+      "cases_gzip_bytes": 32648082
+    },
+    "stem": {
+      "range": [
+        820000,
+        999999
+      ],
+      "cases": 180000,
+      "counts": {
+        "pass": 90000,
+        "counterexample": 60000,
+        "refused": 30000
+      },
+      "cases_gzip_sha256": "b094149aca7673a12880d8202df3034824cd233d2a159ceddbe93aff2d6b7b6d",
+      "cases_gzip_bytes": 21382276
+    }
+  },
+  "input_ledger_sha256": "3fecfe23c5cdf113714e550df86b0d4008ff6633e9f60d71214504b8dba232f1",
+  "seconds": 46.820132635000164
+}

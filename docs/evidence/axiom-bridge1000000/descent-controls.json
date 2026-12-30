@@ -1,0 +1,184 @@
+{
+  "exhaustive_rank2_three_charts": {
+    "possible_complete_tables": 36,
+    "tested": 343,
+    "completion_exists": 163,
+    "unique_completion": 144,
+    "no_completion": 180,
+    "raw_effective": 144
+  },
+  "exhaustive_rank2_square": {
+    "possible_complete_tables": 216,
+    "tested": 2401,
+    "completion_exists": 1321,
+    "unique_completion": 1080,
+    "no_completion": 1080,
+    "raw_effective": 1080
+  },
+  "direct_controls": {
+    "rank1_unique_completion_raw_ineffective": {
+      "covered": true,
+      "complete": false,
+      "rank_match": true,
+      "invertible": true,
+      "inverse": true,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": true,
+      "components": 2,
+      "raw_rank": 2,
+      "projection_ranks": [
+        1,
+        1
+      ],
+      "full_raw_effective": false,
+      "completion_exists": true,
+      "completion_count": 1,
+      "all_components_coherent": true
+    },
+    "rank2_multiple_completion": {
+      "covered": true,
+      "complete": false,
+      "rank_match": true,
+      "invertible": true,
+      "inverse": true,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": true,
+      "components": 2,
+      "raw_rank": 4,
+      "projection_ranks": [
+        2,
+        2
+      ],
+      "full_raw_effective": false,
+      "completion_exists": true,
+      "completion_count": 6,
+      "all_components_coherent": true
+    },
+    "disconnected_rank_mismatch": {
+      "covered": true,
+      "complete": false,
+      "rank_match": true,
+      "invertible": true,
+      "inverse": true,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": true,
+      "components": 2,
+      "raw_rank": 3,
+      "projection_ranks": [
+        1,
+        2
+      ],
+      "full_raw_effective": false,
+      "completion_exists": false,
+      "completion_count": 0,
+      "all_components_coherent": true
+    },
+    "rank_zero_disconnected_effective": {
+      "covered": true,
+      "complete": false,
+      "rank_match": true,
+      "invertible": true,
+      "inverse": true,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": true,
+      "components": 2,
+      "raw_rank": 0,
+      "projection_ranks": [
+        0,
+        0
+      ],
+      "full_raw_effective": true,
+      "completion_exists": true,
+      "completion_count": 1,
+      "all_components_coherent": true
+    },
+    "supplied_rectangular_rank_mismatch": {
+      "covered": true,
+      "complete": true,
+      "rank_match": false,
+      "invertible": false,
+      "inverse": false,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": false
+    },
+    "uncovered_coordinate": {
+      "full_coordinate_cover": false,
+      "all_local_valid": true,
+      "all_overlaps_supplied": true,
+      "actual_cech_descent_datum": false,
+      "site_metrics": [
+        {
+          "covered": true,
+          "complete": true,
+          "rank_match": true,
+          "invertible": true,
+          "inverse": true,
+          "triangles": true,
+          "checked_triangles": 0,
+          "valid_local": true,
+          "components": 1,
+          "raw_rank": 1,
+          "projection_ranks": [
+            1,
+            1
+          ],
+          "full_raw_effective": true,
+          "completion_exists": true,
+          "completion_count": 1,
+          "all_components_coherent": true
+        },
+        {
+          "covered": false,
+          "complete": true,
+          "rank_match": true,
+          "invertible": true,
+          "inverse": true,
+          "triangles": true,
+          "checked_triangles": 0,
+          "valid_local": true,
+          "components": 0,
+          "raw_rank": 0,
+          "projection_ranks": [],
+          "full_raw_effective": true,
+          "completion_exists": true,
+          "completion_count": 1,
+          "all_components_coherent": true
+        }
+      ],
+      "raw_equalizer_total_F2_dimension": 1,
+      "raw_effective_all_charts": true,
+      "full_unique_global_descent": false,
+      "complete_on_covered_points": true,
+      "missing_transition_completion_count_on_covered_points": 1,
+      "uncovered_points": 1
+    },
+    "square_holonomy": {
+      "covered": true,
+      "complete": false,
+      "rank_match": true,
+      "invertible": true,
+      "inverse": true,
+      "triangles": true,
+      "checked_triangles": 0,
+      "valid_local": true,
+      "components": 1,
+      "raw_rank": 1,
+      "projection_ranks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "full_raw_effective": false,
+      "completion_exists": false,
+      "completion_count": 0,
+      "all_components_coherent": false
+    }
+  },
+  "scope": "Supplementary controls outside160000 numbered cases"
+}

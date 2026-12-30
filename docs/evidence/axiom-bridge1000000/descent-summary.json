@@ -1,0 +1,250 @@
+{
+  "ids": [
+    320000,
+    479999
+  ],
+  "cases": 160000,
+  "distinct_semantic_inputs": 160000,
+  "families": {
+    "full_cover": 20000,
+    "connected_partial": 20000,
+    "disconnected_equal": 15000,
+    "disconnected_rank_mismatch": 15000,
+    "hole_cycle": 20000,
+    "triangle_defect": 15000,
+    "reverse_defect": 10000,
+    "singular_map": 10000,
+    "uncovered": 10000,
+    "valid_morphism": 10000,
+    "invalid_morphism": 15000
+  },
+  "status": {
+    "pass": 50000,
+    "counterexample": 60000,
+    "refused": 50000
+  },
+  "parts": [
+    {
+      "family": "full_cover",
+      "count": 20000,
+      "start": 320000,
+      "end": 339999,
+      "status": {
+        "pass": 20000
+      },
+      "stats": {
+        "valid_local": 20000,
+        "actual_full_cech": 20000,
+        "raw_effective": 20000,
+        "global_effective": 20000,
+        "completable": 20000,
+        "unique_completion": 20000,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 65.003036114
+    },
+    {
+      "family": "connected_partial",
+      "count": 20000,
+      "start": 340000,
+      "end": 359999,
+      "status": {
+        "pass": 20000
+      },
+      "stats": {
+        "valid_local": 20000,
+        "actual_full_cech": 0,
+        "raw_effective": 20000,
+        "global_effective": 20000,
+        "completable": 20000,
+        "unique_completion": 20000,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 46.87867230200004
+    },
+    {
+      "family": "disconnected_equal",
+      "count": 15000,
+      "start": 360000,
+      "end": 374999,
+      "status": {
+        "counterexample": 15000
+      },
+      "stats": {
+        "valid_local": 15000,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 15000,
+        "unique_completion": 5000,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 41.58031885299988
+    },
+    {
+      "family": "disconnected_rank_mismatch",
+      "count": 15000,
+      "start": 375000,
+      "end": 389999,
+      "status": {
+        "counterexample": 15000
+      },
+      "stats": {
+        "valid_local": 15000,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 39.67113815300013
+    },
+    {
+      "family": "hole_cycle",
+      "count": 20000,
+      "start": 390000,
+      "end": 409999,
+      "status": {
+        "counterexample": 20000
+      },
+      "stats": {
+        "valid_local": 20000,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 43.37180909499989
+    },
+    {
+      "family": "triangle_defect",
+      "count": 15000,
+      "start": 410000,
+      "end": 424999,
+      "status": {
+        "refused": 15000
+      },
+      "stats": {
+        "valid_local": 0,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 36.09403202599992
+    },
+    {
+      "family": "reverse_defect",
+      "count": 10000,
+      "start": 425000,
+      "end": 434999,
+      "status": {
+        "refused": 10000
+      },
+      "stats": {
+        "valid_local": 0,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 11.969983048999893
+    },
+    {
+      "family": "singular_map",
+      "count": 10000,
+      "start": 435000,
+      "end": 444999,
+      "status": {
+        "refused": 10000
+      },
+      "stats": {
+        "valid_local": 0,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 12.858826691000104
+    },
+    {
+      "family": "uncovered",
+      "count": 10000,
+      "start": 445000,
+      "end": 454999,
+      "status": {
+        "counterexample": 10000
+      },
+      "stats": {
+        "valid_local": 10000,
+        "actual_full_cech": 0,
+        "raw_effective": 10000,
+        "global_effective": 0,
+        "completable": 10000,
+        "unique_completion": 10000,
+        "morphism_compatible": 0,
+        "morphism_cases": 0
+      },
+      "seconds": 10.047788502999992
+    },
+    {
+      "family": "valid_morphism",
+      "count": 10000,
+      "start": 455000,
+      "end": 464999,
+      "status": {
+        "pass": 10000
+      },
+      "stats": {
+        "valid_local": 0,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 10000,
+        "morphism_cases": 10000
+      },
+      "seconds": 42.8710835989998
+    },
+    {
+      "family": "invalid_morphism",
+      "count": 15000,
+      "start": 465000,
+      "end": 479999,
+      "status": {
+        "refused": 15000
+      },
+      "stats": {
+        "valid_local": 0,
+        "actual_full_cech": 0,
+        "raw_effective": 0,
+        "global_effective": 0,
+        "completable": 0,
+        "unique_completion": 0,
+        "morphism_compatible": 0,
+        "morphism_cases": 15000
+      },
+      "seconds": 53.06719386499981
+    }
+  ],
+  "seconds": 163.411785259,
+  "scope": "finite product ring coordinate cover and partial comparison/equalizer; actual full cover Cech condition vs missing overlap and cycle defects; exact independent direct F2 linear oracle; no absolute shtuka claim"
+}

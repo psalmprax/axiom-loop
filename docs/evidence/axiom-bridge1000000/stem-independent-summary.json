@@ -1,0 +1,49 @@
+{
+  "verified": 180000,
+  "unique_inputs": 180000,
+  "status": {
+    "pass": 90000,
+    "counterexample": 60000,
+    "refused": 30000
+  },
+  "all_exact": true,
+  "tamper_rejected": [
+    {
+      "family": "simultaneous-difference-constraints",
+      "id": 820000,
+      "field": "potential",
+      "rejected": true
+    },
+    {
+      "family": "composed-markov-observation",
+      "id": 850000,
+      "field": "composite_denominator",
+      "rejected": true
+    },
+    {
+      "family": "instrument-observation-equivalence",
+      "id": 880000,
+      "field": "matrix_units_checked",
+      "rejected": true
+    },
+    {
+      "family": "nonlinear-chart-anchor",
+      "id": 910000,
+      "field": "loop_coefficients",
+      "rejected": true
+    },
+    {
+      "family": "pde-capacity-cut",
+      "id": 940000,
+      "field": "feasible_flux",
+      "rejected": true
+    },
+    {
+      "family": "polynomial-magnitude-identifiability",
+      "id": 970000,
+      "field": "unique_doubled_coefficients",
+      "rejected": true
+    }
+  ],
+  "seconds": 40.87144144700005
+}

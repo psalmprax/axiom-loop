@@ -1,0 +1,43 @@
+{
+  "total": 180000,
+  "unique_inputs": 180000,
+  "status": {
+    "pass": 90000,
+    "counterexample": 60000,
+    "refused": 30000
+  },
+  "by_family": {
+    "diff_constraints": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    },
+    "markov": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    },
+    "instrument": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    },
+    "chart_loop": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    },
+    "flow": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    },
+    "polynomial": {
+      "pass": 15000,
+      "counterexample": 10000,
+      "refused": 5000
+    }
+  },
+  "exact": true,
+  "seconds": 39.040048720000186
+}

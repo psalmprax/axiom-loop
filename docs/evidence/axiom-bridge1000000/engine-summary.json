@@ -1,0 +1,226 @@
+{
+  "ids": [
+    640000,
+    819999
+  ],
+  "cases": 180000,
+  "unique_graph_edit_inputs": 180000,
+  "statuses": {
+    "pass": 90000,
+    "counterexample": 36000,
+    "refused": 54000
+  },
+  "families": {
+    "positive_small": 72000,
+    "positive_chain": 9000,
+    "positive_tree": 9000,
+    "hostile_cache": 36000,
+    "malformed_edit": 27000,
+    "stale_input_edit": 27000
+  },
+  "positive_metrics": {
+    "rebuilt_nodes": 233741,
+    "reused_nodes": 324259,
+    "fresh_nodes": 558000,
+    "rebuilt_local_work": 4182823,
+    "fresh_local_work": 9658800,
+    "saved_local_work": 5475977
+  },
+  "domains": [
+    {
+      "domain": "boolean",
+      "ids": [
+        640000,
+        669999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 38968,
+        "reused_nodes": 54032,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 697593,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 912207
+      },
+      "seconds": 115.75789475440979,
+      "examples": 7
+    },
+    {
+      "domain": "counting",
+      "ids": [
+        670000,
+        699999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 39015,
+        "reused_nodes": 53985,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 698451,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 911349
+      },
+      "seconds": 159.71101331710815,
+      "examples": 7
+    },
+    {
+      "domain": "probability",
+      "ids": [
+        700000,
+        729999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 38938,
+        "reused_nodes": 54062,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 698206,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 911594
+      },
+      "seconds": 225.81546258926392,
+      "examples": 7
+    },
+    {
+      "domain": "rational",
+      "ids": [
+        730000,
+        759999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 39039,
+        "reused_nodes": 53961,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 697025,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 912775
+      },
+      "seconds": 218.6787555217743,
+      "examples": 7
+    },
+    {
+      "domain": "amplitude",
+      "ids": [
+        760000,
+        789999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 38932,
+        "reused_nodes": 54068,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 698569,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 911231
+      },
+      "seconds": 313.79518151283264,
+      "examples": 7
+    },
+    {
+      "domain": "minplus",
+      "ids": [
+        790000,
+        819999
+      ],
+      "cases": 30000,
+      "unique_graph_edit_inputs": 30000,
+      "statuses": {
+        "pass": 15000,
+        "counterexample": 6000,
+        "refused": 9000
+      },
+      "families": {
+        "positive_small": 12000,
+        "positive_chain": 1500,
+        "positive_tree": 1500,
+        "hostile_cache": 6000,
+        "malformed_edit": 4500,
+        "stale_input_edit": 4500
+      },
+      "positive_metrics": {
+        "rebuilt_nodes": 38849,
+        "reused_nodes": 54151,
+        "fresh_nodes": 93000,
+        "rebuilt_local_work": 692979,
+        "fresh_local_work": 1609800,
+        "saved_local_work": 916821
+      },
+      "seconds": 137.05570483207703,
+      "examples": 7
+    }
+  ],
+  "example_transitions": 42,
+  "seconds": 314.19497442245483,
+  "cases_sha256": "320e9dce42179805b3b2c86393c15f084370ba869a6def04bf75ba8779283487"
+}
