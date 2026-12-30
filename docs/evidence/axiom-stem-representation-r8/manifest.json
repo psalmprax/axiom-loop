@@ -1,0 +1,30 @@
+{
+  "archive": "AXIOM-STEM-R8-Representation-Verification.zip",
+  "sha256": "c6a176cc791b18899570aee9d9c1f5e492a25bda9adddb3c8fbbab0caf50906d",
+  "bytes": 1506174,
+  "files": 118,
+  "parts": [
+    {
+      "name": "r8.zip.part000",
+      "bytes": 480000,
+      "sha256": "900e424aed27bc1c8dd14a78b375fd3ff3fb1472b99d2c51652e998e7b494aa0"
+    },
+    {
+      "name": "r8.zip.part001",
+      "bytes": 480000,
+      "sha256": "3549034223fec026dc8cade93b9d75eb1f35b197f181b26a1b12714d44bccaff"
+    },
+    {
+      "name": "r8.zip.part002",
+      "bytes": 480000,
+      "sha256": "bc3ee6bac3c9829f77497db77a0ecff03749c1c6cebef13abffa51e0acb61d2a"
+    },
+    {
+      "name": "r8.zip.part003",
+      "bytes": 66174,
+      "sha256": "9488b27d900878ca13aff375bd8c833d4b9c5f4345cd6252754565f828082510"
+    }
+  ],
+  "reconstruct": "cat r8.zip.part* > AXIOM-STEM-R8-Representation-Verification.zip",
+  "representation_policy_sha256": "f264e7873295c995a3c8e3a1231b0b11c7ed7f468ffd5d236685f188ad5e015f"
+}
