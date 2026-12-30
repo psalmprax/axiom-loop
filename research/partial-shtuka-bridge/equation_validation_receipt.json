@@ -1,0 +1,22 @@
+{
+  "method": "Independent Python/NumPy reproduction of existing algorithms; not execution of exact repository files",
+  "seed": 42,
+  "representation": {
+    "cases": 100,
+    "bases": 168,
+    "candidates": 16800,
+    "baseline_xor_proxy": 192,
+    "optimized_xor_proxy": 171,
+    "improved": 17,
+    "worsened": 0,
+    "tensor_checks": 100
+  },
+  "semilinear": {
+    "GF4096": 100,
+    "GF16777216": 100,
+    "basis_family": "upper unitriangular 2x2",
+    "irreducibility": "SymPy verified both polynomials"
+  },
+  "native_decoder": "not tested",
+  "quantum_advantage": "not demonstrated"
+}
