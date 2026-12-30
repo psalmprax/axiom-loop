@@ -1,0 +1,26 @@
+{
+ "exit_code": 1,
+ "seconds": 250.8,
+ "argv": [
+  "/usr/bin/env",
+  "-i",
+  "PATH=/usr/bin:/bin",
+  "HOME=WORKSPACE/geo-r10/public20-trial/built/build/home",
+  "OPENBLAS_NUM_THREADS=1",
+  "OMP_NUM_THREADS=1",
+  "MKL_NUM_THREADS=1",
+  "taskset",
+  "-c",
+  "2",
+  "/usr/bin/python3.13",
+  "-I",
+  "-B",
+  "WORKSPACE/geo-r10/public20-trial/built/repo/runs/20261119T035200Z-dqi-split-finish/jet_terminal17_kit/frozen_entry.py",
+  "--src",
+  "WORKSPACE/geo-r10/public20-trial/built/build/src",
+  "--official",
+  "WORKSPACE/geo-r10/public20-trial/built/repo/official/2026-10-27",
+  "--out",
+  "WORKSPACE/geo-r10/public20-trial/built/build"
+ ]
+}
