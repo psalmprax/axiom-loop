@@ -1,0 +1,221 @@
+{
+  "prior_quantum_cases": 52,
+  "admitted_operator_replays": 20,
+  "dimension_limit_refusals": 32,
+  "incorrect_order_counterexamples": 10,
+  "rows": [
+    {
+      "circuit": "H2_identity",
+      "input": [
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "c8d0c9c127d10a82ed1ee4a28abbb6f91eb5661957b347aec41477a63c95af2e"
+    },
+    {
+      "circuit": "H2_identity",
+      "input": [
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "c8d0c9c127d10a82ed1ee4a28abbb6f91eb5661957b347aec41477a63c95af2e"
+    },
+    {
+      "circuit": "HZH",
+      "input": [
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "c4302c5715819165d82b5148250419f74fa18babd7a19cdaf756d69436a7d8ad"
+    },
+    {
+      "circuit": "HZH",
+      "input": [
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "c4302c5715819165d82b5148250419f74fa18babd7a19cdaf756d69436a7d8ad"
+    },
+    {
+      "circuit": "HSH",
+      "input": [
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "97b367844d69f3c0dae362b5df7523c507d0ea441d3680e233246a53024a2669"
+    },
+    {
+      "circuit": "HSH",
+      "input": [
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "97b367844d69f3c0dae362b5df7523c507d0ea441d3680e233246a53024a2669"
+    },
+    {
+      "circuit": "rational_rot",
+      "input": [
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "5c242a6c901772b0d3a9bb08913778e8281b0a226b8c98d353fec352d2b83508"
+    },
+    {
+      "circuit": "rational_rot",
+      "input": [
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "5c242a6c901772b0d3a9bb08913778e8281b0a226b8c98d353fec352d2b83508"
+    },
+    {
+      "circuit": "interference",
+      "input": [
+        0,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "47ce1c987f3a4122ba24316b9783c8156b2c67a1846ab1aeea5c096ba9598359"
+    },
+    {
+      "circuit": "interference",
+      "input": [
+        0,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "47ce1c987f3a4122ba24316b9783c8156b2c67a1846ab1aeea5c096ba9598359"
+    },
+    {
+      "circuit": "interference",
+      "input": [
+        1,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "47ce1c987f3a4122ba24316b9783c8156b2c67a1846ab1aeea5c096ba9598359"
+    },
+    {
+      "circuit": "interference",
+      "input": [
+        1,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "47ce1c987f3a4122ba24316b9783c8156b2c67a1846ab1aeea5c096ba9598359"
+    },
+    {
+      "circuit": "phase_entangled",
+      "input": [
+        0,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "2345689f12d1a071b8777d474b302225fd28aabe812b323a093df1c69b6636e8"
+    },
+    {
+      "circuit": "phase_entangled",
+      "input": [
+        0,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "2345689f12d1a071b8777d474b302225fd28aabe812b323a093df1c69b6636e8"
+    },
+    {
+      "circuit": "phase_entangled",
+      "input": [
+        1,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "2345689f12d1a071b8777d474b302225fd28aabe812b323a093df1c69b6636e8"
+    },
+    {
+      "circuit": "phase_entangled",
+      "input": [
+        1,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": true,
+      "certificate_sha256": "2345689f12d1a071b8777d474b302225fd28aabe812b323a093df1c69b6636e8"
+    },
+    {
+      "circuit": "reverse_axes",
+      "input": [
+        0,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "17ae32c9db9439f390e85c18227b6ff4d4f9c2619147f717fb0798eb07f4cef2"
+    },
+    {
+      "circuit": "reverse_axes",
+      "input": [
+        0,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "17ae32c9db9439f390e85c18227b6ff4d4f9c2619147f717fb0798eb07f4cef2"
+    },
+    {
+      "circuit": "reverse_axes",
+      "input": [
+        1,
+        0
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "17ae32c9db9439f390e85c18227b6ff4d4f9c2619147f717fb0798eb07f4cef2"
+    },
+    {
+      "circuit": "reverse_axes",
+      "input": [
+        1,
+        1
+      ],
+      "exact_amplitude": true,
+      "exact_probability": true,
+      "wrong_chronological_order_changed": false,
+      "certificate_sha256": "17ae32c9db9439f390e85c18227b6ff4d4f9c2619147f717fb0798eb07f4cef2"
+    }
+  ],
+  "scope": "existing archived independent physical statevector oracle; bounded 1\u20132 qubit Q(i) matrices, not arbitrary quantum simulation"
+}
