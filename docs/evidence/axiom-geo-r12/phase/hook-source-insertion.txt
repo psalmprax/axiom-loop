@@ -1,0 +1,10 @@
+        # Optional AXIOM context debt payment, only installed on the exact
+        # admitted child cut; preserve the original fused path and callback ABI.
+        contextual = getattr(inverse_with_payment, '_axiom_context_payment', None)
+        if contextual is not None and not fused:
+            native(builder, norm)
+            if not omit:
+                contextual(builder, masks)
+            for debt in masks:
+                builder.free(debt)
+            return

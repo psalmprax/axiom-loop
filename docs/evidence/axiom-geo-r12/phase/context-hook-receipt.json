@@ -1,0 +1,595 @@
+[
+  {
+    "name": "new-n6-d1-omit0",
+    "n": 6,
+    "debts": 1,
+    "omit": false,
+    "qubits": 12,
+    "classical": 12,
+    "static_t": 20,
+    "reaction_depth": 7,
+    "operations": 308,
+    "mask_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "probe_ids": [
+      0
+    ],
+    "hook_assertion_passed": true,
+    "kmb_sha256": "de4044fdad3937ade01da6458d421304b0ec22e4200d77dc72985ee075559bea",
+    "native": [
+      {
+        "seed": 94000,
+        "shots": 128,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94001,
+        "shots": 128,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94002,
+        "shots": 128,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94003,
+        "shots": 128,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proofs": [
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 7,
+          "REGISTER": 2,
+          "BIT_STORE0": 10,
+          "BIT_INVERT": 25,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 7,
+          "REGISTER": 2,
+          "BIT_STORE0": 10,
+          "BIT_INVERT": 25,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      }
+    ],
+    "native_three": "optimal-gf8",
+    "zero_payment": "contextual-clifford"
+  },
+  {
+    "name": "new-n6-d2-omit0",
+    "n": 6,
+    "debts": 2,
+    "omit": false,
+    "qubits": 12,
+    "classical": 14,
+    "static_t": 20,
+    "reaction_depth": 7,
+    "operations": 311,
+    "mask_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "probe_ids": [
+      0,
+      1
+    ],
+    "hook_assertion_passed": true,
+    "kmb_sha256": "c1831d0324e3ff30e8a5d976e1c0a12562fe5c0a173b9d662028f147c6b73e79",
+    "native": [
+      {
+        "seed": 94000,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94001,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94002,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94003,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proofs": [
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 27,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 27,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 27,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 27,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 20,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 3,
+          "POP_CONDITION": 1,
+          "SWAP": 6
+        },
+        "verified": true
+      }
+    ],
+    "native_three": "optimal-gf8",
+    "zero_payment": "contextual-clifford"
+  },
+  {
+    "name": "new-n6-d2-omit1",
+    "n": 6,
+    "debts": 2,
+    "omit": true,
+    "qubits": 12,
+    "classical": 14,
+    "static_t": 20,
+    "reaction_depth": 7,
+    "operations": 297,
+    "mask_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "probe_ids": [
+      0,
+      1
+    ],
+    "hook_assertion_passed": true,
+    "kmb_sha256": "c49c8c777e14338c630772e475c34cf43e713c11843537da8fe8a65146cf96ed",
+    "native": [
+      {
+        "seed": 94000,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94001,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94002,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94003,
+        "shots": 256,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proofs": [
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 26,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 12,
+          "SWAP": 6,
+          "Z": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 26,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 12,
+          "SWAP": 6,
+          "Z": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 26,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 12,
+          "SWAP": 6,
+          "Z": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 64,
+        "hmr_outcome_variables": 12,
+        "total_formal_branches": 4096,
+        "phase_coefficients": 13,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 8,
+          "REGISTER": 2,
+          "BIT_STORE0": 11,
+          "BIT_INVERT": 26,
+          "CX": 209,
+          "CCX": 20,
+          "HMR": 12,
+          "CZ": 12,
+          "SWAP": 6,
+          "Z": 1
+        },
+        "verified": true
+      }
+    ],
+    "native_three": "optimal-gf8",
+    "zero_payment": "contextual-clifford"
+  },
+  {
+    "name": "new-n12-d2-omit0",
+    "n": 12,
+    "debts": 2,
+    "omit": false,
+    "qubits": 24,
+    "classical": 20,
+    "static_t": 65,
+    "reaction_depth": 9,
+    "operations": 1435,
+    "mask_ids": [
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      2,
+      3,
+      10,
+      11,
+      12,
+      13
+    ],
+    "probe_ids": [
+      0,
+      1
+    ],
+    "hook_assertion_passed": true,
+    "kmb_sha256": "49259a0ebfbb346755c7a27f1361c9fb37a30ef0d3ddb9d4d7bded0cc4dc1dd8",
+    "native": [
+      {
+        "seed": 94000,
+        "shots": 16384,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94001,
+        "shots": 16384,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94002,
+        "shots": 16384,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      },
+      {
+        "seed": 94003,
+        "shots": 16384,
+        "value_errors": 0,
+        "scratch_errors": 0,
+        "phase_errors": 0
+      }
+    ],
+    "proofs": [
+      {
+        "domain": 4096,
+        "hmr_outcome_variables": 30,
+        "total_formal_branches": 1073741824,
+        "phase_coefficients": 31,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 14,
+          "REGISTER": 2,
+          "BIT_STORE0": 17,
+          "BIT_INVERT": 42,
+          "CX": 1089,
+          "SWAP": 26,
+          "CCX": 65,
+          "HMR": 30,
+          "CZ": 100,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 63,
+          "POP_CONDITION": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 4096,
+        "hmr_outcome_variables": 30,
+        "total_formal_branches": 1073741824,
+        "phase_coefficients": 31,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 14,
+          "REGISTER": 2,
+          "BIT_STORE0": 17,
+          "BIT_INVERT": 42,
+          "CX": 1089,
+          "SWAP": 26,
+          "CCX": 65,
+          "HMR": 30,
+          "CZ": 100,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 63,
+          "POP_CONDITION": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 4096,
+        "hmr_outcome_variables": 30,
+        "total_formal_branches": 1073741824,
+        "phase_coefficients": 31,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 14,
+          "REGISTER": 2,
+          "BIT_STORE0": 17,
+          "BIT_INVERT": 42,
+          "CX": 1089,
+          "SWAP": 26,
+          "CCX": 65,
+          "HMR": 30,
+          "CZ": 100,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 63,
+          "POP_CONDITION": 1
+        },
+        "verified": true
+      },
+      {
+        "domain": 4096,
+        "hmr_outcome_variables": 30,
+        "total_formal_branches": 1073741824,
+        "phase_coefficients": 31,
+        "source_value_errors": 0,
+        "scratch_value_errors": 0,
+        "phase_coefficient_errors": 0,
+        "inputs_with_unpaid_phase": 0,
+        "gate_counts": {
+          "APPEND_TO_REGISTER": 14,
+          "REGISTER": 2,
+          "BIT_STORE0": 17,
+          "BIT_INVERT": 42,
+          "CX": 1089,
+          "SWAP": 26,
+          "CCX": 65,
+          "HMR": 30,
+          "CZ": 100,
+          "PUSH_CONDITION": 1,
+          "NEG": 1,
+          "Z": 63,
+          "POP_CONDITION": 1
+        },
+        "verified": true
+      }
+    ],
+    "native_three": "optimal-gf8",
+    "zero_payment": "contextual-clifford"
+  }
+]
