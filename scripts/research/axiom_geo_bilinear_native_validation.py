@@ -1,10 +1,10 @@
 import argparse,json,random
 from pathlib import Path
 import numpy as np
-import kickmix as km
 from axiom_loop.geometry.field_geometry import field_grid,verify_terms,combine
 from axiom_loop.geometry.bilinear_native import gate_list,adaptive_gate_list,circuit_text,verify_gate_list
 def native_test(ops,table,n,m,k,seed,shots):
+    import kickmix as km
     rng=random.Random(seed)
     # Complete bilinear basis grid plus random dense input/dirty outputs.
     vectors=[(1<<i,1<<j)for i in range(n)for j in range(m)]

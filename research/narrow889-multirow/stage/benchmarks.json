@@ -1,0 +1,165 @@
+{
+  "cases": 26,
+  "metrics": [
+    "t",
+    "cx",
+    "gates",
+    "depth"
+  ],
+  "totals": {
+    "internal": [
+      128,
+      428,
+      933,
+      315
+    ],
+    "qiskit": [
+      473,
+      768,
+      1591,
+      409
+    ],
+    "tket": [
+      473,
+      695,
+      2854,
+      668
+    ],
+    "pyzx": [
+      122,
+      324,
+      872,
+      266
+    ],
+    "unified": [
+      122,
+      262,
+      774,
+      212
+    ]
+  },
+  "chosen": {
+    "internal": 10,
+    "tket": 1,
+    "pyzx": 6,
+    "qiskit": 9
+  },
+  "cpu_panel": {
+    "budget_ms": 1800.0,
+    "totals": {
+      "random": {
+        "total_cpu_ns": 5447750962,
+        "training_cpu_ns": 35923,
+        "replay_cpu_ns": 122481563,
+        "trials": 324,
+        "ccx": 24008,
+        "ccz": 71,
+        "gates": 24406
+      },
+      "largest": {
+        "total_cpu_ns": 5488628070,
+        "training_cpu_ns": 38498,
+        "replay_cpu_ns": 198235124,
+        "trials": 256,
+        "ccx": 21996,
+        "ccz": 3,
+        "gates": 22580
+      },
+      "greedy": {
+        "total_cpu_ns": 5446793043,
+        "training_cpu_ns": 76884,
+        "replay_cpu_ns": 112510351,
+        "trials": 505,
+        "ccx": 25662,
+        "ccz": 78,
+        "gates": 26102
+      },
+      "adaptive": {
+        "total_cpu_ns": 5412780259,
+        "training_cpu_ns": 1313228234,
+        "replay_cpu_ns": 85359170,
+        "trials": 323,
+        "ccx": 20754,
+        "ccz": 65,
+        "gates": 21276
+      },
+      "uniform": {
+        "total_cpu_ns": 5477958080,
+        "training_cpu_ns": 37896,
+        "replay_cpu_ns": 107963682,
+        "trials": 353,
+        "ccx": 22817,
+        "ccz": 76,
+        "gates": 23214
+      }
+    },
+    "strongest_fixed_aggregate": "largest",
+    "adaptive_wins_vs_per_seed_best": 40,
+    "adaptive_losses_vs_per_seed_best": 16,
+    "ties_vs_per_seed_best": 16
+  },
+  "replay_gate": {
+    "verified_candidates": 360,
+    "charge_including_replay_ns": {
+      "random": 5570232525,
+      "largest": 5686863194,
+      "greedy": 5559303394,
+      "adaptive": 5498139429,
+      "uniform": 5585921762
+    },
+    "ccx_plus_ccz": {
+      "random": 24079,
+      "largest": 21999,
+      "greedy": 25740,
+      "adaptive": 20819,
+      "uniform": 22893
+    },
+    "best_fixed": "largest",
+    "cheaper_and_within_best_fixed_cpu": true,
+    "scope": "observed panel only, no automatic policy promotion"
+  },
+  "bounded_transfer": [
+    {
+      "task": "adder",
+      "target": [
+        232
+      ],
+      "verified_inputs": 8,
+      "baseline_ands": 3,
+      "rule": {
+        "input_bits": 3,
+        "gates": [
+          [
+            10,
+            12
+          ]
+        ],
+        "outputs": [
+          24
+        ]
+      }
+    },
+    {
+      "task": "sensor",
+      "target": [
+        142,
+        105
+      ],
+      "verified_inputs": 8,
+      "baseline_ands": 3,
+      "rule": {
+        "input_bits": 3,
+        "gates": [
+          [
+            10,
+            12
+          ]
+        ],
+        "outputs": [
+          30,
+          15
+        ]
+      }
+    }
+  ]
+}
