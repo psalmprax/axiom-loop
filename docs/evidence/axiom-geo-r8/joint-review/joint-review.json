@@ -1,0 +1,1103 @@
+{
+  "baseline20": {
+    "seed": 83505,
+    "search": {
+      "initial": [
+        12,
+        440
+      ],
+      "final": [
+        12,
+        314
+      ],
+      "sweeps": [
+        [
+          [
+            12,
+            440
+          ],
+          [
+            12,
+            340
+          ]
+        ],
+        [
+          [
+            12,
+            340
+          ],
+          [
+            12,
+            314
+          ]
+        ],
+        [
+          [
+            12,
+            314
+          ],
+          [
+            12,
+            314
+          ]
+        ]
+      ],
+      "proposals": 13311
+    },
+    "all_seeds": [
+      {
+        "seed": 83500,
+        "objective": [
+          12,
+          324
+        ]
+      },
+      {
+        "seed": 83501,
+        "objective": [
+          12,
+          318
+        ]
+      },
+      {
+        "seed": 83502,
+        "objective": [
+          12,
+          318
+        ]
+      },
+      {
+        "seed": 83503,
+        "objective": [
+          12,
+          322
+        ]
+      },
+      {
+        "seed": 83504,
+        "objective": [
+          12,
+          322
+        ]
+      },
+      {
+        "seed": 83505,
+        "objective": [
+          12,
+          314
+        ]
+      },
+      {
+        "seed": 83506,
+        "objective": [
+          12,
+          328
+        ]
+      },
+      {
+        "seed": 83507,
+        "objective": [
+          12,
+          318
+        ]
+      }
+    ],
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          2,
+          4,
+          56
+        ],
+        [
+          58,
+          92,
+          24
+        ],
+        [
+          60,
+          94,
+          32
+        ],
+        [
+          8,
+          22,
+          536
+        ],
+        [
+          32,
+          76,
+          1536
+        ],
+        [
+          54,
+          68,
+          2048
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          16,
+          34,
+          8424
+        ],
+        [
+          56,
+          19001,
+          4160
+        ],
+        [
+          96,
+          28242,
+          0
+        ],
+        [
+          88,
+          9297,
+          134
+        ],
+        [
+          16664,
+          163840,
+          0
+        ],
+        [
+          29064,
+          98304,
+          0
+        ],
+        [
+          12432,
+          196608,
+          0
+        ],
+        [
+          2432,
+          163840,
+          0
+        ],
+        [
+          7300,
+          98304,
+          0
+        ],
+        [
+          5380,
+          196608,
+          0
+        ],
+        [
+          28672,
+          163840,
+          0
+        ],
+        [
+          12806,
+          98304,
+          0
+        ],
+        [
+          16902,
+          196608,
+          0
+        ]
+      ],
+      "outputs": [
+        61603840,
+        114556928,
+        56623104,
+        7602176,
+        101974016,
+        1310720
+      ]
+    },
+    "circuits": {
+      "unitary": {
+        "total_qubits": 26,
+        "toffoli_like": 40,
+        "measurement_bits": 0,
+        "peak_live_products": 12,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "depth": 7,
+        "sha256": "da2c957d955aca7789dc88d19ec3166ddfe1e1f6c8969eb7043f3e0d17a4726d",
+        "exact_branch_phase_coefficients": 0,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 294,
+          "CCX": 40,
+          "X": 8
+        },
+        "local_q2t": 27040
+      },
+      "hmr": {
+        "total_qubits": 26,
+        "toffoli_like": 20,
+        "measurement_bits": 20,
+        "peak_live_products": 12,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "depth": 7,
+        "sha256": "5176e12e585686128237bf3ec256cf75f499c97fd7f1a5b21a9575bae39fcd0f",
+        "exact_branch_phase_coefficients": 20,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 294,
+          "CCX": 20,
+          "X": 8,
+          "HMR": 20,
+          "CZ": 20
+        },
+        "local_q2t": 13520
+      }
+    }
+  },
+  "hyperplanes": {
+    "seed": 83506,
+    "search": {
+      "initial": [
+        18,
+        474
+      ],
+      "final": [
+        18,
+        394
+      ],
+      "sweeps": [
+        [
+          [
+            18,
+            474
+          ],
+          [
+            18,
+            409
+          ]
+        ],
+        [
+          [
+            18,
+            409
+          ],
+          [
+            18,
+            399
+          ]
+        ],
+        [
+          [
+            18,
+            399
+          ],
+          [
+            18,
+            394
+          ]
+        ],
+        [
+          [
+            18,
+            394
+          ],
+          [
+            18,
+            394
+          ]
+        ]
+      ],
+      "proposals": 16100
+    },
+    "all_seeds": [
+      {
+        "seed": 83500,
+        "objective": [
+          18,
+          405
+        ]
+      },
+      {
+        "seed": 83501,
+        "objective": [
+          18,
+          405
+        ]
+      },
+      {
+        "seed": 83502,
+        "objective": [
+          18,
+          404
+        ]
+      },
+      {
+        "seed": 83503,
+        "objective": [
+          18,
+          398
+        ]
+      },
+      {
+        "seed": 83504,
+        "objective": [
+          18,
+          406
+        ]
+      },
+      {
+        "seed": 83505,
+        "objective": [
+          18,
+          400
+        ]
+      },
+      {
+        "seed": 83506,
+        "objective": [
+          18,
+          394
+        ]
+      },
+      {
+        "seed": 83507,
+        "objective": [
+          18,
+          394
+        ]
+      }
+    ],
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          2,
+          4,
+          16
+        ],
+        [
+          8,
+          22,
+          144
+        ],
+        [
+          10,
+          66,
+          256
+        ],
+        [
+          16,
+          34,
+          72
+        ],
+        [
+          26,
+          106,
+          32
+        ],
+        [
+          32,
+          76,
+          130
+        ],
+        [
+          54,
+          68,
+          24
+        ],
+        [
+          58,
+          92,
+          1024
+        ],
+        [
+          88,
+          30810,
+          512
+        ],
+        [
+          96,
+          5208,
+          4
+        ],
+        [
+          3676,
+          98986,
+          8192
+        ],
+        [
+          20478,
+          98986,
+          0
+        ],
+        [
+          253950,
+          98986,
+          522
+        ],
+        [
+          671336,
+          246434,
+          67620
+        ],
+        [
+          50082,
+          1193848,
+          263168
+        ],
+        [
+          1606634,
+          145164,
+          542208
+        ],
+        [
+          2144008,
+          5774186,
+          557056
+        ],
+        [
+          1546024,
+          6469802,
+          0
+        ],
+        [
+          11764504,
+          7371176,
+          0
+        ]
+      ],
+      "outputs": [
+        53579014,
+        49283228,
+        23081282,
+        7581440,
+        46417922,
+        38215788
+      ]
+    },
+    "circuits": {
+      "unitary": {
+        "total_qubits": 32,
+        "toffoli_like": 38,
+        "measurement_bits": 0,
+        "peak_live_products": 18,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          38,
+          38,
+          38,
+          38
+        ],
+        "depth": 14,
+        "sha256": "19ce0d06f3860d0b9f54f1cda49516942c4700d3cacf7621fc98ce72e62d4e1e",
+        "exact_branch_phase_coefficients": 0,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 380,
+          "CCX": 38
+        },
+        "local_q2t": 38912
+      },
+      "hmr": {
+        "total_qubits": 32,
+        "toffoli_like": 19,
+        "measurement_bits": 19,
+        "peak_live_products": 18,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "depth": 14,
+        "sha256": "b8f810a4cd82af56dd4210825e23007205c20d595967256822970d7ace7d1da1",
+        "exact_branch_phase_coefficients": 19,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 380,
+          "CCX": 19,
+          "HMR": 19,
+          "CZ": 19
+        },
+        "local_q2t": 19456
+      }
+    }
+  },
+  "hyperplanes-portfolio-wide": {
+    "seed": 83500,
+    "search": {
+      "initial": [
+        19,
+        466
+      ],
+      "final": [
+        19,
+        388
+      ],
+      "sweeps": [
+        [
+          [
+            19,
+            466
+          ],
+          [
+            19,
+            401
+          ]
+        ],
+        [
+          [
+            19,
+            401
+          ],
+          [
+            19,
+            388
+          ]
+        ],
+        [
+          [
+            19,
+            388
+          ],
+          [
+            19,
+            388
+          ]
+        ]
+      ],
+      "proposals": 12076
+    },
+    "all_seeds": [
+      {
+        "seed": 83500,
+        "objective": [
+          19,
+          388
+        ]
+      },
+      {
+        "seed": 83501,
+        "objective": [
+          19,
+          409
+        ]
+      },
+      {
+        "seed": 83502,
+        "objective": [
+          19,
+          404
+        ]
+      },
+      {
+        "seed": 83503,
+        "objective": [
+          19,
+          398
+        ]
+      },
+      {
+        "seed": 83504,
+        "objective": [
+          19,
+          399
+        ]
+      },
+      {
+        "seed": 83505,
+        "objective": [
+          19,
+          402
+        ]
+      },
+      {
+        "seed": 83506,
+        "objective": [
+          19,
+          405
+        ]
+      },
+      {
+        "seed": 83507,
+        "objective": [
+          19,
+          406
+        ]
+      }
+    ],
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          8,
+          22,
+          0
+        ],
+        [
+          10,
+          66,
+          0
+        ],
+        [
+          16,
+          34,
+          160
+        ],
+        [
+          26,
+          106,
+          0
+        ],
+        [
+          32,
+          76,
+          8
+        ],
+        [
+          54,
+          68,
+          0
+        ],
+        [
+          58,
+          92,
+          2048
+        ],
+        [
+          56,
+          24664,
+          0
+        ],
+        [
+          88,
+          29712,
+          32
+        ],
+        [
+          96,
+          5162,
+          49160
+        ],
+        [
+          141252,
+          22180,
+          32896
+        ],
+        [
+          242144,
+          29046,
+          4360
+        ],
+        [
+          553842,
+          111094,
+          786434
+        ],
+        [
+          13664,
+          99478,
+          0
+        ],
+        [
+          312470,
+          160096,
+          1572868
+        ],
+        [
+          3589524,
+          1407840,
+          2105856
+        ],
+        [
+          13869846,
+          7782868,
+          576
+        ],
+        [
+          1081878,
+          33472708,
+          0
+        ]
+      ],
+      "outputs": [
+        52726914,
+        28053700,
+        4770176,
+        20977664,
+        18908318,
+        24175844
+      ]
+    },
+    "circuits": {
+      "unitary": {
+        "total_qubits": 33,
+        "toffoli_like": 38,
+        "measurement_bits": 0,
+        "peak_live_products": 19,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          38,
+          38,
+          38,
+          38
+        ],
+        "depth": 12,
+        "sha256": "9fa401bcdaa6aa43faec59d30021b311225586c514c7f26b122f10adea70cfd5",
+        "exact_branch_phase_coefficients": 0,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 388,
+          "CCX": 38
+        },
+        "local_q2t": 41382
+      },
+      "hmr": {
+        "total_qubits": 33,
+        "toffoli_like": 19,
+        "measurement_bits": 19,
+        "peak_live_products": 19,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "depth": 12,
+        "sha256": "f405c1e83edc9b7bea83a6e5d380f25c3410aa32ba9752e0c145d996b1d99287",
+        "exact_branch_phase_coefficients": 19,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 388,
+          "CCX": 19,
+          "HMR": 19,
+          "CZ": 19
+        },
+        "local_q2t": 20691
+      }
+    }
+  },
+  "hyperplanes-prefer": {
+    "seed": 83500,
+    "search": {
+      "initial": [
+        18,
+        444
+      ],
+      "final": [
+        18,
+        341
+      ],
+      "sweeps": [
+        [
+          [
+            18,
+            444
+          ],
+          [
+            18,
+            375
+          ]
+        ],
+        [
+          [
+            18,
+            375
+          ],
+          [
+            18,
+            345
+          ]
+        ],
+        [
+          [
+            18,
+            345
+          ],
+          [
+            18,
+            341
+          ]
+        ],
+        [
+          [
+            18,
+            341
+          ],
+          [
+            18,
+            341
+          ]
+        ]
+      ],
+      "proposals": 16091
+    },
+    "all_seeds": [
+      {
+        "seed": 83500,
+        "objective": [
+          18,
+          341
+        ]
+      },
+      {
+        "seed": 83501,
+        "objective": [
+          18,
+          342
+        ]
+      },
+      {
+        "seed": 83502,
+        "objective": [
+          18,
+          342
+        ]
+      },
+      {
+        "seed": 83503,
+        "objective": [
+          18,
+          344
+        ]
+      },
+      {
+        "seed": 83504,
+        "objective": [
+          18,
+          341
+        ]
+      },
+      {
+        "seed": 83505,
+        "objective": [
+          18,
+          350
+        ]
+      },
+      {
+        "seed": 83506,
+        "objective": [
+          18,
+          347
+        ]
+      },
+      {
+        "seed": 83507,
+        "objective": [
+          18,
+          343
+        ]
+      }
+    ],
+    "chart": {
+      "n": 6,
+      "gates": [
+        [
+          2,
+          4,
+          0
+        ],
+        [
+          58,
+          92,
+          0
+        ],
+        [
+          60,
+          94,
+          2
+        ],
+        [
+          8,
+          22,
+          576
+        ],
+        [
+          32,
+          76,
+          1024
+        ],
+        [
+          54,
+          68,
+          2560
+        ],
+        [
+          10,
+          66,
+          16
+        ],
+        [
+          16,
+          34,
+          8328
+        ],
+        [
+          56,
+          18443,
+          4104
+        ],
+        [
+          96,
+          27658,
+          0
+        ],
+        [
+          88,
+          9275,
+          174
+        ],
+        [
+          16712,
+          163840,
+          2
+        ],
+        [
+          29096,
+          98320,
+          0
+        ],
+        [
+          12512,
+          196624,
+          264192
+        ],
+        [
+          28672,
+          163840,
+          0
+        ],
+        [
+          12908,
+          98320,
+          69632
+        ],
+        [
+          17004,
+          196624,
+          0
+        ],
+        [
+          9585680,
+          4211364,
+          6291456
+        ],
+        [
+          25322066,
+          58034,
+          0
+        ]
+      ],
+      "outputs": [
+        42607368,
+        50543368,
+        22282240,
+        19208194,
+        13703170,
+        1050626
+      ]
+    },
+    "circuits": {
+      "unitary": {
+        "total_qubits": 32,
+        "toffoli_like": 38,
+        "measurement_bits": 0,
+        "peak_live_products": 18,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          38,
+          38,
+          38,
+          38
+        ],
+        "depth": 8,
+        "sha256": "587d4fd89b79f1f4e7adef936588e2abadeb2055ca6b4d5c9c536b056e68a8ff",
+        "exact_branch_phase_coefficients": 0,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 329,
+          "CCX": 38,
+          "X": 8
+        },
+        "local_q2t": 38912
+      },
+      "hmr": {
+        "total_qubits": 32,
+        "toffoli_like": 19,
+        "measurement_bits": 19,
+        "peak_live_products": 18,
+        "shots": 16384,
+        "value_errors": 0,
+        "phase_errors": 0,
+        "restoration_errors": 0,
+        "active_toffoli": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "depth": 8,
+        "sha256": "ce0e45be59ab70e8004d8889fc5a46410f747151bbd1583a39538e1d09207e31",
+        "exact_branch_phase_coefficients": 19,
+        "literal_gate_counts": {
+          "APPEND_TO_REGISTER": 12,
+          "REGISTER": 2,
+          "CX": 329,
+          "CCX": 19,
+          "X": 8,
+          "HMR": 19,
+          "CZ": 19
+        },
+        "local_q2t": 19456
+      }
+    }
+  }
+}

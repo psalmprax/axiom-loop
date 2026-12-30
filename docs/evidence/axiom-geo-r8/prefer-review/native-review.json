@@ -1,0 +1,576 @@
+{
+  "results": {
+    "baseline20": {
+      "chart": {
+        "n": 6,
+        "gates": [
+          [
+            2,
+            4,
+            32
+          ],
+          [
+            58,
+            92,
+            24
+          ],
+          [
+            60,
+            94,
+            0
+          ],
+          [
+            8,
+            22,
+            512
+          ],
+          [
+            32,
+            76,
+            1024
+          ],
+          [
+            54,
+            68,
+            2560
+          ],
+          [
+            10,
+            66,
+            16
+          ],
+          [
+            16,
+            34,
+            192
+          ],
+          [
+            56,
+            26657,
+            4288
+          ],
+          [
+            96,
+            19554,
+            152
+          ],
+          [
+            88,
+            9337,
+            6
+          ],
+          [
+            24888,
+            163840,
+            0
+          ],
+          [
+            20920,
+            98304,
+            0
+          ],
+          [
+            12416,
+            196608,
+            262144
+          ],
+          [
+            2944,
+            163840,
+            0
+          ],
+          [
+            7844,
+            98304,
+            0
+          ],
+          [
+            5412,
+            196608,
+            0
+          ],
+          [
+            20520,
+            163840,
+            0
+          ],
+          [
+            12846,
+            98304,
+            0
+          ],
+          [
+            25094,
+            196608,
+            0
+          ]
+        ],
+        "outputs": [
+          61603840,
+          114294784,
+          56623104,
+          7340032,
+          101711872,
+          1048576
+        ]
+      },
+      "search": {
+        "initial": 440,
+        "final": 310,
+        "sweeps": [
+          [
+            440,
+            350
+          ],
+          [
+            350,
+            318
+          ],
+          [
+            318,
+            310
+          ],
+          [
+            310,
+            310
+          ]
+        ],
+        "proposals": 17761
+      },
+      "seed": 83027,
+      "all_seeds": [
+        {
+          "seed": 83021,
+          "cost": 316
+        },
+        {
+          "seed": 83022,
+          "cost": 330
+        },
+        {
+          "seed": 83023,
+          "cost": 320
+        },
+        {
+          "seed": 83024,
+          "cost": 322
+        },
+        {
+          "seed": 83025,
+          "cost": 312
+        },
+        {
+          "seed": 83026,
+          "cost": 320
+        },
+        {
+          "seed": 83027,
+          "cost": 310
+        },
+        {
+          "seed": 83028,
+          "cost": 326
+        }
+      ],
+      "circuits": {
+        "unitary-naive": {
+          "input_qubits": 6,
+          "output_qubits": 6,
+          "temporary_product_qubits": 20,
+          "scratch_qubits": 2,
+          "total_qubits": 34,
+          "toffoli_like": 40,
+          "measurement_bits": 0,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "depth": 4,
+          "sha256": "ca4fe3d84eacbd6c7722ae3a2ac97c78c5b2cfbcbb3beabeedd616d787059b0a",
+          "exact_branch_phase_coefficients": 0,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 866,
+            "CCX": 40,
+            "X": 8
+          }
+        },
+        "unitary-rebased": {
+          "total_qubits": 34,
+          "toffoli_like": 40,
+          "measurement_bits": 0,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "depth": 4,
+          "sha256": "5d7c504ec6fef0927d59a81a0fa967bfd5f3be8649a8565cd3d2ff23b5664b4a",
+          "exact_branch_phase_coefficients": 0,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 302,
+            "CCX": 40,
+            "X": 8
+          }
+        },
+        "hmr-naive": {
+          "input_qubits": 6,
+          "output_qubits": 6,
+          "temporary_product_qubits": 20,
+          "scratch_qubits": 2,
+          "total_qubits": 34,
+          "toffoli_like": 20,
+          "measurement_bits": 20,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "depth": 4,
+          "sha256": "be595c1ee726a71636b746a8ec33aeeca09de3dae16f35e23510fb923baf1991",
+          "exact_branch_phase_coefficients": 20,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 866,
+            "CCX": 20,
+            "X": 8,
+            "HMR": 20,
+            "CZ": 20
+          }
+        },
+        "hmr-rebased": {
+          "total_qubits": 34,
+          "toffoli_like": 20,
+          "measurement_bits": 20,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            20,
+            20,
+            20,
+            20
+          ],
+          "depth": 4,
+          "sha256": "de9514ff87c9de3443794afce1aa154e6b53ecccb1ff2314bb6753723f561534",
+          "exact_branch_phase_coefficients": 20,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 302,
+            "CCX": 20,
+            "X": 8,
+            "HMR": 20,
+            "CZ": 20
+          }
+        }
+      }
+    },
+    "candidate19": {
+      "chart": {
+        "n": 6,
+        "gates": [
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            58,
+            92,
+            128
+          ],
+          [
+            60,
+            94,
+            162
+          ],
+          [
+            8,
+            22,
+            192
+          ],
+          [
+            32,
+            76,
+            1024
+          ],
+          [
+            54,
+            68,
+            2048
+          ],
+          [
+            10,
+            66,
+            16
+          ],
+          [
+            16,
+            34,
+            8192
+          ],
+          [
+            56,
+            19107,
+            4100
+          ],
+          [
+            96,
+            27778,
+            136
+          ],
+          [
+            88,
+            9755,
+            34
+          ],
+          [
+            16704,
+            163840,
+            0
+          ],
+          [
+            28960,
+            98324,
+            0
+          ],
+          [
+            12384,
+            196628,
+            264192
+          ],
+          [
+            28680,
+            163840,
+            0
+          ],
+          [
+            12876,
+            98324,
+            0
+          ],
+          [
+            16964,
+            196628,
+            8192
+          ],
+          [
+            9593878,
+            4280964,
+            2097184
+          ],
+          [
+            29577950,
+            57878,
+            0
+          ]
+        ],
+        "outputs": [
+          42599332,
+          54667684,
+          18088448,
+          23333376,
+          13641728,
+          1050624
+        ]
+      },
+      "search": {
+        "initial": 444,
+        "final": 348,
+        "sweeps": [
+          [
+            444,
+            368
+          ],
+          [
+            368,
+            349
+          ],
+          [
+            349,
+            348
+          ],
+          [
+            348,
+            348
+          ]
+        ],
+        "proposals": 16077
+      },
+      "seed": 83021,
+      "all_seeds": [
+        {
+          "seed": 83021,
+          "cost": 348
+        },
+        {
+          "seed": 83022,
+          "cost": 374
+        },
+        {
+          "seed": 83023,
+          "cost": 352
+        },
+        {
+          "seed": 83024,
+          "cost": 360
+        },
+        {
+          "seed": 83025,
+          "cost": 358
+        },
+        {
+          "seed": 83026,
+          "cost": 348
+        },
+        {
+          "seed": 83027,
+          "cost": 353
+        },
+        {
+          "seed": 83028,
+          "cost": 366
+        }
+      ],
+      "circuits": {
+        "unitary-naive": {
+          "input_qubits": 6,
+          "output_qubits": 6,
+          "temporary_product_qubits": 19,
+          "scratch_qubits": 2,
+          "total_qubits": 33,
+          "toffoli_like": 38,
+          "measurement_bits": 0,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "depth": 8,
+          "sha256": "7840ba3da25f869095ba6a6746a791eb2fe405285a2ef1ec6f088ae1f5d29a4e",
+          "exact_branch_phase_coefficients": 0,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 892,
+            "CCX": 38,
+            "X": 8
+          }
+        },
+        "unitary-rebased": {
+          "total_qubits": 33,
+          "toffoli_like": 38,
+          "measurement_bits": 0,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "depth": 8,
+          "sha256": "44d5cd9a9a45d967438e523fbbb71619e2ee0d019051c6d2574eac0ea05931b7",
+          "exact_branch_phase_coefficients": 0,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 340,
+            "CCX": 38,
+            "X": 8
+          }
+        },
+        "hmr-naive": {
+          "input_qubits": 6,
+          "output_qubits": 6,
+          "temporary_product_qubits": 19,
+          "scratch_qubits": 2,
+          "total_qubits": 33,
+          "toffoli_like": 19,
+          "measurement_bits": 19,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "depth": 8,
+          "sha256": "c1f0fbffe79758e4b7c8e5e1bde82615b3721e778102894b591935d14a3829cd",
+          "exact_branch_phase_coefficients": 19,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 892,
+            "CCX": 19,
+            "X": 8,
+            "HMR": 19,
+            "CZ": 19
+          }
+        },
+        "hmr-rebased": {
+          "total_qubits": 33,
+          "toffoli_like": 19,
+          "measurement_bits": 19,
+          "shots": 16384,
+          "value_errors": 0,
+          "phase_errors": 0,
+          "restoration_errors": 0,
+          "active_toffoli": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "depth": 8,
+          "sha256": "aef64c30c5a6b4bef6e0cc2235e4592f3f5287135eb15ab54f1410de1972b25f",
+          "exact_branch_phase_coefficients": 19,
+          "literal_gate_counts": {
+            "APPEND_TO_REGISTER": 12,
+            "REGISTER": 2,
+            "CX": 340,
+            "CCX": 19,
+            "X": 8,
+            "HMR": 19,
+            "CZ": 19
+          }
+        }
+      }
+    }
+  },
+  "negative_control_rejected": true,
+  "kickmix_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "scope": "local GF64 inverse; not integrated in full decoder"
+}
