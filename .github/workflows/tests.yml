@@ -1,5 +1,6 @@
 name: CPU regression
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [stage]
@@ -24,6 +25,10 @@ jobs:
           sudo apt-get install -y libgmp-dev
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
           python -m pip install -r requirements-test.txt
+      - name: Record checked-out revision and acceptance fingerprint
+        run: |
+          git rev-parse HEAD
+          python -c 'import json; print(json.load(open("runs/representation/acceptance.json"))["about"]["source"])'
       - name: Build native engine and run frozen historical tests
         run: bash scripts/test_projects.sh
   current-research:
