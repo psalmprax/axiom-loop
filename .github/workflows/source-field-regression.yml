@@ -1,0 +1,18 @@
+name: Source and field regression
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/partial-shtuka-bridge/**'
+      - '.github/workflows/source-field-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/partial-shtuka-bridge/source_operators.py
+      - run: python3 research/partial-shtuka-bridge/reversible_field.py
+        if: always()
