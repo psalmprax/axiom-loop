@@ -1,0 +1,30 @@
+name: Shtuka equation regression
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/partial-shtuka-bridge/**'
+      - '.github/workflows/shtuka-equations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: research/partial-shtuka-bridge
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Combined regression
+        run: python benchmark_equations.py
+      - name: Scalable synthesis audit
+        if: always()
+        run: python audit_scalable.py
+      - name: General semilinear regression
+        if: always()
+        run: python general_semilinear.py
