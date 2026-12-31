@@ -1,0 +1,35 @@
+{
+  "actual_sha256": "53774c317ee366f62ee8877295fac3eec0949f82aea324f3b97265f830593409",
+  "basis": "x",
+  "circuit_sha256": "260b0cced9f8bbcd208de57d3d39e24be8dd4fa2cc4e2994743034240f6d603f",
+  "correlated_decode_ns": 398733463,
+  "correlated_prediction_sha256": "c139433d0dad373478d09b706ce0d151fd481accf4c6dc31d36e2da27c0e9ac1",
+  "counts": {
+    "correlated": 75,
+    "correlated_only_failure": 3,
+    "fallback": 26970,
+    "gtc_only_failure": 1,
+    "gtc_order2": 73,
+    "unique_queries": 66491
+  },
+  "distance": 5,
+  "gtc_commit": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+  "gtc_lookup_decode_ns": 1440015388,
+  "gtc_prediction_sha256": "6caf85d6ccf6f5922a72b7259071c70eeadca87961ab4107d4821d805e42a195",
+  "gtc_source_pins": {
+    "native/correlated_detector/order3.cpp": "ef44d9ccf07f9fbf5d0b0e4ca27387f3f503ad484262ba7f5143f32c4ef69ff7",
+    "src/axiom_gtc/categorical_order_decoder.py": "23b119671bd5111a77b7d384c91185a8ddbe6334a3d87acab3a2dd68de156866"
+  },
+  "paired_one_sided_pvalue": 0.3125,
+  "passed": true,
+  "physical_locations": 1484,
+  "scope": "Experimental d5 actual GTC order2 with correlated fallback; full fault shots.\nNo exact physical-order posterior claim for larger codes (zero-signature fault\noutcomes are marginalized by GTC). Frozen source pins as d3 adapter.\n",
+  "seed": 20270101210401,
+  "shots": 200000,
+  "syndrome_sha256": "a5d5e0495f7075a715e92a4ac4ffb5f0bfef0d5325a2415529438db6b73db002",
+  "upper_each_alpha_0.0125": {
+    "correlated": 0.0004843026461878798,
+    "gtc_order2": 0.000473008328832214
+  },
+  "wall_seconds": 2.129018058999918
+}

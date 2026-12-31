@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "prior_summary_sha256": "9edd34358f0ecccdd8d3a480b631eb0c51456febc26f3e3f1d385e65fe45c349",
+  "prior_release_sha256": "92768b4b19ec8ebe6fbae3b93bc61ab6c0b009855ddbacbee24dea6bca1813c6",
+  "prior_problem_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "rows": [
+    {
+      "distance": 13,
+      "joint_upper": "1",
+      "target_met": false,
+      "physical": 3370000000,
+      "actual_per_basis": [
+        {
+          "basis": "x",
+          "circuit_sha256": "c92ebc4e761a0acbfd89815ddf15ea65470d5f143d7fc03d5d020cc34735e905",
+          "source_receipt_sha256": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+          "actual_location_counts": {
+            "reset_locations": 2521,
+            "ticks": 65,
+            "gate_2q_locations": 8112,
+            "idle_tick_locations": 3328,
+            "readout_locations": 2353,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 4874,
+            "3": 3328,
+            "15": 8112
+          },
+          "per_memory_upper": "8588581915104669436427471670391111210813140147064136421327365100740316732111/48895620489738174828595054015071945310130000000000000000000000000000000000000000"
+        },
+        {
+          "basis": "z",
+          "circuit_sha256": "052fd7692f7bdba7d26bdb614ceb9951e7af5133e12d1c5c059ab27667233e8b",
+          "source_receipt_sha256": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f",
+          "actual_location_counts": {
+            "reset_locations": 2521,
+            "ticks": 65,
+            "gate_2q_locations": 8112,
+            "idle_tick_locations": 3328,
+            "readout_locations": 2353,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 4874,
+            "3": 3328,
+            "15": 8112
+          },
+          "per_memory_upper": "17125918280836090842280704361661884907720065844076152192925203249396649527689/97791572681719783964813176895117676515150000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "distance": 31,
+      "joint_upper": "92325757592253105792223676496047052524105415210361356622717016962813940338078779865013107500852429645824870313/5858074388966580021853844756479276336160178086513622817853915680303937092889120000000000000000000000000000000000",
+      "target_met": false,
+      "physical": 19210000000,
+      "actual_per_basis": [
+        {
+          "basis": "x",
+          "circuit_sha256": "9521fc11dd86a7fc1018a683a9080e4bf879a6083e36f257dfbb64c5253ff3b3",
+          "source_receipt_sha256": "46448f1efb0fc5435e61462a3b0d6b7bd722627badbc38abc596d0e49d509500",
+          "actual_location_counts": {
+            "reset_locations": 31681,
+            "ticks": 155,
+            "gate_2q_locations": 115320,
+            "idle_tick_locations": 36394,
+            "readout_locations": 30721,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 62402,
+            "3": 36394,
+            "15": 115320
+          },
+          "per_memory_upper": "19079443267182422459344836846228420788539051920570484275985548553775377/24203459234095625186723366764560823938880000000000000000000000000000000000000000"
+        },
+        {
+          "basis": "z",
+          "circuit_sha256": "4dc8a8c98a56a09f812b9115844c8f384ef963a67ce093983cf4cea564db931e",
+          "source_receipt_sha256": "5b2e3f2c504bcecfbdd3cb15518ffb380e94195df300fad2f5cdc35486114f5d",
+          "actual_location_counts": {
+            "reset_locations": 31681,
+            "ticks": 155,
+            "gate_2q_locations": 115320,
+            "idle_tick_locations": 36394,
+            "readout_locations": 30721,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 62402,
+            "3": 36394,
+            "15": 115320
+          },
+          "per_memory_upper": "19066243553560463678290718836955321148323990556585158917695364776547891/24203459234100963878640099658281019278650000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "distance": 41,
+      "joint_upper": "342214450986445418388323692005795250022602212240149428146503722164447/9681324027121225347578550581478602292581000000000000000000000000000000000",
+      "target_met": false,
+      "physical": 33610000000,
+      "actual_per_basis": [
+        {
+          "basis": "x",
+          "circuit_sha256": "c6a957cb3c63854745571ed11a9d82b7d89723043166e9793fc4db18fde4ba14",
+          "source_receipt_sha256": "4edd4625c1ba0b13fa86e61ac8e32468dbf8214b2d418f31b38f84fa948c0b03",
+          "actual_location_counts": {
+            "reset_locations": 72241,
+            "ticks": 205,
+            "gate_2q_locations": 268960,
+            "idle_tick_locations": 80524,
+            "readout_locations": 70561,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 142802,
+            "3": 80524,
+            "15": 268960
+          },
+          "per_memory_upper": "171135202253149702437145094294672253693763821501024328005289956108801/96813240271212253475785505814786022925810000000000000000000000000000000000000000"
+        },
+        {
+          "basis": "z",
+          "circuit_sha256": "0a1e9ca52dc70b2072a65199f78fb63a04ec40e0c719c74f3ecc569f0b2a7b2b",
+          "source_receipt_sha256": "ed174e276a091f98b48eb59618f8ce5e489c86de230fe7bf27537451b8a70afe",
+          "actual_location_counts": {
+            "reset_locations": 72241,
+            "ticks": 205,
+            "gate_2q_locations": 268960,
+            "idle_tick_locations": 80524,
+            "readout_locations": 70561,
+            "gate_1q_locations": 0
+          },
+          "categorical_locations": {
+            "1": 142802,
+            "3": 80524,
+            "15": 268960
+          },
+          "per_memory_upper": "85539624366647857975589298855561498164419195369562550070606883027823/48406620135606126737892752907393011462905000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual prior direct native RX/MRX circuit physical categorical model independently reconstructed, exact source pins and arithmetic normalization. No independent full d41 transfer replay, hardware or new target claim."
+}

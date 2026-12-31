@@ -1,0 +1,41 @@
+{
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "passed": true,
+  "identity": "Pr(error after toggle) = epsilon + (1-2 epsilon) Pr(error before toggle)",
+  "logical_union_floor": "if this is a common mode across the workload, union risk is at least epsilon, not N*epsilon; independence cannot be inferred",
+  "conditional_model": "unobserved independent detector-silent logical toggle",
+  "target_joint": "1/100000000000000000000000",
+  "scenarios": [
+    {
+      "hypothetical_silent_toggle_probability": "1/1000",
+      "minimum_error": "1/1000",
+      "compatible_with_target": false,
+      "note": "not sufficient for success, only a necessary condition in this model"
+    },
+    {
+      "hypothetical_silent_toggle_probability": "1/1000000",
+      "minimum_error": "1/1000000",
+      "compatible_with_target": false,
+      "note": "not sufficient for success, only a necessary condition in this model"
+    },
+    {
+      "hypothetical_silent_toggle_probability": "1/1000000000000",
+      "minimum_error": "1/1000000000000",
+      "compatible_with_target": false,
+      "note": "not sufficient for success, only a necessary condition in this model"
+    },
+    {
+      "hypothetical_silent_toggle_probability": "1/100000000000000000000000",
+      "minimum_error": "1/100000000000000000000000",
+      "compatible_with_target": true,
+      "note": "not sufficient for success, only a necessary condition in this model"
+    },
+    {
+      "hypothetical_silent_toggle_probability": "1/1000000000000000000000000",
+      "minimum_error": "1/1000000000000000000000000",
+      "compatible_with_target": true,
+      "note": "not sufficient for success, only a necessary condition in this model"
+    }
+  ],
+  "exact_checks": 505
+}

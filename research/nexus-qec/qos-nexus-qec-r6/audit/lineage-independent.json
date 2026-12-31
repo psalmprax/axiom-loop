@@ -1,0 +1,393 @@
+{
+  "passed": true,
+  "producer_summary_sha256": "cdabc3881a61e3e3d95a78e9c112475ff5f03efa01c783ad77569f1a571e1dc6",
+  "parent_checkpoint": "8ff5daf3ec3bc53aa002abf8949a30d2e121cc7001549815166ffffeb3a230c5",
+  "child_checkpoint": "eb3d46fc1a90d32662e30408fc77a1540f3a2077b7cd58608c20983cc80e64b9",
+  "parent_unchanged": true,
+  "parent_admitted_baseline": {
+    "h": 1,
+    "kind": "twisted_periodic",
+    "rounds": 8,
+    "s": 5,
+    "shots": 16000,
+    "w": 26
+  },
+  "parent_used_seeds": [
+    202701030701,
+    202701030711,
+    202701031710,
+    202701031720,
+    202701032704,
+    202701032714,
+    202701033713,
+    202701033723,
+    202701034702,
+    202701034712,
+    202701035711,
+    202701035721,
+    202701036705,
+    202701036715,
+    202701037714,
+    202701037724,
+    202701039901,
+    202701040910,
+    202701041904,
+    202701042913,
+    202701043902,
+    202701044911,
+    202701045905,
+    202701046914
+  ],
+  "child_declared_baseline_seed_panel": [
+    202701060101,
+    202701062104,
+    202701061110,
+    202701063113,
+    202701060211,
+    202701062214,
+    202701061220,
+    202701063223,
+    202701069901,
+    202701071904,
+    202701070910,
+    202701072913
+  ],
+  "child_old_parent_seed_replays": 0,
+  "initial_budget_completed": 2,
+  "final_completed": 4,
+  "delta_actual_calls": 2,
+  "final_state": "rollback_or_unchanged",
+  "child_fresh_holdout_executed": false,
+  "rows": [
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 5,
+        "shots": 16000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 5,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 64000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 7,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 424,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 2,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 428,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 5,
+        "shots": 16000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 5,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 64000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 4,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 448,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 5,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 395,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 21,
+        "shots": 16000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 21,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 64000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 2,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 407,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 1,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 446,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 21,
+        "shots": 16000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 21,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 64000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 4,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 423,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 3,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 399,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        }
+      ]
+    }
+  ],
+  "same_seed_samples_independently_replayed": 256000,
+  "scope": "Source-pinned explicit compatible geometry lineage, not general source migration. Previous verified incumbent inherited as baseline, exact model and source bytes verified; two new development seeds, no prior result seed reused. Final alternative did not obtain componentwise Pareto improvement, retained baseline, no holdout or promotion. Same-seed replay validates transcripts, not new independent observations."
+}

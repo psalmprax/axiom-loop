@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "producer_checkpoint_receipt_sha256": "3b387f9d1f05a946b837ba17e9d027aa7edb7491e647898ca64368afb8cff27e",
+  "rows": [
+    {
+      "config": {
+        "decoder": "correlated",
+        "geometry": "twisted"
+      },
+      "seed": 202701039901,
+      "artifact_sha256": "67f77b1cf57130ebc92a67dded5be7982cab7e5d0e35c9a8a174d72bbf53afc5",
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 25000,
+          "failures": 103,
+          "actual_block_samples": 25000
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 25000,
+          "failures": 2034,
+          "actual_block_samples": 25000
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 25000,
+          "failures": 107,
+          "actual_block_samples": 25000
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 25000,
+          "failures": 2070,
+          "actual_block_samples": 25000
+        }
+      ],
+      "actual_block_samples": 100000
+    },
+    {
+      "config": {
+        "decoder": "correlated",
+        "geometry": "planar_pair"
+      },
+      "seed": 202701039901,
+      "artifact_sha256": "a8f3bf849df5e2d8d4bc8d38597a5699ce4b3a77913f19c7d6ccd9a274d99e45",
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 25000,
+          "failures": 164,
+          "actual_block_samples": 50000
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 25000,
+          "failures": 3024,
+          "actual_block_samples": 50000
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 25000,
+          "failures": 235,
+          "actual_block_samples": 50000
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 25000,
+          "failures": 3196,
+          "actual_block_samples": 50000
+        }
+      ],
+      "actual_block_samples": 200000
+    }
+  ],
+  "actual_block_samples_replayed": 300000,
+  "scope": "Actual fresh baseline and admitted correlated geometry joint optimizer; independent source reconstruction and same-seed correlated decoder software samples. Order3 posterior alternatives not independently replayed in this receipt."
+}

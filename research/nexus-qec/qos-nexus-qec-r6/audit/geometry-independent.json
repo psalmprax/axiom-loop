@@ -1,0 +1,324 @@
+{
+  "passed": true,
+  "producer_receipt_sha256": "9232b4c3c0f1bf663e2ca9cc146e9333bf7b668ec95ab22e8de764c4902791ba",
+  "geometry_source_sha256": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87",
+  "rows": [
+    {
+      "config": {
+        "d": 5,
+        "kind": "planar_pair",
+        "rounds": 8,
+        "shots": 32000
+      },
+      "geometry": {
+        "distance": [
+          5,
+          5
+        ],
+        "logical": 2,
+        "physical_per_lane": 49
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1280,
+        "idle_tick_locations": 926,
+        "logical_lanes": 2,
+        "physical_per_logical": 49,
+        "physical_qubits": 98,
+        "readout_locations": 434,
+        "reset_locations": 482,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 256000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 8,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 1489,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 16,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 1410,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 5,
+        "shots": 32000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 5,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 128000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 7,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 860,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 8,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 817,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "d": 7,
+        "kind": "planar_pair",
+        "rounds": 8,
+        "shots": 32000
+      },
+      "geometry": {
+        "distance": [
+          7,
+          7
+        ],
+        "logical": 2,
+        "physical_per_lane": 97
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 2688,
+        "idle_tick_locations": 1518,
+        "logical_lanes": 2,
+        "physical_per_logical": 97,
+        "physical_qubits": 194,
+        "readout_locations": 866,
+        "reset_locations": 962,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 256000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 0,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 603,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 0,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 537,
+          "actual_samples_replayed": 64000,
+          "raw_hashes_match": true
+        }
+      ]
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 7,
+        "shots": 32000,
+        "w": 50
+      },
+      "geometry": {
+        "w": 50,
+        "h": 1,
+        "s": 7,
+        "data": 50,
+        "rank": [
+          24,
+          24
+        ],
+        "logical": 2,
+        "distance": [
+          7,
+          7
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1600,
+        "idle_tick_locations": 350,
+        "logical_lanes": 2,
+        "physical_per_logical": 50,
+        "physical_qubits": 100,
+        "readout_locations": 450,
+        "reset_locations": 500,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 128000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 0,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 258,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 32000,
+          "fails": 0,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 32000,
+          "fails": 258,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        }
+      ]
+    }
+  ],
+  "extra_d9_geometry": {
+    "w": 82,
+    "h": 1,
+    "s": 9,
+    "data": 82,
+    "rank": [
+      40,
+      40
+    ],
+    "logical": 2,
+    "distance": [
+      9,
+      9
+    ],
+    "pairing": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  "actual_native_samples_replayed": 768000,
+  "scope": "Actual same-distance two-lane comparisons, 8 rounds, native X reset/readout, explicit per-operation/idle/reset/readout model, separate X/Z and p=.001/.005. Finite empirical software samples only; no target or hardware assertion."
+}

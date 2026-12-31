@@ -1,0 +1,81 @@
+{
+  "actual_sha256": "c09f4c11f3ac585a6a23d8fcfff7c885fac37c85528b651474002bfad865f91d",
+  "basis": "x",
+  "catalogue_sha256": "221cf9808a5423d04f2864ca5d6f16bbaf106ea42810bf232f16e4b7e13b7f22",
+  "circuit_sha256": "b6c6bf40a6fb014ae4bc17165d6656e66675eee5f8645699b660cb0ced686c89",
+  "counts": {
+    "correlated": 2256,
+    "gtc_order2": 1837,
+    "integer_order2": 1837,
+    "ordinary": 2318,
+    "single_guard_corr": 2063
+  },
+  "decode_ns": {
+    "correlated": 257386025,
+    "gtc_order2": 4753636,
+    "integer_order2": 39035803,
+    "ordinary": 113121865,
+    "single_guard_corr": 21796422
+  },
+  "distance": 3,
+  "gtc_commit": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+  "gtc_fallback_shots": 1456,
+  "gtc_single_failed_on_supported": 0,
+  "gtc_single_unsupported": 0,
+  "gtc_source_pins": {
+    "native/correlated_detector/order3.cpp": "ef44d9ccf07f9fbf5d0b0e4ca27387f3f503ad484262ba7f5143f32c4ef69ff7",
+    "src/axiom_gtc/categorical_order_decoder.py": "23b119671bd5111a77b7d384c91185a8ddbe6334a3d87acab3a2dd68de156866"
+  },
+  "gtc_status_counts": {
+    "0": 13820
+  },
+  "gtc_vs_integer_table_disagreements": 0,
+  "integer_optimal_weighted_failure_mass_den225": 412438,
+  "integer_single_failed": 0,
+  "integer_table_entries": 13820,
+  "integer_table_sha256": "fc8663739acd24bb718462bfeb1edecb4ec16eb43f1968d53e8db6636a06b3eb",
+  "paired_alpha_each": 0.00625,
+  "paired_tests": {
+    "gtc_vs_ordinary": {
+      "baseline_only": 830,
+      "candidate_only": 349,
+      "one_sided_pvalue": 5.7644734911178644e-46
+    },
+    "guard_vs_correlated": {
+      "baseline_only": 211,
+      "candidate_only": 18,
+      "one_sided_pvalue": 2.987393763428558e-43
+    },
+    "integer_vs_correlated": {
+      "baseline_only": 705,
+      "candidate_only": 286,
+      "one_sided_pvalue": 9.233409504780967e-42
+    },
+    "integer_vs_ordinary": {
+      "baseline_only": 830,
+      "candidate_only": 349,
+      "one_sided_pvalue": 5.7644734911178644e-46
+    }
+  },
+  "passed": true,
+  "prediction_hashes": {
+    "correlated": "cf2178d357c29dd797e6368ecf02e598158404624e82fcc70c9a42df11eff3c1",
+    "gtc_order2": "a090cf4d5079df52a5467db1b3d12c797e3de3b197b8a8b35e2627e00de507d0",
+    "integer_order2": "a090cf4d5079df52a5467db1b3d12c797e3de3b197b8a8b35e2627e00de507d0",
+    "ordinary": "4ffac0bcccd376a997f2ca35dac325ff494cc1ad535c2857565457cdac9b992c",
+    "single_guard_corr": "9a8c8c1230daab3010757a6d866def77e9d05ebdbc53616ba0a7b05f0e8a9efd"
+  },
+  "scope": "exact integer MAP conditional on <=2 distinct physical categorical fault locations, not full-order MAP; actual pinned GTC nonzero-signature order2 compared on same catalogue; heldout full fault circuit samples, correlated fallback; no10M bound",
+  "seed": 20270101201455,
+  "shots": 1000000,
+  "simultaneous_95_upper_each": {
+    "correlated": 0.002381100683677522,
+    "gtc_order2": 0.00195019774443473,
+    "integer_order2": 0.00195019774443473,
+    "ordinary": 0.002444764061114678,
+    "single_guard_corr": 0.002182769888300138
+  },
+  "syndrome_sha256": "4f10039156ff8ee7918556f6464cf32cbc80a0995ef87ada7841a810ba5c8e40",
+  "unlisted_integer_fallback_shots": 1456,
+  "wall_seconds": 3.268266166000103
+}

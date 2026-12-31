@@ -1,0 +1,53 @@
+{
+  "adjacent_overlap_pairs": 251968,
+  "basis": "x",
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "distance": 31,
+  "edges": 86491,
+  "exact_overlap_pair_types": 84,
+  "exact_single_factor_types": 17,
+  "extraction_schedule_source_sha256": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a",
+  "finite_upper": "1576588130039283259979968341981/2000000000000000000000000000000000000000",
+  "native_source_sha256": "3d4d2b68aad5f4154976ecddc3c00665e96acd445778798536b1868c275efbcd",
+  "native_transfer_seconds": 36.529766447000156,
+  "new_graph_sha256": "b2aa0afbb4086a790bbebe4788faf95275d39e141a4a98907e0524b626a01d00",
+  "one_basis_10M_union_upper": "19079443267182422459344836846228420788539051920570484275985548553775377/2420345923409562518672336676456082393888000000000000000000000000000000000",
+  "optimized_native_X_reset_readout": true,
+  "oriented_quadrangles": 3502064,
+  "oriented_triangles": 658068,
+  "passed": true,
+  "per_memory_upper": "19079443267182422459344836846228420788539051920570484275985548553775377/24203459234095625186723366764560823938880000000000000000000000000000000000000000",
+  "per_memory_upper_float_display": 7.882940650196416e-10,
+  "physical_location_census": {
+    "gate_1q_locations": 0,
+    "gate_2q_locations": 115320,
+    "idle_tick_locations": 36394,
+    "readout_locations": 30721,
+    "reset_locations": 31681,
+    "ticks": 155
+  },
+  "physical_qubits": 1921,
+  "projected_detectors": 15360,
+  "projection": {
+    "categorical_location_counts": {
+      "1": 62402,
+      "3": 36394,
+      "15": 115320
+    },
+    "location_signature_sha256": "4d2b953fa19eb2d06dd9eab9b7ec96b8d286e5decd49b6d66d17e24d7eee99cd",
+    "total_alternatives": 1901384,
+    "zero_projected_alternatives": 535834
+  },
+  "r1_circuit_sha256": "9521fc11dd86a7fc1018a683a9080e4bf879a6083e36f257dfbb64c5253ff3b3",
+  "r2_graph_sha256": null,
+  "scope": "same projected integer-weight MWPM as R2; exact independent categorical occupancy and disjoint paired Markov transfer with all simple block cycle exclusions (triangles and quadrangles, intersection restored exactly); not full correlated decoder or hardware; no endpoint equivalence",
+  "shortest_logical_boundary_path": 31,
+  "single_row_norm_upper": "104975407/125000000",
+  "steps": 256,
+  "strict_pair_corrections": 503936,
+  "tail_factor": "41484531732383410569674465549917697756603/9681383693638250074689346705824329575552",
+  "tail_upper": "91432518083497675277908447108159857158519804912714737/24203459234095625186723366764560823938880000000000000000000000000000000000000000",
+  "target_5e_minus_31_pass": false,
+  "vertices": 16384,
+  "wall_seconds": 60.568262258999994
+}
