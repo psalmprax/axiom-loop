@@ -42,3 +42,5 @@ The generated arithmetic bank, component proofs and test sources are in research
     python3.13 research/langlands_ccx/bank/bank_r6.py /authorized/private/assets --width 887 --out /output/887 --compose
 
 The private native run requires hash-pinned original competition simulator, donor and prior component files; all source paths and SHA-256 pins are validated before execution. Original donor binaries and licensed simulator are not committed. Receipts under runs/langlands-ccx-r1 preserve exact outputs and cost metrics. No stage merge, competition submission or benchmark promotion.
+
+Both physical 32-head chains were serialized into 64 KMB files per width (32 forward and 32 inverse; on inverse replay use reverse file order) using `--compose --emit-chain`. Each literal file was read back into the original simulator and the frozen and fresh panels repeated exactly. All 128 file hashes and exact gate counts are bound in the per-width binary manifests. These are generated reconstruction circuits, not a submission-ready complete decoder; the downloadable archive contains the binaries, with no original donor or simulator.
