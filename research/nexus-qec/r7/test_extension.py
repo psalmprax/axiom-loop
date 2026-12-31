@@ -53,6 +53,16 @@ class Extension(unittest.TestCase):
         with self.assertRaises(ValueError):
             walk.bound(g,8)
 
+    def test_campaign_replay_order(self):
+        from unittest.mock import patch
+        from validate import compare
+        rows=[dict(config={"word":"2020"},seed=1,errors=0),
+              dict(config={"word":"0202"},seed=2,errors=1)]
+        with patch("validate.read",return_value={"jobs":rows}):
+            compare("campaign",{"jobs":rows[::-1]})
+            with self.assertRaises(ValueError):
+                compare("campaign",{"jobs":[{**rows[1],"errors":0},rows[0]]})
+
     def test_active_feedback(self):
         sim=AerSimulator(method="stabilizer",max_parallel_threads=1)
         fault=(0,0,5,"Y")

@@ -24,7 +24,14 @@ def strip_times(value):
 
 
 def compare(name,observed):
-    require(strip_times(observed)==strip_times(read(name)),"replay mismatch: "+name)
+    actual=strip_times(observed)
+    expected=strip_times(read(name))
+    if name=="campaign":
+        # Job IDs contain the environment-specific source path. Match the
+        # complete records by semantic config and seed, not job-ID order.
+        for value in (actual,expected):
+            value["jobs"].sort(key=lambda row:(json.dumps(row["config"],sort_keys=True),row["seed"]))
+    require(actual==expected,"replay mismatch: "+name)
 
 
 def core(receipt):
