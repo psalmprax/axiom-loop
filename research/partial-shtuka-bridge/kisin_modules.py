@@ -1,6 +1,6 @@
-"""Finite-height Frobenius modules on the Breuil–Kisin prism for Q_p.
+"""Finite-height Frobenius modules on Eisenstein Breuil–Kisin prisms.
 
-Work with integral polynomial presentations over Z_p[[u]], E=u-p and
+Work with integral polynomial presentations over Z_p[[u]], monic Eisenstein E and
 sigma(u)=u^p. Certificates are checked as identities of rational functions.
 """
 
@@ -47,13 +47,14 @@ def _slopes(coefficients, p):
     )
 
 
-def _order(f, p):
+def _order(f, divisor):
     poly = Poly(f, u, domain=QQ)
     if poly.is_zero:
         raise ValueError("singular Frobenius")
     order = 0
-    while not poly.eval(p):
-        poly = poly.exquo(Poly(u - p, u, domain=QQ))
+    divisor = Poly(divisor, u, domain=QQ)
+    while poly.rem(divisor).is_zero:
+        poly = poly.exquo(divisor)
         order += 1
     return order
 
@@ -82,11 +83,28 @@ class Certificate:
 class Kisin:
     p: int
     matrix: ImmutableMatrix
+    E: object = None
 
     def __post_init__(self):
         if type(self.p) is not int or not prime(self.p):
             raise ValueError("prime required")
+        f = Poly(u - self.p if self.E is None else self.E, u)
+        if (
+            f.degree() < 1
+            or f.LC() != 1
+            or f.domain.is_ZZ is not True
+            or any(c % self.p for c in f.all_coeffs()[1:])
+            or f.TC() % (self.p**2) == 0
+        ):
+            raise ValueError("monic Eisenstein polynomial required")
+        object.__setattr__(self, "E", f.as_expr())
         object.__setattr__(self, "matrix", _matrix(self.matrix))
+
+    def pullback(self, degree):
+        """Finite free morphism u -> v^degree, renaming v back to u."""
+        if type(degree) is not int or not 1 <= degree <= 32:
+            raise ValueError("cover degree must be between 1 and 32")
+        return Kisin(self.p, self.matrix.subs(u, u**degree), self.E.subs(u, u**degree))
 
     def certify(self, max_height):
         """Check integral E^h times inverse, plus the E-adic elementary divisors."""
@@ -96,11 +114,11 @@ class Kisin:
         if not A.det():
             raise ValueError("singular Frobenius")
         D = smith_normal_form(A, domain=QQ.poly_ring(u))
-        elementary = tuple(_order(d, p) for d in D.diagonal())
+        elementary = tuple(_order(d, self.E) for d in D.diagonal())
         h = max(elementary)
         if h > max_height:
             raise ValueError("height bound exceeded")
-        scale = (u - p) ** h
+        scale = self.E**h
         B = (scale * A.inv()).applyfunc(cancel)
         # E-adic orders alone miss vertical factors such as p. A denominator
         # with unit constant term is invertible in Z_p[[u]].
@@ -133,12 +151,16 @@ class Kisin:
         transformed = (G.inv() * right).applyfunc(cancel)
         if (G * transformed - right).applyfunc(cancel).is_zero_matrix is not True:
             raise ArithmeticError("failed semilinear gauge identity")
-        return Kisin(self.p, transformed)
+        return Kisin(self.p, transformed, self.E)
 
     def tensor(self, other):
-        if self.p != other.p or self.matrix.rows * other.matrix.rows > 8:
+        if (
+            self.p != other.p
+            or self.E != other.E
+            or self.matrix.rows * other.matrix.rows > 8
+        ):
             raise ValueError("incompatible prism or rank budget")
-        return Kisin(self.p, kronecker_product(self.matrix, other.matrix))
+        return Kisin(self.p, kronecker_product(self.matrix, other.matrix), self.E)
 
     def fibre(self, k):
         """Specialize u to zero and reduce the integral matrix modulo p^k."""
