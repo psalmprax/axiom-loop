@@ -7,6 +7,7 @@ on:
       - 'tests/test_nexus*.py'
       - 'docs/nexus_r1/**'
       - 'docs/nexus_r2/**'
+      - 'docs/nexus_r3/**'
       - '.github/workflows/nexus-core.yml'
   push:
     branches: [stage]
@@ -15,6 +16,7 @@ on:
       - 'tests/test_nexus*.py'
       - 'docs/nexus_r1/**'
       - 'docs/nexus_r2/**'
+      - 'docs/nexus_r3/**'
       - '.github/workflows/nexus-core.yml'
 permissions:
   contents: read
@@ -75,6 +77,20 @@ jobs:
           export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
           export NEXUS_R2_OUTPUT="$RUNNER_TEMP/nexus-r2-run"
           python -m pytest -q tests/test_nexus_r2*.py
+      - name: Execute eight public R3 studies and dependent handoffs
+        run: |
+          python -m axiom_loop.nexus.r3_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r3-run" --profile public --workers 6
+      - name: Verify R3 public receipts and exact controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R3_OUTPUT="$RUNNER_TEMP/nexus-r3-run"
+          export NEXUS_R3_LEARNING_OUTPUT="$NEXUS_R3_OUTPUT/study-artifacts/learning_r3"
+          export NEXUS_R3_STEM_RECEIPT="$NEXUS_R3_OUTPUT/study-artifacts/stem_r3/stem_r3/study.json"
+          python -m pytest -q tests/test_nexus_r3*.py
       - name: Preserve bounded evidence and explicit private-case exclusion
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,4 +99,6 @@ jobs:
           path: |
             ${{ runner.temp }}/nexus-run/*.json
             ${{ runner.temp }}/nexus-r2-run/*.json
+            ${{ runner.temp }}/nexus-r3-run/*.json
+            ${{ runner.temp }}/nexus-r3-run/study-artifacts/**/*.json
           if-no-files-found: warn

@@ -486,3 +486,12 @@ See [AXIOM Reversible Designer R5](docs/AXIOM_REVERSIBLE_DESIGNER_R5.md) for bli
 ### Consolidated R5 research checkpoint
 
 The sanitized public R5 checkpoint, its SHA-256 and stage-integration provenance are in [docs/evidence/checkpoints](docs/evidence/checkpoints/README.md). Optional standalone [joint phase/permutation compiler](research/r5-integrated/README.md) and [ideal photonic occupation geometry](research/r5-photon/README.md) remain separately executable research prototypes. To run the joint compiler tests from `research/r5-integrated`, include the LOOP repository root, matched APEDP repository root, SCIENTIA-X/GTC `src/` directories and LOOP `research/r5-independent` on `PYTHONPATH`. Photon tests need Python and NumPy only. These modules preserve the archive's original implementation and evidence; neither replaces the default simulator.
+
+### AXIOM-NEXUS R3
+
+[Cross-project verified representation and search](docs/nexus_r3/README.md):
+domain-preserving rational equivalence, exact GF4096 tensor symmetry quotient,
+lower-depth certified arithmetic, structural routing with independent holdouts,
+expanded synthetic law discovery, threshold evidence custody and a privately
+verified 887-qubit single-point locator component. No complete decoder or
+competition promotion.
