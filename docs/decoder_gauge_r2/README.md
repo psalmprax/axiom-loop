@@ -51,3 +51,13 @@ The same full matched 102,400-shot panel produced one identical value failure, z
 Raw SHA256 f2e94c43aea16615eeb31fc03f1a7bcfbeea78d6fafa1dd3efa5ca85fcee9716; gzip SHA256 f00f457e7ae04d7737ef852374543ce80990ebe0d2bf29103f7aa9e79891744f.
 
 Low-memory V4 uses original anchor backup + merged gauge coefficients (864 new bits), exact original fixed transform replay to restore masks, and same V3 scan selection. It has 125,340,974 literal operations and 106,892 classical bits; original 106,028. The 4,096-shot paired 512-batch verification and fresh 128-shot pilot passed, zero observed errors. Until the full V4 panel result is recorded, it remains a separate validated candidate, not an independently full-budget benchmark.
+
+## Final portfolio validation
+
+V4 full matched panel recovered the two interrupted original predetermined batches3/4 with exactly the same seeds. All 102,400 V4 native shots per arm passed the same statistical acceptance as source, with one pre-existing value failure and zero exclusive phase failures, all classical masks restored. Every V4/V3 candidate output digest and T total across all 50 matched batches is identical. The lower-memory version therefore ties the new complete local matched score benchmark, with 106,892 classical bits (only864 more than the original; 31.11% fewer than V3), 125,340,974 literal operations, 20.89158% fewer active instructions than R39+, and 21.89536% lower summed observed native time in this paired run. Its exact old anchor restoration has independent full finite proof and literal splice/lifecycle checks.
+
+Mode-only fresh4,096: both zero errors, 2,277 fewer candidate active T, score762499265979.4912→762497921977.8867; 46.87364% fewer executed instructions. Mode-only and V3 both preserve all exact stress union failure indices (1,992 signed cases per arm). Do not use any of these as full-domain fault-tolerant guarantees.
+
+Recommended portfolio: V3 / V4 tie on strongest matched score, V3 has lower measured active instruction count, V4 has near-original classical memory. Exact-mode-only is the runtime/storage candidate (approximately half native replay time in full matched run), with a still-improved matched score. Original 887Q and 889Q research candidates do not beat this score. Static CCX count unchanged; the savings are actual execution-time CCX/CCZ skips induced by exact classical gauge zero cells.
+
+The unmodified mode-only full-report CLI was also attempted at 4,096 shots and exit137 killed the process without a report. Do not equate the separate complete native-core receipts and bounded streaming reaction-depth audit with a successful full-report CLI.

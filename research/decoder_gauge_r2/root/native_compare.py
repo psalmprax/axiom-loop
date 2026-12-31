@@ -14,7 +14,7 @@ TASK_FN=None
 def run_task(i):return TASK_FN(i)
 def main():
  global TASK_FN
- p=argparse.ArgumentParser();p.add_argument('--shots',type=int,default=4096);p.add_argument('--batch',type=int,default=2048);p.add_argument('--seed',type=int,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--workers',type=int,default=1);p.add_argument('--only-batch',type=int);p.add_argument('--candidate',type=Path,default=ROOT/'root/adaptive.kmb');p.add_argument('--build',type=Path,default=ROOT/'root/build.json');args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--shots',type=int,default=4096);p.add_argument('--batch',type=int,default=2048);p.add_argument('--seed',type=int,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--workers',type=int,default=1);p.add_argument('--only-batch',type=int,action='append');p.add_argument('--candidate',type=Path,default=ROOT/'root/adaptive.kmb');p.add_argument('--build',type=Path,default=ROOT/'root/build.json');args=p.parse_args()
  assert args.shots%args.batch==0
  assert sha(km.__file__)=='c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e'
  assert sha(off.__file__)=='f14274bc0943fb9769ddb01131be6063191a15009fe1caf1d4bdd9fd25194e65'
@@ -50,7 +50,7 @@ def main():
   rows.append(row);rows.sort(key=lambda x:x['batch']);r=save();a,b=row['source'],row['candidate'];print(row['batch'],'shots',r['shots_each'],'delta T',a['T']-b['T'],'errors',[v['value_errors']+v['exclusive_phase_errors']for v in (a,b)],'mask',[v['mask_errors']for v in (a,b)],'seconds',[round(v['seconds'],2)for v in (a,b)],flush=True)
   return r
  TASK_FN=task
- indices=list(range(len(seq))) if args.only_batch is None else [args.only_batch]
+ indices=list(range(len(seq))) if args.only_batch is None else args.only_batch
  assert all(0<=i<len(seq)for i in indices)
  if args.workers>1:
   with mp.get_context('fork').Pool(args.workers) as pool:
