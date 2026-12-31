@@ -1,0 +1,235 @@
+{
+  "actual_dual_checks": 384,
+  "actual_finite_normal_candidates": 6,
+  "actual_measurement_bytes_independently_replayed": 10300000,
+  "actual_native_modes": [
+    {
+      "measurement_bytes_verified": 10000000,
+      "measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+      "mode": "all",
+      "nonuniform": 3333333,
+      "random_bits": 13333493,
+      "seed": 20261231155123,
+      "state_id_bytes_verified": 10000000,
+      "state_sha256": "cf8c5b850e8b5f4c047b7c63562a2f58aeb75022f8f8fea2b60c1924da28ab03",
+      "width": 10000000
+    },
+    {
+      "measurement_bytes_verified": 100000,
+      "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+      "mode": "none",
+      "nonuniform": 0,
+      "random_bits": 100000,
+      "seed": 20261231155123,
+      "state_id_bytes_verified": 100000,
+      "state_sha256": "e29f721b371cef0ffff0f256e9e953ade6d0cedd8368e57cda42c525d15e8b56",
+      "width": 100000
+    },
+    {
+      "measurement_bytes_verified": 100000,
+      "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+      "mode": "single",
+      "nonuniform": 1,
+      "random_bits": 100000,
+      "seed": 20261231155123,
+      "state_id_bytes_verified": 100000,
+      "state_sha256": "f2eec17265771e0cd76437eacda8df6a4b85ba75a09a3166a233ac5f8a255049",
+      "width": 100000
+    },
+    {
+      "measurement_bytes_verified": 100000,
+      "measurement_sha256": "a3b073321332fc4d448527cce401409758c823ad7026d2714fe0e78c3df22d71",
+      "mode": "single",
+      "nonuniform": 1,
+      "random_bits": 100001,
+      "seed": 9,
+      "state_id_bytes_verified": 100000,
+      "state_sha256": "f2eec17265771e0cd76437eacda8df6a4b85ba75a09a3166a233ac5f8a255049",
+      "width": 100000
+    }
+  ],
+  "actual_nonzero_generators_covered": 14,
+  "actual_shtuka_gauge_checks": 64,
+  "actual_state_id_bytes_compared": 10300000,
+  "baseline_tensor_data_hashes": {
+    "layout.txt": "777ad3400c38e3bd992d49a33eddaf55d1a23a9dcb1f0648a92345376bcc684c",
+    "receipt-rank2.json": "914cab41e5f8b49667c85374d875dffdcd0b542262cd8bc49a9d9d4597e453c0",
+    "run10m.log": "d6e48fe2cee2f7344433a9b856f9b4c221344343aec49d5d6639161383735e3b",
+    "tables.txt": "f6bb8d16e692823811ccfae218bc1f19d7960a270ef7d5d0b1d9d9812043fb61",
+    "template-bank.json": "8d5a0a27a3974266902b56875bf50e9e5e64a3fd40762a62ccb9eaed8dca32c3"
+  },
+  "bridge_receipt_sha256": "5b862819b211b7daf49fce00ed221ca78f444abd41e0ff682d4e673a750a226d",
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "candidate_measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+  "candidate_state_sha256": "cf8c5b850e8b5f4c047b7c63562a2f58aeb75022f8f8fea2b60c1924da28ab03",
+  "independent_receipt_sha256": "0a1cf647c6feba0ffef659ddbaeff50122011aeb62551a0497e9c6df11a58178",
+  "local_source_hashes": {
+    "README.md": "248473737eb9ce8743afe4d5f829c263cc7faca0b2f12c3b0a9b2c6f3900dd60",
+    "bridge-receipt.json": "5b862819b211b7daf49fce00ed221ca78f444abd41e0ff682d4e673a750a226d",
+    "bridge.py": "33b41df9caa3ac3fd1c93e72764089cd202287d8157d10cac8feeac0db05edb2",
+    "chart.txt": "1d6ae405bb181d0951786dab5932adccf4036ebe3c82c0e31a733478f9eb7616",
+    "independent.json": "0a1cf647c6feba0ffef659ddbaeff50122011aeb62551a0497e9c6df11a58178",
+    "orbit_stream.cpp": "b636704a4ac730889155d2d6950bcf8e04633a885ff531e62b6c86f9c18dd74c",
+    "receipt.py": "90ab84ec2285bb94a7e863cdf5e5fc8c189dacd3b4e069c80b96242175f560c6",
+    "run100k-fresh.log": "a9b8722b1a9e1065f0cb29cea98bf628daf513374eebf2c85d1c3923d99df658",
+    "run100k-single.log": "a97ec44ec4157815e40b68867479133280af6be843d7b64ed9645e7e40013f84",
+    "run100k.log": "71904677e9785576be02e1a0676ff902e9032c969e252bd9e76aae9b6c0d5d3f",
+    "run10m.log": "2a3c66aba5fcc38b9db4a899c71c77427571a94a19e797e98f234aa6572959c1",
+    "verify.py": "f5f642480f09f514b43eac72fd127826c4158a0e961876cadc9770ecd54c6e01"
+  },
+  "matched_stage_seconds": {
+    "new": "0.4651274",
+    "old": "1.1248409",
+    "speedup": "2.418350112248816130806312421"
+  },
+  "minimum_max_bond": 2,
+  "new_native": {
+    "AMPLITUDE_POST": {
+      "seconds": "0.0531828"
+    },
+    "AMPLITUDE_PRE": {
+      "seconds": "0.109754"
+    },
+    "BUILD_POST": {
+      "local_updates": 3333333,
+      "seconds": "0.0374444"
+    },
+    "BUILD_PRE": {
+      "local_sites": 10000000,
+      "logical_bytes": 2559999744,
+      "seconds": "0.0298043"
+    },
+    "CUTS": {
+      "entangled": 9999999,
+      "seconds": "0.0485861"
+    },
+    "EXPORT": {
+      "seconds": "0.0480938"
+    },
+    "FINAL": {
+      "amplitude_visits": 30000000,
+      "build_visits": 20000000,
+      "cut_visits": 9999999,
+      "logical_uninterned_bytes": 2559999744,
+      "max_bond": 2,
+      "measurement_visits": 10000000,
+      "output_buffer_bytes": 65536,
+      "passed": 1,
+      "peak_rss_bytes": 2490368,
+      "right_id_array_bytes": 0,
+      "right_visits": 10000000,
+      "site_id_array_bytes": 0,
+      "source_gates": 29999998,
+      "state_export_bytes": 10000000,
+      "wires": 10000000
+    },
+    "NORM": {
+      "exact": 1,
+      "seconds": "0.0459708"
+    },
+    "SAMPLE": {
+      "bits": 10000000,
+      "nonuniform": 3333333,
+      "ones": 4997697,
+      "random_bits": 13333493,
+      "seconds": "0.140385"
+    }
+  },
+  "new_peak_rss_bytes": 2490368,
+  "new_source_gate_count": 29999998,
+  "old_native": {
+    "AMPLITUDE_POST": {
+      "seconds": "0.132301"
+    },
+    "AMPLITUDE_PRE": {
+      "seconds": "0.308178"
+    },
+    "BUILD_POST": {
+      "local_updates": 3333333,
+      "represented_source_gates": 29999998,
+      "seconds": "0.0443205"
+    },
+    "BUILD_PRE": {
+      "local_sites": 10000000,
+      "logical_bytes": 2559999744,
+      "max_bond": 2,
+      "represented_source_gates": 26666665,
+      "seconds": "0.0442914"
+    },
+    "CUTS": {
+      "entangled": 9999999,
+      "seconds": "0.142159"
+    },
+    "FINAL": {
+      "amplitude_visits": 30000000,
+      "cut_visits": 9999999,
+      "env_templates": 10,
+      "left_visits": 9999999,
+      "logical_uninterned_bytes": 2559999744,
+      "measurement_bytes": 10000000,
+      "measurement_visits": 10000000,
+      "passed": 1,
+      "peak_rss_bytes": 31719424,
+      "right_id_bytes": 10000001,
+      "right_visits": 10000000,
+      "site_id_bytes": 10000000,
+      "tensor_templates": 7,
+      "wires": 10000000
+    },
+    "NORM": {
+      "exact": 1,
+      "seconds": "0.153738"
+    },
+    "SAMPLE": {
+      "bits": 10000000,
+      "nonuniform": 3333333,
+      "ones": 4997697,
+      "random_bits": 13333493,
+      "seconds": "0.299853"
+    }
+  },
+  "old_peak_rss_bytes": 31719424,
+  "passed": true,
+  "scope": "Exact matched finite Frobenius address chart of frozen connected 100k/10M ideal tensor state; same state and output distribution; actual constant-memory all-site execution, no arbitrary 10M circuit or hardware claim.",
+  "source_measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+  "source_receipt_sha256": "914cab41e5f8b49667c85374d875dffdcd0b542262cd8bc49a9d9d4597e453c0",
+  "source_state_sha256": "cf8c5b850e8b5f4c047b7c63562a2f58aeb75022f8f8fea2b60c1924da28ab03",
+  "sources": [
+    {
+      "path": "axiom_loop/nexus/semantic.py",
+      "repository": "psalmprax/axiom-loop",
+      "revision": "1fc0192c801409d2ca037194101512ddeb427792",
+      "sha256": "8e243a0d8ae8e78450b54a5a05f4bce7db90ebd6b6db6a4a58adc3273a5c511a"
+    },
+    {
+      "path": "axiom_loop/nexus/contract.py",
+      "repository": "psalmprax/axiom-loop",
+      "revision": "1fc0192c801409d2ca037194101512ddeb427792",
+      "sha256": "93c6a764d27ad23f5080480ed476538f93171acb1d5f06b01baf09d8e79a5ea6"
+    },
+    {
+      "path": "axiom_loop/nexus/geometry.py",
+      "repository": "psalmprax/axiom-loop",
+      "revision": "1fc0192c801409d2ca037194101512ddeb427792",
+      "sha256": "61f9fd864ed539044354aa1823d2aa7c38ac4566eea7da95dfe314dbce828766"
+    },
+    {
+      "path": "research/partial-shtuka-bridge/semilinear_equations.py",
+      "repository": "psalmprax/axiom-loop",
+      "revision": "1fc0192c801409d2ca037194101512ddeb427792",
+      "sha256": "d78646c400d29d219042df7d096fd277d8dea28d8c44096a8299cf8969e3dc06"
+    },
+    {
+      "path": "src/axiom_gtc/omega_adelic.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "6e70f9459b6bc214b010e68ea35b5680bbbf19fe30413ff179548435c8f536ea"
+    },
+    {
+      "path": "src/axiom_gtc/mod8_phase_certificate.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "2c8fcf4c0d69aadd44196de7d023b664a5fd08d5f4e2fa9cf7ac36fa17506328"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "status": "research-candidate-pending-cross-verification",
+  "template": "heldout",
+  "previous_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+  "proposal_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+  "pass_result": {
+    "state": "paused",
+    "anchor": "f111de0523232168b92faaf7d7cf2f4bac615c4200a6ff57467b5f4d7619b9a1",
+    "best_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+    "best_metric": {
+      "gates": 469790,
+      "toffoli_like": 12142
+    },
+    "parent_receipt_sha256": "418bb335a4c8df59263fedfe4fb5d199880f6eb3200c1038791378c250b2c9b0",
+    "parent_attempts": 4,
+    "r4_attempts": 2,
+    "new_attempts": 1,
+    "new_accepts": 1,
+    "pending": [
+      "rank_geometry_v3",
+      "disjoint_inverse",
+      "rank_geometry_refeed",
+      "parallel_components",
+      "gtc_nexus_heldout"
+    ],
+    "blocked": [],
+    "trusted_anchor_reused": true,
+    "artifact_parse_skipped": false,
+    "validation_ns": 3416107917,
+    "pass_runs": [
+      {
+        "pass": "gtc_nexus_heldout",
+        "decision": "accepted",
+        "reason": "strict_pareto_exact",
+        "elapsed_ns": 14157141919
+      }
+    ],
+    "historical_eligible_skips": 4
+  },
+  "last_event": {
+    "candidate_metric": {
+      "gates": 469790,
+      "toffoli_like": 12142
+    },
+    "candidate_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+    "certificate_file_sha256": "9beeea4827ac974596c7357d153e3589aef13a379ce543fdd4171dd4bc79fb6d",
+    "certificate_sha256": "76a108947c82dcbcf6fb112d8ab4312b2accd510c3287defe663372576c3d704",
+    "decision": "accepted",
+    "fingerprint": "bbf984ffb033af00466fa42594c070aa492fddded0ed45af6724d9754a77d815",
+    "hash": "5dfc9893d4ddb9af5788c8218cd75eb97312906c061aa4bab275975c503f926f",
+    "input": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+    "input_metric": {
+      "gates": 475532,
+      "toffoli_like": 12142
+    },
+    "output": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+    "output_file_sha256": "906f6db66e2c9bb3615427bf4ca9558b90ebb64470fe8deefdb1720cab6c4234",
+    "output_metric": {
+      "gates": 469790,
+      "toffoli_like": 12142
+    },
+    "pass": "gtc_nexus_heldout",
+    "prev": "16590722304bde4c5325a7166951a090242fa62cee147de683bc4c292fd22f65",
+    "proof_stats": {
+      "counts": {
+        "candidate_gates_owned": 469790,
+        "fresh_anf_regions": 405,
+        "literal_equal_regions": 0,
+        "regions": 1159,
+        "same_run_reused_regions": 0,
+        "source_gates_owned": 1202942,
+        "trusted_reused_regions": 754
+      },
+      "logical_anf_work": 29056351,
+      "new_anf_work": 8365865
+    },
+    "reason": "strict_pareto_exact",
+    "selector_model_sha256": null,
+    "selector_receipt": null,
+    "seq": 2
+  },
+  "best_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+  "best_metric": {
+    "gates": 469790,
+    "toffoli_like": 12142
+  },
+  "certificate_sha256": "76a108947c82dcbcf6fb112d8ab4312b2accd510c3287defe663372576c3d704",
+  "checkpoint_path": "qos-nexus/results/r4-continuation/heldout"
+}

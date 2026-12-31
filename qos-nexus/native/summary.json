@@ -1,0 +1,34 @@
+{
+  "baseline_ccx": 1146400,
+  "baseline_gates": 44379900,
+  "baseline_state_arrays_bytes": 240000000,
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "candidate_ccx": 1146400,
+  "candidate_gates": 43802950,
+  "candidate_hashes": [
+    "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+    "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643"
+  ],
+  "dirty_bit_comparisons_per_arm": 5120000000,
+  "files": {
+    "README.md": "921e082acc8aa680b5755daf6d930cb7e910c34cabb2236a0938fc47aa589c80",
+    "ghz-campaign.json": "6877377c13ee16d7640373c506ba6f71d1d96fcee12aa8371faa646744741698",
+    "ghz-fresh-x.json": "3d04278e9a4de567f38c14cfb33d936ca4b81900e2d1492f67115efdaf185417",
+    "ghz-fresh-z.json": "1df56c6ef2c88786d31fc5e9a29f5de4eedd317c92514094fd2246cd9d1355ea",
+    "memory-native.json": "4a06d10564ed9b173d01587bf9e02bd87e06175e78baaf6f0f0e424a96063404",
+    "memory_replay.cpp": "2545af3001578c6829d30995851c40fc5cd23867e3c699fe79e373926dea6502",
+    "native_replay.cpp": "7e7e300141470594ce6e8bfb384749e87c3a83e1874879a795a50b8b951f8ccd",
+    "nexus-native.json": "df6a9b3488a82bcfa6ea1e3ca3d5fce89b04f0c8006a6440e5e4cba673be04cc",
+    "run_memory.py": "1789a86ab77877a5d9862ca3daafdf7517fa3542d02c81dca0d04de17de56b67",
+    "run_native.py": "58121bf32ef768a7dec7ef222541e3485a4e69a7834c74de98e6b772ab7b9ba0",
+    "scheduler-final-8.json": "465bf4576bc3a6e9cc944abf7491faefd1cc3177bd1190e2f65d5a36e2ffd920",
+    "test_native.py": "e782b05414d05613290bd0c0c682bc30402280a8bc740007d1a971db71d4549e",
+    "tests.log": "38c2b7a284b33ac1ccc1588c946fd3fc13f5f661b3d83a669d2b7c53c47ea9ba"
+  },
+  "memory_same_digest": true,
+  "memory_state_arrays_bytes": 81600000,
+  "native_mismatches": 0,
+  "output_sha256": "364cc79e8033b8a9ef87ba4dc0f8857224704bea95f957d3303830625a982045",
+  "passed": true,
+  "scope": "literal CX/CCX Boolean-permutation circuits on 100 disjoint offsets, full dirty 64-lane bitplane arrays; independent original row oracle. Native randomized replay is not a formal proof, physical QEC, or arbitrary entangled simulation."
+}

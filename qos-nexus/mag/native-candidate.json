@@ -1,0 +1,3778 @@
+{
+  "passed": true,
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "native_receipt_sha256": "df6a9b3488a82bcfa6ea1e3ca3d5fce89b04f0c8006a6440e5e4cba673be04cc",
+  "native_receipt": "nexus-native.json",
+  "scope": "literal dirty-state host replay timing only: excludes quantum hardware and QEC, no universal speed claim",
+  "candidate_cost_pareto": true,
+  "candidate_same_as_r4": false,
+  "dirty_bit_comparisons_per_arm": 5120000000,
+  "allocated_state_bytes": 240000000,
+  "timings": [
+    {
+      "tag": "baseline-serial",
+      "threads": 1,
+      "kernel_ns_reported": 95804344,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "94686557",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "95804344"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "95804344"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "93568770"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "95804344"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "94686557"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "5609cf7ab56e72beea76eed726f5d9383375297983353df5a464e43c856ec2d1",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "verified_job_ns": {
+        "field": "verified_job_timings_ns",
+        "conventional_midpoint": "330955069/2",
+        "min": 161371701,
+        "max": 178777832,
+        "reported": 166869137,
+        "statistic": "upper_order_statistic",
+        "timing_ledger": {
+          "input": {
+            "unit": "ns",
+            "expected_quantities": [
+              "reported",
+              "selected",
+              "lower_mid",
+              "upper_mid",
+              "midpoint",
+              "kernel_0",
+              "job_0",
+              "nonkernel_0",
+              "kernel_1",
+              "job_1",
+              "nonkernel_1",
+              "kernel_2",
+              "job_2",
+              "nonkernel_2",
+              "kernel_3",
+              "job_3",
+              "nonkernel_3",
+              "kernel_4",
+              "job_4",
+              "nonkernel_4",
+              "kernel_5",
+              "job_5",
+              "nonkernel_5"
+            ],
+            "measurements": [
+              {
+                "id": "reported",
+                "unit": "ns",
+                "nominal": "166869137"
+              },
+              {
+                "id": "selected",
+                "unit": "ns",
+                "nominal": "166869137"
+              },
+              {
+                "id": "lower_mid",
+                "unit": "ns",
+                "nominal": "164085932"
+              },
+              {
+                "id": "upper_mid",
+                "unit": "ns",
+                "nominal": "166869137"
+              },
+              {
+                "id": "midpoint",
+                "unit": "ns",
+                "nominal": "330955069/2"
+              },
+              {
+                "id": "kernel_0",
+                "unit": "ns",
+                "nominal": "91876011"
+              },
+              {
+                "id": "job_0",
+                "unit": "ns",
+                "nominal": "161371701"
+              },
+              {
+                "id": "nonkernel_0",
+                "unit": "ns",
+                "nominal": "69495690"
+              },
+              {
+                "id": "kernel_1",
+                "unit": "ns",
+                "nominal": "92230804"
+              },
+              {
+                "id": "job_1",
+                "unit": "ns",
+                "nominal": "164021786"
+              },
+              {
+                "id": "nonkernel_1",
+                "unit": "ns",
+                "nominal": "71790982"
+              },
+              {
+                "id": "kernel_2",
+                "unit": "ns",
+                "nominal": "95804344"
+              },
+              {
+                "id": "job_2",
+                "unit": "ns",
+                "nominal": "166869137"
+              },
+              {
+                "id": "nonkernel_2",
+                "unit": "ns",
+                "nominal": "71064793"
+              },
+              {
+                "id": "kernel_3",
+                "unit": "ns",
+                "nominal": "93568770"
+              },
+              {
+                "id": "job_3",
+                "unit": "ns",
+                "nominal": "164085932"
+              },
+              {
+                "id": "nonkernel_3",
+                "unit": "ns",
+                "nominal": "70517162"
+              },
+              {
+                "id": "kernel_4",
+                "unit": "ns",
+                "nominal": "101753148"
+              },
+              {
+                "id": "job_4",
+                "unit": "ns",
+                "nominal": "178777832"
+              },
+              {
+                "id": "nonkernel_4",
+                "unit": "ns",
+                "nominal": "77024684"
+              },
+              {
+                "id": "kernel_5",
+                "unit": "ns",
+                "nominal": "102668967"
+              },
+              {
+                "id": "job_5",
+                "unit": "ns",
+                "nominal": "176035803"
+              },
+              {
+                "id": "nonkernel_5",
+                "unit": "ns",
+                "nominal": "73366836"
+              }
+            ],
+            "balances": [
+              {
+                "id": "reported",
+                "terms": {
+                  "reported": "1",
+                  "selected": "-1"
+                }
+              },
+              {
+                "id": "midpoint",
+                "terms": {
+                  "lower_mid": "1",
+                  "upper_mid": "1",
+                  "midpoint": "-2"
+                }
+              },
+              {
+                "id": "job_partition_0",
+                "terms": {
+                  "kernel_0": "1",
+                  "nonkernel_0": "1",
+                  "job_0": "-1"
+                }
+              },
+              {
+                "id": "job_partition_1",
+                "terms": {
+                  "kernel_1": "1",
+                  "nonkernel_1": "1",
+                  "job_1": "-1"
+                }
+              },
+              {
+                "id": "job_partition_2",
+                "terms": {
+                  "kernel_2": "1",
+                  "nonkernel_2": "1",
+                  "job_2": "-1"
+                }
+              },
+              {
+                "id": "job_partition_3",
+                "terms": {
+                  "kernel_3": "1",
+                  "nonkernel_3": "1",
+                  "job_3": "-1"
+                }
+              },
+              {
+                "id": "job_partition_4",
+                "terms": {
+                  "kernel_4": "1",
+                  "nonkernel_4": "1",
+                  "job_4": "-1"
+                }
+              },
+              {
+                "id": "job_partition_5",
+                "terms": {
+                  "kernel_5": "1",
+                  "nonkernel_5": "1",
+                  "job_5": "-1"
+                }
+              }
+            ],
+            "expected_models": [
+              "declared"
+            ],
+            "models": [
+              {
+                "id": "declared",
+                "rationale": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate.",
+                "expected_uncertainties": [
+                  "u_reported",
+                  "u_selected",
+                  "u_lower_mid",
+                  "u_upper_mid",
+                  "u_midpoint",
+                  "u_kernel_0",
+                  "u_job_0",
+                  "u_nonkernel_0",
+                  "u_kernel_1",
+                  "u_job_1",
+                  "u_nonkernel_1",
+                  "u_kernel_2",
+                  "u_job_2",
+                  "u_nonkernel_2",
+                  "u_kernel_3",
+                  "u_job_3",
+                  "u_nonkernel_3",
+                  "u_kernel_4",
+                  "u_job_4",
+                  "u_nonkernel_4",
+                  "u_kernel_5",
+                  "u_job_5",
+                  "u_nonkernel_5"
+                ],
+                "nuisances": [
+                  {
+                    "id": "u_reported",
+                    "kind": "independent",
+                    "quantities": [
+                      "reported"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_selected",
+                    "kind": "independent",
+                    "quantities": [
+                      "selected"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_lower_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "lower_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_upper_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "upper_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_midpoint",
+                    "kind": "independent",
+                    "quantities": [
+                      "midpoint"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  }
+                ],
+                "errors": {
+                  "reported": {
+                    "u_reported": "1"
+                  },
+                  "selected": {
+                    "u_selected": "1"
+                  },
+                  "lower_mid": {
+                    "u_lower_mid": "1"
+                  },
+                  "upper_mid": {
+                    "u_upper_mid": "1"
+                  },
+                  "midpoint": {
+                    "u_midpoint": "1"
+                  },
+                  "kernel_0": {
+                    "u_kernel_0": "1"
+                  },
+                  "job_0": {
+                    "u_job_0": "1"
+                  },
+                  "nonkernel_0": {
+                    "u_nonkernel_0": "1"
+                  },
+                  "kernel_1": {
+                    "u_kernel_1": "1"
+                  },
+                  "job_1": {
+                    "u_job_1": "1"
+                  },
+                  "nonkernel_1": {
+                    "u_nonkernel_1": "1"
+                  },
+                  "kernel_2": {
+                    "u_kernel_2": "1"
+                  },
+                  "job_2": {
+                    "u_job_2": "1"
+                  },
+                  "nonkernel_2": {
+                    "u_nonkernel_2": "1"
+                  },
+                  "kernel_3": {
+                    "u_kernel_3": "1"
+                  },
+                  "job_3": {
+                    "u_job_3": "1"
+                  },
+                  "nonkernel_3": {
+                    "u_nonkernel_3": "1"
+                  },
+                  "kernel_4": {
+                    "u_kernel_4": "1"
+                  },
+                  "job_4": {
+                    "u_job_4": "1"
+                  },
+                  "nonkernel_4": {
+                    "u_nonkernel_4": "1"
+                  },
+                  "kernel_5": {
+                    "u_kernel_5": "1"
+                  },
+                  "job_5": {
+                    "u_job_5": "1"
+                  },
+                  "nonkernel_5": {
+                    "u_nonkernel_5": "1"
+                  }
+                }
+              }
+            ],
+            "coverage_note": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate."
+          },
+          "certificate": {
+            "record_sha256": "94c2cb34fbbd15cd44864884273a21f77d2efe9f0d4635afb4e645c9f49f515d",
+            "coverage": "declared_finite_models_only",
+            "status": "some_declared_model_consistent",
+            "models": [
+              {
+                "id": "declared",
+                "intervals": {
+                  "reported": [
+                    "0",
+                    "0"
+                  ],
+                  "midpoint": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_0": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_1": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_2": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_3": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_4": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_5": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "aggregate_interval": [
+                  "0",
+                  "0"
+                ],
+                "status": "consistent",
+                "certificate": {
+                  "u_reported": "0",
+                  "u_selected": "0",
+                  "u_lower_mid": "0",
+                  "u_upper_mid": "0",
+                  "u_midpoint": "0",
+                  "u_kernel_0": "0",
+                  "u_job_0": "0",
+                  "u_nonkernel_0": "0",
+                  "u_kernel_1": "0",
+                  "u_job_1": "0",
+                  "u_nonkernel_1": "0",
+                  "u_kernel_2": "0",
+                  "u_job_2": "0",
+                  "u_nonkernel_2": "0",
+                  "u_kernel_3": "0",
+                  "u_job_3": "0",
+                  "u_nonkernel_3": "0",
+                  "u_kernel_4": "0",
+                  "u_job_4": "0",
+                  "u_nonkernel_4": "0",
+                  "u_kernel_5": "0",
+                  "u_job_5": "0",
+                  "u_nonkernel_5": "0"
+                }
+              }
+            ]
+          },
+          "expected_model_status": "consistent",
+          "initial_solver_status": "consistent",
+          "independent_replayed": true
+        }
+      }
+    },
+    {
+      "tag": "baseline-exclusive4",
+      "threads": 4,
+      "kernel_ns_reported": 37192760,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "69105161/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "37192760"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "37192760"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "31912401"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "37192760"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "69105161/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "c46d778984d55ce5ac952290ff8b52f094259d586cdfa922eb52a1d451b16ee7",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "verified_job_ns": {
+        "field": "verified_job_timings_ns",
+        "conventional_midpoint": "106285473",
+        "min": 97023429,
+        "max": 114593218,
+        "reported": 109209565,
+        "statistic": "upper_order_statistic",
+        "timing_ledger": {
+          "input": {
+            "unit": "ns",
+            "expected_quantities": [
+              "reported",
+              "selected",
+              "lower_mid",
+              "upper_mid",
+              "midpoint",
+              "kernel_0",
+              "job_0",
+              "nonkernel_0",
+              "kernel_1",
+              "job_1",
+              "nonkernel_1",
+              "kernel_2",
+              "job_2",
+              "nonkernel_2",
+              "kernel_3",
+              "job_3",
+              "nonkernel_3",
+              "kernel_4",
+              "job_4",
+              "nonkernel_4",
+              "kernel_5",
+              "job_5",
+              "nonkernel_5"
+            ],
+            "measurements": [
+              {
+                "id": "reported",
+                "unit": "ns",
+                "nominal": "109209565"
+              },
+              {
+                "id": "selected",
+                "unit": "ns",
+                "nominal": "109209565"
+              },
+              {
+                "id": "lower_mid",
+                "unit": "ns",
+                "nominal": "103361381"
+              },
+              {
+                "id": "upper_mid",
+                "unit": "ns",
+                "nominal": "109209565"
+              },
+              {
+                "id": "midpoint",
+                "unit": "ns",
+                "nominal": "106285473"
+              },
+              {
+                "id": "kernel_0",
+                "unit": "ns",
+                "nominal": "37716504"
+              },
+              {
+                "id": "job_0",
+                "unit": "ns",
+                "nominal": "109209565"
+              },
+              {
+                "id": "nonkernel_0",
+                "unit": "ns",
+                "nominal": "71493061"
+              },
+              {
+                "id": "kernel_1",
+                "unit": "ns",
+                "nominal": "39351470"
+              },
+              {
+                "id": "job_1",
+                "unit": "ns",
+                "nominal": "113417697"
+              },
+              {
+                "id": "nonkernel_1",
+                "unit": "ns",
+                "nominal": "74066227"
+              },
+              {
+                "id": "kernel_2",
+                "unit": "ns",
+                "nominal": "31912401"
+              },
+              {
+                "id": "job_2",
+                "unit": "ns",
+                "nominal": "103361381"
+              },
+              {
+                "id": "nonkernel_2",
+                "unit": "ns",
+                "nominal": "71448980"
+              },
+              {
+                "id": "kernel_3",
+                "unit": "ns",
+                "nominal": "30824880"
+              },
+              {
+                "id": "job_3",
+                "unit": "ns",
+                "nominal": "102593289"
+              },
+              {
+                "id": "nonkernel_3",
+                "unit": "ns",
+                "nominal": "71768409"
+              },
+              {
+                "id": "kernel_4",
+                "unit": "ns",
+                "nominal": "24747525"
+              },
+              {
+                "id": "job_4",
+                "unit": "ns",
+                "nominal": "97023429"
+              },
+              {
+                "id": "nonkernel_4",
+                "unit": "ns",
+                "nominal": "72275904"
+              },
+              {
+                "id": "kernel_5",
+                "unit": "ns",
+                "nominal": "37192760"
+              },
+              {
+                "id": "job_5",
+                "unit": "ns",
+                "nominal": "114593218"
+              },
+              {
+                "id": "nonkernel_5",
+                "unit": "ns",
+                "nominal": "77400458"
+              }
+            ],
+            "balances": [
+              {
+                "id": "reported",
+                "terms": {
+                  "reported": "1",
+                  "selected": "-1"
+                }
+              },
+              {
+                "id": "midpoint",
+                "terms": {
+                  "lower_mid": "1",
+                  "upper_mid": "1",
+                  "midpoint": "-2"
+                }
+              },
+              {
+                "id": "job_partition_0",
+                "terms": {
+                  "kernel_0": "1",
+                  "nonkernel_0": "1",
+                  "job_0": "-1"
+                }
+              },
+              {
+                "id": "job_partition_1",
+                "terms": {
+                  "kernel_1": "1",
+                  "nonkernel_1": "1",
+                  "job_1": "-1"
+                }
+              },
+              {
+                "id": "job_partition_2",
+                "terms": {
+                  "kernel_2": "1",
+                  "nonkernel_2": "1",
+                  "job_2": "-1"
+                }
+              },
+              {
+                "id": "job_partition_3",
+                "terms": {
+                  "kernel_3": "1",
+                  "nonkernel_3": "1",
+                  "job_3": "-1"
+                }
+              },
+              {
+                "id": "job_partition_4",
+                "terms": {
+                  "kernel_4": "1",
+                  "nonkernel_4": "1",
+                  "job_4": "-1"
+                }
+              },
+              {
+                "id": "job_partition_5",
+                "terms": {
+                  "kernel_5": "1",
+                  "nonkernel_5": "1",
+                  "job_5": "-1"
+                }
+              }
+            ],
+            "expected_models": [
+              "declared"
+            ],
+            "models": [
+              {
+                "id": "declared",
+                "rationale": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate.",
+                "expected_uncertainties": [
+                  "u_reported",
+                  "u_selected",
+                  "u_lower_mid",
+                  "u_upper_mid",
+                  "u_midpoint",
+                  "u_kernel_0",
+                  "u_job_0",
+                  "u_nonkernel_0",
+                  "u_kernel_1",
+                  "u_job_1",
+                  "u_nonkernel_1",
+                  "u_kernel_2",
+                  "u_job_2",
+                  "u_nonkernel_2",
+                  "u_kernel_3",
+                  "u_job_3",
+                  "u_nonkernel_3",
+                  "u_kernel_4",
+                  "u_job_4",
+                  "u_nonkernel_4",
+                  "u_kernel_5",
+                  "u_job_5",
+                  "u_nonkernel_5"
+                ],
+                "nuisances": [
+                  {
+                    "id": "u_reported",
+                    "kind": "independent",
+                    "quantities": [
+                      "reported"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_selected",
+                    "kind": "independent",
+                    "quantities": [
+                      "selected"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_lower_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "lower_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_upper_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "upper_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_midpoint",
+                    "kind": "independent",
+                    "quantities": [
+                      "midpoint"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  }
+                ],
+                "errors": {
+                  "reported": {
+                    "u_reported": "1"
+                  },
+                  "selected": {
+                    "u_selected": "1"
+                  },
+                  "lower_mid": {
+                    "u_lower_mid": "1"
+                  },
+                  "upper_mid": {
+                    "u_upper_mid": "1"
+                  },
+                  "midpoint": {
+                    "u_midpoint": "1"
+                  },
+                  "kernel_0": {
+                    "u_kernel_0": "1"
+                  },
+                  "job_0": {
+                    "u_job_0": "1"
+                  },
+                  "nonkernel_0": {
+                    "u_nonkernel_0": "1"
+                  },
+                  "kernel_1": {
+                    "u_kernel_1": "1"
+                  },
+                  "job_1": {
+                    "u_job_1": "1"
+                  },
+                  "nonkernel_1": {
+                    "u_nonkernel_1": "1"
+                  },
+                  "kernel_2": {
+                    "u_kernel_2": "1"
+                  },
+                  "job_2": {
+                    "u_job_2": "1"
+                  },
+                  "nonkernel_2": {
+                    "u_nonkernel_2": "1"
+                  },
+                  "kernel_3": {
+                    "u_kernel_3": "1"
+                  },
+                  "job_3": {
+                    "u_job_3": "1"
+                  },
+                  "nonkernel_3": {
+                    "u_nonkernel_3": "1"
+                  },
+                  "kernel_4": {
+                    "u_kernel_4": "1"
+                  },
+                  "job_4": {
+                    "u_job_4": "1"
+                  },
+                  "nonkernel_4": {
+                    "u_nonkernel_4": "1"
+                  },
+                  "kernel_5": {
+                    "u_kernel_5": "1"
+                  },
+                  "job_5": {
+                    "u_job_5": "1"
+                  },
+                  "nonkernel_5": {
+                    "u_nonkernel_5": "1"
+                  }
+                }
+              }
+            ],
+            "coverage_note": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate."
+          },
+          "certificate": {
+            "record_sha256": "e4a98445fc028202aef4517742da7ab7c89eb7dcf44b59d232d3929bb4d0d827",
+            "coverage": "declared_finite_models_only",
+            "status": "some_declared_model_consistent",
+            "models": [
+              {
+                "id": "declared",
+                "intervals": {
+                  "reported": [
+                    "0",
+                    "0"
+                  ],
+                  "midpoint": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_0": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_1": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_2": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_3": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_4": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_5": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "aggregate_interval": [
+                  "0",
+                  "0"
+                ],
+                "status": "consistent",
+                "certificate": {
+                  "u_reported": "0",
+                  "u_selected": "0",
+                  "u_lower_mid": "0",
+                  "u_upper_mid": "0",
+                  "u_midpoint": "0",
+                  "u_kernel_0": "0",
+                  "u_job_0": "0",
+                  "u_nonkernel_0": "0",
+                  "u_kernel_1": "0",
+                  "u_job_1": "0",
+                  "u_nonkernel_1": "0",
+                  "u_kernel_2": "0",
+                  "u_job_2": "0",
+                  "u_nonkernel_2": "0",
+                  "u_kernel_3": "0",
+                  "u_job_3": "0",
+                  "u_nonkernel_3": "0",
+                  "u_kernel_4": "0",
+                  "u_job_4": "0",
+                  "u_nonkernel_4": "0",
+                  "u_kernel_5": "0",
+                  "u_job_5": "0",
+                  "u_nonkernel_5": "0"
+                }
+              }
+            ]
+          },
+          "expected_model_status": "consistent",
+          "initial_solver_status": "consistent",
+          "independent_replayed": true
+        }
+      }
+    },
+    {
+      "tag": "candidate-serial",
+      "threads": 1,
+      "kernel_ns_reported": 93413549,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "186772415/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "93413549"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "93413549"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "93358866"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "93413549"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "186772415/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "866f8c95fd124efc8ae7ce9faa49e0c707f86332c51eceae02474f9786d13637",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "verified_job_ns": {
+        "field": "verified_job_timings_ns",
+        "conventional_midpoint": "335346669/2",
+        "min": 162567504,
+        "max": 188646458,
+        "reported": 170047286,
+        "statistic": "upper_order_statistic",
+        "timing_ledger": {
+          "input": {
+            "unit": "ns",
+            "expected_quantities": [
+              "reported",
+              "selected",
+              "lower_mid",
+              "upper_mid",
+              "midpoint",
+              "kernel_0",
+              "job_0",
+              "nonkernel_0",
+              "kernel_1",
+              "job_1",
+              "nonkernel_1",
+              "kernel_2",
+              "job_2",
+              "nonkernel_2",
+              "kernel_3",
+              "job_3",
+              "nonkernel_3",
+              "kernel_4",
+              "job_4",
+              "nonkernel_4",
+              "kernel_5",
+              "job_5",
+              "nonkernel_5"
+            ],
+            "measurements": [
+              {
+                "id": "reported",
+                "unit": "ns",
+                "nominal": "170047286"
+              },
+              {
+                "id": "selected",
+                "unit": "ns",
+                "nominal": "170047286"
+              },
+              {
+                "id": "lower_mid",
+                "unit": "ns",
+                "nominal": "165299383"
+              },
+              {
+                "id": "upper_mid",
+                "unit": "ns",
+                "nominal": "170047286"
+              },
+              {
+                "id": "midpoint",
+                "unit": "ns",
+                "nominal": "335346669/2"
+              },
+              {
+                "id": "kernel_0",
+                "unit": "ns",
+                "nominal": "93358866"
+              },
+              {
+                "id": "job_0",
+                "unit": "ns",
+                "nominal": "165299383"
+              },
+              {
+                "id": "nonkernel_0",
+                "unit": "ns",
+                "nominal": "71940517"
+              },
+              {
+                "id": "kernel_1",
+                "unit": "ns",
+                "nominal": "93413549"
+              },
+              {
+                "id": "job_1",
+                "unit": "ns",
+                "nominal": "165287184"
+              },
+              {
+                "id": "nonkernel_1",
+                "unit": "ns",
+                "nominal": "71873635"
+              },
+              {
+                "id": "kernel_2",
+                "unit": "ns",
+                "nominal": "91788220"
+              },
+              {
+                "id": "job_2",
+                "unit": "ns",
+                "nominal": "162567504"
+              },
+              {
+                "id": "nonkernel_2",
+                "unit": "ns",
+                "nominal": "70779284"
+              },
+              {
+                "id": "kernel_3",
+                "unit": "ns",
+                "nominal": "93139326"
+              },
+              {
+                "id": "job_3",
+                "unit": "ns",
+                "nominal": "170694165"
+              },
+              {
+                "id": "nonkernel_3",
+                "unit": "ns",
+                "nominal": "77554839"
+              },
+              {
+                "id": "kernel_4",
+                "unit": "ns",
+                "nominal": "97152020"
+              },
+              {
+                "id": "job_4",
+                "unit": "ns",
+                "nominal": "170047286"
+              },
+              {
+                "id": "nonkernel_4",
+                "unit": "ns",
+                "nominal": "72895266"
+              },
+              {
+                "id": "kernel_5",
+                "unit": "ns",
+                "nominal": "94518218"
+              },
+              {
+                "id": "job_5",
+                "unit": "ns",
+                "nominal": "188646458"
+              },
+              {
+                "id": "nonkernel_5",
+                "unit": "ns",
+                "nominal": "94128240"
+              }
+            ],
+            "balances": [
+              {
+                "id": "reported",
+                "terms": {
+                  "reported": "1",
+                  "selected": "-1"
+                }
+              },
+              {
+                "id": "midpoint",
+                "terms": {
+                  "lower_mid": "1",
+                  "upper_mid": "1",
+                  "midpoint": "-2"
+                }
+              },
+              {
+                "id": "job_partition_0",
+                "terms": {
+                  "kernel_0": "1",
+                  "nonkernel_0": "1",
+                  "job_0": "-1"
+                }
+              },
+              {
+                "id": "job_partition_1",
+                "terms": {
+                  "kernel_1": "1",
+                  "nonkernel_1": "1",
+                  "job_1": "-1"
+                }
+              },
+              {
+                "id": "job_partition_2",
+                "terms": {
+                  "kernel_2": "1",
+                  "nonkernel_2": "1",
+                  "job_2": "-1"
+                }
+              },
+              {
+                "id": "job_partition_3",
+                "terms": {
+                  "kernel_3": "1",
+                  "nonkernel_3": "1",
+                  "job_3": "-1"
+                }
+              },
+              {
+                "id": "job_partition_4",
+                "terms": {
+                  "kernel_4": "1",
+                  "nonkernel_4": "1",
+                  "job_4": "-1"
+                }
+              },
+              {
+                "id": "job_partition_5",
+                "terms": {
+                  "kernel_5": "1",
+                  "nonkernel_5": "1",
+                  "job_5": "-1"
+                }
+              }
+            ],
+            "expected_models": [
+              "declared"
+            ],
+            "models": [
+              {
+                "id": "declared",
+                "rationale": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate.",
+                "expected_uncertainties": [
+                  "u_reported",
+                  "u_selected",
+                  "u_lower_mid",
+                  "u_upper_mid",
+                  "u_midpoint",
+                  "u_kernel_0",
+                  "u_job_0",
+                  "u_nonkernel_0",
+                  "u_kernel_1",
+                  "u_job_1",
+                  "u_nonkernel_1",
+                  "u_kernel_2",
+                  "u_job_2",
+                  "u_nonkernel_2",
+                  "u_kernel_3",
+                  "u_job_3",
+                  "u_nonkernel_3",
+                  "u_kernel_4",
+                  "u_job_4",
+                  "u_nonkernel_4",
+                  "u_kernel_5",
+                  "u_job_5",
+                  "u_nonkernel_5"
+                ],
+                "nuisances": [
+                  {
+                    "id": "u_reported",
+                    "kind": "independent",
+                    "quantities": [
+                      "reported"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_selected",
+                    "kind": "independent",
+                    "quantities": [
+                      "selected"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_lower_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "lower_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_upper_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "upper_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_midpoint",
+                    "kind": "independent",
+                    "quantities": [
+                      "midpoint"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  }
+                ],
+                "errors": {
+                  "reported": {
+                    "u_reported": "1"
+                  },
+                  "selected": {
+                    "u_selected": "1"
+                  },
+                  "lower_mid": {
+                    "u_lower_mid": "1"
+                  },
+                  "upper_mid": {
+                    "u_upper_mid": "1"
+                  },
+                  "midpoint": {
+                    "u_midpoint": "1"
+                  },
+                  "kernel_0": {
+                    "u_kernel_0": "1"
+                  },
+                  "job_0": {
+                    "u_job_0": "1"
+                  },
+                  "nonkernel_0": {
+                    "u_nonkernel_0": "1"
+                  },
+                  "kernel_1": {
+                    "u_kernel_1": "1"
+                  },
+                  "job_1": {
+                    "u_job_1": "1"
+                  },
+                  "nonkernel_1": {
+                    "u_nonkernel_1": "1"
+                  },
+                  "kernel_2": {
+                    "u_kernel_2": "1"
+                  },
+                  "job_2": {
+                    "u_job_2": "1"
+                  },
+                  "nonkernel_2": {
+                    "u_nonkernel_2": "1"
+                  },
+                  "kernel_3": {
+                    "u_kernel_3": "1"
+                  },
+                  "job_3": {
+                    "u_job_3": "1"
+                  },
+                  "nonkernel_3": {
+                    "u_nonkernel_3": "1"
+                  },
+                  "kernel_4": {
+                    "u_kernel_4": "1"
+                  },
+                  "job_4": {
+                    "u_job_4": "1"
+                  },
+                  "nonkernel_4": {
+                    "u_nonkernel_4": "1"
+                  },
+                  "kernel_5": {
+                    "u_kernel_5": "1"
+                  },
+                  "job_5": {
+                    "u_job_5": "1"
+                  },
+                  "nonkernel_5": {
+                    "u_nonkernel_5": "1"
+                  }
+                }
+              }
+            ],
+            "coverage_note": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate."
+          },
+          "certificate": {
+            "record_sha256": "da2f54800fd6bcfe900a4fb3c63a624df13d89f672edc31b93ace9001be2617e",
+            "coverage": "declared_finite_models_only",
+            "status": "some_declared_model_consistent",
+            "models": [
+              {
+                "id": "declared",
+                "intervals": {
+                  "reported": [
+                    "0",
+                    "0"
+                  ],
+                  "midpoint": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_0": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_1": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_2": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_3": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_4": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_5": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "aggregate_interval": [
+                  "0",
+                  "0"
+                ],
+                "status": "consistent",
+                "certificate": {
+                  "u_reported": "0",
+                  "u_selected": "0",
+                  "u_lower_mid": "0",
+                  "u_upper_mid": "0",
+                  "u_midpoint": "0",
+                  "u_kernel_0": "0",
+                  "u_job_0": "0",
+                  "u_nonkernel_0": "0",
+                  "u_kernel_1": "0",
+                  "u_job_1": "0",
+                  "u_nonkernel_1": "0",
+                  "u_kernel_2": "0",
+                  "u_job_2": "0",
+                  "u_nonkernel_2": "0",
+                  "u_kernel_3": "0",
+                  "u_job_3": "0",
+                  "u_nonkernel_3": "0",
+                  "u_kernel_4": "0",
+                  "u_job_4": "0",
+                  "u_nonkernel_4": "0",
+                  "u_kernel_5": "0",
+                  "u_job_5": "0",
+                  "u_nonkernel_5": "0"
+                }
+              }
+            ]
+          },
+          "expected_model_status": "consistent",
+          "initial_solver_status": "consistent",
+          "independent_replayed": true
+        }
+      }
+    },
+    {
+      "tag": "candidate-exclusive4",
+      "threads": 4,
+      "kernel_ns_reported": 38371144,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "75979319/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "38371144"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "38371144"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "37608175"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "38371144"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "75979319/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "dc4ab829977c4d5d41dfc67f7456120c574105ae215edc5ab5e8851fe15847a1",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "verified_job_ns": {
+        "field": "verified_job_timings_ns",
+        "conventional_midpoint": "110731099",
+        "min": 101893849,
+        "max": 129782594,
+        "reported": 110845636,
+        "statistic": "upper_order_statistic",
+        "timing_ledger": {
+          "input": {
+            "unit": "ns",
+            "expected_quantities": [
+              "reported",
+              "selected",
+              "lower_mid",
+              "upper_mid",
+              "midpoint",
+              "kernel_0",
+              "job_0",
+              "nonkernel_0",
+              "kernel_1",
+              "job_1",
+              "nonkernel_1",
+              "kernel_2",
+              "job_2",
+              "nonkernel_2",
+              "kernel_3",
+              "job_3",
+              "nonkernel_3",
+              "kernel_4",
+              "job_4",
+              "nonkernel_4",
+              "kernel_5",
+              "job_5",
+              "nonkernel_5"
+            ],
+            "measurements": [
+              {
+                "id": "reported",
+                "unit": "ns",
+                "nominal": "110845636"
+              },
+              {
+                "id": "selected",
+                "unit": "ns",
+                "nominal": "110845636"
+              },
+              {
+                "id": "lower_mid",
+                "unit": "ns",
+                "nominal": "110616562"
+              },
+              {
+                "id": "upper_mid",
+                "unit": "ns",
+                "nominal": "110845636"
+              },
+              {
+                "id": "midpoint",
+                "unit": "ns",
+                "nominal": "110731099"
+              },
+              {
+                "id": "kernel_0",
+                "unit": "ns",
+                "nominal": "37174311"
+              },
+              {
+                "id": "job_0",
+                "unit": "ns",
+                "nominal": "109039578"
+              },
+              {
+                "id": "nonkernel_0",
+                "unit": "ns",
+                "nominal": "71865267"
+              },
+              {
+                "id": "kernel_1",
+                "unit": "ns",
+                "nominal": "41451772"
+              },
+              {
+                "id": "job_1",
+                "unit": "ns",
+                "nominal": "113820730"
+              },
+              {
+                "id": "nonkernel_1",
+                "unit": "ns",
+                "nominal": "72368958"
+              },
+              {
+                "id": "kernel_2",
+                "unit": "ns",
+                "nominal": "29737027"
+              },
+              {
+                "id": "job_2",
+                "unit": "ns",
+                "nominal": "101893849"
+              },
+              {
+                "id": "nonkernel_2",
+                "unit": "ns",
+                "nominal": "72156822"
+              },
+              {
+                "id": "kernel_3",
+                "unit": "ns",
+                "nominal": "37608175"
+              },
+              {
+                "id": "job_3",
+                "unit": "ns",
+                "nominal": "129782594"
+              },
+              {
+                "id": "nonkernel_3",
+                "unit": "ns",
+                "nominal": "92174419"
+              },
+              {
+                "id": "kernel_4",
+                "unit": "ns",
+                "nominal": "38712918"
+              },
+              {
+                "id": "job_4",
+                "unit": "ns",
+                "nominal": "110845636"
+              },
+              {
+                "id": "nonkernel_4",
+                "unit": "ns",
+                "nominal": "72132718"
+              },
+              {
+                "id": "kernel_5",
+                "unit": "ns",
+                "nominal": "38371144"
+              },
+              {
+                "id": "job_5",
+                "unit": "ns",
+                "nominal": "110616562"
+              },
+              {
+                "id": "nonkernel_5",
+                "unit": "ns",
+                "nominal": "72245418"
+              }
+            ],
+            "balances": [
+              {
+                "id": "reported",
+                "terms": {
+                  "reported": "1",
+                  "selected": "-1"
+                }
+              },
+              {
+                "id": "midpoint",
+                "terms": {
+                  "lower_mid": "1",
+                  "upper_mid": "1",
+                  "midpoint": "-2"
+                }
+              },
+              {
+                "id": "job_partition_0",
+                "terms": {
+                  "kernel_0": "1",
+                  "nonkernel_0": "1",
+                  "job_0": "-1"
+                }
+              },
+              {
+                "id": "job_partition_1",
+                "terms": {
+                  "kernel_1": "1",
+                  "nonkernel_1": "1",
+                  "job_1": "-1"
+                }
+              },
+              {
+                "id": "job_partition_2",
+                "terms": {
+                  "kernel_2": "1",
+                  "nonkernel_2": "1",
+                  "job_2": "-1"
+                }
+              },
+              {
+                "id": "job_partition_3",
+                "terms": {
+                  "kernel_3": "1",
+                  "nonkernel_3": "1",
+                  "job_3": "-1"
+                }
+              },
+              {
+                "id": "job_partition_4",
+                "terms": {
+                  "kernel_4": "1",
+                  "nonkernel_4": "1",
+                  "job_4": "-1"
+                }
+              },
+              {
+                "id": "job_partition_5",
+                "terms": {
+                  "kernel_5": "1",
+                  "nonkernel_5": "1",
+                  "job_5": "-1"
+                }
+              }
+            ],
+            "expected_models": [
+              "declared"
+            ],
+            "models": [
+              {
+                "id": "declared",
+                "rationale": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate.",
+                "expected_uncertainties": [
+                  "u_reported",
+                  "u_selected",
+                  "u_lower_mid",
+                  "u_upper_mid",
+                  "u_midpoint",
+                  "u_kernel_0",
+                  "u_job_0",
+                  "u_nonkernel_0",
+                  "u_kernel_1",
+                  "u_job_1",
+                  "u_nonkernel_1",
+                  "u_kernel_2",
+                  "u_job_2",
+                  "u_nonkernel_2",
+                  "u_kernel_3",
+                  "u_job_3",
+                  "u_nonkernel_3",
+                  "u_kernel_4",
+                  "u_job_4",
+                  "u_nonkernel_4",
+                  "u_kernel_5",
+                  "u_job_5",
+                  "u_nonkernel_5"
+                ],
+                "nuisances": [
+                  {
+                    "id": "u_reported",
+                    "kind": "independent",
+                    "quantities": [
+                      "reported"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_selected",
+                    "kind": "independent",
+                    "quantities": [
+                      "selected"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_lower_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "lower_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_upper_mid",
+                    "kind": "independent",
+                    "quantities": [
+                      "upper_mid"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_midpoint",
+                    "kind": "independent",
+                    "quantities": [
+                      "midpoint"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_0",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_0"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_1",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_1"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_2",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_2"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_3",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_3"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_4",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_4"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_kernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "kernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_job_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "job_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  },
+                  {
+                    "id": "u_nonkernel_5",
+                    "kind": "independent",
+                    "quantities": [
+                      "nonkernel_5"
+                    ],
+                    "lower": "0",
+                    "upper": "0"
+                  }
+                ],
+                "errors": {
+                  "reported": {
+                    "u_reported": "1"
+                  },
+                  "selected": {
+                    "u_selected": "1"
+                  },
+                  "lower_mid": {
+                    "u_lower_mid": "1"
+                  },
+                  "upper_mid": {
+                    "u_upper_mid": "1"
+                  },
+                  "midpoint": {
+                    "u_midpoint": "1"
+                  },
+                  "kernel_0": {
+                    "u_kernel_0": "1"
+                  },
+                  "job_0": {
+                    "u_job_0": "1"
+                  },
+                  "nonkernel_0": {
+                    "u_nonkernel_0": "1"
+                  },
+                  "kernel_1": {
+                    "u_kernel_1": "1"
+                  },
+                  "job_1": {
+                    "u_job_1": "1"
+                  },
+                  "nonkernel_1": {
+                    "u_nonkernel_1": "1"
+                  },
+                  "kernel_2": {
+                    "u_kernel_2": "1"
+                  },
+                  "job_2": {
+                    "u_job_2": "1"
+                  },
+                  "nonkernel_2": {
+                    "u_nonkernel_2": "1"
+                  },
+                  "kernel_3": {
+                    "u_kernel_3": "1"
+                  },
+                  "job_3": {
+                    "u_job_3": "1"
+                  },
+                  "nonkernel_3": {
+                    "u_nonkernel_3": "1"
+                  },
+                  "kernel_4": {
+                    "u_kernel_4": "1"
+                  },
+                  "job_4": {
+                    "u_job_4": "1"
+                  },
+                  "nonkernel_4": {
+                    "u_nonkernel_4": "1"
+                  },
+                  "kernel_5": {
+                    "u_kernel_5": "1"
+                  },
+                  "job_5": {
+                    "u_job_5": "1"
+                  },
+                  "nonkernel_5": {
+                    "u_nonkernel_5": "1"
+                  }
+                }
+              }
+            ],
+            "coverage_note": "Actual verified-job wall ns includes kernel and recorded additional operations; shared setup/oracle generation separate."
+          },
+          "certificate": {
+            "record_sha256": "b80fc09d32265f10d0fe2806dfac83aa1679476cceef924c616f9a05f412a6a7",
+            "coverage": "declared_finite_models_only",
+            "status": "some_declared_model_consistent",
+            "models": [
+              {
+                "id": "declared",
+                "intervals": {
+                  "reported": [
+                    "0",
+                    "0"
+                  ],
+                  "midpoint": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_0": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_1": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_2": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_3": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_4": [
+                    "0",
+                    "0"
+                  ],
+                  "job_partition_5": [
+                    "0",
+                    "0"
+                  ]
+                },
+                "aggregate_interval": [
+                  "0",
+                  "0"
+                ],
+                "status": "consistent",
+                "certificate": {
+                  "u_reported": "0",
+                  "u_selected": "0",
+                  "u_lower_mid": "0",
+                  "u_upper_mid": "0",
+                  "u_midpoint": "0",
+                  "u_kernel_0": "0",
+                  "u_job_0": "0",
+                  "u_nonkernel_0": "0",
+                  "u_kernel_1": "0",
+                  "u_job_1": "0",
+                  "u_nonkernel_1": "0",
+                  "u_kernel_2": "0",
+                  "u_job_2": "0",
+                  "u_nonkernel_2": "0",
+                  "u_kernel_3": "0",
+                  "u_job_3": "0",
+                  "u_nonkernel_3": "0",
+                  "u_kernel_4": "0",
+                  "u_job_4": "0",
+                  "u_nonkernel_4": "0",
+                  "u_kernel_5": "0",
+                  "u_job_5": "0",
+                  "u_nonkernel_5": "0"
+                }
+              }
+            ]
+          },
+          "expected_model_status": "consistent",
+          "initial_solver_status": "consistent",
+          "independent_replayed": true
+        }
+      }
+    }
+  ],
+  "units": {
+    "kernel": "ns",
+    "verified_job": "ns when raw samples declared",
+    "allocation": "bytes",
+    "gates": "count"
+  },
+  "gate_ledgers": [
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "43802950"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "42656550"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "5929dc49c85e0a3d23c0245f703e0f5b6fa49028b1cad0234262fb9567ccdb96",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "43802950"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "42656550"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "5929dc49c85e0a3d23c0245f703e0f5b6fa49028b1cad0234262fb9567ccdb96",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "per_round"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "1410925600"
+          },
+          {
+            "id": "per_round",
+            "unit": "gate_count",
+            "nominal": "176365700"
+          }
+        ],
+        "balances": [
+          {
+            "id": "round_count",
+            "terms": {
+              "total": "1",
+              "per_round": "-8"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_per_round"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_per_round",
+                "kind": "independent",
+                "quantities": [
+                  "per_round"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "per_round": {
+                "u_per_round": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "b66aff34c609548bb564fcbe846afec3d72599f9ccde25c08db1ed7bf3142f56",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "round_count": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_per_round": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    }
+  ],
+  "statistical_scope": "descriptive raw sample statistics only; no broad confidence interval"
+}

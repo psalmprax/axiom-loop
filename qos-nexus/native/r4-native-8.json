@@ -1,0 +1,168 @@
+{
+  "actual_basis_lanes_per_arm": 512,
+  "allocated_state_bytes": 240000000,
+  "arms": [
+    {
+      "ccx": 1146400,
+      "gates": 44379900,
+      "max_ns": 130277574,
+      "median_ns": 99735740,
+      "min_ns": 98920394,
+      "output_sha256": "73b46e2876f60a12dc57c21a2b979b4e88d58c6667d526b1f4fc74a6599ddc93",
+      "tag": "baseline-serial",
+      "threads": 1,
+      "timings_ns": [
+        99227424,
+        99735740,
+        130277574,
+        98920394,
+        99483427,
+        111416104
+      ]
+    },
+    {
+      "ccx": 1146400,
+      "gates": 44379900,
+      "max_ns": 80387928,
+      "median_ns": 49227741,
+      "min_ns": 34464530,
+      "output_sha256": "73b46e2876f60a12dc57c21a2b979b4e88d58c6667d526b1f4fc74a6599ddc93",
+      "tag": "baseline-exclusive4",
+      "threads": 4,
+      "timings_ns": [
+        40697638,
+        49227741,
+        50041100,
+        80387928,
+        39410651,
+        34464530
+      ]
+    },
+    {
+      "ccx": 1146400,
+      "gates": 44379900,
+      "max_ns": 120490296,
+      "median_ns": 103773142,
+      "min_ns": 91592850,
+      "output_sha256": "73b46e2876f60a12dc57c21a2b979b4e88d58c6667d526b1f4fc74a6599ddc93",
+      "tag": "candidate-serial",
+      "threads": 1,
+      "timings_ns": [
+        115938930,
+        103773142,
+        120490296,
+        91592850,
+        96470254,
+        95452173
+      ]
+    },
+    {
+      "ccx": 1146400,
+      "gates": 44379900,
+      "max_ns": 47798968,
+      "median_ns": 40099431,
+      "min_ns": 33109553,
+      "output_sha256": "73b46e2876f60a12dc57c21a2b979b4e88d58c6667d526b1f4fc74a6599ddc93",
+      "tag": "candidate-exclusive8",
+      "threads": 8,
+      "timings_ns": [
+        36218808,
+        34727626,
+        45109442,
+        40099431,
+        47798968,
+        33109553
+      ]
+    }
+  ],
+  "campaign_file_sha256": "d7a2252dfe60a6ed59d6699b4289258d3a10e9c054b00c49cdb8d41b438605e0",
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "candidate_cost_pareto": false,
+  "candidate_same_as_r4": true,
+  "changed_wordplanes": 39314800,
+  "compare_ns": 160509610,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "dirty_bit_comparisons_per_arm": 5120000000,
+  "executable_sha256": "d9eff1d9b8add09d17f0f7d2e9eade51332b53f88604ff95f1a07ee2c5b2e874",
+  "independent_negative_control": {
+    "corruption_detected": true,
+    "mismatched_dirty_bits": 528,
+    "negative_control": true,
+    "passed": true
+  },
+  "init_ns": 191401206,
+  "input_sha256": "4c579e4966fbefde96214c8ce862376856947e962036d204f5ed5a1ef209a77b",
+  "mismatches": 0,
+  "oracle_ns": 1695490747,
+  "oracle_sha256": "73b46e2876f60a12dc57c21a2b979b4e88d58c6667d526b1f4fc74a6599ddc93",
+  "passed": true,
+  "qubits": 10000000,
+  "r4_receipt_sha256": "3c4d64c6a1a72a2e3066d5457feb147afc348e79521a583039485a4709fbaba5",
+  "rounds_timed": 6,
+  "scope": "literal CX/CCX Boolean-permutation circuits on 100 disjoint offsets, full dirty 64-lane bitplane arrays; independent original row oracle. Native randomized replay is not a formal proof, physical QEC, or arbitrary entangled simulation.",
+  "seed": 20270101170153,
+  "sources": {
+    "native_replay.cpp": "054f1030f98ea16d161a3dd93216de34e1138d6d54f4390544e204147ac7e894",
+    "run_native.py": "3a6a25aaca5482157d9f1542f5deaf1b35f2730605f9d44fccfeae44ad759e7f"
+  },
+  "templates": {
+    "heldout": {
+      "baseline": {
+        "ccx": 12142,
+        "file_sha256": "89a8e326f0a65ba48bb3663d3013880a757924a1067cea96361fa202e9d4cbc0",
+        "gates": 475532,
+        "sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "tape_sha256": "f9d9de81867a44731af1d139ab5b99ed4f3066b4c7f7d8dbcbea55862e2e734e"
+      },
+      "candidate": {
+        "ccx": 12142,
+        "file_sha256": "89a8e326f0a65ba48bb3663d3013880a757924a1067cea96361fa202e9d4cbc0",
+        "gates": 475532,
+        "sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "tape_sha256": "f9d9de81867a44731af1d139ab5b99ed4f3066b4c7f7d8dbcbea55862e2e734e"
+      },
+      "oracle": {
+        "blocks": 1159,
+        "monomials": 1202942,
+        "rows": 49074,
+        "source_sha256": "3a148c4a4f5dd66b63ba56fbb53a20743937262051d10a74ded3364e7eec1d0f",
+        "tape_sha256": "2d6cc62ffbab5f9d08bbbde0c09479a61e3323b955fe6a7e257f02a60bea9a67"
+      }
+    },
+    "primary": {
+      "baseline": {
+        "ccx": 10786,
+        "file_sha256": "8a19c3cd46c85f6ad3a26ea479170bfa5b0daf7a543404ca2a8c8ee579fb45ca",
+        "gates": 412066,
+        "sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "tape_sha256": "86cc8db09595c106616b29940dc26a618412ca51453306f4da15eb5ceab17ca2"
+      },
+      "candidate": {
+        "ccx": 10786,
+        "file_sha256": "8a19c3cd46c85f6ad3a26ea479170bfa5b0daf7a543404ca2a8c8ee579fb45ca",
+        "gates": 412066,
+        "sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "tape_sha256": "86cc8db09595c106616b29940dc26a618412ca51453306f4da15eb5ceab17ca2"
+      },
+      "oracle": {
+        "blocks": 1171,
+        "monomials": 1268458,
+        "rows": 49213,
+        "source_sha256": "3f91395cc005951858e735910b74b216c53b236cd2a57592d28a485ac4dbef66",
+        "tape_sha256": "0832b63c200df099af4bf417a05f9c42c8676a28dea75ff80ea77d4a914d7f86"
+      }
+    }
+  },
+  "tiles": 100,
+  "total_literal_gate_executions_all_arms": 1420156800,
+  "total_wall_ns": 12300510063,
+  "wall_ns_excluding_compilation": 7978729251,
+  "warmup_rounds": 2,
+  "workload_classes": {
+    "GHZ": "separate ideal stabilizer evidence, not included in arithmetic score",
+    "QEC": "separate modeled memory noise, not physical gate noise",
+    "arithmetic": "covered by native gate replay",
+    "phase": "separate structured phase-state observables, not native CCX reduction",
+    "tensor": "separate structured MPS chart, not generic statevector"
+  }
+}

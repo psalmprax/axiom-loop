@@ -1,0 +1,88 @@
+{
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "campaign_raw_sha256": "d7a2252dfe60a6ed59d6699b4289258d3a10e9c054b00c49cdb8d41b438605e0",
+  "apedp_commit": "c21bfb37d480104425bac447fd7571a894779f3b",
+  "arithmetic_receipts": [
+    {
+      "file": "primary.json",
+      "raw_sha256": "32ba5580c9cc5180f3a7d885fc99d099f7a9a0ca27cb905c530eb8e92eb605b3",
+      "canonical_sha256": "c1e56ab8311c367b0c6ae668767f5319862a09e35eb19066de001a2ca5b47474",
+      "source_sha256": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+      "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "source_metric": {
+        "gates": 1268458,
+        "toffoli_like": 1268458
+      },
+      "candidate_metric": {
+        "gates": 412066,
+        "toffoli_like": 10786
+      },
+      "actual_apedp_calls": 1429
+    },
+    {
+      "file": "heldout.json",
+      "raw_sha256": "617fb21d5c1a5fa47c3144bd3f2f05c3ff29c4bacbed0eb44212c52f59e83656",
+      "canonical_sha256": "9f48358e9dadebba313ea13c096cd548e48a727ebddd408ed716d8fdbd8f27bb",
+      "source_sha256": "41783a7a83d94258ddd3267668ac60103811998ee342461d030d8b18ea9d6078",
+      "candidate_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "source_metric": {
+        "gates": 1202942,
+        "toffoli_like": 1202942
+      },
+      "candidate_metric": {
+        "gates": 475532,
+        "toffoli_like": 12142
+      },
+      "actual_apedp_calls": 1159
+    },
+    {
+      "file": "primary-nexus.json",
+      "raw_sha256": "dc569ab7a1e4658fe04a6498a7ed454f2cbb847892a21cd787b0e98902ab5274",
+      "canonical_sha256": "7c164672c7669f0e52da7c5285d348b516f2a3dd11f33032de2da719900b4e37",
+      "source_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "candidate_sha256": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+      "source_metric": {
+        "gates": 412066,
+        "toffoli_like": 10786
+      },
+      "candidate_metric": {
+        "gates": 406269,
+        "toffoli_like": 10786
+      },
+      "actual_apedp_calls": 1429
+    },
+    {
+      "file": "heldout-nexus.json",
+      "raw_sha256": "95ae22fe67a0d1536a72caecb4d7470ac761a31020282da5ae8041a78e6de997",
+      "canonical_sha256": "993de616d5b9ce27fda1e82a536513431872881f37c6af5ae0fb41f92572546a",
+      "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "candidate_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+      "source_metric": {
+        "gates": 475532,
+        "toffoli_like": 12142
+      },
+      "candidate_metric": {
+        "gates": 469790,
+        "toffoli_like": 12142
+      },
+      "actual_apedp_calls": 1159
+    }
+  ],
+  "composed_and_phase_receipts": [
+    {
+      "file": "phase-independent.json",
+      "raw_sha256": "9caea0ccae6e9143f0bb77b6a1e6fed7c94f94a9cf35390b8e29e279b1dcfa8c",
+      "canonical_sha256": "8bccc87653a284e6df84bdb1fc13cc607e0a1e35eb4626a52ac964b20b729ecb"
+    },
+    {
+      "file": "composed10m.json",
+      "raw_sha256": "525f00a961b41b34d3fcd3559bbe56fb2a1c533df96c47392c101732b284318a",
+      "canonical_sha256": "03c09dc85e7631e13fd11be018e31dc7593765c5b7ea338901754e1cd6cd2623"
+    },
+    {
+      "file": "composed10m-nexus.json",
+      "raw_sha256": "29bd296a313e87e828e38f7d11078021e0db12a4f05f000ec629c32ad19df61b",
+      "canonical_sha256": "f4992de01743cf04540ec4df96008a6938f4a30e51f6e1154afac3b6f010bff2"
+    }
+  ]
+}

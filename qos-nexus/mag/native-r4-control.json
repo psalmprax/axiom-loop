@@ -1,0 +1,1330 @@
+{
+  "passed": true,
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "native_receipt_sha256": "cdc563667a8e14b318eb2ab5a3305bcfb7ddc6de5848a6189241c413f6036dd8",
+  "native_receipt": "r4-native-8.json",
+  "scope": "literal dirty-state host replay timing only: excludes quantum hardware and QEC, no universal speed claim",
+  "candidate_cost_pareto": false,
+  "candidate_same_as_r4": true,
+  "dirty_bit_comparisons_per_arm": 5120000000,
+  "allocated_state_bytes": 240000000,
+  "timings": [
+    {
+      "tag": "baseline-serial",
+      "threads": 1,
+      "kernel_ns_reported": 99735740,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "199219167/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "99735740"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "99735740"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "99483427"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "99735740"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "199219167/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "4a8786453ab2593b21ae4e99546df42d039416042a9b9e2095a70e4ab68ed342",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    },
+    {
+      "tag": "baseline-exclusive4",
+      "threads": 4,
+      "kernel_ns_reported": 49227741,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "89925379/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "49227741"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "49227741"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "40697638"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "49227741"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "89925379/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "2b750afe490a86b46aa1fab478ace47637776a0fbe7e42bd770fa6d6750bb3d9",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    },
+    {
+      "tag": "candidate-serial",
+      "threads": 1,
+      "kernel_ns_reported": 103773142,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "100121698",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "103773142"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "103773142"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "96470254"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "103773142"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "100121698"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "8f2b59c8f2233c5861b2ab5fbdc2c2866345eb9f9977f8f410758c69ea58c4d5",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    },
+    {
+      "tag": "candidate-exclusive8",
+      "threads": 8,
+      "kernel_ns_reported": 40099431,
+      "samples": 6,
+      "raw_kernel_replay": true,
+      "conventional_midpoint_ns": "76318239/2",
+      "statistic": "upper_order_statistic",
+      "timing_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "reported",
+            "selected",
+            "lower_mid",
+            "upper_mid",
+            "midpoint"
+          ],
+          "measurements": [
+            {
+              "id": "reported",
+              "unit": "ns",
+              "nominal": "40099431"
+            },
+            {
+              "id": "selected",
+              "unit": "ns",
+              "nominal": "40099431"
+            },
+            {
+              "id": "lower_mid",
+              "unit": "ns",
+              "nominal": "36218808"
+            },
+            {
+              "id": "upper_mid",
+              "unit": "ns",
+              "nominal": "40099431"
+            },
+            {
+              "id": "midpoint",
+              "unit": "ns",
+              "nominal": "76318239/2"
+            }
+          ],
+          "balances": [
+            {
+              "id": "reported",
+              "terms": {
+                "reported": "1",
+                "selected": "-1"
+              }
+            },
+            {
+              "id": "midpoint",
+              "terms": {
+                "lower_mid": "1",
+                "upper_mid": "1",
+                "midpoint": "-2"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_reported",
+                "u_selected",
+                "u_lower_mid",
+                "u_upper_mid",
+                "u_midpoint"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_reported",
+                  "kind": "independent",
+                  "quantities": [
+                    "reported"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_selected",
+                  "kind": "independent",
+                  "quantities": [
+                    "selected"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_lower_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "lower_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_upper_mid",
+                  "kind": "independent",
+                  "quantities": [
+                    "upper_mid"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_midpoint",
+                  "kind": "independent",
+                  "quantities": [
+                    "midpoint"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "reported": {
+                  "u_reported": "1"
+                },
+                "selected": {
+                  "u_selected": "1"
+                },
+                "lower_mid": {
+                  "u_lower_mid": "1"
+                },
+                "upper_mid": {
+                  "u_upper_mid": "1"
+                },
+                "midpoint": {
+                  "u_midpoint": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "23a8b5b775ef7d510be309da174339985fc81554f7b179c34df7008c747687a3",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "reported": [
+                  "0",
+                  "0"
+                ],
+                "midpoint": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_reported": "0",
+                "u_selected": "0",
+                "u_lower_mid": "0",
+                "u_upper_mid": "0",
+                "u_midpoint": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    }
+  ],
+  "units": {
+    "kernel": "ns",
+    "verified_job": "ns when raw samples declared",
+    "allocation": "bytes",
+    "gates": "count"
+  },
+  "gate_ledgers": [
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "ccx",
+          "cx"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "44379900"
+          },
+          {
+            "id": "ccx",
+            "unit": "gate_count",
+            "nominal": "1146400"
+          },
+          {
+            "id": "cx",
+            "unit": "gate_count",
+            "nominal": "43233500"
+          }
+        ],
+        "balances": [
+          {
+            "id": "gate_partition",
+            "terms": {
+              "total": "1",
+              "ccx": "-1",
+              "cx": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_ccx",
+              "u_cx"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_ccx",
+                "kind": "independent",
+                "quantities": [
+                  "ccx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_cx",
+                "kind": "independent",
+                "quantities": [
+                  "cx"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "ccx": {
+                "u_ccx": "1"
+              },
+              "cx": {
+                "u_cx": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "6807b65e31bd31be2d8c7e74f9beb34e3c75d63d0afdf473227474ceb584f505",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "gate_partition": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_ccx": "0",
+              "u_cx": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    {
+      "input": {
+        "unit": "gate_count",
+        "expected_quantities": [
+          "total",
+          "per_round"
+        ],
+        "measurements": [
+          {
+            "id": "total",
+            "unit": "gate_count",
+            "nominal": "1420156800"
+          },
+          {
+            "id": "per_round",
+            "unit": "gate_count",
+            "nominal": "177519600"
+          }
+        ],
+        "balances": [
+          {
+            "id": "round_count",
+            "terms": {
+              "total": "1",
+              "per_round": "-8"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "exact receipt arithmetic; not a new experiment",
+            "expected_uncertainties": [
+              "u_total",
+              "u_per_round"
+            ],
+            "nuisances": [
+              {
+                "id": "u_total",
+                "kind": "independent",
+                "quantities": [
+                  "total"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_per_round",
+                "kind": "independent",
+                "quantities": [
+                  "per_round"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "total": {
+                "u_total": "1"
+              },
+              "per_round": {
+                "u_per_round": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "exact receipt arithmetic; not a new experiment"
+      },
+      "certificate": {
+        "record_sha256": "96771c4e519187898192905688feaa1f97944c1b912783b5fdec8d80055daf66",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "round_count": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_total": "0",
+              "u_per_round": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    }
+  ],
+  "statistical_scope": "descriptive raw sample statistics only; no broad confidence interval"
+}

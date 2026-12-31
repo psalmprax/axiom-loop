@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "status": "research-candidate-pending-cross-verification",
+  "template": "primary",
+  "previous_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+  "proposal_sha256": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+  "pass_result": {
+    "state": "paused",
+    "anchor": "edbe34f1dd497f77b2cdbc9c71f7acd166490384867443bb0953d895ca653087",
+    "best_sha256": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+    "best_metric": {
+      "gates": 406269,
+      "toffoli_like": 10786
+    },
+    "parent_receipt_sha256": "b74ad3a1fc2a693327b0ede9365cfa08d433fd2678ff336ede3173f27dcd7e7c",
+    "parent_attempts": 4,
+    "r4_attempts": 2,
+    "new_attempts": 1,
+    "new_accepts": 1,
+    "pending": [
+      "rank_geometry_v3",
+      "disjoint_inverse",
+      "rank_geometry_refeed",
+      "parallel_components",
+      "gtc_nexus_primary"
+    ],
+    "blocked": [],
+    "trusted_anchor_reused": true,
+    "artifact_parse_skipped": false,
+    "validation_ns": 3215297555,
+    "pass_runs": [
+      {
+        "pass": "gtc_nexus_primary",
+        "decision": "accepted",
+        "reason": "strict_pareto_exact",
+        "elapsed_ns": 13075787688
+      }
+    ],
+    "historical_eligible_skips": 4
+  },
+  "last_event": {
+    "candidate_metric": {
+      "gates": 406269,
+      "toffoli_like": 10786
+    },
+    "candidate_sha256": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+    "certificate_file_sha256": "794c2973014ff2593625a82e3bcc2b69b5bb6d6a3c50b50378ab62cfa9551724",
+    "certificate_sha256": "5851389c609d374dbaeeb017a56f56950c5cfa630f72d175d6c7e87020d9018f",
+    "decision": "accepted",
+    "fingerprint": "0b65ce7ded5098280db3539b11e72771c455e02d94541253aa5480dc7f6de2e0",
+    "hash": "59d00926fb47c5181c489ebcc08b6129d9d3ee2e9fc3733d7f1bb50859c769cb",
+    "input": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+    "input_metric": {
+      "gates": 412066,
+      "toffoli_like": 10786
+    },
+    "output": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+    "output_file_sha256": "2401c5885724b777129d7e805f35463ac5f88bdee134c27d9f14a489fe5903b5",
+    "output_metric": {
+      "gates": 406269,
+      "toffoli_like": 10786
+    },
+    "pass": "gtc_nexus_primary",
+    "prev": "a87c5fffa58143d2c7ccad8389e1dc788f769fb6cb4bb438429a396afba31667",
+    "proof_stats": {
+      "counts": {
+        "candidate_gates_owned": 406269,
+        "fresh_anf_regions": 405,
+        "literal_equal_regions": 0,
+        "regions": 1171,
+        "same_run_reused_regions": 0,
+        "source_gates_owned": 1268458,
+        "trusted_reused_regions": 766
+      },
+      "logical_anf_work": 31189768,
+      "new_anf_work": 7466406
+    },
+    "reason": "strict_pareto_exact",
+    "selector_model_sha256": null,
+    "selector_receipt": null,
+    "seq": 2
+  },
+  "best_sha256": "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+  "best_metric": {
+    "gates": 406269,
+    "toffoli_like": 10786
+  },
+  "certificate_sha256": "5851389c609d374dbaeeb017a56f56950c5cfa630f72d175d6c7e87020d9018f",
+  "checkpoint_path": "qos-nexus/results/r4-continuation/primary"
+}

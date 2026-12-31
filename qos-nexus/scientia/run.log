@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "exact analytical nine ideal Pauli means; no native gate, decoder or shot changes",
+  "source_commit": "e7ea2c7980ba1a5fe3870c3f57b2158ebc36cab7",
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "phase_parent_sha256": "79b5dbff5e1c72234fc7a7d1c6a5c88c1a728e421b13532191a453ad3c9ec336",
+  "source_sha256": "71927799afa9b2623f89253f617f98b6832239b02ae3bded146221f14e82d638",
+  "parent_sha256": "19eaa005f43e2b3ced08fc8a7505c5de45ef9acb895d15a1f63870d5a83f3159",
+  "baseline_sha256": "ec4f350e51de80eb075d7263de677f3aecac905184bf15a70d8d370e81cb0242",
+  "native_receipt_sha256": "2c9a33d076fabb0f7179df052c49b1881df57fc44b8177197af62d9865986eaa",
+  "candidate_sha256": "273ba6f709e64ba6372a23cb621b43657af6d26bd7635ee2fa6b8ba53439d78a",
+  "request": {
+    "version": "qos.stream.phasechain.v1",
+    "qubits": 10000000,
+    "cubic_tiles": 50000
+  },
+  "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+  "discovery_charts": 256,
+  "actual_scalar_search_calls": 1024,
+  "train_scalar_observations": 8192,
+  "exact_holdout_scalar_values": 4096,
+  "tamper_refusals": 256,
+  "fresh_descriptor_comparisons": 738,
+  "analytical_valid_descriptor_count": 5555556111111,
+  "analytical_scope": "all accepted compact (3m+1,k), 1<=k<=m<=3333333; complete local mask charts and exact run partition, not individually executed",
+  "search_wall_ns": 15665159,
+  "certificate_wall_ns": 673555,
+  "median_ns": {
+    "baseline": 1557927,
+    "candidate": 307739,
+    "candidate_recertified": 4999116,
+    "candidate_used_recertified": 924297
+  },
+  "used_chart_certificates": 15,
+  "native_samples_new": 0,
+  "gate_count_change": 0
+}
+{'observables': [{'query': 0, 'numerator': 1, 'denominator_exponent': 1}, {'query': 1, 'numerator': 0, 'denominator_exponent': 0}, {'query': 2, 'numerator': 0, 'denominator_exponent': 0}, {'query': 3, 'numerator': 0, 'denominator_exponent': 0}, {'query': 4, 'numerator': 0, 'denominator_exponent': 0}, {'query': 5, 'numerator': 0, 'denominator_exponent': 0}, {'query': 6, 'numerator': 0, 'denominator_exponent': 0}, {'query': 7, 'numerator': 1, 'denominator_exponent': 50000}, {'query': 8, 'numerator': 1, 'denominator_exponent': 0}], 'vector_matrix_products': 25, 'run_count': 45, 'zero_run_skips': 20, 'matrix_matrix_products': 0}

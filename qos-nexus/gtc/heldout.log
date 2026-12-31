@@ -1,0 +1,138 @@
+heldout 100 saved 155
+heldout 200 saved 366
+heldout 300 saved 601
+heldout 400 saved 794
+heldout 500 saved 976
+heldout 600 saved 1103
+heldout 700 saved 1221
+heldout 800 saved 1329
+heldout 900 saved 1535
+heldout 1000 saved 1707
+heldout 1100 saved 1905
+heldout candidate 473564 12142 48202bf1c3753ae985ad981f60d66ae165e2f8d4aa40b7ca699b24e5eab82b2b
+{
+  "passed": true,
+  "tag": "heldout",
+  "qubits": 100000,
+  "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+  "candidate_sha256": "48202bf1c3753ae985ad981f60d66ae165e2f8d4aa40b7ca699b24e5eab82b2b",
+  "parent_r3_chain_head": "af7d984f2a1749072a89b4e1e1d1c4e6152f0a6192ee44a6072746137bff1749",
+  "pinned_sources": {
+    "repository": "psalmprax/axiom-gtc",
+    "commit": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+    "files": [
+      {
+        "relative_path": "src/axiom_gtc/axiom_ir_linear_network.py",
+        "sha256": "052baf46b5f9126a7245bc9dad01e0eef6375dc846dcdd16f3611140046ead74"
+      },
+      {
+        "relative_path": "src/axiom_gtc/blocked_linear_chart_r30.py",
+        "sha256": "4e40bcff1dd11ededc658033ba77ee9ac7c164f725a660b174fb91362434987a"
+      },
+      {
+        "relative_path": "src/axiom_gtc/affine_phase_network.py",
+        "sha256": "512345528f2e633ba918fe6f11bed15403d20bf0521fe0f86fa370b34b17df49"
+      },
+      {
+        "relative_path": "src/axiom_gtc/parallel_affine_stars.py",
+        "sha256": "89f66a984e33b8b4bd2fde55bed42d3b485d7521cdb82edab761e04fdee4c5f3"
+      }
+    ]
+  },
+  "source_gates": 475532,
+  "candidate_gates": 473564,
+  "source_CCX": 12142,
+  "candidate_CCX": 12142,
+  "strict_win": true,
+  "saved_gates": 1968,
+  "blocks": 1159,
+  "improved_blocks": 104,
+  "stats": {
+    "gtc_pack_calls": 2526,
+    "gtc_pack_crossings": 4323931,
+    "gtc_cancel_calls": 5052,
+    "gtc_cancel_proposed": 2,
+    "linear_regions": 4616,
+    "gtc_block_chart_calls": 4051,
+    "gtc_chart_options": 149887,
+    "gtc_linear_schedules": 1263,
+    "gtc_resynthesis_calls": 481,
+    "linear_saved": 1966,
+    "gtc_chart:transposed_3": 11,
+    "accepted_block_rounds": 104,
+    "matrix_cache_hits": 565,
+    "gtc_chart:transposed_8": 5,
+    "gtc_chart:transposed_2": 11,
+    "gtc_chart:transposed_5": 13,
+    "gtc_chart:transposed_6": 7,
+    "gtc_chart:transposed_4": 16,
+    "gtc_chart:block_4": 10,
+    "gtc_chart:block_3": 7,
+    "gtc_resynthesize": 4,
+    "gtc_chart:block_8_balanced": 5,
+    "gtc_chart:transposed_3_balanced": 3,
+    "gtc_chart:block_6": 8,
+    "gtc_chart:block_2": 3,
+    "gtc_chart:transposed_6_balanced": 3,
+    "gtc_chart:block_5_balanced": 3,
+    "gtc_chart:scalar": 18,
+    "gtc_chart:transposed_8_balanced": 4,
+    "gtc_chart:block_8": 11,
+    "gtc_chart:block_3_balanced": 1,
+    "gtc_chart:block_6_balanced": 3,
+    "gtc_chart:transposed_2_balanced": 2,
+    "gtc_chart:block_5": 5
+  },
+  "matrix_cache_entries": 4051,
+  "compiler_ns": 134784251015,
+  "proof_sha256": "464fa574f2c888f848af16545c99cd290285a62268df3780483fb065fcd196cc",
+  "proof_counts": {
+    "regions": 1159,
+    "literal_equal_regions": 1055,
+    "fresh_anf_regions": 104,
+    "trusted_reused_regions": 0,
+    "same_run_reused_regions": 0,
+    "source_gates_owned": 475532,
+    "candidate_gates_owned": 473564
+  },
+  "native_dirty_basis_lanes_per_arm": 128,
+  "native": [
+    {
+      "seed": 202701011019,
+      "lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "oracle_sha256": "04fba2c3dcd01d4b3a2f741e52c5c5657a60d1ce7aac162b5b10347650a93284",
+      "arms": [
+        {
+          "label": "R4",
+          "gate_replay_ns": 158575939,
+          "gates": 475532
+        },
+        {
+          "label": "GTC",
+          "gate_replay_ns": 173190534,
+          "gates": 473564
+        }
+      ]
+    },
+    {
+      "seed": 202701011020,
+      "lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "oracle_sha256": "24cf38699d3a39027f23c3fbd4030fb3491f74956414118d540a735e9550393d",
+      "arms": [
+        {
+          "label": "R4",
+          "gate_replay_ns": 119037031,
+          "gates": 475532
+        },
+        {
+          "label": "GTC",
+          "gate_replay_ns": 161306104,
+          "gates": 473564
+        }
+      ]
+    }
+  ],
+  "scope": "actual pinned GTC exact CNOT resynthesis/commutation on each real frozen R4 disjoint arithmetic block, strict no-width/no-CCX regression; independent R4 ANF + direct row oracle; no universal circuit minimality or arbitrary statevector claim"
+}
