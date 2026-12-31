@@ -1,0 +1,109 @@
+{
+  "scope": "paired complete native source and candidate, all classical and quantum bits plus phase digests; official sampler and fully dirty register controls",
+  "tag": "combined",
+  "source_sha256": "010a184350fb6b594d86cc6e102afa6f33c919b5fc3f209f3bb2bfe6053c3304",
+  "candidate_sha256": "db008a11bbd45fa0862bee03e765192188cf0def40e92d69582aff4a7a754f20",
+  "static_T": 334686,
+  "rows": [
+    {
+      "kind": "official",
+      "seed": 301230114500,
+      "shots": 2048,
+      "source": {
+        "all_q_digest": "701679f49ef9fb5bc40505b950c09441a9aeeb23987b964b6202b8753e241711",
+        "all_b_digest": "9daeaf331c5f966d8588edb3357704c590118ae329efcedc439ad0bb9f49d1da",
+        "phase_digest": "baa01bacfb4fedb3df6372e8723d40a0ad20c457c1c6147fb0650c1279444f78",
+        "active_T_total": 684311539,
+        "active_instructions": 101599693238,
+        "elapsed_ms": 4759,
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0
+      },
+      "candidate": {
+        "all_q_digest": "701679f49ef9fb5bc40505b950c09441a9aeeb23987b964b6202b8753e241711",
+        "all_b_digest": "9daeaf331c5f966d8588edb3357704c590118ae329efcedc439ad0bb9f49d1da",
+        "phase_digest": "baa01bacfb4fedb3df6372e8723d40a0ad20c457c1c6147fb0650c1279444f78",
+        "active_T_total": 684311539,
+        "active_instructions": 101115913528,
+        "elapsed_ms": 4750,
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0
+      }
+    },
+    {
+      "kind": "official",
+      "seed": 20261231131507,
+      "shots": 2048,
+      "source": {
+        "all_q_digest": "e38d250050013bcb75368e826ffd197be53255bed9f780cda898a134b4a0e441",
+        "all_b_digest": "d493de7b195653f36baeb1d65f32fffe32dcf13ac49aede200569c6153437100",
+        "phase_digest": "151e6f0189eb861e7b0754b80b84cf4f9acd1370da698ab91b03327c94e3a9db",
+        "active_T_total": 684313963,
+        "active_instructions": 101598979252,
+        "elapsed_ms": 4729,
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0
+      },
+      "candidate": {
+        "all_q_digest": "e38d250050013bcb75368e826ffd197be53255bed9f780cda898a134b4a0e441",
+        "all_b_digest": "d493de7b195653f36baeb1d65f32fffe32dcf13ac49aede200569c6153437100",
+        "phase_digest": "151e6f0189eb861e7b0754b80b84cf4f9acd1370da698ab91b03327c94e3a9db",
+        "active_T_total": 684313963,
+        "active_instructions": 101115178342,
+        "elapsed_ms": 4392,
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0
+      }
+    },
+    {
+      "kind": "fully_dirty",
+      "seed": 144060,
+      "shots": 256,
+      "source": {
+        "all_q_digest": "f65c51dfc79c7e547b6007eba4e12a3cb0cccdbb4aa06e8095fc413f460ec548",
+        "all_b_digest": "9d82fb12b3fdcb90263cff3b31268714450a4932fc2c662ef5c2933dbb4cb8e3",
+        "phase_digest": "046d49213bdf17f2d74231b455b0186c74dc47fdf083adf3c05cb7633555094d",
+        "active_T_total": 85540226,
+        "active_instructions": 12699424851,
+        "elapsed_ms": 467
+      },
+      "candidate": {
+        "all_q_digest": "f65c51dfc79c7e547b6007eba4e12a3cb0cccdbb4aa06e8095fc413f460ec548",
+        "all_b_digest": "9d82fb12b3fdcb90263cff3b31268714450a4932fc2c662ef5c2933dbb4cb8e3",
+        "phase_digest": "046d49213bdf17f2d74231b455b0186c74dc47fdf083adf3c05cb7633555094d",
+        "active_T_total": 85540226,
+        "active_instructions": 12638944641,
+        "elapsed_ms": 493
+      }
+    },
+    {
+      "kind": "fully_dirty",
+      "seed": 239101,
+      "shots": 256,
+      "source": {
+        "all_q_digest": "8be79b010d09d5bb97c716265f977a9029d3f94005a129c8ca66a7fb70ada36e",
+        "all_b_digest": "7404f8f2a141dd9cb5ce6548a1a29cfb0547d917f778cd00dba61232fddfec7d",
+        "phase_digest": "be9ebd92885f7f80aa4afddf5f4e86763c053cd885a20f2702a40e3aa1695092",
+        "active_T_total": 85538343,
+        "active_instructions": 12699296830,
+        "elapsed_ms": 542
+      },
+      "candidate": {
+        "all_q_digest": "8be79b010d09d5bb97c716265f977a9029d3f94005a129c8ca66a7fb70ada36e",
+        "all_b_digest": "7404f8f2a141dd9cb5ce6548a1a29cfb0547d917f778cd00dba61232fddfec7d",
+        "phase_digest": "be9ebd92885f7f80aa4afddf5f4e86763c053cd885a20f2702a40e3aa1695092",
+        "active_T_total": 85538343,
+        "active_instructions": 12638827889,
+        "elapsed_ms": 461
+      }
+    }
+  ]
+}

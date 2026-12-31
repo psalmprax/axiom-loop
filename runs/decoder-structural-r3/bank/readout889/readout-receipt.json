@@ -1,0 +1,45 @@
+{
+  "input_pins": {
+    "contest/contest/kickmix/kickmix.so": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "narrow/narrow-delivery/chart/frozen.json": "cc30821066852111ff5c56c7a66b4cb784a7f01fccfb890b4067063c138ae09c",
+    "narrow/narrow-delivery/chart/frozen.npz": "feda2c581a0443f4f2de2c90d53dd388b817c8331fe3a4351dfff9f56766b523",
+    "strict-native-fixture-receipt.json": "acb4e7f4a2fd032aa3ddd5a09fcce1601c5fddd99ad321dbc19c3fef2ee50b5d"
+  },
+  "new_binary_files": {
+    "evaluation-advance.kmb": "4ef172dd9910cdda31f7b1c709f1803e1ac2d8ed3c9b340d773d6b1a341060ae",
+    "evaluation-initialize.kmb": "80ee3dc11e7d34df46e3650c01b0f3cfad8b347a28492876b61c09ad03ce5132",
+    "point-0000.kmb": "3357b11f50d98c3b06e3672c5a728b7f2bb3032d382e4aa9dd6dcc04ff19fc8a",
+    "point-0001.kmb": "54aa88ebae6dc073e5373754ad200d68e0308c6a090c4c9aaab4af284456bd33",
+    "point-4094.kmb": "c6f2439e7f8406e559cdcd3a2f0886e82237a53510a8195b9cf548f8ccd58b05"
+  },
+  "passed": true,
+  "point_T_max": 13,
+  "point_T_min": 13,
+  "points": 4095,
+  "rows": [
+    {
+      "actual_selected": 64,
+      "lanes": 80,
+      "mask_errors": 0,
+      "native_active_T": 4258800,
+      "phase_errors": 0,
+      "rejected": 16,
+      "seed": 202612311450,
+      "value_errors": 0
+    },
+    {
+      "actual_selected": 64,
+      "lanes": 80,
+      "mask_errors": 0,
+      "native_active_T": 4258800,
+      "phase_errors": 0,
+      "rejected": 16,
+      "seed": 202612311451,
+      "value_errors": 0
+    }
+  ],
+  "scope": "complete native 4095-point phase readout from host-preweighted evaluator E=N/Dprime mod D; native preweight conversion and seam integration not implemented",
+  "static_T": 53235,
+  "static_instructions": 27070161,
+  "width": 889
+}
