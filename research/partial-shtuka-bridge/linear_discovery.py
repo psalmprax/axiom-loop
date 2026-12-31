@@ -21,7 +21,7 @@ def nullspace(F, rows, width):
         s=F.inverse(a[k][j])
         a[k]=[F.mul(s,x) for x in a[k]]
         for i in range(len(a)):
-            if i!=k:
+            if i!=k and a[i][j]!=F.zero:
                 c=neg(F,a[i][j])
                 a[i]=[F.add(x,F.mul(c,y)) for x,y in zip(a[i],a[k])]
         pivots.append(j)
@@ -37,10 +37,12 @@ def nullspace(F, rows, width):
     return tuple(basis)
 
 
-def hom_basis(F,left,right):
+def hom_equations(F,left,right):
     if not left or len(left)!=len(right):
         raise ValueError("matching generators required")
     n,m=len(left[0]),len(right[0])
+    if not n or not m:
+        raise ValueError("empty representation")
     rows=[]
     for A,B in zip(left,right):
         if len(A)!=n or any(len(r)!=n for r in A) or len(B)!=m or any(len(r)!=m for r in B):
@@ -53,6 +55,12 @@ def hom_basis(F,left,right):
                 for k in range(m):
                     row[k*n+j]=F.add(row[k*n+j],neg(F,B[i][k]))
                 rows.append(row)
+    return rows
+
+
+def hom_basis(F,left,right):
+    rows=hom_equations(F,left,right)
+    n,m=len(left[0]),len(right[0])
     result=tuple(tuple(v[i*n:(i+1)*n] for i in range(m)) for v in nullspace(F,rows,m*n))
     if not all(matmul(F,X,A)==matmul(F,B,X) for X in result for A,B in zip(left,right)):
         raise ArithmeticError("invalid Hom certificate")

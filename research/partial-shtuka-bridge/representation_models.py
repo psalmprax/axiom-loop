@@ -81,6 +81,9 @@ def intertwiners(F, left, right, budget=100000):
     m,n=len(right[0]),len(left[0])
     if F.q**len(basis)>budget:
         raise ValueError("Hom output budget")
+    if not basis:
+        yield tuple((F.zero,)*n for _ in range(m))
+        return
     elems=tuple(product(range(F.p),repeat=F.n))
     for coefficients in product(elems,repeat=len(basis)):
         x=[[F.zero]*n for _ in range(m)]
