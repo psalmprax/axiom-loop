@@ -15,12 +15,16 @@ def total(F,values):
 
 
 def matmul(F,a,b):
+    if not a or not b or not b[0] or any(len(row)!=len(b) for row in a) or any(len(row)!=len(b[0]) for row in b):
+        raise ValueError("incompatible matrix dimensions")
     return tuple(tuple(total(F,(F.mul(x,y) for x,y in zip(row,col)))
                        for col in zip(*b)) for row in a)
 
 
 def matinv(F,a):
     n=len(a)
+    if not n or any(len(r)!=n for r in a):
+        raise ValueError("nonempty square matrix required")
     rows=[list(r)+list(s) for r,s in zip(a,identity(F,n))]
     minus=(F.p-1,)+(0,)*(F.n-1)
     for j in range(n):
@@ -59,6 +63,18 @@ def tensor(F,a,b):
 
 
 def check_representation(F,group,multiply,rho):
+    group=tuple(group)
+    if not group:
+        raise ValueError("empty group")
+    n=len(rho(group[0]))
+    for g in group:
+        A=rho(g)
+        if len(A)!=n:
+            return False
+        try:
+            matinv(F,A)
+        except ValueError:
+            return False
     return all(rho(multiply(a,b))==matmul(F,rho(a),rho(b))
                for a in group for b in group)
 
@@ -80,6 +96,8 @@ def witt_prime_field_mul(a,b,p,k):
 def euler_factor(matrix):
     """Coefficients of det(I-tA), exact rational Newton identities."""
     n=len(matrix)
+    if any(len(r)!=n for r in matrix):
+        raise ValueError("square matrix required")
     a=tuple(tuple(Fraction(x) for x in r) for r in matrix)
     power=tuple(tuple(Fraction(i==j) for j in range(n)) for i in range(n))
     traces=[]
