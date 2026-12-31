@@ -6,6 +6,7 @@ on:
       - 'axiom_loop/nexus/**'
       - 'tests/test_nexus*.py'
       - 'docs/nexus_r1/**'
+      - 'docs/nexus_r2/**'
       - '.github/workflows/nexus-core.yml'
   push:
     branches: [stage]
@@ -13,6 +14,7 @@ on:
       - 'axiom_loop/nexus/**'
       - 'tests/test_nexus*.py'
       - 'docs/nexus_r1/**'
+      - 'docs/nexus_r2/**'
       - '.github/workflows/nexus-core.yml'
 permissions:
   contents: read
@@ -57,10 +59,22 @@ jobs:
           MKL_NUM_THREADS: '1'
         run: |
           export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
-          python -m pytest -q tests/test_nexus*.py
+          python -m pytest -q tests/test_nexus_contract.py tests/test_nexus_discovery.py tests/test_nexus_metrology.py tests/test_nexus_orchestrator.py
       - name: Run all 89 public cases and connected pipeline
         run: |
           python -m axiom_loop.nexus --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-run" --profile core --workers 6
+      - name: Run seven public R2 studies including actual dependent handoff
+        run: |
+          python -m axiom_loop.nexus.r2_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r2-run" --profile public --workers 6
+      - name: Verify R2 study artifacts and frozen learning checkpoint
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R2_OUTPUT="$RUNNER_TEMP/nexus-r2-run"
+          python -m pytest -q tests/test_nexus_r2*.py
       - name: Preserve bounded evidence and explicit private-case exclusion
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,4 +82,5 @@ jobs:
           name: nexus-public-core
           path: |
             ${{ runner.temp }}/nexus-run/*.json
+            ${{ runner.temp }}/nexus-r2-run/*.json
           if-no-files-found: warn

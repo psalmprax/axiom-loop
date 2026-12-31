@@ -27,6 +27,8 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 
 ## Cross-project verified research pilot
 
+[AXIOM-NEXUS R2](docs/nexus_r2/README.md) extends the linked research workflow with semantic deduplication, exact nonoverlapping search partitions, verified geometry improvements, a tested 887Q terminal component, guarded learned feedback, synthetic STEM transfer and signed evidence custody.
+
 [AXIOM-NEXUS R1](docs/nexus_r1/README.md) is a bounded five-repository integration runner: a strict mathematical contract, transactional work/evidence ledger, finite geometry transfers, and independent quantum and non-quantum pipelines. It does not replace existing benchmarks, claim a full 887Q decoder, or train model weights on held-out evidence.
 
 
