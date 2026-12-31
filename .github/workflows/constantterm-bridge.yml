@@ -1,0 +1,98 @@
+name: ConstantTerm scoped Langlands bridge
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/constantterm_bridge/**'
+      - 'tests/test_constantterm*.py'
+      - 'docs/constantterm_r1/**'
+      - '.github/workflows/constantterm-bridge.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'research/constantterm_bridge/**'
+      - 'tests/test_constantterm*.py'
+      - 'docs/constantterm_r1/**'
+      - '.github/workflows/constantterm-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  bounded-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scoped numerical and proof dependencies
+        run: |
+          python -m pip install pytest==9.0.2 sympy==1.14.0 numpy==2.3.5 scipy==1.17.0 mpmath==1.3.0
+          mkdir -p "$RUNNER_TEMP/ct-tools"
+          curl --fail --location --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst --output "$RUNNER_TEMP/ct-tools/lean.tar.zst"
+          echo '6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe  '$RUNNER_TEMP'/ct-tools/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/ct-tools/lean.tar.zst" -C "$RUNNER_TEMP/ct-tools"
+          echo "$RUNNER_TEMP/ct-tools/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch immutable references, never compile the external challenge
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ct-input" "$RUNNER_TEMP/ct-stage" "$RUNNER_TEMP/ct-reference"
+          for pair in "ct-stage 91fe28bb09c20a22acb2413d4f656a30fd34bdf4" "ct-reference 61d2d10b2c331b28e37e60c6e8dad9d0267f7c86"; do
+            read -r dir sha <<< "$pair"
+            git init -q "$RUNNER_TEMP/$dir"
+            git -C "$RUNNER_TEMP/$dir" fetch -q --depth=1 https://github.com/psalmprax/axiom-loop.git "$sha"
+            git -C "$RUNNER_TEMP/$dir" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$RUNNER_TEMP/$dir" rev-parse HEAD)" = "$sha"
+          done
+          base=https://raw.githubusercontent.com/constantterm/gln/2e2c0bfdd88e
+          for file in Challenge.lean comparator.json; do curl --fail --location --silent --show-error "$base/$file" -o "$RUNNER_TEMP/ct-input/$file"; done
+          for file in All Main Definitions Beyond; do curl --fail --location --silent --show-error "$base/Results/$file.lean" -o "$RUNNER_TEMP/ct-input/Results-$file.lean"; done
+          cd "$RUNNER_TEMP/ct-input"
+          echo '7192667d9446d5714487fb3907e57df3184e74b949f0810ab0477fc7f0b54e1d  Challenge.lean' | sha256sum -c -
+          echo 'ed38cb3f4b485b1110c11b77529d609d00f75b31283bc1e75ced2452e8e7b18e  comparator.json' | sha256sum -c -
+      - name: Recheck scoped existing and new Lean identities
+        run: |
+          lean --version
+          (cd "$RUNNER_TEMP/ct-stage" && bash scripts/test_langlands.sh)
+          mkdir -p "$RUNNER_TEMP/ct-lean"
+          for src in research/constantterm_bridge/*.lean; do
+            lean -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/ct-lean/$(basename "$src").log"
+            if grep -Fq sorryAx "$RUNNER_TEMP/ct-lean/$(basename "$src").log"; then exit 1; fi
+          done
+      - name: Execute six mutually exclusive tracks and check exact source wrappers
+        run: |
+          python -m research.constantterm_bridge.external_reference "$RUNNER_TEMP/ct-input" "$RUNNER_TEMP/ct-wrapper.json"
+          python -m research.constantterm_bridge.campaign --challenge "$RUNNER_TEMP/ct-input/Challenge.lean" --comparator "$RUNNER_TEMP/ct-input/comparator.json" --stage-root "$RUNNER_TEMP/ct-stage" --reference-root "$RUNNER_TEMP/ct-reference" --out "$RUNNER_TEMP/ct-run" --workers 6
+      - name: Independent receipt and negative-control regression
+        run: |
+          export CONSTANTTERM_STAGE="$RUNNER_TEMP/ct-stage"
+          export CONSTANTTERM_CHALLENGE="$RUNNER_TEMP/ct-input/Challenge.lean"
+          export CONSTANTTERM_COMPARATOR="$RUNNER_TEMP/ct-input/comparator.json"
+          export CONSTANTTERM_CAMPAIGN_OUTPUT="$RUNNER_TEMP/ct-run"
+          export CONSTANTTERM_MOTIVES_OUTPUT="$RUNNER_TEMP/ct-run/study-artifacts/motives"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); (p/"motives-compact.json").write_text(json.dumps(json.loads((p/"motives-receipt.json").read_bytes())["result"]))' "$RUNNER_TEMP/ct-run"
+          export CONSTANTTERM_MOTIVES_COMPACT="$RUNNER_TEMP/ct-run/motives-compact.json"
+          export PYTHONPATH="$PWD/research/constantterm_bridge:$PWD"
+          export CONSTANTTERM_ANALYTIC_OUTPUT="$RUNNER_TEMP/ct-run/study-artifacts/analytic"
+          export NEXUS_CONSTANTTERM_COVERS_RECEIPT="$RUNNER_TEMP/ct-run/study-artifacts/covers/covers-receipt.json"
+          # These tests deliberately use different exact checkout roots and
+          # bare stage adapter module names. Isolate their import caches.
+          python -m pytest -q tests/test_constantterm*.py
+          python -m pytest -q research/constantterm_bridge/test_motives.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: constantterm-scoped-evidence
+          path: |
+            ${{ runner.temp }}/ct-run/*.json
+            ${{ runner.temp }}/ct-run/*.log
+            ${{ runner.temp }}/ct-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/ct-lean/*.log
+            ${{ runner.temp }}/ct-wrapper.json
+          if-no-files-found: warn
