@@ -10,6 +10,7 @@ on:
       - 'docs/nexus_r3/**'
       - 'docs/nexus_r4/**'
       - 'docs/nexus_r5/**'
+      - 'docs/nexus_r6/**'
       - '.github/workflows/nexus-core.yml'
   push:
     branches: [stage]
@@ -21,6 +22,7 @@ on:
       - 'docs/nexus_r3/**'
       - 'docs/nexus_r4/**'
       - 'docs/nexus_r5/**'
+      - 'docs/nexus_r6/**'
       - '.github/workflows/nexus-core.yml'
 permissions:
   contents: read
@@ -158,6 +160,35 @@ jobs:
           export NEXUS_R5_DENSE_OUTPUT="$RUNNER_TEMP/nexus-r5-model/study-artifacts/learning_r5_dense"
           export NEXUS_R5_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
           python -m pytest -q tests/test_nexus_r5_learning.py tests/test_nexus_r5_dense.py
+      - name: Execute four public R6 studies including dependent two-plane audit
+        run: |
+          python -m axiom_loop.nexus.r6_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r6-run" --profile public --workers 3 --timeout 900
+      - name: Verify R6 source-bound public receipts and controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R6_OUTPUT="$RUNNER_TEMP/nexus-r6-run"
+          export NEXUS_R6_STEM_OUTPUT="$NEXUS_R6_OUTPUT/study-artifacts/stem_r6"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); [(p/f"result-{i}.json").write_text(json.dumps(json.loads((p/f"study-{i}.json").read_bytes())["result"])) for i in (602,603,608)]' "$NEXUS_R6_OUTPUT"
+          export NEXUS_R6_PARTITION_RECEIPT="$NEXUS_R6_OUTPUT/result-602.json"
+          export NEXUS_R6_GEOMETRY_RECEIPT="$NEXUS_R6_OUTPUT/result-603.json"
+          export NEXUS_R6_TRANSFER_RECEIPT="$NEXUS_R6_OUTPUT/result-608.json"
+          python -m pytest -q tests/test_nexus_r6*.py --ignore=tests/test_nexus_r6_learning.py
+      - name: Replay R6 frozen hybrid model in two cold paired rounds
+        run: |
+          python -m axiom_loop.nexus.r6_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r6-model" --profile full --studies 605 --workers 1 --timeout 900
+      - name: Verify R6 model identity and inference controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_R6_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r6-model/study-artifacts/learning_r6"
+          export NEXUS_R6_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
+          python -m pytest -q tests/test_nexus_r6_learning.py
       - name: Preserve bounded evidence and explicit private-case exclusion
         if: always()
         uses: actions/upload-artifact@v4
@@ -179,4 +210,8 @@ jobs:
             ${{ runner.temp }}/nexus-r5-model/*.json
             ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5/*.json
             ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5_dense/*.json
+            ${{ runner.temp }}/nexus-r6-run/*.json
+            ${{ runner.temp }}/nexus-r6-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r6-model/*.json
+            ${{ runner.temp }}/nexus-r6-model/study-artifacts/learning_r6/*.json
           if-no-files-found: warn
