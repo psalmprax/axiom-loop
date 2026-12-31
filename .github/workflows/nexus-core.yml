@@ -9,6 +9,7 @@ on:
       - 'docs/nexus_r2/**'
       - 'docs/nexus_r3/**'
       - 'docs/nexus_r4/**'
+      - 'docs/nexus_r5/**'
       - '.github/workflows/nexus-core.yml'
   push:
     branches: [stage]
@@ -19,13 +20,14 @@ on:
       - 'docs/nexus_r2/**'
       - 'docs/nexus_r3/**'
       - 'docs/nexus_r4/**'
+      - 'docs/nexus_r5/**'
       - '.github/workflows/nexus-core.yml'
 permissions:
   contents: read
 jobs:
   public-core:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,6 +128,36 @@ jobs:
           export NEXUS_R4_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r4-model/study-artifacts/learning_r4"
           export NEXUS_R4_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
           python -m pytest -q tests/test_nexus_r4_learning.py
+      - name: Execute six public R5 studies, including dependent handoffs
+        run: |
+          python -m axiom_loop.nexus.r5_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r5-run" --profile public --workers 4 --timeout 900
+      - name: Verify R5 exact receipts and controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R5_OUTPUT="$RUNNER_TEMP/nexus-r5-run"
+          export NEXUS_R5_STEM_OUTPUT="$NEXUS_R5_OUTPUT/study-artifacts/stem_r5"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); [(p/f"result-{i}.json").write_text(json.dumps(json.loads((p/f"study-{i}.json").read_bytes())["result"])) for i in (502,503,508)]' "$NEXUS_R5_OUTPUT"
+          export NEXUS_R5_PARTITION_RECEIPT="$NEXUS_R5_OUTPUT/result-502.json"
+          export NEXUS_R5_PARTITION_TRANSFER_RECEIPT="$NEXUS_R5_OUTPUT/result-508.json"
+          export NEXUS_R5_GEOMETRY_RECEIPT="$NEXUS_R5_OUTPUT/result-503.json"
+          python -m pytest -q tests/test_nexus_r5*.py --ignore=tests/test_nexus_r5_learning.py --ignore=tests/test_nexus_r5_dense.py
+      - name: Replay both R5 historical actual-model experiments
+        run: |
+          python -m axiom_loop.nexus.r5_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r5-model" --profile full --studies 505,509 --workers 2 --timeout 900
+      - name: Check R5 frozen model predictions and honest cost reporting
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_R5_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r5-model/study-artifacts/learning_r5"
+          export NEXUS_R5_DENSE_OUTPUT="$RUNNER_TEMP/nexus-r5-model/study-artifacts/learning_r5_dense"
+          export NEXUS_R5_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
+          python -m pytest -q tests/test_nexus_r5_learning.py tests/test_nexus_r5_dense.py
       - name: Preserve bounded evidence and explicit private-case exclusion
         if: always()
         uses: actions/upload-artifact@v4
@@ -142,4 +174,9 @@ jobs:
             ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/study.json
             ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/records.json
             ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/fresh-panel.json
+            ${{ runner.temp }}/nexus-r5-run/*.json
+            ${{ runner.temp }}/nexus-r5-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r5-model/*.json
+            ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5/*.json
+            ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5_dense/*.json
           if-no-files-found: warn

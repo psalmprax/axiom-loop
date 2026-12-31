@@ -1,0 +1,65 @@
+{
+  "archive_receipts": {
+    "final-public-r4": {
+      "admitted_studies": 6,
+      "artifact_bytes": 3174227,
+      "artifacts": 2,
+      "graph": {
+        "edges": 4,
+        "nodes": 6
+      },
+      "manifest_sha256": "a5a46f8486ea46685cdf42dc9a8bde51f2a48a135786992f9e8c8e5b2d286bf4",
+      "promoted": false,
+      "report_sha256": "bd19ec602e7d17ddc38f9ca11497ba7727b2ea483a34a9bd8a3dfc96b904713a",
+      "tip": "827dd379a1cb5c41032030a1f2d879c129eefcf2c74faadf74a2d9ecbae7da16"
+    },
+    "private-r4": {
+      "admitted_studies": 1,
+      "artifact_bytes": 21853013,
+      "artifacts": 11,
+      "graph": {
+        "edges": 0,
+        "nodes": 1
+      },
+      "manifest_sha256": "63ffd19770751c6f6f00dcf0ba0f2ae730dccb70445b5914350852918ed74c85",
+      "promoted": false,
+      "report_sha256": "fcfef698f0955911884bea749aff646105ec15eedd4e98630546be825e2f6f3c",
+      "tip": "066fd3e22ae88204f14eb25774bcebd4c95f67758ef045b40235fa9449d48c00"
+    }
+  },
+  "controls": {
+    "403": {
+      "dependent_unit": 408,
+      "new_transitive_accepts": false,
+      "old_anchor_refused": true,
+      "old_direct_accepts": true
+    },
+    "406": {
+      "dependent_unit": 407,
+      "new_transitive_accepts": false,
+      "old_anchor_refused": true,
+      "old_direct_accepts": true
+    },
+    "tampered_artifact": true,
+    "tampered_receipt": true
+  },
+  "explicit_refusals": {
+    "historical-r4": {
+      "ledger_graph": {
+        "edges": 0,
+        "nodes": 1
+      },
+      "refused": "full artifact closure absent in delivered archive"
+    }
+  },
+  "mismatches": 0,
+  "ordered_dags": 1024,
+  "scale": {
+    "edges": 32732,
+    "nodes": 4096,
+    "repeated_independent_node_visits": 8390656,
+    "transitive_node_visits": 4096
+  },
+  "scope": "Exact custody and transitive evidence admission; no scientific promotion.",
+  "verdict_cases": 248832
+}
