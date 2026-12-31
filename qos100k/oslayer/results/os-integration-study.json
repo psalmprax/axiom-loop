@@ -1,0 +1,429 @@
+{
+  "all_compiler_output_digests_equal": true,
+  "compiler_toffoli_like": {
+    "optimized": 10786,
+    "source": 1268458,
+    "strong": 42184
+  },
+  "passed": true,
+  "quota": {
+    "lease_seconds": 900,
+    "max_active_per_namespace": 16,
+    "max_backend_batch_memory": 1073741824,
+    "max_backend_batch_work": 10000000000,
+    "max_batch_result_bytes": 8388608,
+    "max_batch_shots": 4096,
+    "max_batches": 4096,
+    "max_gates": 3000000,
+    "max_job_result_bytes": 67108864,
+    "max_jobs": 128,
+    "max_qubits_per_job": 100000,
+    "max_running": 2,
+    "max_shots": 100000,
+    "max_total_backend_memory": 2147483648,
+    "max_total_payload_bytes": 536870912,
+    "max_total_qubits_running": 200000
+  },
+  "rows": {
+    "compiler_dirty_prep": {
+      "scope": "one fixed full-width dirty computational basis input, two identical terminal readouts; external compiler certificate covers arbitrary inputs",
+      "sha256": "e7c50ae9d840c5e360fcc0a908ee17b542e04e32ff2f799d4b7d32789ee2977b",
+      "x_count": 50078
+    },
+    "optimized": {
+      "audit": {
+        "backend_receipt_replayed": false,
+        "batches": 1,
+        "event_head_sha256": "ed994c1ad35beb129600f60a0284f9674489c49cbc76858b8c9c99d287ad5f47",
+        "external_anchor_checked": true,
+        "independently_verified_batches": 1,
+        "job_id": "4424eabac58f4248af4f975b6f08ca6e",
+        "passed": true,
+        "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+        "shots": 2,
+        "verified_batches": 1
+      },
+      "batch_digest_root": "b26ec2643ed901f00109a6adbd53707d422d40544e4550d4307cf8220cc7f3b3",
+      "batch_results": [
+        {
+          "first_measurement": null,
+          "measurement_bits": 100000,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "ddcc44bee0e28e734f104aea4c795bc56e9461b47805f38b0936ace0e9eaa52c",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 21572,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 10786
+          },
+          "shots": 2
+        }
+      ],
+      "batch_verifications": [
+        {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      ],
+      "elapsed_ns": 15170310078,
+      "event_head_sha256": "ed994c1ad35beb129600f60a0284f9674489c49cbc76858b8c9c99d287ad5f47",
+      "source_artifact_sha256": "bf3606c826fad5bb45b897eae87e57934a7f06f1e04a341868314183197c5442",
+      "status": {
+        "backend": "basis-exact-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "ecee7c9a32f3064ba4991bea4eb16f75996f31798ab0e95ec606d6faeeb56180",
+        "committed_batches": 1,
+        "completed_shots": 2,
+        "failure": null,
+        "job_id": "4424eabac58f4248af4f975b6f08ca6e",
+        "namespace": "qos-benchmark",
+        "qubits": 100000,
+        "request_sha256": "9ab61c11b321000993d0898bc0c6b337e49231a4f4455d90715ae0e8406a02fa",
+        "require_verified": true,
+        "result_bytes": 493,
+        "shots": 2,
+        "state": "SUCCEEDED"
+      }
+    },
+    "source": {
+      "audit": {
+        "backend_receipt_replayed": false,
+        "batches": 1,
+        "event_head_sha256": "fc465261d9893cce60c8b5a76a2a765d7356c25b9c02ed1abeab3779116c6634",
+        "external_anchor_checked": true,
+        "independently_verified_batches": 1,
+        "job_id": "643e256eda874e67942350c80784c09e",
+        "passed": true,
+        "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+        "shots": 2,
+        "verified_batches": 1
+      },
+      "batch_digest_root": "f8bc6700afd40484f9735b9897776f72101ae95d42d356d6c990935a35999db9",
+      "batch_results": [
+        {
+          "first_measurement": null,
+          "measurement_bits": 100000,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "ddcc44bee0e28e734f104aea4c795bc56e9461b47805f38b0936ace0e9eaa52c",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 2536916,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 1268458
+          },
+          "shots": 2
+        }
+      ],
+      "batch_verifications": [
+        {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      ],
+      "elapsed_ns": 43738795752,
+      "event_head_sha256": "fc465261d9893cce60c8b5a76a2a765d7356c25b9c02ed1abeab3779116c6634",
+      "source_artifact_sha256": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+      "status": {
+        "backend": "basis-exact-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "0851cb2c7a5f3f65816a606cc91154c8b434955d6c9e8b4a27503afcec1b2bdd",
+        "committed_batches": 1,
+        "completed_shots": 2,
+        "failure": null,
+        "job_id": "643e256eda874e67942350c80784c09e",
+        "namespace": "qos-benchmark",
+        "qubits": 100000,
+        "request_sha256": "7d5b99a435fc1f08574eac822c4515f25967ab5b068f15104b2e4a707423bf65",
+        "require_verified": true,
+        "result_bytes": 497,
+        "shots": 2,
+        "state": "SUCCEEDED"
+      }
+    },
+    "stabilizer_resume": {
+      "audit": {
+        "backend_receipt_replayed": true,
+        "batches": 2,
+        "event_head_sha256": "c241fcf6ec6ebfba9bb1d6cb8fab704bc9905fe376c2871922f91718de09179c",
+        "external_anchor_checked": true,
+        "independently_verified_batches": 0,
+        "job_id": "89c60e366cbb4576bd9ec3e7e0d9135a",
+        "passed": true,
+        "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+        "shots": 32,
+        "verified_batches": 2
+      },
+      "batch_digest_root": "ccfb91a739ff1a5c3fad379f18a8019a2722be8a24ba904df87dd9a72a9bb0e7",
+      "batch_results": [
+        {
+          "backend": "stabilizer-stim-v1",
+          "chunk_shots": 256,
+          "circuit_sha256": "d7d6df174b9ae11ce765fdab2e4f2769201b9971a71f2ce9b48b57daf9669f00",
+          "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "estimate": {
+            "memory_bytes": 78400128,
+            "work_units": 100004
+          },
+          "gate_count": 100004,
+          "machine": "x86_64",
+          "measurement_bits": 4,
+          "measurement_count_per_shot": 4,
+          "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "measurement_sha256": "bc6cdc0421c49de410e99bb82619d4af47d9ea0684aa6011abea6b1b8d22daf3",
+          "mode": "certified-monomial",
+          "numpy_version": "2.3.5",
+          "preview": {
+            "first_shots": [
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "measurement_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "qubit_indices": [
+              0,
+              1,
+              50000,
+              99999
+            ]
+          },
+          "qubits": 100000,
+          "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+          "seed": 7046429246417824112,
+          "shots": 16,
+          "stim_version": "1.16.0",
+          "toffoli_count": 0,
+          "total_measured_ones": 44
+        },
+        {
+          "backend": "stabilizer-stim-v1",
+          "chunk_shots": 256,
+          "circuit_sha256": "d7d6df174b9ae11ce765fdab2e4f2769201b9971a71f2ce9b48b57daf9669f00",
+          "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "estimate": {
+            "memory_bytes": 78400128,
+            "work_units": 100004
+          },
+          "gate_count": 100004,
+          "machine": "x86_64",
+          "measurement_bits": 4,
+          "measurement_count_per_shot": 4,
+          "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "measurement_sha256": "3d3cd75c6cba0b8e3a703223be4682d06591f3736f52d9258c97a4ae89515a85",
+          "mode": "certified-monomial",
+          "numpy_version": "2.3.5",
+          "preview": {
+            "first_shots": [
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "measurement_indices": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "qubit_indices": [
+              0,
+              1,
+              50000,
+              99999
+            ]
+          },
+          "qubits": 100000,
+          "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+          "seed": 3176424852998845381,
+          "shots": 16,
+          "stim_version": "1.16.0",
+          "toffoli_count": 0,
+          "total_measured_ones": 36
+        }
+      ],
+      "batch_verifications": [
+        {
+          "independent": false,
+          "passed": true,
+          "scope": "deterministic replay with fixed Stim version, machine and chunking; not independent correctness"
+        },
+        {
+          "independent": false,
+          "passed": true,
+          "scope": "deterministic replay with fixed Stim version, machine and chunking; not independent correctness"
+        }
+      ],
+      "elapsed_ns": 16097883931,
+      "event_head_sha256": "c241fcf6ec6ebfba9bb1d6cb8fab704bc9905fe376c2871922f91718de09179c",
+      "status": {
+        "backend": "stabilizer-stim-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "d7d6df174b9ae11ce765fdab2e4f2769201b9971a71f2ce9b48b57daf9669f00",
+        "committed_batches": 2,
+        "completed_shots": 32,
+        "failure": null,
+        "job_id": "89c60e366cbb4576bd9ec3e7e0d9135a",
+        "namespace": "qos-benchmark",
+        "qubits": 100000,
+        "request_sha256": "7507e4bf5723f22567813db91856c380832990f01e1a6bb1c6c9fa474968928d",
+        "require_verified": true,
+        "result_bytes": 2410,
+        "shots": 32,
+        "state": "SUCCEEDED"
+      }
+    },
+    "strong": {
+      "audit": {
+        "backend_receipt_replayed": false,
+        "batches": 1,
+        "event_head_sha256": "9330d6afdcae3d949389a7ce13bfbd36f03dfd6cf4431bff429083555794dadb",
+        "external_anchor_checked": true,
+        "independently_verified_batches": 1,
+        "job_id": "dedf08e71f2e4e1dbd7259e84f7f01b5",
+        "passed": true,
+        "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+        "shots": 2,
+        "verified_batches": 1
+      },
+      "batch_digest_root": "c057953c1de0536fff883ecdb6893e8123f181cc3aef4ce4144ad345358169c2",
+      "batch_results": [
+        {
+          "first_measurement": null,
+          "measurement_bits": 100000,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "ddcc44bee0e28e734f104aea4c795bc56e9461b47805f38b0936ace0e9eaa52c",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 84368,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 42184
+          },
+          "shots": 2
+        }
+      ],
+      "batch_verifications": [
+        {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      ],
+      "elapsed_ns": 73453732573,
+      "event_head_sha256": "9330d6afdcae3d949389a7ce13bfbd36f03dfd6cf4431bff429083555794dadb",
+      "source_artifact_sha256": "9093add2511962b11594b10a597c90da9d37339edd4f9f2efc9a0f32a8bee409",
+      "status": {
+        "backend": "basis-exact-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "c7c4cde192e11c86f35594c4467602e41fe055bd0bd499e0b1d2a119c62d5b36",
+        "committed_batches": 1,
+        "completed_shots": 2,
+        "failure": null,
+        "job_id": "dedf08e71f2e4e1dbd7259e84f7f01b5",
+        "namespace": "qos-benchmark",
+        "qubits": 100000,
+        "request_sha256": "6c116b84b00e114f76b5aa89b3825cae88ad050803ea585ad5193146346283b9",
+        "require_verified": true,
+        "result_bytes": 493,
+        "shots": 2,
+        "state": "SUCCEEDED"
+      }
+    }
+  },
+  "scope": "100k-width persistent measurement jobs; connected ideal GHZ and full-width computational-basis compiler replay; distinct from physical hardware/competition decoder or QEC",
+  "stabilizer_durable_batches": 2
+}

@@ -1,0 +1,93 @@
+{
+  "job_id": "edb1cd10b0bf4ccc9274708cd5632db5",
+  "namespace": "benchmark",
+  "state": "SUCCEEDED",
+  "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+  "result_sha256": "297a3490f9a16511810867cc8816f1ef7db6d59216699506f0ab053797c1bf1d",
+  "result": {
+    "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+    "independent": {
+      "global_transfer_analytic": true,
+      "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+      "tail_stabilizer_analytic": true
+    },
+    "native": {
+      "actual_wire_bit_checks": 640000000,
+      "baseline_CCZ": 100000,
+      "baseline_total_gates": 20099999,
+      "basis_lanes_tested": 64,
+      "connected_chain_edges": 9999999,
+      "cubic_tiles": 50000,
+      "dirty_lanes_seconds": 0.304302,
+      "full_observable_seconds": 0.793447,
+      "gate_stream_seconds": 0.8189,
+      "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+      "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+      "local_dirty_controls": 800000,
+      "observables": [
+        {
+          "denominator_exponent": 1,
+          "matched_literal": true,
+          "numerator": 1,
+          "query": 0
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 1
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 2
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 3
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 4
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 5
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 0,
+          "query": 6
+        },
+        {
+          "denominator_exponent": 50000,
+          "matched_literal": true,
+          "numerator": 1,
+          "query": 7
+        },
+        {
+          "denominator_exponent": 0,
+          "matched_literal": true,
+          "numerator": 1,
+          "query": 8
+        }
+      ],
+      "optimized_CCZ": 50000,
+      "optimized_total_gates": 20149999,
+      "passed": true,
+      "peak_rss_kib": 82564,
+      "phase_discrepancies": 0,
+      "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+      "width": 10000000
+    },
+    "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+  }
+}

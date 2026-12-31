@@ -1,0 +1,190 @@
+{
+  "large": {
+    "audit": {
+      "backend_receipt_replayed": true,
+      "batches": 1,
+      "event_head_sha256": "27011e58f18f42d13c91d0ec35d8653ede9e4aeb7a9430e7f286ff8aae7ad74c",
+      "external_anchor_checked": true,
+      "independently_verified_batches": 1,
+      "job_id": "9116f96429ed49d2bba84e6cad307009",
+      "passed": true,
+      "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+      "shots": 1,
+      "verified_batches": 1
+    },
+    "batch_digest_root": "b2f1316e1f7abbd46299d50adb2daa623964a901dac84e8833ffddc876ff13d9",
+    "batch_results": [
+      {
+        "measurement_bits": 100000,
+        "measurement_encoding": "raw uint8 row-major, one byte per measured bit per shot, physical ascending conditional sampling followed by requested measure order",
+        "measurement_sha256": "a4fc626915fdbca284353adab557a8378c062852a1c4a634db1c554523bc002e",
+        "metrics": {
+          "build_seconds": "6.755552",
+          "conditional_deterministic": 0,
+          "conditional_nonuniform": 0,
+          "conditional_probabilities": 100000,
+          "estimated_environment_payload_bytes": 230397888,
+          "gates": 266665,
+          "local_pair_cap": 65536,
+          "logical_tensor_bytes": 68265856,
+          "max_bond": 4,
+          "measurement_seconds": "1.339507",
+          "measurements": 0,
+          "mpo_span_sites": 299997,
+          "peak_estimated_bytes": 298664064,
+          "peak_logical_tensor_bytes": 68265856,
+          "process_peak_rss_bytes": 294379520,
+          "qubits": 100000,
+          "random_bits": 100000,
+          "resource_budget_scope": "logical tensor storage plus estimated transfer payload, not a process hard quota",
+          "transfer_cache_hits": 399977,
+          "transfer_cache_misses": 23,
+          "transfer_coefficient_bits_cap": 256
+        },
+        "shots": 1
+      }
+    ],
+    "batch_verifications": [
+      {
+        "independent": true,
+        "passed": true,
+        "scope": "independent uniform-amplitude theorem for exact initial H-on-all followed by monomial gates, independently generated exact random-bit transcript. This certifies terminal Z measurement only, not arbitrary observables."
+      }
+    ],
+    "elapsed_ns": 14505758125,
+    "event_head_sha256": "27011e58f18f42d13c91d0ec35d8653ede9e4aeb7a9430e7f286ff8aae7ad74c",
+    "status": {
+      "backend": "exact-mps",
+      "cancel_requested": false,
+      "circuit_sha256": "f92778a0697ecd9f81be47328a70a331c31e6f89179a472a9bdbf561afc1980c",
+      "committed_batches": 1,
+      "completed_shots": 1,
+      "failure": null,
+      "job_id": "9116f96429ed49d2bba84e6cad307009",
+      "namespace": "tensor-benchmark",
+      "qubits": 100000,
+      "request_sha256": "0f673a96a95b789171c0a13432ec783473e4277c9e59316b99becf590c148b73",
+      "require_verified": true,
+      "result_bytes": 1221,
+      "shots": 1,
+      "state": "SUCCEEDED"
+    }
+  },
+  "passed": true,
+  "scope": "Persistent 100k connected exact bounded-bond MPS terminal Z measurement independently verified for uniform-amplitude family; small nonuniform interference dense verification. No arbitrary nonlinear 100k or hardware claim.",
+  "small_interference": {
+    "audit": {
+      "backend_receipt_replayed": true,
+      "batches": 2,
+      "event_head_sha256": "c450e2c7e63220e42f0349e3a5a65cba1624eb3ad7c742542abb4654704c8ec6",
+      "external_anchor_checked": true,
+      "independently_verified_batches": 2,
+      "job_id": "f16d6514aa284cf5a44b457b95c75702",
+      "passed": true,
+      "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+      "shots": 12,
+      "verified_batches": 2
+    },
+    "batch_digest_root": "ebfcd6970a303cba375f2aecdf4104be6ce7a745c226a344bb2a9ceb23a4a30a",
+    "batch_results": [
+      {
+        "counts": {
+          "010": 1,
+          "100": 1,
+          "111": 4
+        },
+        "measurement_bits": 3,
+        "measurement_encoding": "raw uint8 row-major, one byte per measured bit per shot, physical ascending conditional sampling followed by requested measure order",
+        "measurement_sha256": "24a2371acae5b085a0494c19057f369819e3d5366b6eea6dd7c74fe88e929e28",
+        "metrics": {
+          "build_seconds": "0.000281",
+          "conditional_deterministic": 0,
+          "conditional_nonuniform": 6,
+          "conditional_probabilities": 18,
+          "estimated_environment_payload_bytes": 4032,
+          "gates": 7,
+          "local_pair_cap": 65536,
+          "logical_tensor_bytes": 896,
+          "max_bond": 4,
+          "measurement_seconds": "0.000420",
+          "measurements": 0,
+          "mpo_span_sites": 5,
+          "peak_estimated_bytes": 5312,
+          "peak_logical_tensor_bytes": 896,
+          "process_peak_rss_bytes": 352534528,
+          "qubits": 3,
+          "random_bits": 31,
+          "resource_budget_scope": "logical tensor storage plus estimated transfer payload, not a process hard quota",
+          "transfer_cache_hits": 400004,
+          "transfer_cache_misses": 38,
+          "transfer_coefficient_bits_cap": 256
+        },
+        "shots": 6
+      },
+      {
+        "counts": {
+          "000": 2,
+          "001": 1,
+          "101": 1,
+          "111": 2
+        },
+        "measurement_bits": 3,
+        "measurement_encoding": "raw uint8 row-major, one byte per measured bit per shot, physical ascending conditional sampling followed by requested measure order",
+        "measurement_sha256": "0b00e5eb0070caa8677b3ac40b9cfda9b6587e828ff7161eae610b792b5e31a4",
+        "metrics": {
+          "build_seconds": "0.000242",
+          "conditional_deterministic": 0,
+          "conditional_nonuniform": 6,
+          "conditional_probabilities": 18,
+          "estimated_environment_payload_bytes": 4032,
+          "gates": 7,
+          "local_pair_cap": 65536,
+          "logical_tensor_bytes": 896,
+          "max_bond": 4,
+          "measurement_seconds": "0.000303",
+          "measurements": 0,
+          "mpo_span_sites": 5,
+          "peak_estimated_bytes": 5312,
+          "peak_logical_tensor_bytes": 896,
+          "process_peak_rss_bytes": 352534528,
+          "qubits": 3,
+          "random_bits": 30,
+          "resource_budget_scope": "logical tensor storage plus estimated transfer payload, not a process hard quota",
+          "transfer_cache_hits": 400046,
+          "transfer_cache_misses": 38,
+          "transfer_coefficient_bits_cap": 256
+        },
+        "shots": 6
+      }
+    ],
+    "batch_verifications": [
+      {
+        "independent": true,
+        "passed": true,
+        "scope": "separate exact dense Z[zeta8] circuit evolution and exact conditional sampler; no MPS operations reused."
+      },
+      {
+        "independent": true,
+        "passed": true,
+        "scope": "separate exact dense Z[zeta8] circuit evolution and exact conditional sampler; no MPS operations reused."
+      }
+    ],
+    "event_head_sha256": "c450e2c7e63220e42f0349e3a5a65cba1624eb3ad7c742542abb4654704c8ec6",
+    "status": {
+      "backend": "exact-mps",
+      "cancel_requested": false,
+      "circuit_sha256": "023b26fd88bfe7aba7abe41326fb9455149c960a78d9ca527c082fb357d50aa6",
+      "committed_batches": 2,
+      "completed_shots": 12,
+      "failure": null,
+      "job_id": "f16d6514aa284cf5a44b457b95c75702",
+      "namespace": "tensor-benchmark",
+      "qubits": 3,
+      "request_sha256": "913e6962b3ba4d4c16e89ba001ddc5cbde7c6246c9c9c01b97daf449b4f4e0a2",
+      "require_verified": true,
+      "result_bytes": 2200,
+      "shots": 12,
+      "state": "SUCCEEDED"
+    }
+  }
+}

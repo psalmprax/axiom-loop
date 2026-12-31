@@ -1,0 +1,255 @@
+{
+  "audit": {
+    "backend_receipt_replayed": true,
+    "batches": 2,
+    "event_head_sha256": "573982315a95337bbf888954b57a6ef4965e8445a64bd7fdef056689f9218bcf",
+    "external_anchor_checked": true,
+    "independently_verified_batches": 0,
+    "job_id": "8a0119f0d1e24a84aaa90806c9238f75",
+    "passed": true,
+    "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+    "shots": 32,
+    "verified_batches": 2
+  },
+  "final": {
+    "backend": "stabilizer-stim-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+    "committed_batches": 2,
+    "completed_shots": 32,
+    "failure": null,
+    "job_id": "8a0119f0d1e24a84aaa90806c9238f75",
+    "namespace": "local",
+    "qubits": 2,
+    "request_sha256": "2c816a0fb284a846a6b4d8235b9701e199efaf6c576b341c360e831e16cdbddf",
+    "require_verified": true,
+    "result_bytes": 2284,
+    "shots": 32,
+    "state": "SUCCEEDED"
+  },
+  "partial": {
+    "backend": "stabilizer-stim-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+    "committed_batches": 1,
+    "completed_shots": 16,
+    "failure": null,
+    "job_id": "8a0119f0d1e24a84aaa90806c9238f75",
+    "namespace": "local",
+    "qubits": 2,
+    "request_sha256": "2c816a0fb284a846a6b4d8235b9701e199efaf6c576b341c360e831e16cdbddf",
+    "require_verified": true,
+    "result_bytes": 1142,
+    "shots": 32,
+    "state": "QUEUED"
+  },
+  "receipt": {
+    "all_backend_verified": true,
+    "all_independently_verified": false,
+    "batch_digest_root": "0c952647a7b66dc813e3fbf4bfcd65c145bb9a8210493b28e3b24f51f16fd435",
+    "batches": [
+      {
+        "index": 0,
+        "receipt_sha256": "4436053226e84be24def0f304383c27009b5b4a1d048b6442ba6b9ff5a78a65a",
+        "result": {
+          "backend": "stabilizer-stim-v1",
+          "chunk_shots": 256,
+          "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+          "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "estimate": {
+            "memory_bytes": 64000480,
+            "work_units": 4
+          },
+          "gate_count": 4,
+          "machine": "x86_64",
+          "measurement_bits": 2,
+          "measurement_count_per_shot": 2,
+          "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "measurement_sha256": "3f4b4955f4b242508e8c937dc3719517af837cc1fe4682f262e08c0437b63903",
+          "mode": "certified-monomial",
+          "numpy_version": "2.3.5",
+          "preview": {
+            "first_shots": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "measurement_indices": [
+              0,
+              1
+            ],
+            "qubit_indices": [
+              0,
+              1
+            ]
+          },
+          "qubits": 2,
+          "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+          "seed": 1545393704758384931,
+          "shots": 16,
+          "stim_version": "1.16.0",
+          "toffoli_count": 0,
+          "total_measured_ones": 14
+        },
+        "result_sha256": "3aa9a3b4f86362c7a40aa4baf4dc88f395509a3e7d7642f71d3c3dd3477ee404",
+        "seed": 1545393704758384931,
+        "shots": 16,
+        "start": 0,
+        "verification": {
+          "independent": false,
+          "passed": true,
+          "scope": "deterministic replay with fixed Stim version, machine and chunking; not independent correctness"
+        }
+      },
+      {
+        "index": 1,
+        "receipt_sha256": "4436053226e84be24def0f304383c27009b5b4a1d048b6442ba6b9ff5a78a65a",
+        "result": {
+          "backend": "stabilizer-stim-v1",
+          "chunk_shots": 256,
+          "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+          "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "estimate": {
+            "memory_bytes": 64000480,
+            "work_units": 4
+          },
+          "gate_count": 4,
+          "machine": "x86_64",
+          "measurement_bits": 2,
+          "measurement_count_per_shot": 2,
+          "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+          "measurement_sha256": "89fac4df4b64b10518045b7f155bf72139f80611556c1874e0213a61ac0a9840",
+          "mode": "certified-monomial",
+          "numpy_version": "2.3.5",
+          "preview": {
+            "first_shots": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "measurement_indices": [
+              0,
+              1
+            ],
+            "qubit_indices": [
+              0,
+              1
+            ]
+          },
+          "qubits": 2,
+          "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+          "seed": 6751260407205726141,
+          "shots": 16,
+          "stim_version": "1.16.0",
+          "toffoli_count": 0,
+          "total_measured_ones": 20
+        },
+        "result_sha256": "9821a4e352f943464371c85dc2e412a83ab11e14cf3185acc32567b91840fd12",
+        "seed": 6751260407205726141,
+        "shots": 16,
+        "start": 16,
+        "verification": {
+          "independent": false,
+          "passed": true,
+          "scope": "deterministic replay with fixed Stim version, machine and chunking; not independent correctness"
+        }
+      }
+    ],
+    "complete_and_verified": true,
+    "completed_shots": 32,
+    "event_head_sha256": "573982315a95337bbf888954b57a6ef4965e8445a64bd7fdef056689f9218bcf",
+    "job_id": "8a0119f0d1e24a84aaa90806c9238f75",
+    "request": {
+      "backend": "stabilizer-stim-v1",
+      "backend_identity": "98f260db64b9c1d208a9b0993091986a203752f57b8efa94939d4896b08bc39a",
+      "batch_size": 16,
+      "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+      "estimated_resources": {
+        "memory_bytes": 64000480,
+        "work_units": 4
+      },
+      "namespace": "local",
+      "require_verified": true,
+      "seed": 91,
+      "shots": 32,
+      "version": "qos.job.v1"
+    },
+    "request_sha256": "2c816a0fb284a846a6b4d8235b9701e199efaf6c576b341c360e831e16cdbddf",
+    "state": "SUCCEEDED",
+    "version": "qos.receipt.v1"
+  },
+  "submit": {
+    "backend": "stabilizer-stim-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "46019f1c1dc4812c1ba5c3854efd910652e1f6acf3bc08ca8dc794eeccd14cc7",
+    "committed_batches": 0,
+    "completed_shots": 0,
+    "failure": null,
+    "job_id": "8a0119f0d1e24a84aaa90806c9238f75",
+    "namespace": "local",
+    "qubits": 2,
+    "request_sha256": "2c816a0fb284a846a6b4d8235b9701e199efaf6c576b341c360e831e16cdbddf",
+    "require_verified": true,
+    "result_bytes": 0,
+    "shots": 32,
+    "state": "QUEUED"
+  }
+}

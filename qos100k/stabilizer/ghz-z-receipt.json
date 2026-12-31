@@ -1,0 +1,151 @@
+{
+  "backend_result": {
+    "backend": "stabilizer-stim-v1",
+    "chunk_shots": 256,
+    "circuit_sha256": "4b01b8f76026eef240ac44486dbe41d13e479792ddaa5bfca1376125b989a25d",
+    "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+    "estimate": {
+      "memory_bytes": 116800000,
+      "work_units": 25600000
+    },
+    "gate_count": 200000,
+    "machine": "x86_64",
+    "measurement_bits": 100000,
+    "measurement_count_per_shot": 100000,
+    "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+    "measurement_sha256": "b31a71b1c3acf3cc671e19b29ca055d1287380a0ab519a1e85609a4f65756346",
+    "mode": "certified-monomial",
+    "numpy_version": "2.3.5",
+    "preview": {
+      "first_shots": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "measurement_indices": [
+        0,
+        1,
+        2,
+        3,
+        99996,
+        99997,
+        99998,
+        99999
+      ],
+      "qubit_indices": [
+        0,
+        1,
+        2,
+        3,
+        99996,
+        99997,
+        99998,
+        99999
+      ]
+    },
+    "qubits": 100000,
+    "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+    "seed": 20261231,
+    "shots": 8192,
+    "stim_version": "1.16.0",
+    "toffoli_count": 0,
+    "total_measured_ones": 410900000
+  },
+  "basis": "z",
+  "benchmark": "single entangled nearest-neighbor tree GHZ preparation; ideal noiseless sampling",
+  "error_metric": "fraction of shots violating global Z equality",
+  "nontrivial_sample_marginals": true,
+  "observed_error_decimal": 0.0,
+  "oracle": {
+    "all_one": 4109,
+    "all_zero": 4083,
+    "first_bit_ones": 4109,
+    "last_bit_ones": 4109,
+    "shots": 8192,
+    "violations": 0
+  },
+  "passed": true,
+  "process_peak_rss_bytes": 79052800,
+  "qubits": 100000,
+  "shots": 8192,
+  "target_error_decimal": 0.0005,
+  "upper_one_sided_bonferroni_95_pair_decimal": 0.0004502012967086966,
+  "wall_seconds": 5.706421263999971
+}

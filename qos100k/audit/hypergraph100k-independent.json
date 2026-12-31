@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "scope": "100k pure cubic connected hypergraph, exact phase identity/independent analytic Pauli means and fresh full-width dirty64 lanes; non-Clifford gate minimum only affine-diagonal model",
+  "producer_receipt_sha256": "512c50a1d1c7e029b1204a3e25e4da18b7821f04af5867bd34063b01b6d9dab2",
+  "baseline": {
+    "width": 100000,
+    "gate_count": 166666,
+    "touched_wires": 100000,
+    "interacted_wires": 100000,
+    "largest_connected_component": 100000,
+    "connected_components": 1,
+    "multiwire_gates": 66666,
+    "static_toffoli_like": 66666,
+    "static_ccx": 0,
+    "static_ccz": 66666,
+    "static_cswap": 0,
+    "static_t_rotations": 0,
+    "gate_histogram": {
+      "CCZ": 66666,
+      "H": 100000
+    }
+  },
+  "optimized": {
+    "width": 100000,
+    "gate_count": 199999,
+    "touched_wires": 100000,
+    "interacted_wires": 100000,
+    "largest_connected_component": 100000,
+    "connected_components": 1,
+    "multiwire_gates": 99999,
+    "static_toffoli_like": 33333,
+    "static_ccx": 0,
+    "static_ccz": 33333,
+    "static_cswap": 0,
+    "static_t_rotations": 0,
+    "gate_histogram": {
+      "CCZ": 33333,
+      "CX": 66666,
+      "H": 100000
+    }
+  },
+  "contraction_support_rank": 99999,
+  "minimum_CCZ_affine_diagonal": 33333,
+  "all_8_analytic_means": [
+    [
+      "boundary_X",
+      1,
+      1
+    ],
+    [
+      "middle_X",
+      1,
+      1
+    ],
+    [
+      "all_B_X",
+      1,
+      33333
+    ],
+    [
+      "all_C_X",
+      1,
+      33333
+    ],
+    [
+      "global_X",
+      1,
+      33333
+    ],
+    [
+      "global_Z",
+      0,
+      0
+    ],
+    [
+      "even_Y",
+      1,
+      1
+    ],
+    [
+      "odd_Y",
+      0,
+      0
+    ]
+  ],
+  "fresh_dirty_wire_bit_checks": 6400000,
+  "phase_mismatches": 0,
+  "global_minimum_proof": "direct-sum cubic 3-forms e[3i]\u2227e[3i+1]\u2227(e[3i+2]+e[3i+3]); 3k independent forms => support rank3k; each affine-conjugated CCZ contributes at most3, Clifford phase terms degree<=2"
+}

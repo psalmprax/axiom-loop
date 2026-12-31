@@ -1,0 +1,53 @@
+{
+  "job_id": "9bb5d03c8456426b90b7f44a9d1ce263",
+  "state": "SUCCEEDED",
+  "namespace": "benchmark",
+  "request_sha256": "e3661d153095928623b3f96c6ffe3a833766d035fdf01624f7f6a3604a385b83",
+  "backend_identity": "5ffcc3d863960cbca159d601c3f9a6c9b53214870fbf9bf657679bb34f95facd",
+  "result_sha256": "0184205d09840d54302fa693d905abf5b97bf989f96b04d9bf3a6768f214d4fa",
+  "deterministic_replay": true,
+  "result": {
+    "gate_counts": {
+      "CCZ": 33333,
+      "CX": 66666,
+      "H": 100000
+    },
+    "phase_expansion_products": 66666,
+    "phase_terms": 66666,
+    "request_sha256": "e3661d153095928623b3f96c6ffe3a833766d035fdf01624f7f6a3604a385b83",
+    "rows": [
+      {
+        "denominator_exponent": 1,
+        "numerator": 1,
+        "pairs_eliminated": 1,
+        "quadratic_products": 0
+      },
+      {
+        "denominator_exponent": 33333,
+        "numerator": 1,
+        "pairs_eliminated": 33333,
+        "quadratic_products": 0
+      },
+      {
+        "denominator_exponent": 33333,
+        "numerator": 1,
+        "pairs_eliminated": 33333,
+        "quadratic_products": 33333
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "pairs_eliminated": 0,
+        "quadratic_products": 0
+      }
+    ],
+    "scope": "exact signed Pauli expectations of affine-cubic hypergraph; no sampling or noisy backend",
+    "state_sha256": "a3eeae59e435c2a84c5d27ada23881bb2c87de0cad1ea0bf34f6a1de82abede1",
+    "static_toffoli_like": 33333,
+    "version": "qos.observable.result.v1",
+    "width": 100000
+  },
+  "independent_transfer_matches": true,
+  "execution_seconds": 2.4934554719999937,
+  "peak_rss_kib": 248264
+}

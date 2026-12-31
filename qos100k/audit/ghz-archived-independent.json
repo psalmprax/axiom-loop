@@ -1,0 +1,460 @@
+{
+  "passed": true,
+  "scope": "independent invariant counting on exact deterministic reexecution of stored backend receipts",
+  "rows": [
+    {
+      "schema": "qos.audit.v1",
+      "passed": true,
+      "scope": "ideal terminal GHZ stabilizer invariants only; no physical noise/fidelity or universal statevector claim",
+      "circuit_sha256": "4b01b8f76026eef240ac44486dbe41d13e479792ddaa5bfca1376125b989a25d",
+      "witness": "GHZ_Z",
+      "seed": 20261231,
+      "resources": {
+        "width": 100000,
+        "gate_count": 100000,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 100000,
+        "connected_components": 1,
+        "multiwire_gates": 99999,
+        "static_toffoli_like": 0,
+        "static_ccx": 0,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CX": 99999,
+          "H": 1
+        }
+      },
+      "active_toffoli_like_total": 0,
+      "active_toffoli_policy": "measurement-free unconditional circuit: static count times independent shots",
+      "raw_measurement_bits": 819200000,
+      "observations": {
+        "shots": 8192,
+        "measurement_sha256": "b31a71b1c3acf3cc671e19b29ca055d1287380a0ab519a1e85609a4f65756346",
+        "logical_invariant_failures": 0,
+        "total_measured_ones": 410900000,
+        "probes": [
+          0,
+          6666,
+          13333,
+          19999,
+          26666,
+          33333,
+          39999,
+          46666,
+          53332,
+          59999,
+          66666,
+          73332,
+          79999,
+          86665,
+          93332,
+          99999
+        ],
+        "probe_ones": [
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109,
+          4109
+        ],
+        "adjacent_probe_parity_ones": [],
+        "min_distribution_pvalue": "0.7823860162913806",
+        "distribution_anomaly": false,
+        "distinct_row_hashes": null
+      },
+      "confidence": {
+        "failures": 0,
+        "shots": 8192,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.00045020129670868416",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": true,
+        "threshold_exact_integer_decision": true
+      },
+      "ideal_mathematical_invariant_violation_probability": "0",
+      "modeled_noise_probability": null,
+      "backend_actual_result": {
+        "backend": "stabilizer-stim-v1",
+        "stim_version": "1.16.0",
+        "numpy_version": "2.3.5",
+        "machine": "x86_64",
+        "mode": "certified-monomial",
+        "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+        "qubits": 100000,
+        "gate_count": 200000,
+        "toffoli_count": 0,
+        "shots": 8192,
+        "measurement_count_per_shot": 100000,
+        "measurement_bits": 100000,
+        "measurement_sha256": "b31a71b1c3acf3cc671e19b29ca055d1287380a0ab519a1e85609a4f65756346",
+        "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+        "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+        "circuit_sha256": "4b01b8f76026eef240ac44486dbe41d13e479792ddaa5bfca1376125b989a25d",
+        "chunk_shots": 256,
+        "seed": 20261231,
+        "total_measured_ones": 410900000,
+        "preview": {
+          "measurement_indices": [
+            0,
+            1,
+            2,
+            3,
+            99996,
+            99997,
+            99998,
+            99999
+          ],
+          "qubit_indices": [
+            0,
+            1,
+            2,
+            3,
+            99996,
+            99997,
+            99998,
+            99999
+          ],
+          "first_shots": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "estimate": {
+          "memory_bytes": 116800000,
+          "work_units": 25600000
+        }
+      },
+      "backend_source_sha256": "322bd8fcc1f10c09b3856d8ce236b38074678275532d43bdf52d586bc736c79a",
+      "elapsed_ms": 7951
+    },
+    {
+      "schema": "qos.audit.v1",
+      "passed": true,
+      "scope": "ideal terminal GHZ stabilizer invariants only; no physical noise/fidelity or universal statevector claim",
+      "circuit_sha256": "36eca905e1fe566e185ebdc71de1aa4fb8e4da2a7850f3089cb0557c2d787b69",
+      "witness": "GHZ_X",
+      "seed": 20261231,
+      "resources": {
+        "width": 100000,
+        "gate_count": 200000,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 100000,
+        "connected_components": 1,
+        "multiwire_gates": 99999,
+        "static_toffoli_like": 0,
+        "static_ccx": 0,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CX": 99999,
+          "H": 100001
+        }
+      },
+      "active_toffoli_like_total": 0,
+      "active_toffoli_policy": "measurement-free unconditional circuit: static count times independent shots",
+      "raw_measurement_bits": 819200000,
+      "observations": {
+        "shots": 8192,
+        "measurement_sha256": "52f4ea9e95fd24585f3c6cb2b8be9ccf2716398d2a879d48cc3b4294b06ac28e",
+        "logical_invariant_failures": 0,
+        "total_measured_ones": 409576522,
+        "probes": [
+          0,
+          6666,
+          13333,
+          19999,
+          26666,
+          33333,
+          39999,
+          46666,
+          53332,
+          59999,
+          66666,
+          73332,
+          79999,
+          86665,
+          93332,
+          99999
+        ],
+        "probe_ones": [
+          4116,
+          4158,
+          4105,
+          4095,
+          4035,
+          4104,
+          4093,
+          4061,
+          4082,
+          4064,
+          4162,
+          4153,
+          4197,
+          4104,
+          4021,
+          4099
+        ],
+        "adjacent_probe_parity_ones": [
+          4144,
+          4105,
+          4112,
+          4114,
+          4141,
+          4123,
+          4182,
+          4119,
+          4160,
+          4056,
+          4043,
+          4054,
+          4037,
+          4137,
+          4174
+        ],
+        "min_distribution_pvalue": "0.02636138880424295",
+        "distribution_anomaly": false,
+        "distinct_row_hashes": 8192
+      },
+      "confidence": {
+        "failures": 0,
+        "shots": 8192,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.00045020129670868416",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": true,
+        "threshold_exact_integer_decision": true
+      },
+      "ideal_mathematical_invariant_violation_probability": "0",
+      "modeled_noise_probability": null,
+      "backend_actual_result": {
+        "backend": "stabilizer-stim-v1",
+        "stim_version": "1.16.0",
+        "numpy_version": "2.3.5",
+        "machine": "x86_64",
+        "mode": "certified-ghz-x",
+        "scope": "exact ideal Clifford stabilizer sampling only; no physical noise or arbitrary non-Clifford simulation",
+        "qubits": 100000,
+        "gate_count": 300000,
+        "toffoli_count": 0,
+        "shots": 8192,
+        "measurement_count_per_shot": 100000,
+        "measurement_bits": 100000,
+        "measurement_sha256": "52f4ea9e95fd24585f3c6cb2b8be9ccf2716398d2a879d48cc3b4294b06ac28e",
+        "digest_format": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+        "measurement_encoding": "sha256 of concatenated shot-major little-endian bitpacked measurement rows, zero padded per row",
+        "circuit_sha256": "36eca905e1fe566e185ebdc71de1aa4fb8e4da2a7850f3089cb0557c2d787b69",
+        "chunk_shots": 256,
+        "seed": 20261231,
+        "total_measured_ones": 409576522,
+        "preview": {
+          "measurement_indices": [
+            0,
+            1,
+            2,
+            3,
+            99996,
+            99997,
+            99998,
+            99999
+          ],
+          "qubit_indices": [
+            0,
+            1,
+            2,
+            3,
+            99996,
+            99997,
+            99998,
+            99999
+          ],
+          "first_shots": [
+            [
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        "estimate": {
+          "memory_bytes": 129600000,
+          "work_units": 38400000
+        }
+      },
+      "backend_source_sha256": "322bd8fcc1f10c09b3856d8ce236b38074678275532d43bdf52d586bc736c79a",
+      "elapsed_ms": 10007
+    }
+  ]
+}

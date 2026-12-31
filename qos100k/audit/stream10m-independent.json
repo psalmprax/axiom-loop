@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "scope": "actual 10M-width connected phase-chain; independent expanded gate hash, fresh full-width dirty bitplanes, analytic GF(2) all nine global Pauli means, independent dense small circuits; not universal/noisy machine",
+  "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82",
+  "producer_receipt_sha256": "2c9a33d076fabb0f7179df052c49b1881df57fc44b8177197af62d9865986eaa",
+  "width": 10000000,
+  "connected_edges": 9999999,
+  "tiles": 50000,
+  "baseline_gate_hash": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+  "optimized_gate_hash": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+  "baseline_CCZ": 100000,
+  "optimized_CCZ": 50000,
+  "minimum_CCZ_affine_diagonal": 50000,
+  "cubic_contraction_support_rank": 150000,
+  "lower_bound_scope": "top cubic ANF exterior form sum of k direct-sum wedges e[3i]\u2227e[3i+1]\u2227(e[3i+2]+e[3i+3]); all3k forms independent by unique pivots. Each CCZ in affine frame contributes at most3 support dimensions, Clifford phase degree<=2; minimum k in this restricted model, not unrestricted quantum",
+  "analytic_observables": [
+    {
+      "query": 0,
+      "numerator": 1,
+      "denominator_exponent": 1
+    },
+    {
+      "query": 1,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 2,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 3,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 4,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 5,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 6,
+      "numerator": 0,
+      "denominator_exponent": 0
+    },
+    {
+      "query": 7,
+      "numerator": 1,
+      "denominator_exponent": 50000
+    },
+    {
+      "query": 8,
+      "numerator": 1,
+      "denominator_exponent": 0
+    }
+  ],
+  "global_query7_proof": "linear terms cancel, independent 2k linear forms A_i,B_i yield normalized sum 2^-k; Hermitian Pauli sign cancels constant",
+  "fresh_dirty": {
+    "seed": 20261231155599,
+    "lanes": 64,
+    "actual_wire_bit_checks": 640000000,
+    "phase_mismatches": 0,
+    "all_wire_values_restored": true,
+    "phase_digest": "18775424c354e85704011a0ec610c5e7ff9d736f77280c88722948ab4d5a57cd",
+    "basis_digest": "3cc024e50b0c365e3e95cec0b9ef095deb45c3e1015aa6976cf58d0f3a5a60e9"
+  },
+  "small_dense": [
+    {
+      "width": 4,
+      "tiles": 1,
+      "full_state_amplitude_checks": 16,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "3.3306690738754696e-16"
+    },
+    {
+      "width": 7,
+      "tiles": 1,
+      "full_state_amplitude_checks": 128,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "1.4432899320127035e-15"
+    },
+    {
+      "width": 7,
+      "tiles": 2,
+      "full_state_amplitude_checks": 128,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "7.2164496600635175e-16"
+    },
+    {
+      "width": 10,
+      "tiles": 1,
+      "full_state_amplitude_checks": 1024,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "2.2204460492503131e-16"
+    },
+    {
+      "width": 10,
+      "tiles": 2,
+      "full_state_amplitude_checks": 1024,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "2.2204460492503131e-16"
+    },
+    {
+      "width": 10,
+      "tiles": 3,
+      "full_state_amplitude_checks": 1024,
+      "observables": 9,
+      "max_amplitude_error": "0",
+      "max_observable_error": "2.2204460492503131e-16"
+    }
+  ]
+}

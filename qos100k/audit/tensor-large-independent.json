@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scope": "actual connected 100k exact MPS phase circuit; independent all-edge phase witness, three exact amplitudes, exact seeded uniform measurement and independently analytically reconstructed nonuniform interference sample; no statistical general non-Clifford error-rate claim",
+  "backend_source_sha256": "18604d6426e7de4af02cd4a122cfdedb1480d40c67f36ddd953ee51a81f0ef28",
+  "benchmark_source_sha256": "63692bf87f32dd984c7e42e41927a2cc0634eba057eb61714fb5a40a1c134ab4",
+  "receipt_sha256": "f66559b31555f9765147e3b8e950d06b60ca3894509536e708de358e41a6aeac",
+  "resources": {
+    "width": 100000,
+    "gate_count": 266665,
+    "touched_wires": 100000,
+    "interacted_wires": 100000,
+    "largest_connected_component": 100000,
+    "connected_components": 1,
+    "multiwire_gates": 133332,
+    "static_toffoli_like": 33333,
+    "static_ccx": 33333,
+    "static_ccz": 0,
+    "static_cswap": 0,
+    "static_t_rotations": 33333,
+    "gate_histogram": {
+      "CCX": 33333,
+      "CZ": 99999,
+      "H": 100000,
+      "T": 33333
+    }
+  },
+  "entanglement_edge_counts": {
+    "4": 66666,
+    "5": 33333
+  },
+  "amplitude_checks": [
+    {
+      "name": "zero",
+      "phase_mod8": 0
+    },
+    {
+      "name": "random",
+      "phase_mod8": 3
+    },
+    {
+      "name": "nontrivial_ccx",
+      "phase_mod8": 5
+    }
+  ],
+  "uniform_transcript_sha256": "7ef20daab688c629368fbe9de9c1403add9ebd193b798c680ec89955e1154f66",
+  "interference_transcript_sha256": "02aec031a3a2632d6d354035a3fb92b93fcd09421a5e04a8b090f948a590bdd5",
+  "interference_local_H_wire": 50000,
+  "interference_biased_wire": 50001,
+  "interference_probability_rule": "(2 \u00b1 sqrt(2))/4",
+  "interference_random_bits": 100000,
+  "no_statistical_error_claim": true
+}

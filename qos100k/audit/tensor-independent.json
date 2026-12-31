@@ -1,0 +1,338 @@
+{
+  "passed": true,
+  "scope": "fresh exact MPS 2..12 qubits, full amplitudes at 2..8 and 128+ deterministic sampled amplitude indices at 9..12; non-Clifford mixed circuits, exact norm and cap refusal",
+  "cases": [
+    {
+      "width": 2,
+      "trial": 0,
+      "gates": 9,
+      "amplitudes": 4,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.2412670766236366e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 2,
+      "trial": 1,
+      "gates": 10,
+      "amplitudes": 4,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.3877787807814457e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 2,
+      "trial": 2,
+      "gates": 9,
+      "amplitudes": 4,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.3579458244922174e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 3,
+      "trial": 0,
+      "gates": 11,
+      "amplitudes": 8,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "2.0014830212433605e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 3,
+      "trial": 1,
+      "gates": 11,
+      "amplitudes": 8,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.1942872521007335e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 3,
+      "trial": 2,
+      "gates": 11,
+      "amplitudes": 8,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.1942872521007335e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 4,
+      "trial": 0,
+      "gates": 12,
+      "amplitudes": 16,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.7450607655607198e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 4,
+      "trial": 1,
+      "gates": 13,
+      "amplitudes": 16,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.0007415106216802e-16",
+      "max_bond": 4
+    },
+    {
+      "width": 4,
+      "trial": 2,
+      "gates": 13,
+      "amplitudes": 16,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.0007415106216802e-16",
+      "max_bond": 8
+    },
+    {
+      "width": 5,
+      "trial": 0,
+      "gates": 14,
+      "amplitudes": 32,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "9.7003517472856091e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 5,
+      "trial": 1,
+      "gates": 15,
+      "amplitudes": 32,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "8.4415287680803243e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 5,
+      "trial": 2,
+      "gates": 14,
+      "amplitudes": 32,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "8.7253038278035991e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 6,
+      "trial": 0,
+      "gates": 16,
+      "amplitudes": 64,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "9.3095030746772742e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 6,
+      "trial": 1,
+      "gates": 16,
+      "amplitudes": 64,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "8.4415287680803243e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 6,
+      "trial": 2,
+      "gates": 16,
+      "amplitudes": 64,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "6.94517027692066e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 7,
+      "trial": 0,
+      "gates": 17,
+      "amplitudes": 128,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "8.8861199474166826e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 7,
+      "trial": 1,
+      "gates": 18,
+      "amplitudes": 128,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "7.3761453977629412e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 7,
+      "trial": 2,
+      "gates": 18,
+      "amplitudes": 128,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "8.0920713114236719e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 8,
+      "trial": 0,
+      "gates": 19,
+      "amplitudes": 256,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "7.1201902048626418e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 8,
+      "trial": 1,
+      "gates": 20,
+      "amplitudes": 256,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "4.4430599737083413e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 8,
+      "trial": 2,
+      "gates": 19,
+      "amplitudes": 256,
+      "full_vector_test": true,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "4.4430599737083413e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 9,
+      "trial": 0,
+      "gates": 21,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "3.5264708751778304e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 9,
+      "trial": 1,
+      "gates": 21,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "5.4194493864142087e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 9,
+      "trial": 2,
+      "gates": 21,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "6.9410619695448577e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 10,
+      "trial": 0,
+      "gates": 22,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "3.6222089594801189e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 10,
+      "trial": 1,
+      "gates": 23,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "2.797157557069881e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 10,
+      "trial": 2,
+      "gates": 23,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "3.1986720415755645e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 11,
+      "trial": 0,
+      "gates": 24,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "3.1845289861161633e-17",
+      "max_bond": 8
+    },
+    {
+      "width": 11,
+      "trial": 1,
+      "gates": 25,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "2.528204262163474e-17",
+      "max_bond": 2
+    },
+    {
+      "width": 11,
+      "trial": 2,
+      "gates": 24,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "2.4532694666933986e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 12,
+      "trial": 0,
+      "gates": 26,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.8440363494407353e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 12,
+      "trial": 1,
+      "gates": 26,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "2.1684043449710089e-17",
+      "max_bond": 4
+    },
+    {
+      "width": 12,
+      "trial": 2,
+      "gates": 26,
+      "amplitudes": 130,
+      "full_vector_test": false,
+      "exact_norm": true,
+      "max_dense_amplitude_error": "1.8440363494407353e-17",
+      "max_bond": 8
+    }
+  ],
+  "amplitude_checks": 3084,
+  "atomic_cap_refusal": true
+}

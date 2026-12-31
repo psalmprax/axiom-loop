@@ -1,0 +1,113 @@
+{
+  "audit": {
+    "backend_receipt_replayed": true,
+    "batches": 1,
+    "event_head_sha256": "6d987736690b94ec72867ca8b2fa0d09e962d17e8088bbee4e595449b3625797",
+    "external_anchor_checked": true,
+    "independently_verified_batches": 1,
+    "job_id": "7fbb365cc77d49718ad65d483a86435c",
+    "passed": true,
+    "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+    "shots": 4,
+    "verified_batches": 1
+  },
+  "receipt": {
+    "all_backend_verified": true,
+    "all_independently_verified": true,
+    "batch_digest_root": "d1ed3bbb6b61dd5b8c16ad35fef2fd9273c5effc5bd7b6dadccb8b92d47ffd8d",
+    "batches": [
+      {
+        "index": 0,
+        "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+        "result": {
+          "counts": {
+            "111": 4
+          },
+          "first_measurement": "111",
+          "measurement_bits": 3,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "a18ac4e6fbd3fc024a07a21dafbac37d828ca8a04a0e34f368f1ec54e0d4fffb",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 4,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 1
+          },
+          "shots": 4
+        },
+        "result_sha256": "dc7793f88e6567d3a1c8b4c0692d7692dfc3f192ee3d1ae024b01c25d1d45f00",
+        "seed": 4463805952730590432,
+        "shots": 4,
+        "start": 0,
+        "verification": {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      }
+    ],
+    "complete_and_verified": true,
+    "completed_shots": 4,
+    "event_head_sha256": "6d987736690b94ec72867ca8b2fa0d09e962d17e8088bbee4e595449b3625797",
+    "job_id": "7fbb365cc77d49718ad65d483a86435c",
+    "request": {
+      "backend": "basis-exact-v1",
+      "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+      "batch_size": 4,
+      "circuit": {
+        "gates": [
+          [
+            "X",
+            0
+          ],
+          [
+            "X",
+            1
+          ],
+          [
+            "CCX",
+            0,
+            1,
+            99999
+          ]
+        ],
+        "measure": [
+          0,
+          1,
+          99999
+        ],
+        "qubits": 100000,
+        "version": "qos.circuit.v1"
+      },
+      "circuit_sha256": "1f49c3d5526175083b1a06d6148daef1df0d08a596e7f6d04c9a8d76e35f55e0",
+      "estimated_resources": {
+        "memory_bytes": 801536,
+        "work_units": 18
+      },
+      "namespace": "local",
+      "require_verified": true,
+      "seed": 793,
+      "shots": 4,
+      "version": "qos.job.v1"
+    },
+    "request_sha256": "0395259dae71e4d86d754d59ca2c24a6bd7aacc5e3a15f8e9843c322b5ba0417",
+    "state": "SUCCEEDED",
+    "version": "qos.receipt.v1"
+  },
+  "status": {
+    "backend": "basis-exact-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "1f49c3d5526175083b1a06d6148daef1df0d08a596e7f6d04c9a8d76e35f55e0",
+    "committed_batches": 1,
+    "completed_shots": 4,
+    "failure": null,
+    "job_id": "7fbb365cc77d49718ad65d483a86435c",
+    "namespace": "local",
+    "qubits": 100000,
+    "request_sha256": "0395259dae71e4d86d754d59ca2c24a6bd7aacc5e3a15f8e9843c322b5ba0417",
+    "require_verified": true,
+    "result_bytes": 500,
+    "shots": 4,
+    "state": "SUCCEEDED"
+  }
+}
