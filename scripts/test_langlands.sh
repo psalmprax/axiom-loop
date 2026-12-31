@@ -3,9 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 bridge=research/partial-shtuka-bridge
-python -m pytest -v tests/test_omega_{arithmetic_models,extension_fields,langlands_foundations,representation_models,linear_discovery,langlands_integrated,langlands_higher_rank}.py
+python -m pytest -v tests/test_omega_{arithmetic_models,extension_fields,langlands_foundations,representation_models,linear_discovery,langlands_integrated,langlands_higher_rank,langlands_descent}.py
 python "$bridge/langlands_audit.py"
 python "$bridge/higher_rank_audit.py"
+python "$bridge/descent_audit.py"
 
 check_lean_proofs() {
     local module=$1 proofs name
@@ -21,3 +22,4 @@ check_lean_proofs() {
 }
 check_lean_proofs Hecke quadratic eigenPlus eigenMinus recover
 check_lean_proofs Transfer tensorTrace localCharacter scaledInverse
+check_lean_proofs Descent projectedFrame equalize powerSupport
