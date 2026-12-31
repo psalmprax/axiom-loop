@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "field": "GF(2^12), 0x1053",
+  "input_width": 36,
+  "arbitrary_dirty_target": true,
+  "exact_ANF_output_coordinates": 108,
+  "basis_pairs_per_tile": 144,
+  "prior_terms_sha256": "9292915031055decd2e6278c0c493d7e603a2f0d7b7a6f3355af4326b39f76e0",
+  "prior_literal_sha256": "cd44c4daa01b9ec13babb3ce1e385c2ebc4906a82675c9c0c6928f8255a66f7c",
+  "tiles": [
+    {
+      "name": "schoolbook",
+      "ops": 582,
+      "CX": 438,
+      "CCX": 144,
+      "removed_CCX_controls_detected": 144,
+      "tile_sha256": "439e6054aa9f9bbcffe0a581daa45fc7c6ab7fade2c9b040015b6acfbeff97be"
+    },
+    {
+      "name": "rank42_unshared",
+      "ops": 1086,
+      "CX": 1044,
+      "CCX": 42,
+      "removed_CCX_controls_detected": 42,
+      "tile_sha256": "66436ea4888064fe104d047a7aecb909348af9c453c52840587772b94435cadb"
+    },
+    {
+      "name": "rank42_moving",
+      "ops": 399,
+      "CX": 357,
+      "CCX": 42,
+      "removed_CCX_controls_detected": 42,
+      "tile_sha256": "7fe8bb926c75c23d9c32750c30402fed4884b7611f7b27ea49286123899a40f7"
+    }
+  ],
+  "scope": "earlier exact rank42 and moving-frame refeed transferred to a NEW finite-field workload; does not change original R1 QOS benchmarks, no global tensor rank optimality claim."
+}

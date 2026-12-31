@@ -1,0 +1,1068 @@
+{
+  "analytic": {
+    "constant_pattern_runs": 45,
+    "literal_tile_iterations_replaced": 29999997,
+    "matrix_products": 558,
+    "observables": [
+      {
+        "denominator_exponent": 1,
+        "numerator": 1,
+        "query": 0
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 1
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 2
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 3
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 4
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 5
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 6
+      },
+      {
+        "denominator_exponent": 50000,
+        "numerator": 1,
+        "query": 7
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 1,
+        "query": 8
+      }
+    ],
+    "passed": true,
+    "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+  },
+  "analytic_cold_matrix_timings_ns": [
+    1631295,
+    1461489,
+    1432305,
+    1393467,
+    1701820,
+    1448189,
+    1728311,
+    1890163,
+    1622060,
+    1522731,
+    1676102,
+    1499336,
+    1696132,
+    1440808,
+    1637824,
+    1630032,
+    1401338,
+    1402229,
+    1454799,
+    1380818
+  ],
+  "analytic_median_ns": 1511033,
+  "dense_exact_observable_checks": 135,
+  "native_fresh": {
+    "analytical_verification": {
+      "constant_pattern_runs": 45,
+      "literal_tile_iterations_replaced": 29999997,
+      "matrix_products": 558,
+      "observables": [
+        {
+          "denominator_exponent": 1,
+          "numerator": 1,
+          "query": 0
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 1
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 2
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 3
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 4
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 5
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 0,
+          "query": 6
+        },
+        {
+          "denominator_exponent": 50000,
+          "numerator": 1,
+          "query": 7
+        },
+        {
+          "denominator_exponent": 0,
+          "numerator": 1,
+          "query": 8
+        }
+      ],
+      "passed": true,
+      "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+    },
+    "native_receipt": {
+      "job_id": "a6880343ba854d068a309e6935674e81",
+      "namespace": "sam",
+      "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+      "result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+      "state": "SUCCEEDED"
+    },
+    "new_native_basis_lanes": 64,
+    "route": "fresh-native"
+  },
+  "native_fresh_full_service_ns": 3256474253,
+  "native_literal_observable_seconds": "0.781259",
+  "passed": true,
+  "proof_reuse_audits": [
+    {
+      "event_sha256": "dc8cf5c885354a87829907175a2559131139f4c8c8867fb7fe7413527401c044",
+      "passed": true,
+      "scope": "externally anchored original native receipt and fresh independent all-nine observable replay; no new native run"
+    },
+    {
+      "event_sha256": "d07f8e1b4a80a723968fab483e8cb8b72af5fb9a24e4be5172447bb8b809a3cc",
+      "passed": true,
+      "scope": "externally anchored original native receipt and fresh independent all-nine observable replay; no new native run"
+    },
+    {
+      "event_sha256": "97cd372575de7639a76c2c8ef27633ac7acc494b375190fddcc75e5f7e2e9e0d",
+      "passed": true,
+      "scope": "externally anchored original native receipt and fresh independent all-nine observable replay; no new native run"
+    },
+    {
+      "event_sha256": "1b67aca30baafcaa0808705ae3afd9dc145abf382bbd00e190cf7929c72090c2",
+      "passed": true,
+      "scope": "externally anchored original native receipt and fresh independent all-nine observable replay; no new native run"
+    },
+    {
+      "event_sha256": "a109b3b421e56db645606cf4177f33415021307bab838b125df39445ab0eca07",
+      "passed": true,
+      "scope": "externally anchored original native receipt and fresh independent all-nine observable replay; no new native run"
+    }
+  ],
+  "proof_reuse_median_ns": 1987918,
+  "proof_reuse_timings_ns": [
+    1996041,
+    2031145,
+    1891462,
+    1987918,
+    1890380
+  ],
+  "proof_reuses": [
+    {
+      "analytical_verification": {
+        "constant_pattern_runs": 45,
+        "literal_tile_iterations_replaced": 29999997,
+        "matrix_products": 558,
+        "observables": [
+          {
+            "denominator_exponent": 1,
+            "numerator": 1,
+            "query": 0
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 1
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 2
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 3
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 4
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 5
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 6
+          },
+          {
+            "denominator_exponent": 50000,
+            "numerator": 1,
+            "query": 7
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 1,
+            "query": 8
+          }
+        ],
+        "passed": true,
+        "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+      },
+      "event": {
+        "analytical_proof_sha256": "cede02dd73af9f1970687f092c0a8bb9345ca75130a3ed31d39aadfbe30ea746",
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "created_ns": 1798729572371813320,
+        "id": "4a41c07927b6497081b664d7644ee5e5",
+        "namespace": "sam",
+        "origin_job_id": "a6880343ba854d068a309e6935674e81",
+        "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+        "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "event_sha256": "dc8cf5c885354a87829907175a2559131139f4c8c8867fb7fe7413527401c044",
+      "new_native_basis_lanes": 0,
+      "original_native_basis_lanes": 64,
+      "prior_native_result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "route": "proof-reuse",
+      "scope": "anchored historical native evidence reused; fresh exact independent all-nine observable verification; zero new native samples"
+    },
+    {
+      "analytical_verification": {
+        "constant_pattern_runs": 45,
+        "literal_tile_iterations_replaced": 29999997,
+        "matrix_products": 558,
+        "observables": [
+          {
+            "denominator_exponent": 1,
+            "numerator": 1,
+            "query": 0
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 1
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 2
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 3
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 4
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 5
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 6
+          },
+          {
+            "denominator_exponent": 50000,
+            "numerator": 1,
+            "query": 7
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 1,
+            "query": 8
+          }
+        ],
+        "passed": true,
+        "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+      },
+      "event": {
+        "analytical_proof_sha256": "cede02dd73af9f1970687f092c0a8bb9345ca75130a3ed31d39aadfbe30ea746",
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "created_ns": 1798729572373860419,
+        "id": "8318d2835e204c76940b9e03dfc5d5a3",
+        "namespace": "sam",
+        "origin_job_id": "a6880343ba854d068a309e6935674e81",
+        "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+        "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "event_sha256": "d07f8e1b4a80a723968fab483e8cb8b72af5fb9a24e4be5172447bb8b809a3cc",
+      "new_native_basis_lanes": 0,
+      "original_native_basis_lanes": 64,
+      "prior_native_result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "route": "proof-reuse",
+      "scope": "anchored historical native evidence reused; fresh exact independent all-nine observable verification; zero new native samples"
+    },
+    {
+      "analytical_verification": {
+        "constant_pattern_runs": 45,
+        "literal_tile_iterations_replaced": 29999997,
+        "matrix_products": 558,
+        "observables": [
+          {
+            "denominator_exponent": 1,
+            "numerator": 1,
+            "query": 0
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 1
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 2
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 3
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 4
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 5
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 6
+          },
+          {
+            "denominator_exponent": 50000,
+            "numerator": 1,
+            "query": 7
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 1,
+            "query": 8
+          }
+        ],
+        "passed": true,
+        "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+      },
+      "event": {
+        "analytical_proof_sha256": "cede02dd73af9f1970687f092c0a8bb9345ca75130a3ed31d39aadfbe30ea746",
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "created_ns": 1798729572375773143,
+        "id": "c3990d45763f48f297fb2d96e578a182",
+        "namespace": "sam",
+        "origin_job_id": "a6880343ba854d068a309e6935674e81",
+        "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+        "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "event_sha256": "97cd372575de7639a76c2c8ef27633ac7acc494b375190fddcc75e5f7e2e9e0d",
+      "new_native_basis_lanes": 0,
+      "original_native_basis_lanes": 64,
+      "prior_native_result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "route": "proof-reuse",
+      "scope": "anchored historical native evidence reused; fresh exact independent all-nine observable verification; zero new native samples"
+    },
+    {
+      "analytical_verification": {
+        "constant_pattern_runs": 45,
+        "literal_tile_iterations_replaced": 29999997,
+        "matrix_products": 558,
+        "observables": [
+          {
+            "denominator_exponent": 1,
+            "numerator": 1,
+            "query": 0
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 1
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 2
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 3
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 4
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 5
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 6
+          },
+          {
+            "denominator_exponent": 50000,
+            "numerator": 1,
+            "query": 7
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 1,
+            "query": 8
+          }
+        ],
+        "passed": true,
+        "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+      },
+      "event": {
+        "analytical_proof_sha256": "cede02dd73af9f1970687f092c0a8bb9345ca75130a3ed31d39aadfbe30ea746",
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "created_ns": 1798729572377763365,
+        "id": "b620e6205f334ca986a18b4c22904311",
+        "namespace": "sam",
+        "origin_job_id": "a6880343ba854d068a309e6935674e81",
+        "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+        "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "event_sha256": "1b67aca30baafcaa0808705ae3afd9dc145abf382bbd00e190cf7929c72090c2",
+      "new_native_basis_lanes": 0,
+      "original_native_basis_lanes": 64,
+      "prior_native_result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "route": "proof-reuse",
+      "scope": "anchored historical native evidence reused; fresh exact independent all-nine observable verification; zero new native samples"
+    },
+    {
+      "analytical_verification": {
+        "constant_pattern_runs": 45,
+        "literal_tile_iterations_replaced": 29999997,
+        "matrix_products": 558,
+        "observables": [
+          {
+            "denominator_exponent": 1,
+            "numerator": 1,
+            "query": 0
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 1
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 2
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 3
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 4
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 5
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 0,
+            "query": 6
+          },
+          {
+            "denominator_exponent": 50000,
+            "numerator": 1,
+            "query": 7
+          },
+          {
+            "denominator_exponent": 0,
+            "numerator": 1,
+            "query": 8
+          }
+        ],
+        "passed": true,
+        "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+      },
+      "event": {
+        "analytical_proof_sha256": "cede02dd73af9f1970687f092c0a8bb9345ca75130a3ed31d39aadfbe30ea746",
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "created_ns": 1798729572379668137,
+        "id": "9923b2484ca046918a6200555137c575",
+        "namespace": "sam",
+        "origin_job_id": "a6880343ba854d068a309e6935674e81",
+        "request_sha256": "5a2574fb89a14f3c18b2e86672073521d8a55fc1f98e9f78ef34a137e177ea3e",
+        "result_sha256": "cbbd3f6a0a2d6b2dabd770f48ad2304ff0a5aaac953c2aa45476430fd068e377",
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "event_sha256": "a109b3b421e56db645606cf4177f33415021307bab838b125df39445ab0eca07",
+      "new_native_basis_lanes": 0,
+      "original_native_basis_lanes": 64,
+      "prior_native_result": {
+        "binary_sha256": "7dbbce412d66829cccf938e3c24ff691e842e8a5c5cfbf1c06f2afc2542fb6b8",
+        "independent": {
+          "global_transfer_analytic": true,
+          "scope": "exact ideal phase-chain only; no ideal sample error extrapolation or noise guarantee",
+          "tail_stabilizer_analytic": true
+        },
+        "native": {
+          "actual_wire_bit_checks": 640000000,
+          "baseline_CCZ": 100000,
+          "baseline_total_gates": 20099999,
+          "basis_lanes_tested": 64,
+          "connected_chain_edges": 9999999,
+          "cubic_tiles": 50000,
+          "dirty_lanes_seconds": 0.308216,
+          "full_observable_seconds": 0.781259,
+          "gate_stream_seconds": 0.814546,
+          "literal_gate_stream_baseline_sha256": "5f2ef953f9a1b78fac0f554c73b0cee8aa2306a12852a8c09f5e371b7ab0249f",
+          "literal_gate_stream_optimized_sha256": "4586183eea372e74602b7a09318694c08b201d511c7cabd972242de3b93cb8d9",
+          "local_dirty_controls": 800000,
+          "observables": [
+            {
+              "denominator_exponent": 1,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 0
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 1
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 2
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 3
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 4
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 5
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 0,
+              "query": 6
+            },
+            {
+              "denominator_exponent": 50000,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 7
+            },
+            {
+              "denominator_exponent": 0,
+              "matched_literal": true,
+              "numerator": 1,
+              "query": 8
+            }
+          ],
+          "optimized_CCZ": 50000,
+          "optimized_total_gates": 20149999,
+          "passed": true,
+          "peak_rss_kib": 82560,
+          "phase_discrepancies": 0,
+          "scope": "exact connected uniform phase-chain, literal expanded circuit hashes, complete dirty basis phase replay and exact transfer observables; not arbitrary or physical quantum hardware",
+          "width": 10000000
+        },
+        "source_sha256": "d585a81d43d2c8be65315618584dde631307c0ec13ff2205115e00570f1b9d82"
+      },
+      "route": "proof-reuse",
+      "scope": "anchored historical native evidence reused; fresh exact independent all-nine observable verification; zero new native samples"
+    }
+  ],
+  "request": {
+    "cubic_tiles": 50000,
+    "qubits": 10000000,
+    "version": "qos.stream.phasechain.v1"
+  },
+  "request_bytes": 76,
+  "scope": "Actual 10M compact native gate/dirty-lane evidence acquired once; proof-bound lookup reuses anchored historical receipt, independently recomputes 9 exact dyadic means. No new native lanes on cache hit; analytical-only route does not establish literal gate hashes/dirty replay."
+}

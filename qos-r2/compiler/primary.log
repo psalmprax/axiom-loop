@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "tag": "primary",
+  "qubits": 100000,
+  "used_wires": 100000,
+  "source_sha256": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+  "v1_sha256": "bf3606c826fad5bb45b897eae87e57934a7f06f1e04a341868314183197c5442",
+  "v3_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+  "v1_T": 10786,
+  "v3_T": 10786,
+  "v1_ops": 583784,
+  "v3_ops": 412066,
+  "v1_CX": 572998,
+  "v3_CX": 401280,
+  "lower_bound": 10786,
+  "policy_counts": {
+    "dedup-first": 502,
+    "dedup-markowitz": 206,
+    "dedup-minsum": 19,
+    "markowitz": 1,
+    "minsum": 1,
+    "sparse-3": 618,
+    "sparse-3+cancel": 19,
+    "sparse-6": 33
+  },
+  "compiler_time_ns": 39974798202,
+  "symbolic_identities": 100228,
+  "actual_dirty_lanes_each": 128,
+  "actual_wire_bit_checks_each": 12800000,
+  "compressed_bytes": 1411619,
+  "scope": "same fixed source map, exact rank and lower bound retained; no-swap pivot portfolio reduces literal linear CX, V1 fallback; actual bitplane execution not arbitrary statevector"
+}

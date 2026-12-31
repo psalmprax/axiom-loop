@@ -1,0 +1,211 @@
+{
+  "analytic": {
+    "constant_pattern_runs": 45,
+    "literal_tile_iterations_replaced": 29999997,
+    "matrix_products": 558,
+    "observables": [
+      {
+        "denominator_exponent": 1,
+        "numerator": 1,
+        "query": 0
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 1
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 2
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 3
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 4
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 5
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 0,
+        "query": 6
+      },
+      {
+        "denominator_exponent": 50000,
+        "numerator": 1,
+        "query": 7
+      },
+      {
+        "denominator_exponent": 0,
+        "numerator": 1,
+        "query": 8
+      }
+    ],
+    "passed": true,
+    "scope": "exact bounded analytical Pauli means of fixed phase-chain only; no native gate expansion or physical samples"
+  },
+  "audit": {
+    "backend_receipt_replayed": true,
+    "batches": 2,
+    "event_head_sha256": "69812ca9c225697f73ef74466e12582756448a78c231934f538cfe694f9153c5",
+    "external_anchor_checked": true,
+    "independently_verified_batches": 2,
+    "job_id": "daee8bd84cf74680a0361c50981f2682",
+    "passed": true,
+    "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+    "shots": 4,
+    "verified_batches": 2
+  },
+  "final": {
+    "backend": "basis-exact-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "98c606ced642010d0abecb5e2a6baa0778c3c4684c15b96043b5d7c1266d745f",
+    "committed_batches": 2,
+    "completed_shots": 4,
+    "failure": null,
+    "job_id": "daee8bd84cf74680a0361c50981f2682",
+    "namespace": "local",
+    "qubits": 100000,
+    "request_sha256": "38e115708002a2241ccafcae26cbb140fb8989e6132f76456d1ae4f773334d30",
+    "require_verified": true,
+    "result_bytes": 996,
+    "shots": 4,
+    "state": "SUCCEEDED"
+  },
+  "partial": {
+    "backend": "basis-exact-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "98c606ced642010d0abecb5e2a6baa0778c3c4684c15b96043b5d7c1266d745f",
+    "committed_batches": 1,
+    "completed_shots": 2,
+    "failure": null,
+    "job_id": "daee8bd84cf74680a0361c50981f2682",
+    "namespace": "local",
+    "qubits": 100000,
+    "request_sha256": "38e115708002a2241ccafcae26cbb140fb8989e6132f76456d1ae4f773334d30",
+    "require_verified": true,
+    "result_bytes": 498,
+    "shots": 4,
+    "state": "QUEUED"
+  },
+  "receipt": {
+    "all_backend_verified": true,
+    "all_independently_verified": true,
+    "batch_digest_root": "26b01e0056debff37f9dce5c1f6f429dd6c1af469f28de8d5a09f8734b32cece",
+    "batches": [
+      {
+        "index": 0,
+        "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+        "result": {
+          "counts": {
+            "11": 2
+          },
+          "first_measurement": "11",
+          "measurement_bits": 2,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 2,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 1
+          },
+          "shots": 2
+        },
+        "result_sha256": "0ac519cf0e07e4a97248044af3a4b4d9dd87880a374b37369bebd16f02d504eb",
+        "seed": 4931761602428605822,
+        "shots": 2,
+        "start": 0,
+        "verification": {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      },
+      {
+        "index": 1,
+        "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+        "result": {
+          "counts": {
+            "11": 2
+          },
+          "first_measurement": "11",
+          "measurement_bits": 2,
+          "measurement_encoding": "shot-major ascii bits, no delimiter",
+          "measurement_sha256": "0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c",
+          "metrics": {
+            "basis_phase_parity": 0,
+            "logical_shot_toffoli_like": 2,
+            "scope": "computational-basis reversible only",
+            "static_toffoli_like": 1
+          },
+          "shots": 2
+        },
+        "result_sha256": "0ac519cf0e07e4a97248044af3a4b4d9dd87880a374b37369bebd16f02d504eb",
+        "seed": 7664561948317648167,
+        "shots": 2,
+        "start": 2,
+        "verification": {
+          "independent": true,
+          "passed": true,
+          "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+        }
+      }
+    ],
+    "complete_and_verified": true,
+    "completed_shots": 4,
+    "event_head_sha256": "69812ca9c225697f73ef74466e12582756448a78c231934f538cfe694f9153c5",
+    "job_id": "daee8bd84cf74680a0361c50981f2682",
+    "request": {
+      "backend": "basis-exact-v1",
+      "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+      "batch_size": 2,
+      "circuit_sha256": "98c606ced642010d0abecb5e2a6baa0778c3c4684c15b96043b5d7c1266d745f",
+      "estimated_resources": {
+        "memory_bytes": 801280,
+        "work_units": 9
+      },
+      "namespace": "local",
+      "require_verified": true,
+      "seed": 0,
+      "shots": 4,
+      "version": "qos.job.v1"
+    },
+    "request_sha256": "38e115708002a2241ccafcae26cbb140fb8989e6132f76456d1ae4f773334d30",
+    "state": "SUCCEEDED",
+    "version": "qos.receipt.v1"
+  },
+  "storage": {
+    "circuit_bytes": 108,
+    "jobs": 1,
+    "logical_payload_bytes": 1464,
+    "manifest_bytes": 360,
+    "result_bytes": 996,
+    "unique_circuits": 1
+  },
+  "sub": {
+    "backend": "basis-exact-v1",
+    "cancel_requested": false,
+    "circuit_sha256": "98c606ced642010d0abecb5e2a6baa0778c3c4684c15b96043b5d7c1266d745f",
+    "committed_batches": 0,
+    "completed_shots": 0,
+    "failure": null,
+    "job_id": "daee8bd84cf74680a0361c50981f2682",
+    "namespace": "local",
+    "qubits": 100000,
+    "request_sha256": "38e115708002a2241ccafcae26cbb140fb8989e6132f76456d1ae4f773334d30",
+    "require_verified": true,
+    "result_bytes": 0,
+    "shots": 4,
+    "state": "QUEUED"
+  }
+}

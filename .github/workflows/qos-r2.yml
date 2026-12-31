@@ -1,0 +1,36 @@
+name: AXIOM-QOS R2 reduction regression
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r2.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r2.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r QOS-requirements.txt
+      - run: PYTHONPATH="$PWD/qos-r2/compiler:$PWD" python -m pytest -q qos-r2/compiler/test_optimizer_v3.py
+      - run: PYTHONPATH="$PWD/qos-r2/qec:$PWD" python -m pytest -q qos-r2/qec/test_tiebound.py
+      - run: PYTHONPATH="$PWD/qos-r2/stabilizer:$PWD" python -m pytest -q qos-r2/stabilizer/test_tree_ghz.py
+      - run: PYTHONPATH="$PWD/qos-r2/oslayer:$PWD" python -m pytest -q qos-r2/oslayer/test_runtime_r2.py qos-r2/oslayer/test_compact.py
+      - run: python qos-r2/phase/dense_check.py
+      - run: python qos-r2/audit/hmr_audit.py

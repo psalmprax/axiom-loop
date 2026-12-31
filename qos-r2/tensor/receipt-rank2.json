@@ -1,0 +1,276 @@
+{
+  "archived100k": {
+    "passed": true,
+    "transcripts": [
+      {
+        "baseline_match": true,
+        "measurement_metrics": {
+          "conditional_deterministic": 0,
+          "conditional_nonuniform": 0,
+          "conditional_probabilities": 100000,
+          "random_bits": 100000
+        },
+        "measurement_seconds": 1.189526,
+        "measurement_sha256": "7ef20daab688c629368fbe9de9c1403add9ebd193b798c680ec89955e1154f66",
+        "mode": "none",
+        "seed": 20261231154230,
+        "width": 100000
+      },
+      {
+        "baseline_match": true,
+        "measurement_metrics": {
+          "conditional_deterministic": 0,
+          "conditional_nonuniform": 1,
+          "conditional_probabilities": 100000,
+          "random_bits": 100000
+        },
+        "measurement_seconds": 1.212445,
+        "measurement_sha256": "02aec031a3a2632d6d354035a3fb92b93fcd09421a5e04a8b090f948a590bdd5",
+        "mode": "single",
+        "seed": 20261231154231,
+        "width": 100000
+      }
+    ]
+  },
+  "baseline_frozen": {
+    "AMPLITUDE_POST": {
+      "seconds": "0.120963"
+    },
+    "AMPLITUDE_PRE": {
+      "seconds": "0.262776"
+    },
+    "BUILD_POST": {
+      "CCX": 3333333,
+      "CZ": 9999999,
+      "H": 13333333,
+      "T": 3333333,
+      "instructions": 29999998,
+      "seconds": "0.0229154"
+    },
+    "BUILD_PRE": {
+      "instructions": 26666665,
+      "logical_bytes": 6826665856,
+      "max_bond": 4,
+      "seconds": "0.314005"
+    },
+    "CUTS": {
+      "entangled": 9999999,
+      "seconds": "0.136775"
+    },
+    "FINAL": {
+      "amp_vector_templates": 5,
+      "amplitude_visits": 30000000,
+      "atomic_refusal": 1,
+      "cut_visits": 9999999,
+      "env_templates": 13,
+      "gate_total": 29999998,
+      "gate_transitions": 9,
+      "left_visits": 9999999,
+      "logical_uninterned_bytes": 6826665856,
+      "measurement_bytes": 10000000,
+      "measurement_visits": 10000000,
+      "nonclifford": 6666666,
+      "passed": 1,
+      "peak_rss_bytes": 31719424,
+      "right_id_bytes": 10000001,
+      "right_visits": 10000000,
+      "site_id_bytes": 10000000,
+      "tensor_templates": 15,
+      "wires": 10000000
+    },
+    "NORM": {
+      "exact": 1,
+      "seconds": "0.137048"
+    },
+    "SAMPLE": {
+      "bits": 10000000,
+      "first_site": 3,
+      "first_w0a": 32,
+      "first_w0b": "-16",
+      "first_w1a": 32,
+      "first_w1b": 16,
+      "nonuniform": 3333333,
+      "ones": 4997697,
+      "random_bits": 13333493,
+      "seconds": "0.564278"
+    }
+  },
+  "frozen_independent_oracle_sha256": "993c1c6c78d3b5580ea29cfe98aeba7c431f9dc9564ae075a8df905b63ee06af",
+  "frozen_source_hashes": {
+    "benchmark-100k.json": "f66559b31555f9765147e3b8e950d06b60ca3894509536e708de358e41a6aeac",
+    "dense_oracle.py": "1acb333311081fb742e4b454801bb2eacbfeb87a0904107934853b15ccba1850",
+    "exact_mps.py": "18604d6426e7de4af02cd4a122cfdedb1480d40c67f36ddd953ee51a81f0ef28",
+    "large10m/compile_tables.py": "545adb459af815c52b14f27a4a3c10dbf3390d581e7e88c1b16a303f5b270764",
+    "large10m/full-run.log": "a4bdab59f8e3cd72c8a677ad7125accdb5d7cb9763f5d2c92283da94645fe824",
+    "large10m/verify_tables.py": "603b31a6a1adf3bde8441308a02507f57655df461b3d2d474e05787378263912"
+  },
+  "independent": {
+    "all_adjacent_dimensions_checked": 10199997,
+    "baseline_10m_exact_byte_match": true,
+    "dense_cyclotomic_table_receipt": {
+      "amplitude_entries_checked": 20,
+      "cut_witnesses_checked": 3,
+      "gate_local_basis_checks": 0,
+      "passed": true,
+      "scope": "Independent exact dense cyclotomic polynomial arithmetic verifies every precompiled local transition, no MPS ring operations reused.",
+      "transfer_entries_checked": 173,
+      "weight_entries_checked": 42
+    },
+    "local_fused_block_basis_checks": 100,
+    "minimum_bond_scope": "Every contiguous cut has Schmidt rank at least2 (exact Gram witnesses), and explicit rank-two representation gives upper bound2. Exact minimal max bond for these workloads.",
+    "passed": true,
+    "transcripts": [
+      {
+        "actual_bytes_verified": 10000000,
+        "measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+        "mode": "all",
+        "nonuniform": 3333333,
+        "rng_bits": 13333493,
+        "seconds": 6.201,
+        "seed": 20261231155123,
+        "width": 10000000
+      },
+      {
+        "actual_bytes_verified": 100000,
+        "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+        "mode": "none",
+        "nonuniform": 0,
+        "rng_bits": 100000,
+        "seconds": 0.021,
+        "seed": 20261231155123,
+        "width": 100000
+      },
+      {
+        "actual_bytes_verified": 100000,
+        "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+        "mode": "single",
+        "nonuniform": 1,
+        "rng_bits": 100000,
+        "seconds": 0.027,
+        "seed": 20261231155123,
+        "width": 100000
+      },
+      {
+        "actual_bytes_verified": 100000,
+        "measurement_sha256": "a3b073321332fc4d448527cce401409758c823ad7026d2714fe0e78c3df22d71",
+        "mode": "single",
+        "nonuniform": 1,
+        "rng_bits": 100001,
+        "seconds": 0.027,
+        "seed": 9,
+        "width": 100000
+      }
+    ]
+  },
+  "minimum_max_bond": 2,
+  "new_rank2": {
+    "AMPLITUDE_POST": {
+      "seconds": "0.132301"
+    },
+    "AMPLITUDE_PRE": {
+      "seconds": "0.308178"
+    },
+    "BUILD_POST": {
+      "local_updates": 3333333,
+      "represented_source_gates": 29999998,
+      "seconds": "0.0443205"
+    },
+    "BUILD_PRE": {
+      "local_sites": 10000000,
+      "logical_bytes": 2559999744,
+      "max_bond": 2,
+      "represented_source_gates": 26666665,
+      "seconds": "0.0442914"
+    },
+    "CUTS": {
+      "entangled": 9999999,
+      "seconds": "0.142159"
+    },
+    "FINAL": {
+      "amplitude_visits": 30000000,
+      "cut_visits": 9999999,
+      "env_templates": 10,
+      "left_visits": 9999999,
+      "logical_uninterned_bytes": 2559999744,
+      "measurement_bytes": 10000000,
+      "measurement_visits": 10000000,
+      "passed": 1,
+      "peak_rss_bytes": 31719424,
+      "right_id_bytes": 10000001,
+      "right_visits": 10000000,
+      "site_id_bytes": 10000000,
+      "tensor_templates": 7,
+      "wires": 10000000
+    },
+    "NORM": {
+      "exact": 1,
+      "seconds": "0.153738"
+    },
+    "SAMPLE": {
+      "bits": 10000000,
+      "nonuniform": 3333333,
+      "ones": 4997697,
+      "random_bits": 13333493,
+      "seconds": "0.299853"
+    }
+  },
+  "passed": true,
+  "raw_10m_measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+  "raw_10m_rank2_state_ids_sha256": "cf8c5b850e8b5f4c047b7c63562a2f58aeb75022f8f8fea2b60c1924da28ab03",
+  "scope": "Exact matched source states of frozen 100k and 10M phase circuit. Geometry changes representation, not source gate counts; no unrestricted circuit or quantum hardware claim.",
+  "source_gates_unchanged": 29999998,
+  "source_hashes": {
+    "README.md": "6f84a51d3fe41267498fbc226709b3ff72fd2d074eead72d6a0cf2eaa1f8a578",
+    "archived100k-replay.json": "69f1088f9b449742dbd1c3d57b20cb5746815a30fd558337676a7be46ea08c60",
+    "compile_rank2.py": "d6ccfaa3606309653709c15341163f315fda3b315994e4c65df8cbd442406c12",
+    "independent-rank2.json": "78015470730ba1c51a011fb6223ea66859c6436a1ab11de2404fa1bf1f7b1f88",
+    "independent-tables.json": "65048482f71aee75a7e21f54a5aa871c811c7b32ed88b3a743e338ba909a523b",
+    "layout.txt": "777ad3400c38e3bd992d49a33eddaf55d1a23a9dcb1f0648a92345376bcc684c",
+    "rank2_stream.cpp": "f2c139a35fb2b604fcb6977700d87606d83fce508e183a2d7531fcaab909802c",
+    "receipt.py": "acdb7411e502f8f775b2abe757312b7e9426d43964d36b4a732e238631740a5f",
+    "replay_100k.py": "ee548347fa21f87a2f1268daa39aec4adc1bd8d6a677e07ea23f6151c1304a6a",
+    "run100k-fresh.log": "ab69b3ac488e039f7c2849078565fbfb2b2688201533d69af627224f64f181d8",
+    "run100k-single.log": "dc5f4bc7efff025668c0ddcd302a0439abff2d0c01a36b36a7250242e40690e2",
+    "run100k.log": "6e195e166b1a43997798a0d5cf9b522e56a6a88f698c66af73743f1efbe7d1b4",
+    "run10m.log": "d6e48fe2cee2f7344433a9b856f9b4c221344343aec49d5d6639161383735e3b",
+    "tables-receipt.json": "3a2170c7adefb613f0ae7d6427e57e17981fd0bf942e3315e9bac83bfd5c3165",
+    "tables.txt": "f6bb8d16e692823811ccfae218bc1f19d7960a270ef7d5d0b1d9d9812043fb61",
+    "template-bank.json": "8d5a0a27a3974266902b56875bf50e9e5e64a3fd40762a62ccb9eaed8dca32c3",
+    "verify_rank2.py": "863e26dc6b6e654f8d2563642a704f59abec39426387cb4bd5b68128679c8186"
+  },
+  "timings": {
+    "AMPLITUDE_POST": {
+      "frozen_seconds": 0.120963,
+      "rank2_seconds": 0.132301
+    },
+    "AMPLITUDE_PRE": {
+      "frozen_seconds": 0.262776,
+      "rank2_seconds": 0.308178
+    },
+    "BUILD_POST": {
+      "frozen_seconds": 0.0229154,
+      "rank2_seconds": 0.0443205
+    },
+    "BUILD_PRE": {
+      "frozen_seconds": 0.314005,
+      "rank2_seconds": 0.0442914
+    },
+    "CUTS": {
+      "frozen_seconds": 0.136775,
+      "rank2_seconds": 0.142159
+    },
+    "NORM": {
+      "frozen_seconds": 0.137048,
+      "rank2_seconds": 0.153738
+    },
+    "SAMPLE": {
+      "frozen_seconds": 0.564278,
+      "rank2_seconds": 0.299853
+    }
+  },
+  "total_matched_stages_seconds": {
+    "new": 1.1248409,
+    "old": 1.5587604,
+    "ratio": 1.3857607773686038
+  }
+}

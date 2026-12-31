@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "tag": "heldout",
+  "qubits": 100000,
+  "used_wires": 100000,
+  "source_sha256": "41783a7a83d94258ddd3267668ac60103811998ee342461d030d8b18ea9d6078",
+  "v1_sha256": "2ce5c87ec135c3ccb1ef6735c27a72b9bfefab5dcb8e5f63ed2c7c2c3dfbe7f1",
+  "v3_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+  "v1_T": 12142,
+  "v3_T": 12142,
+  "v1_ops": 691396,
+  "v3_ops": 475532,
+  "v1_CX": 679254,
+  "v3_CX": 463390,
+  "lower_bound": 12142,
+  "policy_counts": {
+    "dedup-first": 675,
+    "dedup-markowitz": 228,
+    "dedup-minsum": 69,
+    "sparse-3": 464,
+    "sparse-3+cancel": 13,
+    "sparse-6": 23
+  },
+  "compiler_time_ns": 47671439285,
+  "symbolic_identities": 100313,
+  "actual_dirty_lanes_each": 128,
+  "actual_wire_bit_checks_each": 12800000,
+  "tests": [
+    {
+      "seed": 202593939430,
+      "output_sha256": "e51c56f52bed94528bec45c0131adbe302fcd4b03f4cfd390d080d94a1872ec7",
+      "basis_lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "v1": {
+        "actual_literal_gates": 691396,
+        "time_ns": 96533651
+      },
+      "v3": {
+        "actual_literal_gates": 475532,
+        "time_ns": 103576840
+      }
+    },
+    {
+      "seed": 202633581682,
+      "output_sha256": "b4bceca73eb2ee352fc8d52f6d8678988b1f569a56f7a3209d782042185fafa5",
+      "basis_lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "v3": {
+        "actual_literal_gates": 475532,
+        "time_ns": 96185654
+      },
+      "v1": {
+        "actual_literal_gates": 691396,
+        "time_ns": 95107149
+      }
+    }
+  ],
+  "compressed_bytes": 1615068,
+  "scope": "same fixed source map, exact rank and lower bound retained; duplicate geometry and bounded sparse transvection portfolio + commutation cancellation; V2 floor retained; actual bitplane execution not arbitrary statevector",
+  "v2_sha256": "c1072cc9ef72c4907b1c5c94a5aab7c9c467db18a191e6c98271170db729914e",
+  "v2_T": 12142,
+  "v2_ops": 543704,
+  "v2_CX": 531562,
+  "v3_ops_saved_vs_v2": 68172
+}
