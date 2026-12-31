@@ -1,0 +1,161 @@
+{
+  "code": "[7,1,3] Steane",
+  "logical_gate_set": [
+    "H",
+    "CX",
+    "T"
+  ],
+  "exact_walsh_checks": 256,
+  "exact_cx_checks": 256,
+  "all_readout_branches": [
+    {
+      "physical_outcome": 0,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 7,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 25,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 30,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 42,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 45,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 51,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 52,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 75,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 76,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 82,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 85,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 97,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 102,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 120,
+      "logical_outcome": 0,
+      "phase_exponents": [
+        0,
+        1
+      ],
+      "probability": "1/16"
+    },
+    {
+      "physical_outcome": 127,
+      "logical_outcome": 1,
+      "phase_exponents": [
+        1,
+        2
+      ],
+      "probability": "1/16"
+    }
+  ],
+  "readout_recovery_cases": 128,
+  "negative_control_wrong_branches": 8,
+  "independent_statevector_branches": 64,
+  "model": "ideal encoded magic state and ideal Clifford gates; single classical readout-bit corruption",
+  "hardware": false
+}

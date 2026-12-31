@@ -63,6 +63,13 @@ class Extension(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compare("campaign",{"jobs":[{**rows[1],"errors":0},rows[0]]})
 
+    def test_universal_gate(self):
+        from universal import audit
+        r=audit()
+        self.assertEqual(r["logical_gate_set"],["H","CX","T"])
+        self.assertEqual(r["independent_statevector_branches"],64)
+        self.assertEqual(r["readout_recovery_cases"],128)
+
     def test_active_feedback(self):
         sim=AerSimulator(method="stabilizer",max_parallel_threads=1)
         fault=(0,0,5,"Y")

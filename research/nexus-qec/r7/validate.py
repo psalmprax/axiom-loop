@@ -42,6 +42,8 @@ def core(receipt):
     from active import run
     from routing import check_line
     from risk import audit
+    from universal import audit as universal_audit
+    from risk_union import union
     result=json.loads(Path(receipt).read_text())
     compare("campaign",summarize(result))
     compare("confirmation",panel(result))
@@ -55,6 +57,13 @@ def core(receipt):
             active["errors"]==active["syndrome_errors"]==0 and
             active["disabled_feedback_negative_errors"]==32,"dynamic experiment")
     compare("risk",audit(E))
+    compare("universal",universal_audit())
+    # High-distance jobs independently regenerate complete physical graphs;
+    # normal CI replays artifact arithmetic, not the expensive graph search.
+    high=union([E/"high-distance-x.json",E/"high-distance-z.json"])
+    require(high["distance"]==101 and high["physical_per_memory"]==20401
+            and high["target_met"] is True,"high-distance scope or threshold")
+    compare("high-distance-union",high)
     print("R7 core evidence replay passed")
 
 
