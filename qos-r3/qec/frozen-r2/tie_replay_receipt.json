@@ -1,0 +1,181 @@
+{
+  "scope": "Actual integer tie-randomized graph decoder; independently weighted shortest-path oracle, actual noisy memory replay. The theorem averages over independent secondary weights, not a particular fixed seed.",
+  "local": [
+    {
+      "basis": "x",
+      "checks": 1712,
+      "weight_mismatches": 0,
+      "weight0_or1_failures": 0,
+      "weight2_adverse_failures": 100
+    },
+    {
+      "basis": "z",
+      "checks": 1712,
+      "weight_mismatches": 0,
+      "weight0_or1_failures": 0,
+      "weight2_adverse_failures": 95
+    }
+  ],
+  "runs": [
+    {
+      "basis": "x",
+      "distance": 13,
+      "independent_noise_seed": 910001,
+      "shots": 100000,
+      "logical_failures": 0,
+      "uncorrected_failures": 15430,
+      "batches": [
+        {
+          "batch": 0,
+          "secondary_seed": 920000,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "a0e90e66a15ce757638c371bb1d951bb986a628243e9dfe5284ba78c90c11f33"
+        },
+        {
+          "batch": 1,
+          "secondary_seed": 920001,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "225d4f776a1ae39bfbd9b2c51183c33c95e6a4cce35db4da3384a566855b9b2d"
+        },
+        {
+          "batch": 2,
+          "secondary_seed": 920002,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "55ba27f0959466f2d171b5e7b9ec5bdef56a77ade869e7c716daf9b2a87ab0b9"
+        },
+        {
+          "batch": 3,
+          "secondary_seed": 920003,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "ed9239b68ccd6e30005536bf10f0cfff4a0d7cd39a37148aa0169ee9dbf8f3f2"
+        },
+        {
+          "batch": 4,
+          "secondary_seed": 920004,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "0abcf54bbb293cf10ad9c316a61188c23bf24cf722665e5b63eb4fb043a432d7"
+        },
+        {
+          "batch": 5,
+          "secondary_seed": 920005,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "121d97c303f4745cfb6d570c19ae805da23bf2f58f9b02193edff4975fedd72c"
+        },
+        {
+          "batch": 6,
+          "secondary_seed": 920006,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "1249d067d2ec3c96b05bf2c047d7fec967dad95abcca7abd4753e267ac70b863"
+        },
+        {
+          "batch": 7,
+          "secondary_seed": 920007,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "f06c3b9daa8558f67ba8da667f2d3c6018abb3fbc2b243c6db6aee13e15a1418"
+        },
+        {
+          "batch": 8,
+          "secondary_seed": 920008,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "5c0c351a122aacc3cfc703f87a80ffa3b79a5a6eff462a81d0b2b0e46f18004d"
+        },
+        {
+          "batch": 9,
+          "secondary_seed": 920009,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "a31dec727ca83fb3d249eac4495a65c77df3c880761a478ec8f2a99e41eea5ba"
+        }
+      ]
+    },
+    {
+      "basis": "z",
+      "distance": 13,
+      "independent_noise_seed": 910002,
+      "shots": 100000,
+      "logical_failures": 0,
+      "uncorrected_failures": 15454,
+      "batches": [
+        {
+          "batch": 0,
+          "secondary_seed": 920100,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "371ef9340c2e0608221d34e4c1079073f63aba3db187ef497de2b311adce9fae"
+        },
+        {
+          "batch": 1,
+          "secondary_seed": 920101,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "1ad444bd5182259c243e95eb70515eba6233d8582b3b083eaa562c953468dfb3"
+        },
+        {
+          "batch": 2,
+          "secondary_seed": 920102,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "06b3d30d0ede7f4928526d8ecb1c555866756835e388ac7e40b3a166ceb97e6f"
+        },
+        {
+          "batch": 3,
+          "secondary_seed": 920103,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "040fda1a10f6772d45fe66eed03b3f510adbeaadd550336d61f06e06381eafb5"
+        },
+        {
+          "batch": 4,
+          "secondary_seed": 920104,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "eac8e8b71cb68111a274d9601bc29e9f84c3542e26adaecebe47a8cbdf0e27b6"
+        },
+        {
+          "batch": 5,
+          "secondary_seed": 920105,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "f43db223acf2c2636d44bbadfd30fd82ca10736e79c82884384770f3adbe22b4"
+        },
+        {
+          "batch": 6,
+          "secondary_seed": 920106,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "95192eb2faf407d0e7287a77001443b8a30b4477fa90c5b1ad70c8d7e0c57959"
+        },
+        {
+          "batch": 7,
+          "secondary_seed": 920107,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "8d9b8bea1d807f3d0af80f349d04d2afa0659a5270efdff814ac5a2337f39af7"
+        },
+        {
+          "batch": 8,
+          "secondary_seed": 920108,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "851c96ceea8aa982bc8cd340f8892b7d2fa02978d927b15cf36ff260a7a63d21"
+        },
+        {
+          "batch": 9,
+          "secondary_seed": 920109,
+          "failures": 0,
+          "max_weight": 393058,
+          "secondary_hash": "9c5d13659051f6aa4c8447a3a5bff6fa69719fe14791816b214a98e95932edab"
+        }
+      ]
+    }
+  ]
+}

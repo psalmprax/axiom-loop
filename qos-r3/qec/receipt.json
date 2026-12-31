@@ -1,0 +1,120 @@
+{
+  "scope": "checkpointed exact scoped model selection; existing R2 empirical evidence reused; no new native shots",
+  "fresh_total": 3,
+  "native_shot_runs": 0,
+  "tests_passed": 6,
+  "runs": {
+    "w100k_run": {
+      "created": true,
+      "frozen_attempts_reused": 24,
+      "fresh_proofs_executed": 1,
+      "already_committed_attempts_skipped": 1,
+      "state_sha256": "9b8446dfdfa3f50804c3025b5f013cad6d09bc88e940808b11376dc96f1de001",
+      "incumbent": {
+        "id": "08475a1f0108ae58d8ff7c3610fc59d74a1e1da2f651c80b0a5a4a908312e7d6",
+        "args": {
+          "contract_sha256": "b7d520df3ed1a8bca02637c9209dcdb062892d6aeaf25d454548c340540e31b8",
+          "source_pins_sha256": "3541bfc3d5e272da489ab574a5052707882bc71658cc5a106af9c67bdd4815b7",
+          "distance": 11,
+          "origin": "fresh_exact",
+          "tilt": 30
+        },
+        "proof_hashes": {
+          "x": "a38b6db7315c0023b3e02a6f489656dc0e9c0ef2db647ccb691726801f6807e5",
+          "z": "a38b6db7315c0023b3e02a6f489656dc0e9c0ef2db647ccb691726801f6807e5"
+        },
+        "artifact_sha256": "36972faca9c927e2a8d41db4a32210444ae790c8acafcebbe396ed84479f6195",
+        "physical_per_logical": 241,
+        "modeled_physical_qubits": 24100000,
+        "joint_upper": "318887649180361110783/2500000000000000000000000",
+        "passed": true,
+        "native_replay_scope": "proof; R2 local decoder controls; no matched full-distance R2 shot claim"
+      },
+      "attempt_count": 25
+    },
+    "w100k_resume": {
+      "created": false,
+      "frozen_attempts_reused": 24,
+      "fresh_proofs_executed": 1,
+      "already_committed_attempts_skipped": 2,
+      "state_sha256": "127f4070e18205f67ae30cd59e2f34617c338e99d9541755f9469f3c73c58861",
+      "incumbent": {
+        "args": {
+          "contract_sha256": "b7d520df3ed1a8bca02637c9209dcdb062892d6aeaf25d454548c340540e31b8",
+          "distance": 11,
+          "origin": "fresh_exact",
+          "source_pins_sha256": "3541bfc3d5e272da489ab574a5052707882bc71658cc5a106af9c67bdd4815b7",
+          "tilt": 30
+        },
+        "artifact_sha256": "36972faca9c927e2a8d41db4a32210444ae790c8acafcebbe396ed84479f6195",
+        "id": "08475a1f0108ae58d8ff7c3610fc59d74a1e1da2f651c80b0a5a4a908312e7d6",
+        "joint_upper": "318887649180361110783/2500000000000000000000000",
+        "modeled_physical_qubits": 24100000,
+        "native_replay_scope": "proof; R2 local decoder controls; no matched full-distance R2 shot claim",
+        "passed": true,
+        "physical_per_logical": 241,
+        "proof_hashes": {
+          "x": "a38b6db7315c0023b3e02a6f489656dc0e9c0ef2db647ccb691726801f6807e5",
+          "z": "a38b6db7315c0023b3e02a6f489656dc0e9c0ef2db647ccb691726801f6807e5"
+        }
+      },
+      "attempt_count": 26
+    },
+    "w10m_run": {
+      "created": true,
+      "frozen_attempts_reused": 24,
+      "fresh_proofs_executed": 1,
+      "already_committed_attempts_skipped": 1,
+      "state_sha256": "e64ad4b11890ddea57dc92e03e2dada0867ab97bbd3a104faee8ec7973d90b85",
+      "incumbent": {
+        "id": "0994c1e6754be2fcb7b20e84bd940279f463ae338e97c1abdb6a9d4cace9b199",
+        "args": {
+          "contract_sha256": "1a94f941cffffcdb087b591e2c0d615da3aff93d596d2861172363df2e412aa4",
+          "source_pins_sha256": "3541bfc3d5e272da489ab574a5052707882bc71658cc5a106af9c67bdd4815b7",
+          "distance": 13,
+          "origin": "fresh_exact",
+          "tilt": 30
+        },
+        "proof_hashes": {
+          "x": "a7d1699bf5ca2a3eb2d7d39e3c47a61b252019aa0e2c0e1b4701533912eb7023",
+          "z": "a7d1699bf5ca2a3eb2d7d39e3c47a61b252019aa0e2c0e1b4701533912eb7023"
+        },
+        "artifact_sha256": "5fa2a9fde8ee5db98ddde2821918a844d80da509c0bcb423fb268faad88fb93e",
+        "physical_per_logical": 337,
+        "modeled_physical_qubits": 3370000000,
+        "joint_upper": "2273715698333514373/6250000000000000000000",
+        "passed": true,
+        "native_replay_scope": "R2 actual d13 both bases only"
+      },
+      "attempt_count": 25
+    },
+    "w10m_resume": {
+      "created": false,
+      "frozen_attempts_reused": 24,
+      "fresh_proofs_executed": 0,
+      "already_committed_attempts_skipped": 2,
+      "state_sha256": "e64ad4b11890ddea57dc92e03e2dada0867ab97bbd3a104faee8ec7973d90b85",
+      "incumbent": {
+        "args": {
+          "contract_sha256": "1a94f941cffffcdb087b591e2c0d615da3aff93d596d2861172363df2e412aa4",
+          "distance": 13,
+          "origin": "fresh_exact",
+          "source_pins_sha256": "3541bfc3d5e272da489ab574a5052707882bc71658cc5a106af9c67bdd4815b7",
+          "tilt": 30
+        },
+        "artifact_sha256": "5fa2a9fde8ee5db98ddde2821918a844d80da509c0bcb423fb268faad88fb93e",
+        "id": "0994c1e6754be2fcb7b20e84bd940279f463ae338e97c1abdb6a9d4cace9b199",
+        "joint_upper": "2273715698333514373/6250000000000000000000",
+        "modeled_physical_qubits": 3370000000,
+        "native_replay_scope": "R2 actual d13 both bases only",
+        "passed": true,
+        "physical_per_logical": 337,
+        "proof_hashes": {
+          "x": "a7d1699bf5ca2a3eb2d7d39e3c47a61b252019aa0e2c0e1b4701533912eb7023",
+          "z": "a7d1699bf5ca2a3eb2d7d39e3c47a61b252019aa0e2c0e1b4701533912eb7023"
+        }
+      },
+      "attempt_count": 25
+    }
+  }
+}

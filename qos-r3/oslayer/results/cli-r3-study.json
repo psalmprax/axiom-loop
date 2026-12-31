@@ -1,0 +1,1409 @@
+{
+  "candidate_gates": 2,
+  "candidate_toffoli_like": 0,
+  "measurement_digests_matched": true,
+  "passed": true,
+  "records": {
+    "baseline-receipt": {
+      "all_backend_verified": true,
+      "all_independently_verified": true,
+      "batch_digest_root": "670a03f670a51cc23e568ec3af5220aef0f5bce417f0c470ee9412d365aec299",
+      "batches": [
+        {
+          "index": 0,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 3
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "9a11ea5c13ecf9619f9347e9ea6981defceb229f3c14a01216641c6615b94005",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 12,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 4
+            },
+            "shots": 3
+          },
+          "result_sha256": "79221097935c243a0c66bbea02615c6735ce507d323dd34ede9b1363d0f8bdb2",
+          "seed": 2070182699602605478,
+          "shots": 3,
+          "start": 0,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        },
+        {
+          "index": 1,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 3
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "9a11ea5c13ecf9619f9347e9ea6981defceb229f3c14a01216641c6615b94005",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 12,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 4
+            },
+            "shots": 3
+          },
+          "result_sha256": "79221097935c243a0c66bbea02615c6735ce507d323dd34ede9b1363d0f8bdb2",
+          "seed": 8105096133077198166,
+          "shots": 3,
+          "start": 3,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        },
+        {
+          "index": 2,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 1
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "e9126f469646506b8e82b4214d075bf72d9d324d357650ba670ed6f6fbbf2a75",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 4,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 4
+            },
+            "shots": 1
+          },
+          "result_sha256": "34dc4593ea73b769f6cd5c76173896079a4b31d605ed79fdcc0a350fba467f2c",
+          "seed": 2133771715925921061,
+          "shots": 1,
+          "start": 6,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        }
+      ],
+      "complete_and_verified": true,
+      "completed_shots": 7,
+      "event_head_sha256": "eeb1e911a18d48f8b77421f304243bee6f492854fabce905a8a768bbbb7417ae",
+      "job_id": "4098f87dd5304aef94e4014fc8834835",
+      "request": {
+        "backend": "basis-exact-v1",
+        "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+        "batch_size": 3,
+        "circuit": {
+          "gates": [
+            [
+              "X",
+              0
+            ],
+            [
+              "X",
+              1
+            ],
+            [
+              "CCX",
+              0,
+              1,
+              2
+            ],
+            [
+              "CCX",
+              0,
+              1,
+              3
+            ],
+            [
+              "CCX",
+              0,
+              1,
+              2
+            ],
+            [
+              "CCX",
+              0,
+              1,
+              3
+            ],
+            [
+              "X",
+              5
+            ],
+            [
+              "X",
+              5
+            ]
+          ],
+          "measure": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "qubits": 6,
+          "version": "qos.circuit.v1"
+        },
+        "circuit_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "estimated_resources": {
+          "memory_bytes": 3632,
+          "work_units": 32
+        },
+        "namespace": "local",
+        "require_verified": true,
+        "seed": 192,
+        "shots": 7,
+        "version": "qos.job.v1"
+      },
+      "request_sha256": "b853ae7f58478c5a6b53a4546af0e3b70e874a63ccc7231073ca4dedfc99c703",
+      "state": "SUCCEEDED",
+      "version": "qos.receipt.v1"
+    },
+    "baseline-run": {
+      "backend": "basis-exact-v1",
+      "cancel_requested": false,
+      "circuit_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+      "committed_batches": 3,
+      "completed_shots": 7,
+      "failure": null,
+      "job_id": "4098f87dd5304aef94e4014fc8834835",
+      "namespace": "local",
+      "qubits": 6,
+      "request_sha256": "b853ae7f58478c5a6b53a4546af0e3b70e874a63ccc7231073ca4dedfc99c703",
+      "require_verified": true,
+      "result_bytes": 1520,
+      "shots": 7,
+      "state": "SUCCEEDED"
+    },
+    "baseline-submit": {
+      "backend": "basis-exact-v1",
+      "cancel_requested": false,
+      "circuit_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+      "committed_batches": 0,
+      "completed_shots": 0,
+      "failure": null,
+      "job_id": "4098f87dd5304aef94e4014fc8834835",
+      "namespace": "local",
+      "qubits": 6,
+      "request_sha256": "b853ae7f58478c5a6b53a4546af0e3b70e874a63ccc7231073ca4dedfc99c703",
+      "require_verified": true,
+      "result_bytes": 0,
+      "shots": 7,
+      "state": "QUEUED"
+    },
+    "final": {
+      "idempotent": false,
+      "measurement": {
+        "backend": "basis-exact-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "committed_batches": 3,
+        "completed_shots": 7,
+        "failure": null,
+        "job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+        "namespace": "local",
+        "qubits": 6,
+        "request_sha256": "71ad67ca1a2c31e3cb7f649e37c7f5503e0e0de67e8c8d7a0ea3b813ddcd94fa",
+        "require_verified": true,
+        "result_bytes": 1518,
+        "shots": 7,
+        "state": "SUCCEEDED"
+      },
+      "optimizer": {
+        "backend": "basis-exact-v1",
+        "best_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "cancel_requested": false,
+        "checkpoint_sha256": "9a7d1a0c75cc94cfa98d3041a61cf70e13fd89ccb84690c37db9a850bfb74bf3",
+        "dispatch_job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "failure": null,
+        "namespace": "local",
+        "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+        "optimizer_state": "converged",
+        "pass_records": 6,
+        "receipt_sha256": "3f717f5a86e6a6fba4c84cb1c6c056f5cb1e4212a6effbe99aa12003583dc7ce",
+        "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+        "require_verified": true,
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "state": "DISPATCHED",
+        "upgrade_pending": false
+      }
+    },
+    "first-receipt": {
+      "best_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+      "checkpoint_sha256": "145884cc4bd159921016fba308fb980878db71d1393f6a9e3981bcf8ff02e458",
+      "dispatch_job_id": null,
+      "event_head_sha256": "01df9bceece0aaa8f27c44bd375be220ff32453879bb06c3c00034046497b041",
+      "events": [
+        {
+          "event_sha256": "6caea77b0693dca43faa423be8dc4ac33b047ec093cfcddbdd494e1daa84a903",
+          "kind": "SUBMITTED",
+          "payload": {
+            "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+            "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+            "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+            "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2"
+          },
+          "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 0,
+          "time_ns": 1798731111461931515
+        },
+        {
+          "event_sha256": "6f083ccc088725d04b3914587579800acc6d148ee042b07488873b7b964daccd",
+          "kind": "CLAIMED",
+          "payload": {
+            "attempt": "attempt-3267de4182d64d2d999fa8423b547510.sqlite",
+            "max_new_passes": 1,
+            "max_rounds": 4,
+            "max_seconds": 120,
+            "prior_best": null,
+            "prior_checkpoint_sha256": null
+          },
+          "prev_sha256": "6caea77b0693dca43faa423be8dc4ac33b047ec093cfcddbdd494e1daa84a903",
+          "seq": 1,
+          "time_ns": 1798731111464656398
+        },
+        {
+          "event_sha256": "01df9bceece0aaa8f27c44bd375be220ff32453879bb06c3c00034046497b041",
+          "kind": "VERIFIED_CHECKPOINT",
+          "payload": {
+            "best_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "checkpoint_sha256": "145884cc4bd159921016fba308fb980878db71d1393f6a9e3981bcf8ff02e458",
+            "history_sha256": "6843f767d64bdc139db38699456c400939679bf611f8f2d587b21b10be43cda1",
+            "metrics": {
+              "gates": 4,
+              "measurement_count": 6,
+              "measurement_sha256": "4e098021cf9ec15699efd082b803811ec67394af4b3ea324e86edbccc3cbeac3",
+              "qubits": 6,
+              "toffoli_like": 0
+            },
+            "pass_records": 1,
+            "receipt_sha256": "d581f07ffdb9cf81587e89f531c4269ff9999177cc53f7c8fd251f9d8283d970",
+            "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+            "state": "PAUSED"
+          },
+          "prev_sha256": "6f083ccc088725d04b3914587579800acc6d148ee042b07488873b7b964daccd",
+          "seq": 2,
+          "time_ns": 1798731111475980974
+        }
+      ],
+      "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+      "request": {
+        "adopted_from": null,
+        "backend": "basis-exact-v1",
+        "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+        "batch_size": 3,
+        "engine": "checkpoint-optimizer-v1",
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "max_rounds": 4,
+        "namespace": "local",
+        "require_verified": true,
+        "seed": 192,
+        "shots": 7,
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "version": "qos.auto-optimize.v1"
+      },
+      "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+      "scope": "verified optimization before R2 measurement-job admission; no measurement execution or hardware claim in optimizer receipt",
+      "selection": {
+        "accepted": 1,
+        "best_metric": {
+          "gates": 4,
+          "toffoli_like": 0
+        },
+        "best_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+        "blocked_passes": [],
+        "chain_head": "24dcb732c2e3930ffe998f68e0d928b84e91adae094528f69ceaa380aad00d07",
+        "cursor": 1,
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "lineage": "1d2c5f0a8b5ad83e9269e47c6763cf6e428610969af2e7619759309ed4dccf6e",
+        "passed": true,
+        "pending_passes": [
+          "49174b4ee8cf53e1d36fd7c4518201cae5720dcd8861e7f56d5eec091fa49bc4",
+          "dc4b0a318369a10b6966c82bb3b046b5c08b29203d9be1188a9197eb53d3b844",
+          "7b8f85c805582ac76dcf6af431a6c2d36e31d61d7a782232f9ca6c6d78f058c4"
+        ],
+        "proof_limits": {
+          "max_degree": 64,
+          "max_gates": 3000000,
+          "max_live_terms": 5000000,
+          "max_qubits": 10000000,
+          "max_terms_per_wire": 100000,
+          "max_work": 100000000
+        },
+        "records": [
+          {
+            "attempt_key": "49174b4ee8cf53e1d36fd7c4518201cae5720dcd8861e7f56d5eec091fa49bc4",
+            "candidate_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "decision": "accepted",
+            "input_metric": {
+              "gates": 8,
+              "toffoli_like": 4
+            },
+            "input_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+            "output_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "output_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "optimizer.py",
+                  "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+                },
+                {
+                  "name": "optimizer_v2.py",
+                  "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+                },
+                {
+                  "name": "optimizer_v3.py",
+                  "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+                }
+              ],
+              "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+              "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+              "name": "rank_geometry_v3",
+              "version": "1"
+            },
+            "prior_head": "16c5ee880b02432950fa92122f152e6f7fb422f76b681b9358bf4f4a16db51a6",
+            "proof": {
+              "anf_sha256": "e2e9c06d35c6e755d4ad78f71afe235dbaa04410f465312e34cc580c2422fe90",
+              "candidate_metric": {
+                "gates": 4,
+                "toffoli_like": 0
+              },
+              "candidate_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+              "changed_wire_identities": 2,
+              "classical_segments": 1,
+              "limits": {
+                "max_degree": 64,
+                "max_gates": 3000000,
+                "max_live_terms": 5000000,
+                "max_qubits": 10000000,
+                "max_terms_per_wire": 100000,
+                "max_work": 100000000
+              },
+              "nontrivial_terms": 4,
+              "opaque_barriers": 0,
+              "passed": true,
+              "scope": "exact sparse Boolean ANF per segment; unchanged opaque gates and ordered measurements; arbitrary dirty basis identities imply equality on coherent inputs",
+              "source_metric": {
+                "gates": 8,
+                "toffoli_like": 4
+              },
+              "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+              "version": "qos.semantic.anf.v1",
+              "work": 46
+            },
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "strict_pareto_exact",
+            "record_sha256": "24dcb732c2e3930ffe998f68e0d928b84e91adae094528f69ceaa380aad00d07",
+            "seq": 1
+          }
+        ],
+        "registry": [
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "optimizer.py",
+                "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+              },
+              {
+                "name": "optimizer_v2.py",
+                "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+              },
+              {
+                "name": "optimizer_v3.py",
+                "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+              }
+            ],
+            "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+            "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+            "name": "rank_geometry_v3",
+            "version": "1"
+          },
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "disjoint_cancel.py",
+                "sha256": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a"
+              },
+              {
+                "name": "semantic_proof.py",
+                "sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+              }
+            ],
+            "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+            "function_source_sha256": "e6e0856cc15a56da1d64f6a77ee436d9f89963450d3f84625eb5f6f3c62c88e6",
+            "name": "disjoint_inverse",
+            "version": "1"
+          },
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "optimizer.py",
+                "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+              },
+              {
+                "name": "optimizer_v2.py",
+                "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+              },
+              {
+                "name": "optimizer_v3.py",
+                "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+              }
+            ],
+            "fingerprint": "ddae6566b4a30a3e28507a5fcbab34120a81573be0f17236d3c7d9614d693a45",
+            "function_source_sha256": "a074bf61e312bcbfa99a38127c7358140540f8a32af85c565f28d6862368dc43",
+            "name": "rank_geometry_refeed",
+            "version": "1"
+          }
+        ],
+        "rejected": 0,
+        "scope": "exact classical ANF at opaque barriers, strict monotonic gate/CCX Pareto; completed attempt keyed by incumbent and pass identity; no general quantum minimality claim",
+        "semantics": {
+          "default_limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "source_sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e",
+          "version": "qos.semantic.anf.v1"
+        },
+        "source_metric": {
+          "gates": 8,
+          "toffoli_like": 4
+        },
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "state": "paused",
+        "version": "qos.optimizer.journal.v1"
+      },
+      "selection_sha256": "d581f07ffdb9cf81587e89f531c4269ff9999177cc53f7c8fd251f9d8283d970",
+      "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+      "state": "PAUSED",
+      "version": "qos.auto-optimize.receipt.v1"
+    },
+    "idempotent": {
+      "idempotent": true,
+      "measurement": {
+        "backend": "basis-exact-v1",
+        "cancel_requested": false,
+        "circuit_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "committed_batches": 3,
+        "completed_shots": 7,
+        "failure": null,
+        "job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+        "namespace": "local",
+        "qubits": 6,
+        "request_sha256": "71ad67ca1a2c31e3cb7f649e37c7f5503e0e0de67e8c8d7a0ea3b813ddcd94fa",
+        "require_verified": true,
+        "result_bytes": 1518,
+        "shots": 7,
+        "state": "SUCCEEDED"
+      },
+      "optimizer": {
+        "backend": "basis-exact-v1",
+        "best_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "cancel_requested": false,
+        "checkpoint_sha256": "9a7d1a0c75cc94cfa98d3041a61cf70e13fd89ccb84690c37db9a850bfb74bf3",
+        "dispatch_job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "failure": null,
+        "namespace": "local",
+        "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+        "optimizer_state": "converged",
+        "pass_records": 6,
+        "receipt_sha256": "3f717f5a86e6a6fba4c84cb1c6c056f5cb1e4212a6effbe99aa12003583dc7ce",
+        "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+        "require_verified": true,
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "state": "DISPATCHED",
+        "upgrade_pending": false
+      }
+    },
+    "measurement-audit": {
+      "backend_receipt_replayed": true,
+      "batches": 3,
+      "event_head_sha256": "bee1f3498d9afd467255f02650e426d43666332250769163f01b14ecd6ff8677",
+      "external_anchor_checked": true,
+      "independently_verified_batches": 3,
+      "job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+      "passed": true,
+      "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+      "shots": 7,
+      "verified_batches": 3
+    },
+    "measurement-receipt": {
+      "all_backend_verified": true,
+      "all_independently_verified": true,
+      "batch_digest_root": "ef4487c1e4384e39270713fff48c5675c6a1b09dcf9deebe4972d778dfe2cdec",
+      "batches": [
+        {
+          "index": 0,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 3
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "9a11ea5c13ecf9619f9347e9ea6981defceb229f3c14a01216641c6615b94005",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 0,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 0
+            },
+            "shots": 3
+          },
+          "result_sha256": "eca0bc5bdf62a2f2d4ca5f60857a60f26eff76c50e855f332d3bf6ac4763d180",
+          "seed": 8698466113062092609,
+          "shots": 3,
+          "start": 0,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        },
+        {
+          "index": 1,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 3
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "9a11ea5c13ecf9619f9347e9ea6981defceb229f3c14a01216641c6615b94005",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 0,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 0
+            },
+            "shots": 3
+          },
+          "result_sha256": "eca0bc5bdf62a2f2d4ca5f60857a60f26eff76c50e855f332d3bf6ac4763d180",
+          "seed": 3792785440466229173,
+          "shots": 3,
+          "start": 3,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        },
+        {
+          "index": 2,
+          "receipt_sha256": "1fe68f444b4073fdce219c9e2b17af227d0f28ac7c4a35f8dbbd470adb842926",
+          "result": {
+            "counts": {
+              "110000": 1
+            },
+            "first_measurement": "110000",
+            "measurement_bits": 6,
+            "measurement_encoding": "shot-major ascii bits, no delimiter",
+            "measurement_sha256": "e9126f469646506b8e82b4214d075bf72d9d324d357650ba670ed6f6fbbf2a75",
+            "metrics": {
+              "basis_phase_parity": 0,
+              "logical_shot_toffoli_like": 0,
+              "scope": "computational-basis reversible only",
+              "static_toffoli_like": 0
+            },
+            "shots": 1
+          },
+          "result_sha256": "61769c34b272fdbdc8a9d7e82d94bfcd85e5a533ffef51bcb3192ac36b2c566f",
+          "seed": 6040182053084011156,
+          "shots": 1,
+          "start": 6,
+          "verification": {
+            "independent": true,
+            "passed": true,
+            "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+          }
+        }
+      ],
+      "complete_and_verified": true,
+      "completed_shots": 7,
+      "event_head_sha256": "bee1f3498d9afd467255f02650e426d43666332250769163f01b14ecd6ff8677",
+      "job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+      "request": {
+        "backend": "basis-exact-v1",
+        "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+        "batch_size": 3,
+        "circuit": {
+          "gates": [
+            [
+              "X",
+              0
+            ],
+            [
+              "X",
+              1
+            ]
+          ],
+          "measure": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "qubits": 6,
+          "version": "qos.circuit.v1"
+        },
+        "circuit_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "estimated_resources": {
+          "memory_bytes": 2096,
+          "work_units": 26
+        },
+        "namespace": "local",
+        "require_verified": true,
+        "seed": 192,
+        "shots": 7,
+        "version": "qos.job.v1"
+      },
+      "request_sha256": "71ad67ca1a2c31e3cb7f649e37c7f5503e0e0de67e8c8d7a0ea3b813ddcd94fa",
+      "state": "SUCCEEDED",
+      "version": "qos.receipt.v1"
+    },
+    "optimizer-audit": {
+      "dispatch_job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+      "event_head_sha256": "e20154f69e5de74e89c5ed8e889870984b5dabd5815f61695fc7d521383cc42e",
+      "external_anchor_checked": true,
+      "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+      "pass_records": 6,
+      "passed": true,
+      "scope": "integrity and optional independent optimizer proof replay; does not execute measurement or certify physical hardware",
+      "selection_reverified": true,
+      "state": "DISPATCHED"
+    },
+    "optimizer-receipt": {
+      "best_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+      "checkpoint_sha256": "9a7d1a0c75cc94cfa98d3041a61cf70e13fd89ccb84690c37db9a850bfb74bf3",
+      "dispatch_job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+      "event_head_sha256": "e20154f69e5de74e89c5ed8e889870984b5dabd5815f61695fc7d521383cc42e",
+      "events": [
+        {
+          "event_sha256": "6caea77b0693dca43faa423be8dc4ac33b047ec093cfcddbdd494e1daa84a903",
+          "kind": "SUBMITTED",
+          "payload": {
+            "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+            "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+            "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+            "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2"
+          },
+          "prev_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "seq": 0,
+          "time_ns": 1798731111461931515
+        },
+        {
+          "event_sha256": "6f083ccc088725d04b3914587579800acc6d148ee042b07488873b7b964daccd",
+          "kind": "CLAIMED",
+          "payload": {
+            "attempt": "attempt-3267de4182d64d2d999fa8423b547510.sqlite",
+            "max_new_passes": 1,
+            "max_rounds": 4,
+            "max_seconds": 120,
+            "prior_best": null,
+            "prior_checkpoint_sha256": null
+          },
+          "prev_sha256": "6caea77b0693dca43faa423be8dc4ac33b047ec093cfcddbdd494e1daa84a903",
+          "seq": 1,
+          "time_ns": 1798731111464656398
+        },
+        {
+          "event_sha256": "01df9bceece0aaa8f27c44bd375be220ff32453879bb06c3c00034046497b041",
+          "kind": "VERIFIED_CHECKPOINT",
+          "payload": {
+            "best_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "checkpoint_sha256": "145884cc4bd159921016fba308fb980878db71d1393f6a9e3981bcf8ff02e458",
+            "history_sha256": "6843f767d64bdc139db38699456c400939679bf611f8f2d587b21b10be43cda1",
+            "metrics": {
+              "gates": 4,
+              "measurement_count": 6,
+              "measurement_sha256": "4e098021cf9ec15699efd082b803811ec67394af4b3ea324e86edbccc3cbeac3",
+              "qubits": 6,
+              "toffoli_like": 0
+            },
+            "pass_records": 1,
+            "receipt_sha256": "d581f07ffdb9cf81587e89f531c4269ff9999177cc53f7c8fd251f9d8283d970",
+            "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+            "state": "PAUSED"
+          },
+          "prev_sha256": "6f083ccc088725d04b3914587579800acc6d148ee042b07488873b7b964daccd",
+          "seq": 2,
+          "time_ns": 1798731111475980974
+        },
+        {
+          "event_sha256": "d9a41216873c267f905947e2e05bb7c8ccea0ccb356b84bfdecb72961ad661b1",
+          "kind": "CLAIMED",
+          "payload": {
+            "attempt": "attempt-11f182721af8440c983ebdaca45f4135.sqlite",
+            "max_new_passes": 64,
+            "max_rounds": 4,
+            "max_seconds": 120,
+            "prior_best": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "prior_checkpoint_sha256": "145884cc4bd159921016fba308fb980878db71d1393f6a9e3981bcf8ff02e458"
+          },
+          "prev_sha256": "01df9bceece0aaa8f27c44bd375be220ff32453879bb06c3c00034046497b041",
+          "seq": 3,
+          "time_ns": 1798731111897110659
+        },
+        {
+          "event_sha256": "221450b6f0b5c6154badade183f26cf348413e4229b158dccccff6af4a729e2a",
+          "kind": "VERIFIED_CHECKPOINT",
+          "payload": {
+            "best_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "checkpoint_sha256": "9a7d1a0c75cc94cfa98d3041a61cf70e13fd89ccb84690c37db9a850bfb74bf3",
+            "history_sha256": "8ef25a6258043d9c16800da4b598ddfe48def2c4f89423ebd96ec746d3c28645",
+            "metrics": {
+              "gates": 2,
+              "measurement_count": 6,
+              "measurement_sha256": "4e098021cf9ec15699efd082b803811ec67394af4b3ea324e86edbccc3cbeac3",
+              "qubits": 6,
+              "toffoli_like": 0
+            },
+            "pass_records": 6,
+            "receipt_sha256": "3f717f5a86e6a6fba4c84cb1c6c056f5cb1e4212a6effbe99aa12003583dc7ce",
+            "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+            "state": "VERIFIED"
+          },
+          "prev_sha256": "d9a41216873c267f905947e2e05bb7c8ccea0ccb356b84bfdecb72961ad661b1",
+          "seq": 4,
+          "time_ns": 1798731111910920931
+        },
+        {
+          "event_sha256": "e20154f69e5de74e89c5ed8e889870984b5dabd5815f61695fc7d521383cc42e",
+          "kind": "DISPATCHED",
+          "payload": {
+            "allow_verified_best": false,
+            "candidate_metrics": {
+              "gates": 2,
+              "measurement_count": 6,
+              "measurement_sha256": "4e098021cf9ec15699efd082b803811ec67394af4b3ea324e86edbccc3cbeac3",
+              "qubits": 6,
+              "toffoli_like": 0
+            },
+            "checkpoint_sha256": "9a7d1a0c75cc94cfa98d3041a61cf70e13fd89ccb84690c37db9a850bfb74bf3",
+            "independent_selection_replayed": true,
+            "measurement_job_id": "7d0f2113852647ffb8281f4a564c3b0a",
+            "measurement_request_sha256": "71ad67ca1a2c31e3cb7f649e37c7f5503e0e0de67e8c8d7a0ea3b813ddcd94fa",
+            "optimizer_state": "converged",
+            "receipt_sha256": "3f717f5a86e6a6fba4c84cb1c6c056f5cb1e4212a6effbe99aa12003583dc7ce",
+            "route": "verified-optimized",
+            "selected_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "source_metrics": {
+              "gates": 8,
+              "measurement_count": 6,
+              "measurement_sha256": "4e098021cf9ec15699efd082b803811ec67394af4b3ea324e86edbccc3cbeac3",
+              "qubits": 6,
+              "toffoli_like": 4
+            }
+          },
+          "prev_sha256": "221450b6f0b5c6154badade183f26cf348413e4229b158dccccff6af4a729e2a",
+          "seq": 5,
+          "time_ns": 1798731111922661787
+        }
+      ],
+      "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+      "request": {
+        "adopted_from": null,
+        "backend": "basis-exact-v1",
+        "backend_identity": "0b7f012dbe479d92510fb23a5e93794b6a27939fd4e8abeff15081483728ca98",
+        "batch_size": 3,
+        "engine": "checkpoint-optimizer-v1",
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "max_rounds": 4,
+        "namespace": "local",
+        "require_verified": true,
+        "seed": 192,
+        "shots": 7,
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "version": "qos.auto-optimize.v1"
+      },
+      "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+      "scope": "verified optimization before R2 measurement-job admission; no measurement execution or hardware claim in optimizer receipt",
+      "selection": {
+        "accepted": 2,
+        "best_metric": {
+          "gates": 2,
+          "toffoli_like": 0
+        },
+        "best_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+        "blocked_passes": [],
+        "chain_head": "a60a8e60b25757725daa7b00684d9f8c421630af92e1a3dbd71080e8f5cefc97",
+        "cursor": 6,
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "lineage": "1d2c5f0a8b5ad83e9269e47c6763cf6e428610969af2e7619759309ed4dccf6e",
+        "passed": true,
+        "pending_passes": [],
+        "proof_limits": {
+          "max_degree": 64,
+          "max_gates": 3000000,
+          "max_live_terms": 5000000,
+          "max_qubits": 10000000,
+          "max_terms_per_wire": 100000,
+          "max_work": 100000000
+        },
+        "records": [
+          {
+            "attempt_key": "49174b4ee8cf53e1d36fd7c4518201cae5720dcd8861e7f56d5eec091fa49bc4",
+            "candidate_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "decision": "accepted",
+            "input_metric": {
+              "gates": 8,
+              "toffoli_like": 4
+            },
+            "input_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+            "output_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "output_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "optimizer.py",
+                  "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+                },
+                {
+                  "name": "optimizer_v2.py",
+                  "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+                },
+                {
+                  "name": "optimizer_v3.py",
+                  "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+                }
+              ],
+              "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+              "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+              "name": "rank_geometry_v3",
+              "version": "1"
+            },
+            "prior_head": "16c5ee880b02432950fa92122f152e6f7fb422f76b681b9358bf4f4a16db51a6",
+            "proof": {
+              "anf_sha256": "e2e9c06d35c6e755d4ad78f71afe235dbaa04410f465312e34cc580c2422fe90",
+              "candidate_metric": {
+                "gates": 4,
+                "toffoli_like": 0
+              },
+              "candidate_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+              "changed_wire_identities": 2,
+              "classical_segments": 1,
+              "limits": {
+                "max_degree": 64,
+                "max_gates": 3000000,
+                "max_live_terms": 5000000,
+                "max_qubits": 10000000,
+                "max_terms_per_wire": 100000,
+                "max_work": 100000000
+              },
+              "nontrivial_terms": 4,
+              "opaque_barriers": 0,
+              "passed": true,
+              "scope": "exact sparse Boolean ANF per segment; unchanged opaque gates and ordered measurements; arbitrary dirty basis identities imply equality on coherent inputs",
+              "source_metric": {
+                "gates": 8,
+                "toffoli_like": 4
+              },
+              "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+              "version": "qos.semantic.anf.v1",
+              "work": 46
+            },
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "strict_pareto_exact",
+            "record_sha256": "24dcb732c2e3930ffe998f68e0d928b84e91adae094528f69ceaa380aad00d07",
+            "seq": 1
+          },
+          {
+            "attempt_key": "49174b4ee8cf53e1d36fd7c4518201cae5720dcd8861e7f56d5eec091fa49bc4",
+            "candidate_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "decision": "rejected",
+            "input_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "input_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "output_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "output_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "optimizer.py",
+                  "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+                },
+                {
+                  "name": "optimizer_v2.py",
+                  "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+                },
+                {
+                  "name": "optimizer_v3.py",
+                  "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+                }
+              ],
+              "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+              "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+              "name": "rank_geometry_v3",
+              "version": "1"
+            },
+            "prior_head": "24dcb732c2e3930ffe998f68e0d928b84e91adae094528f69ceaa380aad00d07",
+            "proof": null,
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "no_strict_pareto",
+            "record_sha256": "158904a9dfed0c75c68469c9b09f535a3cdc110231f16707e4d44f3d862f76d7",
+            "seq": 2
+          },
+          {
+            "attempt_key": "dc4b0a318369a10b6966c82bb3b046b5c08b29203d9be1188a9197eb53d3b844",
+            "candidate_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "decision": "accepted",
+            "input_metric": {
+              "gates": 4,
+              "toffoli_like": 0
+            },
+            "input_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+            "output_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "output_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "disjoint_cancel.py",
+                  "sha256": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a"
+                },
+                {
+                  "name": "semantic_proof.py",
+                  "sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+                }
+              ],
+              "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+              "function_source_sha256": "e6e0856cc15a56da1d64f6a77ee436d9f89963450d3f84625eb5f6f3c62c88e6",
+              "name": "disjoint_inverse",
+              "version": "1"
+            },
+            "prior_head": "158904a9dfed0c75c68469c9b09f535a3cdc110231f16707e4d44f3d862f76d7",
+            "proof": {
+              "anf_sha256": "e2e9c06d35c6e755d4ad78f71afe235dbaa04410f465312e34cc580c2422fe90",
+              "candidate_metric": {
+                "gates": 2,
+                "toffoli_like": 0
+              },
+              "candidate_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+              "changed_wire_identities": 2,
+              "classical_segments": 1,
+              "limits": {
+                "max_degree": 64,
+                "max_gates": 3000000,
+                "max_live_terms": 5000000,
+                "max_qubits": 10000000,
+                "max_terms_per_wire": 100000,
+                "max_work": 100000000
+              },
+              "nontrivial_terms": 4,
+              "opaque_barriers": 0,
+              "passed": true,
+              "scope": "exact sparse Boolean ANF per segment; unchanged opaque gates and ordered measurements; arbitrary dirty basis identities imply equality on coherent inputs",
+              "source_metric": {
+                "gates": 4,
+                "toffoli_like": 0
+              },
+              "source_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+              "version": "qos.semantic.anf.v1",
+              "work": 13
+            },
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "strict_pareto_exact",
+            "record_sha256": "93d49fe4f571636698347da737ebeb5f38fbc9f1ad6e93e23f82b8866512863e",
+            "seq": 3
+          },
+          {
+            "attempt_key": "49174b4ee8cf53e1d36fd7c4518201cae5720dcd8861e7f56d5eec091fa49bc4",
+            "candidate_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "decision": "rejected",
+            "input_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "input_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "output_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "output_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "optimizer.py",
+                  "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+                },
+                {
+                  "name": "optimizer_v2.py",
+                  "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+                },
+                {
+                  "name": "optimizer_v3.py",
+                  "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+                }
+              ],
+              "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+              "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+              "name": "rank_geometry_v3",
+              "version": "1"
+            },
+            "prior_head": "93d49fe4f571636698347da737ebeb5f38fbc9f1ad6e93e23f82b8866512863e",
+            "proof": null,
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "no_strict_pareto",
+            "record_sha256": "6f46ae4cfb2c24c3a5d607ef09dce6ec89a99f377107ecfdfb377d7b1302cb77",
+            "seq": 4
+          },
+          {
+            "attempt_key": "dc4b0a318369a10b6966c82bb3b046b5c08b29203d9be1188a9197eb53d3b844",
+            "candidate_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "decision": "rejected",
+            "input_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "input_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "output_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "output_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "disjoint_cancel.py",
+                  "sha256": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a"
+                },
+                {
+                  "name": "semantic_proof.py",
+                  "sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+                }
+              ],
+              "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+              "function_source_sha256": "e6e0856cc15a56da1d64f6a77ee436d9f89963450d3f84625eb5f6f3c62c88e6",
+              "name": "disjoint_inverse",
+              "version": "1"
+            },
+            "prior_head": "6f46ae4cfb2c24c3a5d607ef09dce6ec89a99f377107ecfdfb377d7b1302cb77",
+            "proof": null,
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "no_strict_pareto",
+            "record_sha256": "3b57cd10ea70e6c1bcc725b9b901087ea47264c71b24a54f51f91d54ff4e65a0",
+            "seq": 5
+          },
+          {
+            "attempt_key": "7b8f85c805582ac76dcf6af431a6c2d36e31d61d7a782232f9ca6c6d78f058c4",
+            "candidate_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "candidate_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "decision": "rejected",
+            "input_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "input_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "output_metric": {
+              "gates": 2,
+              "toffoli_like": 0
+            },
+            "output_sha256": "6d5b879ea5f000de91a0bbebc309bb442d4506af9161e3d7adc9291961c05bf1",
+            "pass": {
+              "files": [
+                {
+                  "name": "passes.py",
+                  "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+                },
+                {
+                  "name": "optimizer.py",
+                  "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+                },
+                {
+                  "name": "optimizer_v2.py",
+                  "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+                },
+                {
+                  "name": "optimizer_v3.py",
+                  "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+                }
+              ],
+              "fingerprint": "ddae6566b4a30a3e28507a5fcbab34120a81573be0f17236d3c7d9614d693a45",
+              "function_source_sha256": "a074bf61e312bcbfa99a38127c7358140540f8a32af85c565f28d6862368dc43",
+              "name": "rank_geometry_refeed",
+              "version": "1"
+            },
+            "prior_head": "3b57cd10ea70e6c1bcc725b9b901087ea47264c71b24a54f51f91d54ff4e65a0",
+            "proof": null,
+            "proof_limits": {
+              "max_degree": 64,
+              "max_gates": 3000000,
+              "max_live_terms": 5000000,
+              "max_qubits": 10000000,
+              "max_terms_per_wire": 100000,
+              "max_work": 100000000
+            },
+            "reason": "no_strict_pareto",
+            "record_sha256": "a60a8e60b25757725daa7b00684d9f8c421630af92e1a3dbd71080e8f5cefc97",
+            "seq": 6
+          }
+        ],
+        "registry": [
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "optimizer.py",
+                "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+              },
+              {
+                "name": "optimizer_v2.py",
+                "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+              },
+              {
+                "name": "optimizer_v3.py",
+                "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+              }
+            ],
+            "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+            "function_source_sha256": "b24bbe6add2f3f56209d68d721a8a5f7ebf4310d4663a51750ef41dd8f46812e",
+            "name": "rank_geometry_v3",
+            "version": "1"
+          },
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "disjoint_cancel.py",
+                "sha256": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a"
+              },
+              {
+                "name": "semantic_proof.py",
+                "sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+              }
+            ],
+            "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+            "function_source_sha256": "e6e0856cc15a56da1d64f6a77ee436d9f89963450d3f84625eb5f6f3c62c88e6",
+            "name": "disjoint_inverse",
+            "version": "1"
+          },
+          {
+            "files": [
+              {
+                "name": "passes.py",
+                "sha256": "b5d2c2ba38106b7ce408cc5f36b4ed8ffd8f3d6089e0434634cd2ff695f5d6d6"
+              },
+              {
+                "name": "optimizer.py",
+                "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+              },
+              {
+                "name": "optimizer_v2.py",
+                "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+              },
+              {
+                "name": "optimizer_v3.py",
+                "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+              }
+            ],
+            "fingerprint": "ddae6566b4a30a3e28507a5fcbab34120a81573be0f17236d3c7d9614d693a45",
+            "function_source_sha256": "a074bf61e312bcbfa99a38127c7358140540f8a32af85c565f28d6862368dc43",
+            "name": "rank_geometry_refeed",
+            "version": "1"
+          }
+        ],
+        "rejected": 4,
+        "scope": "exact classical ANF at opaque barriers, strict monotonic gate/CCX Pareto; completed attempt keyed by incumbent and pass identity; no general quantum minimality claim",
+        "semantics": {
+          "default_limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "source_sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e",
+          "version": "qos.semantic.anf.v1"
+        },
+        "source_metric": {
+          "gates": 8,
+          "toffoli_like": 4
+        },
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "state": "converged",
+        "version": "qos.optimizer.journal.v1"
+      },
+      "selection_sha256": "3f717f5a86e6a6fba4c84cb1c6c056f5cb1e4212a6effbe99aa12003583dc7ce",
+      "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+      "state": "DISPATCHED",
+      "version": "qos.auto-optimize.receipt.v1"
+    },
+    "paused": {
+      "idempotent": false,
+      "measurement": null,
+      "optimizer": {
+        "backend": "basis-exact-v1",
+        "best_sha256": "e6952825b8b14f6da800d7b611ff5354b018d990694d58a8023a6d09990dae7f",
+        "cancel_requested": false,
+        "checkpoint_sha256": "145884cc4bd159921016fba308fb980878db71d1393f6a9e3981bcf8ff02e458",
+        "dispatch_job_id": null,
+        "engine_identity": "54219659295e8b84c3334d1c17b3629ef1038d4d6b2a8fe70dd7c3f1d604a34f",
+        "failure": null,
+        "namespace": "local",
+        "optimizer_job_id": "ae5f801d9154419599948ea741e4b1e3",
+        "optimizer_state": "paused",
+        "pass_records": 1,
+        "receipt_sha256": "d581f07ffdb9cf81587e89f531c4269ff9999177cc53f7c8fd251f9d8283d970",
+        "request_sha256": "4fa066536c8e3ea9e362bee28154814fbdd9f721371c1f901475e247ebf98363",
+        "require_verified": true,
+        "source_sha256": "1343f75c1ac454b992c31a9e862d55bed6534f1f75d18d2b49188b475c1302a2",
+        "state": "PAUSED",
+        "upgrade_pending": false
+      }
+    }
+  },
+  "scope": "actual separate-process CLI optimizer checkpoint/resume and exact R2 basis job dispatch, no hardware claim",
+  "source_gates": 8,
+  "source_toffoli_like": 4
+}

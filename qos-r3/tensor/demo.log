@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "scope": "strictly matched 100k and 10M phase state preparations; source- and transcript-bound archive replay plus fresh exact local basis proof; no new native shots or arbitrary circuits.",
+  "campaigns": [
+    {
+      "width": 100000,
+      "mode": "none",
+      "origin": {
+        "max_bond": 4,
+        "source_CCX": 33333,
+        "source_T": 33333,
+        "source_gates": 266665,
+        "logical_tensor_bytes": 68265856
+      },
+      "incumbent": {
+        "incumbent": {
+          "version": "qos.tensor.chart.v1",
+          "width": 100000,
+          "initial": "zero",
+          "noise": "none",
+          "topology": "disjoint_consecutive_CCX_triples_and_all_adjacent_CZ_path",
+          "stages": [
+            "all_H",
+            "T_on_triple_target",
+            "CCX_disjoint_triples",
+            "CZ_adjacent",
+            "H_none"
+          ],
+          "terminal": "full_Z_ordered",
+          "mode": "none",
+          "representation": "rank2",
+          "scope": "state_preparation_and_terminal_distribution"
+        },
+        "metrics": {
+          "max_bond": 2,
+          "source_CCX": 33333,
+          "source_T": 33333,
+          "source_gates": 266665,
+          "logical_tensor_bytes": 25599744
+        },
+        "semantic": "903c785fcab36e6cdc76116ead7d80e3b0db061952694bc45360705d540902a6",
+        "events": 2,
+        "head": "3e1341eecf6ddc1e033cf1adab494497876a756f101a145437fe3de793f7684e",
+        "new_samples": 0
+      },
+      "promotion": "admit",
+      "new_pass": "reject_proven_bond_lower_bound",
+      "reopened_attempt_reused": true,
+      "checkpoint_sha256": "3dd52437c0c32b043e91e93a048c6f5e7892975cdc15d5b3f8b897dbec421acf",
+      "no_duplicate_sample": true
+    },
+    {
+      "width": 100000,
+      "mode": "single",
+      "origin": {
+        "max_bond": 4,
+        "source_CCX": 33333,
+        "source_T": 33333,
+        "source_gates": 266666,
+        "logical_tensor_bytes": 68265856
+      },
+      "incumbent": {
+        "incumbent": {
+          "version": "qos.tensor.chart.v1",
+          "width": 100000,
+          "initial": "zero",
+          "noise": "none",
+          "topology": "disjoint_consecutive_CCX_triples_and_all_adjacent_CZ_path",
+          "stages": [
+            "all_H",
+            "T_on_triple_target",
+            "CCX_disjoint_triples",
+            "CZ_adjacent",
+            "H_single"
+          ],
+          "terminal": "full_Z_ordered",
+          "mode": "single",
+          "representation": "rank2",
+          "scope": "state_preparation_and_terminal_distribution"
+        },
+        "metrics": {
+          "max_bond": 2,
+          "source_CCX": 33333,
+          "source_T": 33333,
+          "source_gates": 266666,
+          "logical_tensor_bytes": 25599744
+        },
+        "semantic": "d4a18ace316e1ad7cda1ea1b1d7fcf12072c541d610bf068949acce1aef7d77b",
+        "events": 2,
+        "head": "c00a1a8dc10aa728f8a1188cf36eb12ae981be21f2f7619d1840508b04f65c87",
+        "new_samples": 0
+      },
+      "promotion": "admit",
+      "new_pass": "reject_proven_bond_lower_bound",
+      "reopened_attempt_reused": true,
+      "checkpoint_sha256": "79da5768caeda777c615d1fd7b756f355fe02c4a5223cb82de4978135021b740",
+      "no_duplicate_sample": true
+    },
+    {
+      "width": 10000000,
+      "mode": "all",
+      "origin": {
+        "max_bond": 4,
+        "source_CCX": 3333333,
+        "source_T": 3333333,
+        "source_gates": 29999998,
+        "logical_tensor_bytes": 6826665856
+      },
+      "incumbent": {
+        "incumbent": {
+          "version": "qos.tensor.chart.v1",
+          "width": 10000000,
+          "initial": "zero",
+          "noise": "none",
+          "topology": "disjoint_consecutive_CCX_triples_and_all_adjacent_CZ_path",
+          "stages": [
+            "all_H",
+            "T_on_triple_target",
+            "CCX_disjoint_triples",
+            "CZ_adjacent",
+            "H_all"
+          ],
+          "terminal": "full_Z_ordered",
+          "mode": "all",
+          "representation": "rank2",
+          "scope": "state_preparation_and_terminal_distribution"
+        },
+        "metrics": {
+          "max_bond": 2,
+          "source_CCX": 3333333,
+          "source_T": 3333333,
+          "source_gates": 29999998,
+          "logical_tensor_bytes": 2559999744
+        },
+        "semantic": "f31efb3ea234809f60d860a7b80c5d5f3eb168551f1a4a6972b06e13e46474da",
+        "events": 2,
+        "head": "23dc735f008604badd2518729d723cd1ba31df72bf58c1ab20968ec72d50070e",
+        "new_samples": 0
+      },
+      "promotion": "admit",
+      "new_pass": "reject_proven_bond_lower_bound",
+      "reopened_attempt_reused": true,
+      "checkpoint_sha256": "a8b8ce5e39d93cacdd1d9ab74093b13d585b7d72061d221806e7db46073055b4",
+      "no_duplicate_sample": true
+    }
+  ],
+  "source_sha256": "d87c05ec5131eda329e9d7820ef1fe549d80e431b5e7114be8c13d1752d04bc6",
+  "tests_sha256": "3dab86698978a3fdefe8354030ee6980989758717bf8c57a72b70585efa7415a",
+  "actual_new_sample_count": 0
+}

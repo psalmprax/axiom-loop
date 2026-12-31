@@ -1,0 +1,38 @@
+name: AXIOM-QOS R3 checkpoint integrity
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'qos-r3/**'
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r3.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'qos-r3/**'
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r3.yml'
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r QOS-requirements.txt
+      - run: |
+          for test in local/test_disjoint_cancel.py optimizer/test_checkpoint.py program/test_tile_program.py structured/test_structured.py tensor/test_selector.py qec/test_checkpoint.py; do
+            PYTHONPATH="$PWD/qos-r3/$(dirname "$test"):$PWD/qos-r3/optimizer:$PWD/qos-r3/local:$PWD" python -m pytest -q "qos-r3/$test" || exit 1
+          done
+      - run: PYTHONPATH="$PWD/qos-r2/oslayer:$PWD/qos-r3/oslayer:$PWD" python -m unittest -v test_auto_runtime
+      - run: python qos-r3/oslayer/cli_r3.py --help
