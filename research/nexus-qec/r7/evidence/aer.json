@@ -1,0 +1,67 @@
+{
+  "qiskit": "2.6.3",
+  "aer": "0.18.4",
+  "simulator": true,
+  "results": {
+    "0102010x": {
+      "shots": 512,
+      "raw_detector_events": 0,
+      "raw_logical_errors": 0,
+      "qubits": 51,
+      "depth": 107,
+      "gates": {
+        "cx": 927,
+        "h": 342,
+        "reset": 339,
+        "measure": 315,
+        "barrier": 92
+      },
+      "signed_flows": 6
+    },
+    "0102010z": {
+      "shots": 512,
+      "raw_detector_events": 0,
+      "raw_logical_errors": 0,
+      "qubits": 51,
+      "depth": 105,
+      "gates": {
+        "cx": 927,
+        "reset": 339,
+        "measure": 315,
+        "h": 288,
+        "barrier": 92
+      },
+      "signed_flows": 6
+    },
+    "2020x": {
+      "shots": 512,
+      "raw_detector_events": 0,
+      "raw_logical_errors": 0,
+      "qubits": 51,
+      "depth": 80,
+      "gates": {
+        "cx": 684,
+        "h": 282,
+        "reset": 267,
+        "measure": 243,
+        "barrier": 50
+      },
+      "signed_flows": 6
+    },
+    "2020z": {
+      "shots": 512,
+      "raw_detector_events": 0,
+      "raw_logical_errors": 0,
+      "qubits": 51,
+      "depth": 79,
+      "gates": {
+        "cx": 684,
+        "reset": 267,
+        "measure": 243,
+        "h": 228,
+        "barrier": 50
+      },
+      "signed_flows": 6
+    }
+  }
+}

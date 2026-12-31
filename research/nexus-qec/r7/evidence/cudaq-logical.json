@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "tier": "P0 logical resource estimation",
+  "rows": [
+    {
+      "route": "swap",
+      "logical_qubits": 3,
+      "actions": {
+        "qlx_standard_cx": 7
+      }
+    },
+    {
+      "route": "nexus",
+      "logical_qubits": 3,
+      "actions": {
+        "qlx_standard_cx": 4
+      }
+    }
+  ],
+  "hardware": false,
+  "compiler_win_claim": false
+}
