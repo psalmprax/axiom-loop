@@ -1,0 +1,365 @@
+{
+  "actual_template_runs": [
+    {
+      "identical_candidates": true,
+      "parallel": {
+        "actual_worker_processes": 4,
+        "candidate_metric": {
+          "gates": 475532,
+          "toffoli_like": 12142
+        },
+        "candidate_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "changed_owners": 0,
+        "coverage": 475532,
+        "dependency_pins": {
+          "qos-r2/compiler/optimizer.py": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f",
+          "qos-r2/compiler/optimizer_v2.py": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a",
+          "qos-r2/compiler/optimizer_v3.py": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747",
+          "qos-r3/local/disjoint_cancel.py": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a",
+          "qos-r3/optimizer/semantic_proof.py": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+        },
+        "exclusive_assignment_sha256": "e6d915e787b577b530a38803d26bcbb4b1fdeeb1e9c6d042cbd2579eeb8621df",
+        "independent_global_proof": {
+          "anf_sha256": "03a27211571b4f7e1dfc52454015274c88f976fe4ea154f620c822aadf19834f",
+          "candidate_metric": {
+            "gates": 475532,
+            "toffoli_like": 12142
+          },
+          "candidate_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+          "changed_wire_identities": 0,
+          "classical_segments": 0,
+          "limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "nontrivial_terms": 0,
+          "opaque_barriers": 0,
+          "passed": true,
+          "scope": "exact literal circuit identity; no ANF expansion needed",
+          "source_metric": {
+            "gates": 475532,
+            "toffoli_like": 12142
+          },
+          "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+          "version": "qos.semantic.anf.v1",
+          "work": 0
+        },
+        "opaque_barriers": 0,
+        "owner_proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "owners": 1159,
+        "partition_seconds": 1.171918,
+        "passed": true,
+        "policies": {
+          "identity": 1159
+        },
+        "requested_workers": 4,
+        "scope": "arbitrary dirty classical gates only; exact support-disjoint ownership and opaque barriers, no shared worker writes or arbitrary quantum reordering",
+        "source_metric": {
+          "gates": 475532,
+          "toffoli_like": 12142
+        },
+        "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "verification_seconds": 2.937921,
+        "wall_seconds": 17.782137,
+        "worker_pids": [
+          8,
+          11,
+          12,
+          13
+        ],
+        "worker_seconds": 13.672298,
+        "workers_peak_rss_bytes": [
+          263233536,
+          263233536,
+          263233536,
+          263233536
+        ],
+        "workload_per_batch": [
+          118884,
+          118884,
+          118875,
+          118889
+        ]
+      },
+      "serial": {
+        "actual_worker_processes": 1,
+        "candidate_metric": {
+          "gates": 475532,
+          "toffoli_like": 12142
+        },
+        "candidate_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "changed_owners": 0,
+        "coverage": 475532,
+        "dependency_pins": {
+          "qos-r2/compiler/optimizer.py": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f",
+          "qos-r2/compiler/optimizer_v2.py": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a",
+          "qos-r2/compiler/optimizer_v3.py": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747",
+          "qos-r3/local/disjoint_cancel.py": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a",
+          "qos-r3/optimizer/semantic_proof.py": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+        },
+        "exclusive_assignment_sha256": "d32fe8f720c08b03049d1136adc1b55b0207f5b36b7d4bcee2aa59812555574e",
+        "independent_global_proof": {
+          "anf_sha256": "03a27211571b4f7e1dfc52454015274c88f976fe4ea154f620c822aadf19834f",
+          "candidate_metric": {
+            "gates": 475532,
+            "toffoli_like": 12142
+          },
+          "candidate_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+          "changed_wire_identities": 0,
+          "classical_segments": 0,
+          "limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "nontrivial_terms": 0,
+          "opaque_barriers": 0,
+          "passed": true,
+          "scope": "exact literal circuit identity; no ANF expansion needed",
+          "source_metric": {
+            "gates": 475532,
+            "toffoli_like": 12142
+          },
+          "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+          "version": "qos.semantic.anf.v1",
+          "work": 0
+        },
+        "opaque_barriers": 0,
+        "owner_proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "owners": 1159,
+        "partition_seconds": 1.266548,
+        "passed": true,
+        "policies": {
+          "identity": 1159
+        },
+        "requested_workers": 1,
+        "scope": "arbitrary dirty classical gates only; exact support-disjoint ownership and opaque barriers, no shared worker writes or arbitrary quantum reordering",
+        "source_metric": {
+          "gates": 475532,
+          "toffoli_like": 12142
+        },
+        "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+        "verification_seconds": 3.037359,
+        "wall_seconds": 53.291759,
+        "worker_pids": [
+          6
+        ],
+        "worker_seconds": 48.987852,
+        "workers_peak_rss_bytes": [
+          210198528
+        ],
+        "workload_per_batch": [
+          475532
+        ]
+      },
+      "source_file_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "source_template": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "wall_ratio": 2.996926578622131,
+      "worker_ratio": 3.5830006045801515
+    },
+    {
+      "identical_candidates": true,
+      "parallel": {
+        "actual_worker_processes": 4,
+        "candidate_metric": {
+          "gates": 412066,
+          "toffoli_like": 10786
+        },
+        "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "changed_owners": 0,
+        "coverage": 412066,
+        "dependency_pins": {
+          "qos-r2/compiler/optimizer.py": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f",
+          "qos-r2/compiler/optimizer_v2.py": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a",
+          "qos-r2/compiler/optimizer_v3.py": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747",
+          "qos-r3/local/disjoint_cancel.py": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a",
+          "qos-r3/optimizer/semantic_proof.py": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+        },
+        "exclusive_assignment_sha256": "8511f710ef4d2ab92414a3d21528a161846c35722fecbee2e621303ab2976c15",
+        "independent_global_proof": {
+          "anf_sha256": "d0923e52c8de6221b7b4f3c4f48f87382e695cf0ecba8c4eb6815f5cd4276be6",
+          "candidate_metric": {
+            "gates": 412066,
+            "toffoli_like": 10786
+          },
+          "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+          "changed_wire_identities": 0,
+          "classical_segments": 0,
+          "limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "nontrivial_terms": 0,
+          "opaque_barriers": 0,
+          "passed": true,
+          "scope": "exact literal circuit identity; no ANF expansion needed",
+          "source_metric": {
+            "gates": 412066,
+            "toffoli_like": 10786
+          },
+          "source_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+          "version": "qos.semantic.anf.v1",
+          "work": 0
+        },
+        "opaque_barriers": 0,
+        "owner_proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "owners": 1171,
+        "partition_seconds": 1.055436,
+        "passed": true,
+        "policies": {
+          "identity": 1171
+        },
+        "requested_workers": 4,
+        "scope": "arbitrary dirty classical gates only; exact support-disjoint ownership and opaque barriers, no shared worker writes or arbitrary quantum reordering",
+        "source_metric": {
+          "gates": 412066,
+          "toffoli_like": 10786
+        },
+        "source_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "verification_seconds": 3.593139,
+        "wall_seconds": 18.131502,
+        "worker_pids": [
+          14,
+          17,
+          18,
+          19
+        ],
+        "worker_seconds": 13.482928,
+        "workers_peak_rss_bytes": [
+          377683968,
+          377683968,
+          377683968,
+          377683968
+        ],
+        "workload_per_batch": [
+          103003,
+          103019,
+          103023,
+          103021
+        ]
+      },
+      "serial": {
+        "actual_worker_processes": 1,
+        "candidate_metric": {
+          "gates": 412066,
+          "toffoli_like": 10786
+        },
+        "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "changed_owners": 0,
+        "coverage": 412066,
+        "dependency_pins": {
+          "qos-r2/compiler/optimizer.py": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f",
+          "qos-r2/compiler/optimizer_v2.py": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a",
+          "qos-r2/compiler/optimizer_v3.py": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747",
+          "qos-r3/local/disjoint_cancel.py": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a",
+          "qos-r3/optimizer/semantic_proof.py": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+        },
+        "exclusive_assignment_sha256": "0b7484a801b352e017026ca8274d712190c7be0aec249abaeb4c7f590f30a00f",
+        "independent_global_proof": {
+          "anf_sha256": "d0923e52c8de6221b7b4f3c4f48f87382e695cf0ecba8c4eb6815f5cd4276be6",
+          "candidate_metric": {
+            "gates": 412066,
+            "toffoli_like": 10786
+          },
+          "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+          "changed_wire_identities": 0,
+          "classical_segments": 0,
+          "limits": {
+            "max_degree": 64,
+            "max_gates": 3000000,
+            "max_live_terms": 5000000,
+            "max_qubits": 10000000,
+            "max_terms_per_wire": 100000,
+            "max_work": 100000000
+          },
+          "nontrivial_terms": 0,
+          "opaque_barriers": 0,
+          "passed": true,
+          "scope": "exact literal circuit identity; no ANF expansion needed",
+          "source_metric": {
+            "gates": 412066,
+            "toffoli_like": 10786
+          },
+          "source_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+          "version": "qos.semantic.anf.v1",
+          "work": 0
+        },
+        "opaque_barriers": 0,
+        "owner_proof_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "owners": 1171,
+        "partition_seconds": 1.160937,
+        "passed": true,
+        "policies": {
+          "identity": 1171
+        },
+        "requested_workers": 1,
+        "scope": "arbitrary dirty classical gates only; exact support-disjoint ownership and opaque barriers, no shared worker writes or arbitrary quantum reordering",
+        "source_metric": {
+          "gates": 412066,
+          "toffoli_like": 10786
+        },
+        "source_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+        "verification_seconds": 2.870394,
+        "wall_seconds": 42.430891,
+        "worker_pids": [
+          6
+        ],
+        "worker_seconds": 38.399559,
+        "workers_peak_rss_bytes": [
+          355627008
+        ],
+        "workload_per_batch": [
+          412066
+        ]
+      },
+      "source_file_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "source_template": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "wall_ratio": 2.3401751823980166,
+      "worker_ratio": 2.8480133543693182
+    }
+  ],
+  "compact_10m": {
+    "actual_literal_10m_execution": false,
+    "after": {
+      "gates": 44379900,
+      "toffoli_like": 1146400
+    },
+    "before": {
+      "gates": 44379900,
+      "toffoli_like": 1146400
+    },
+    "counts": {
+      "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c": 50,
+      "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65": 50
+    },
+    "offsets_sha256": "5def5c45a0195a5bc933b380f705ce27b8fa0f8e0d3eaae099ceb0007ca0c9f9",
+    "scope": "exact disjoint template composition; actual 2 template circuits executed by classical optimizer, 100 tiles checked for nonoverlap and counts; not 10M quantum run",
+    "templates": 2,
+    "tiles": 100,
+    "width": 10000000
+  },
+  "final_checker_sha256": "365ded4b7c9b007c5d4cf049e402025e28db75c0eba311561dcfd230ed7ab962",
+  "pass_source_sha256": "365ded4b7c9b007c5d4cf049e402025e28db75c0eba311561dcfd230ed7ab962",
+  "passed": true,
+  "pre_hardening_checker_sha256": "4c10b81cec6742c3646a56b3953302dca631623548d42bd493027c94cdc2f953",
+  "source_pins": {
+    "qos-r2/compiler/optimizer.py": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f",
+    "qos-r2/compiler/optimizer_v2.py": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a",
+    "qos-r2/compiler/optimizer_v3.py": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747",
+    "qos-r3/local/disjoint_cancel.py": "720bd6bb7011166880cf5cedd49aa345e7b569d39458d03397a9fdc222a2316a",
+    "qos-r3/optimizer/semantic_proof.py": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e"
+  },
+  "source_program_sha256": "206f5beb7075127d713e4695b5c0d2283719675c6610f08bccc096d056d31e57",
+  "timing_source_note": "Optimization benchmark launched against pre-hardening parent checker; spawned workers may import final checker depending on launch time. Worker transform code unchanged; final metadata-only hardened checker re-verifies exact identity outputs separately in reverify.json. No claim of re-timed final checker."
+}

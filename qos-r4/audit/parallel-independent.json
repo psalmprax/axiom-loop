@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "actual_small_merges": 129,
+  "gate_savings": 48,
+  "adversarial_refusals": {
+    "missing_owner": true,
+    "duplicate_owner": true,
+    "overlapping_plan_wire": true,
+    "cross_owner_gate": true,
+    "same_owner_but_wrong_semantics": true,
+    "opaque_worker_gate": true,
+    "forged_source_hash": true,
+    "changed_barrier": true,
+    "duplicate_index": true,
+    "Boolean_worker_owner": true
+  },
+  "mixed_and_entangled_state_checks": true,
+  "parallel_worker_processes": 1,
+  "deterministic_same_output": true,
+  "metadata_notes": {
+    "bool_owner_plan_alias_accepted": false,
+    "arbitrary_policy_label_accepted": false,
+    "scope": "if accepted, no semantic mismatch; stricter untrusted metadata canonicalization advisable"
+  },
+  "source_sha256": "365ded4b7c9b007c5d4cf049e402025e28db75c0eba311561dcfd230ed7ab962"
+}

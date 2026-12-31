@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "qubits": 10000000,
+  "tiles": 100,
+  "distinct_checkpoints": 2,
+  "gates": 44379900,
+  "toffoli_like": 1146400,
+  "old_metrics": {
+    "gates": 44379900,
+    "toffoli_like": 1146400
+  },
+  "candidate_hashes": [
+    "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+    "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65"
+  ],
+  "new_optimization_attempts": 0,
+  "all_artifact_parsing_skipped": true,
+  "source_program_sha256": "ca6689afb45231406e27b4e68478a1592648d51ae648b6d0899e83fc65e6ebb8",
+  "layout_sha256": "884deb5842cc4904457a0df94068d984beb408a14aa4a576fb9b17d18410ef04",
+  "checkpoints": [
+    {
+      "state": "converged",
+      "anchor": "57c4d37ecf974e3718bc0c065c68684849236f48b66cecb04d5140d43267ec67",
+      "best_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "best_metric": {
+        "gates": 412066,
+        "toffoli_like": 10786
+      },
+      "parent_receipt_sha256": "b74ad3a1fc2a693327b0ede9365cfa08d433fd2678ff336ede3173f27dcd7e7c",
+      "parent_attempts": 4,
+      "r4_attempts": 1,
+      "new_attempts": 0,
+      "new_accepts": 0,
+      "pending": [],
+      "blocked": [],
+      "trusted_anchor_reused": true,
+      "artifact_parse_skipped": true,
+      "validation_ns": 10010214,
+      "pass_runs": [],
+      "historical_eligible_skips": 4
+    },
+    {
+      "state": "converged",
+      "anchor": "ea8fb47b3d0405675ab92d3cbb49c08500df98522a2aaedacfaabe785d0f5687",
+      "best_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "best_metric": {
+        "gates": 475532,
+        "toffoli_like": 12142
+      },
+      "parent_receipt_sha256": "418bb335a4c8df59263fedfe4fb5d199880f6eb3200c1038791378c250b2c9b0",
+      "parent_attempts": 4,
+      "r4_attempts": 1,
+      "new_attempts": 0,
+      "new_accepts": 0,
+      "pending": [],
+      "blocked": [],
+      "trusted_anchor_reused": true,
+      "artifact_parse_skipped": true,
+      "validation_ns": 7298235,
+      "pass_runs": [],
+      "historical_eligible_skips": 4
+    }
+  ],
+  "scope": "disjoint offset composition only; independent literal native replay is separate evidence"
+}

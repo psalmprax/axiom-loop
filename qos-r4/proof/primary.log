@@ -1,0 +1,52 @@
+primary cold component 16700234331 {'regions': 1171, 'literal_equal_regions': 0, 'fresh_anf_regions': 1171, 'trusted_reused_regions': 0, 'same_run_reused_regions': 0, 'source_gates_owned': 1268458, 'candidate_gates_owned': 412066}
+primary anchor issued 38146959621
+{
+  "passed": true,
+  "tag": "primary",
+  "qubits": 100000,
+  "source_sha256": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+  "candidate_sha256": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+  "checkpoint_sha256": "43694a5323b7c01a8d1d5ada9ff16efc0ee245c9dabd4453f6a34dbbc4ef9198",
+  "chain_head": "f2e905f113338d3e790260d0ed58db489ecc416a8370ab9803d204a803dc935e",
+  "prior_cursor": 4,
+  "cold_component_ns": 16700234331,
+  "warm_component_ns": 9580391289,
+  "cold_counts": {
+    "regions": 1171,
+    "literal_equal_regions": 0,
+    "fresh_anf_regions": 1171,
+    "trusted_reused_regions": 0,
+    "same_run_reused_regions": 0,
+    "source_gates_owned": 1268458,
+    "candidate_gates_owned": 412066
+  },
+  "warm_counts": {
+    "regions": 1171,
+    "literal_equal_regions": 0,
+    "fresh_anf_regions": 0,
+    "trusted_reused_regions": 1171,
+    "same_run_reused_regions": 0,
+    "source_gates_owned": 1268458,
+    "candidate_gates_owned": 412066
+  },
+  "cold_fresh_anf_work": 31125610,
+  "warm_fresh_anf_work": 0,
+  "anchor_issue_ns": 38146959621,
+  "trusted_anchor_sha256": "bc806a21390c6c84cd93e8509c4460325993b53b16d20adcae2e1bb10c5c3651",
+  "cold_certificate_sha256": "1be80e0467494dbb547ef7c0677ac4e17b0e3b753341386dcf140798ec06c7a4",
+  "warm_certificate_sha256": "0b9df666a8bbbd625580d5892f7a33b626814692847cda19d4f0f62a4e7883fe",
+  "r3_full_reopen_ns": [
+    19490829662,
+    18768095472
+  ],
+  "r4_warm_reopen_ns": [
+    2745858081,
+    2372231745
+  ],
+  "r3_median_ns": 19129462567,
+  "r4_median_ns": 2559044913,
+  "new_optimizer_attempts_each": 0,
+  "r3_original_to_best_anf_recomputed": true,
+  "r4_original_to_best_anf_recomputed": false,
+  "scope": "same actual sealed original-source R3 journals, pinned original and admitted incumbent; R3 full run(max_new_passes=0) compared in alternating sequence to external anchored R4 reopen; cold anchor issue separate; measured host wall time includes byte/hash validation, no optimizer or native replay; trust is externally anchored prior verification not new proof"
+}

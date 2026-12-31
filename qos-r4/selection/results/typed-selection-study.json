@@ -1,0 +1,1597 @@
+{
+  "actual_fresh_native_shots": 0,
+  "expanded_gate_rows": 0,
+  "negative_descriptors_refused": 3,
+  "passed": true,
+  "rows": [
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "d9b8daaa5fe127f3f651fa4ed00729aa8504f84be2d90516795ef948e3103d10",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 100000,
+            "total": 200000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "9af3ff7d05c09de8de54497fc9af4e854e561371e71923b40d5a634e84851f94"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "e564e28f891322e7cde2d4f4300c6bee9be7dd50eb11b2f109958946327e5943",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "7759ce02d8a10dc92b148affcdf358e3be3010fe4f0fbc2b642858bd669db023",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 50244,
+        "wall_ns": 3029408
+      },
+      "descriptor": {
+        "basis": "x",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "chain",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "d9b8daaa5fe127f3f651fa4ed00729aa8504f84be2d90516795ef948e3103d10",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 100000,
+            "total": 200000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "9af3ff7d05c09de8de54497fc9af4e854e561371e71923b40d5a634e84851f94"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "e564e28f891322e7cde2d4f4300c6bee9be7dd50eb11b2f109958946327e5943",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "7759ce02d8a10dc92b148affcdf358e3be3010fe4f0fbc2b642858bd669db023",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 2555271
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "efd579438f36bb7dad2ff14ac262cdcad3e71db30c3dabd8c96771fb09fcaa16",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 0,
+            "total": 100000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "4b824d6505c90729c76bb415f5ec1c1d7c0c500848381c76f73ba9e06d53c638"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "6206f2f08c2710003b2e529d02c12ee8b187668035c97b5f741d0764dd43354a",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "31794e039c4d387e4aa75b322746775fd126c313e4224bc8a9be7526c3dd16e6",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 30706,
+        "wall_ns": 2691023
+      },
+      "descriptor": {
+        "basis": "z",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "chain",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "efd579438f36bb7dad2ff14ac262cdcad3e71db30c3dabd8c96771fb09fcaa16",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 0,
+            "total": 100000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "4b824d6505c90729c76bb415f5ec1c1d7c0c500848381c76f73ba9e06d53c638"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "6206f2f08c2710003b2e529d02c12ee8b187668035c97b5f741d0764dd43354a",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "31794e039c4d387e4aa75b322746775fd126c313e4224bc8a9be7526c3dd16e6",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 2722570
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 3,
+        "final": {
+          "events": 3,
+          "head": "6b947f642f86d40350d56c75ea7c0160ec7ddb7118b74d1881a835832d8e29f8",
+          "incumbent": {
+            "chain": false,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 33333,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 33333,
+            "CX": 33333,
+            "CZ": 0,
+            "X": 0,
+            "connected": 100000,
+            "logical_depth_upper": 3,
+            "multiwire": 66666,
+            "total": 166666,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "38e57dd00b0ee99e6f05f091e347f1c782ad5dfd187a10110e1025243333e4fc"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "587bb162c6af9ab978d4422c55e7b43c87e52f9ad7e5bee34202b91ed9255024",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.chart.v1"
+          }
+        ],
+        "selector_ns": 47870,
+        "wall_ns": 3948529
+      },
+      "descriptor": {
+        "chain": false,
+        "family": "phase",
+        "initial": "zero",
+        "noise": "none",
+        "scope": "state_preparation",
+        "tiles": 33333,
+        "variant": "sandwich",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 3,
+        "final": {
+          "events": 3,
+          "head": "77e31c5d17060f4b25904f169d902c756664283cbc3f41a229c13566b8d7cfa2",
+          "incumbent": {
+            "chain": false,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 33333,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 33333,
+            "CX": 33333,
+            "CZ": 0,
+            "X": 0,
+            "connected": 100000,
+            "logical_depth_upper": 3,
+            "multiwire": 66666,
+            "total": 166666,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "38e57dd00b0ee99e6f05f091e347f1c782ad5dfd187a10110e1025243333e4fc"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "587bb162c6af9ab978d4422c55e7b43c87e52f9ad7e5bee34202b91ed9255024",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 4190990
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "afe89ad816865e4ef7884f01c4b88c15a954599f88d57e46440f730fb2c7893e",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "native",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "af614f0d5f46f92f574de9dbf820744735e5acb6f4f400c13df68b8a09e401c2"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "f05716e38f1932d20aae52b1296f2ccd7c728fb41a4a9a5108a90f1a1f1c1827",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "aaa91265da7a5887b1c02c5f24aa38d3e3b5ca8dc10dbb910acba03b8d75c75d",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 30535,
+        "wall_ns": 2944792
+      },
+      "descriptor": {
+        "basis": "x",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "chain",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "afe89ad816865e4ef7884f01c4b88c15a954599f88d57e46440f730fb2c7893e",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "native",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "af614f0d5f46f92f574de9dbf820744735e5acb6f4f400c13df68b8a09e401c2"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "f05716e38f1932d20aae52b1296f2ccd7c728fb41a4a9a5108a90f1a1f1c1827",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "aaa91265da7a5887b1c02c5f24aa38d3e3b5ca8dc10dbb910acba03b8d75c75d",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 3890472
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "4143ec0950e682e384f092393aceb64dd5c7acfc912cbaf7d6115047c72ce857",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "a2100dbf0650a28846497a7c097eaa75ce2b1a8b1fffd2ab567b70321cbd6cf9"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "977272161ac2bd135e96411fbac87d3e2b359588f3b575beb8ab7f7ad35f4620",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4a43be5331d2856453d1ab32cd5413458cd58d7755f34303ac2abf7b153ef2a4",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 29353,
+        "wall_ns": 3301153
+      },
+      "descriptor": {
+        "basis": "z",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "chain",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "4143ec0950e682e384f092393aceb64dd5c7acfc912cbaf7d6115047c72ce857",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "a2100dbf0650a28846497a7c097eaa75ce2b1a8b1fffd2ab567b70321cbd6cf9"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "977272161ac2bd135e96411fbac87d3e2b359588f3b575beb8ab7f7ad35f4620",
+            "pass": "ghz.balance.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4a43be5331d2856453d1ab32cd5413458cd58d7755f34303ac2abf7b153ef2a4",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 3163237
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 3,
+        "final": {
+          "events": 3,
+          "head": "5989d8879ff3c292ac78b5fd64089cd1dc29fe36b4b86432cffc63836d0a035b",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9999999,
+            "X": 0,
+            "connected": 10000000,
+            "logical_depth_upper": 5,
+            "multiwire": 10099999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "bc9023919bf7709efabdd724e69a29a53d9b3aff0570c68a614da799554cd79a",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "reject_tradeoff",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.chart.v1"
+          }
+        ],
+        "selector_ns": 51126,
+        "wall_ns": 5442146
+      },
+      "descriptor": {
+        "chain": true,
+        "family": "phase",
+        "initial": "zero",
+        "noise": "none",
+        "scope": "state_preparation",
+        "tiles": 50000,
+        "variant": "sandwich",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 3,
+        "final": {
+          "events": 3,
+          "head": "64fa5498df6b4d51184ad9256754f4a8360455caa9dbd2d3fd1fd5b162c5fad2",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9999999,
+            "X": 0,
+            "connected": 10000000,
+            "logical_depth_upper": 5,
+            "multiwire": 10099999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "bc9023919bf7709efabdd724e69a29a53d9b3aff0570c68a614da799554cd79a",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "reject_tradeoff",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 4845677
+      },
+      "policy": "pareto",
+      "tag": "historical-start"
+    },
+    {
+      "adaptive": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "7c037d40ef98eee50287b14f720743d9185ab0dfdde5539acff02cd8aa1d51a9",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 100000,
+            "total": 200000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "9af3ff7d05c09de8de54497fc9af4e854e561371e71923b40d5a634e84851f94"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "7759ce02d8a10dc92b148affcdf358e3be3010fe4f0fbc2b642858bd669db023",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 17096,
+        "wall_ns": 784580
+      },
+      "descriptor": {
+        "basis": "x",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "balanced",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "7c037d40ef98eee50287b14f720743d9185ab0dfdde5539acff02cd8aa1d51a9",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 100000,
+            "total": 200000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "9af3ff7d05c09de8de54497fc9af4e854e561371e71923b40d5a634e84851f94"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "7759ce02d8a10dc92b148affcdf358e3be3010fe4f0fbc2b642858bd669db023",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 913993
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "b5563bd5ecb99799ec7f5a9db0fbf3f2568295e172db510881b58d3ecb34e0fe",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 0,
+            "total": 100000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "4b824d6505c90729c76bb415f5ec1c1d7c0c500848381c76f73ba9e06d53c638"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "31794e039c4d387e4aa75b322746775fd126c313e4224bc8a9be7526c3dd16e6",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 14682,
+        "wall_ns": 643850
+      },
+      "descriptor": {
+        "basis": "z",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "balanced",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "b5563bd5ecb99799ec7f5a9db0fbf3f2568295e172db510881b58d3ecb34e0fe",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 99999,
+            "CX_depth": 17,
+            "connected": 100000,
+            "readout_H": 0,
+            "total": 100000,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "4b824d6505c90729c76bb415f5ec1c1d7c0c500848381c76f73ba9e06d53c638"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "31794e039c4d387e4aa75b322746775fd126c313e4224bc8a9be7526c3dd16e6",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 817419
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "503dcb1628e865882303a8188b01875f49ae9665fe48c3d67c9b531ec984a335",
+          "incumbent": {
+            "chain": false,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 33333,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 33333,
+            "CX": 33333,
+            "CZ": 0,
+            "X": 0,
+            "connected": 100000,
+            "logical_depth_upper": 3,
+            "multiwire": 66666,
+            "total": 166666,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "38e57dd00b0ee99e6f05f091e347f1c782ad5dfd187a10110e1025243333e4fc"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.chart.v1"
+          }
+        ],
+        "selector_ns": 32619,
+        "wall_ns": 2253711
+      },
+      "descriptor": {
+        "chain": false,
+        "family": "phase",
+        "initial": "zero",
+        "noise": "none",
+        "scope": "state_preparation",
+        "tiles": 33333,
+        "variant": "chart",
+        "version": "qos.structured.prep.v1",
+        "width": 100000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "c09824dca9e3e9bf6224ad5fda7458b38f36d44af3fa8444a739981f48fe988d",
+          "incumbent": {
+            "chain": false,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 33333,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 100000
+          },
+          "metrics": {
+            "CCZ": 33333,
+            "CX": 33333,
+            "CZ": 0,
+            "X": 0,
+            "connected": 100000,
+            "logical_depth_upper": 3,
+            "multiwire": 66666,
+            "total": 166666,
+            "width": 100000
+          },
+          "policy": "pareto",
+          "semantic": "38e57dd00b0ee99e6f05f091e347f1c782ad5dfd187a10110e1025243333e4fc"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "69c1e4f3f0ffdfa40ea77a8addc17b8d6411d6685c2d565e20f5cb28195b9092",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 1310815
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "73246cf64a0b4e4aa8f52e86189b043284259106d8e20f414128b4e5c8d7f776",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "native",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "af614f0d5f46f92f574de9dbf820744735e5acb6f4f400c13df68b8a09e401c2"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "aaa91265da7a5887b1c02c5f24aa38d3e3b5ca8dc10dbb910acba03b8d75c75d",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 15423,
+        "wall_ns": 783078
+      },
+      "descriptor": {
+        "basis": "x",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "native",
+        "scope": "state_and_terminal_distribution",
+        "variant": "balanced",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "73246cf64a0b4e4aa8f52e86189b043284259106d8e20f414128b4e5c8d7f776",
+          "incumbent": {
+            "basis": "x",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "native",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "af614f0d5f46f92f574de9dbf820744735e5acb6f4f400c13df68b8a09e401c2"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "aaa91265da7a5887b1c02c5f24aa38d3e3b5ca8dc10dbb910acba03b8d75c75d",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 656078
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "183870c5a3f95e0878ec4b3d79f1fc43406d84db65702532bfa95671d21d926d",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "a2100dbf0650a28846497a7c097eaa75ce2b1a8b1fffd2ab567b70321cbd6cf9"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "4a43be5331d2856453d1ab32cd5413458cd58d7755f34303ac2abf7b153ef2a4",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 21832,
+        "wall_ns": 872281
+      },
+      "descriptor": {
+        "basis": "z",
+        "family": "ghz",
+        "initial": "zero",
+        "noise": "none",
+        "readout": "rotated",
+        "scope": "state_and_terminal_distribution",
+        "variant": "balanced",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 1,
+        "final": {
+          "events": 1,
+          "head": "183870c5a3f95e0878ec4b3d79f1fc43406d84db65702532bfa95671d21d926d",
+          "incumbent": {
+            "basis": "z",
+            "family": "ghz",
+            "initial": "zero",
+            "noise": "none",
+            "readout": "rotated",
+            "scope": "state_and_terminal_distribution",
+            "variant": "balanced",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 0,
+            "CX": 9999999,
+            "CX_depth": 24,
+            "connected": 10000000,
+            "readout_H": 0,
+            "total": 10000000,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "a2100dbf0650a28846497a7c097eaa75ce2b1a8b1fffd2ab567b70321cbd6cf9"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "4a43be5331d2856453d1ab32cd5413458cd58d7755f34303ac2abf7b153ef2a4",
+            "pass": "ghz.balance.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 773664
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "dd684a3d9a0ddeb2b32b6420ce4c3e5f91990a3d468aca7dc36b78fe0ab9d55d",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9999999,
+            "X": 0,
+            "connected": 10000000,
+            "logical_depth_upper": 5,
+            "multiwire": 10099999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "reject_tradeoff",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.chart.v1"
+          }
+        ],
+        "selector_ns": 33019,
+        "wall_ns": 2660147
+      },
+      "descriptor": {
+        "chain": true,
+        "family": "phase",
+        "initial": "zero",
+        "noise": "none",
+        "scope": "state_preparation",
+        "tiles": 50000,
+        "variant": "chart",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 2,
+        "final": {
+          "events": 2,
+          "head": "1da90e6cf0225edd1fa119f71592e0fe81d89115ce53097837052de3024ae19e",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "chart",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9999999,
+            "X": 0,
+            "connected": 10000000,
+            "logical_depth_upper": 5,
+            "multiwire": 10099999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "pareto",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "reject_tradeoff",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 1828697
+      },
+      "policy": "pareto",
+      "tag": "new-checkpoint-known-variant"
+    },
+    {
+      "adaptive": {
+        "attempts": 3,
+        "final": {
+          "events": 3,
+          "head": "bf4805158306b59a8b3fd71b24462bc3c28c0a57699402ef933fbcf1bad62d99",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "complement",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9949999,
+            "X": 50000,
+            "connected": 10000000,
+            "logical_depth_upper": 6,
+            "multiwire": 10049999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "weighted-multiwire",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "adaptive",
+        "rows": [
+          {
+            "decision": "admit",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4b942232c95c1c4ede341bc34c25e3736ccd1eb5f04d643e3f027c01645c9817",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4b942232c95c1c4ede341bc34c25e3736ccd1eb5f04d643e3f027c01645c9817",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 117446,
+        "wall_ns": 4186213
+      },
+      "descriptor": {
+        "chain": true,
+        "family": "phase",
+        "initial": "zero",
+        "noise": "none",
+        "scope": "state_preparation",
+        "tiles": 50000,
+        "variant": "chart",
+        "version": "qos.structured.prep.v1",
+        "width": 10000000
+      },
+      "fixed": {
+        "attempts": 4,
+        "final": {
+          "events": 4,
+          "head": "d3dce983d7c63601e241250dc0aaa6f2423e8bf8e893aa317a13575fff6aa007",
+          "incumbent": {
+            "chain": true,
+            "family": "phase",
+            "initial": "zero",
+            "noise": "none",
+            "scope": "state_preparation",
+            "tiles": 50000,
+            "variant": "complement",
+            "version": "qos.structured.prep.v1",
+            "width": 10000000
+          },
+          "metrics": {
+            "CCZ": 50000,
+            "CX": 50000,
+            "CZ": 9949999,
+            "X": 50000,
+            "connected": 10000000,
+            "logical_depth_upper": 6,
+            "multiwire": 10049999,
+            "total": 20099999,
+            "width": 10000000
+          },
+          "policy": "weighted-multiwire",
+          "semantic": "da70b98c7858315a52befd31f4a6817fad39ce723e80556e6c98889fb9867f16"
+        },
+        "mode": "fixed",
+        "rows": [
+          {
+            "decision": "inapplicable",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "admit",
+            "input": "a2e0a17bf1b2d751221b1646c439da200aad164ebb2aeac2041f659b52d235da",
+            "pass": "phase.complement.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4b942232c95c1c4ede341bc34c25e3736ccd1eb5f04d643e3f027c01645c9817",
+            "pass": "phase.chart.v1"
+          },
+          {
+            "decision": "inapplicable",
+            "input": "4b942232c95c1c4ede341bc34c25e3736ccd1eb5f04d643e3f027c01645c9817",
+            "pass": "phase.complement.v1"
+          }
+        ],
+        "selector_ns": 0,
+        "wall_ns": 4715302
+      },
+      "policy": "weighted-multiwire",
+      "tag": "explicit-weighted-known-variant"
+    }
+  ],
+  "scope": "actual pinned 100K/10M structured checkpoint proof replay and known typed variants only; no new native samples, no literal training leakage",
+  "source_histories": [
+    {
+      "events": 2,
+      "file": "ghz100000-x.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "367721bd5f49e3f85135eab86dbfc72421c74041b43540791b23d000b58bec99",
+      "verified_checkpoint_head": "d9b8daaa5fe127f3f651fa4ed00729aa8504f84be2d90516795ef948e3103d10"
+    },
+    {
+      "events": 2,
+      "file": "ghz100000-z.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "818081b0c833fc49b99f8829ce58836bfd4a71e32b1dd42b9181ee3b9d29f57c",
+      "verified_checkpoint_head": "efd579438f36bb7dad2ff14ac262cdcad3e71db30c3dabd8c96771fb09fcaa16"
+    },
+    {
+      "events": 2,
+      "file": "ghz10000000-x.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "1f33265353f390e14d7c02d99f098e17243ae87c246ecc8a556913080cc6f797",
+      "verified_checkpoint_head": "afe89ad816865e4ef7884f01c4b88c15a954599f88d57e46440f730fb2c7893e"
+    },
+    {
+      "events": 2,
+      "file": "ghz10000000-z.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "6b29921313004bf42eae178c5922cff5408fd1f10b239c8c8a0ce75baddfeeac",
+      "verified_checkpoint_head": "4143ec0950e682e384f092393aceb64dd5c7acfc912cbaf7d6115047c72ce857"
+    },
+    {
+      "events": 3,
+      "file": "phase100000.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "caac0af2d0a1ff76446a3d3b91044049dbe9bed848db3d1bbce1cc3a191f9743",
+      "verified_checkpoint_head": "420a8c91c7cd07e24f4f92ef0a8347fb24ebeda27310ce0b8ae7d37c7282e147"
+    },
+    {
+      "events": 4,
+      "file": "phase10000000-weighted.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "f8ba062c08e52cba4340cb3420e344c1a45a87d5054e145cc4f6f54b7cd11853",
+      "verified_checkpoint_head": "34c5c54bc443ce4f865b7b8eec57dc9e1cc075f37473a402a8625bf0c13cc111"
+    },
+    {
+      "events": 3,
+      "file": "phase10000000.json",
+      "scope": "pinned structured proof replay, no fresh native sampling",
+      "sha256": "19eaa005f43e2b3ced08fc8a7505c5de45ef9acb895d15a1f63870d5a83f3159",
+      "verified_checkpoint_head": "3a293f2809a15e5857e99f469798e5ae17162332ce3c9d743ea433eeef9c7030"
+    }
+  ],
+  "totals": {
+    "explicit-weighted-known-variant": {
+      "adaptive_attempts": 3,
+      "adaptive_wall_ns": 4186213,
+      "cases": 1,
+      "fixed_attempts": 4,
+      "fixed_wall_ns": 4715302
+    },
+    "historical-start": {
+      "adaptive_attempts": 14,
+      "adaptive_wall_ns": 21357051,
+      "cases": 6,
+      "fixed_attempts": 14,
+      "fixed_wall_ns": 21368217
+    },
+    "new-checkpoint-known-variant": {
+      "adaptive_attempts": 8,
+      "adaptive_wall_ns": 7997647,
+      "cases": 6,
+      "fixed_attempts": 8,
+      "fixed_wall_ns": 6300666
+    }
+  },
+  "typed_model": {
+    "scope": "typed structured historical transition prior only; no new native samples or literal pass labels",
+    "stats": [
+      {
+        "admits": 0,
+        "key": [
+          "ghz",
+          "balanced",
+          100000,
+          "pareto",
+          "ghz.balance.v1"
+        ],
+        "trials": 2
+      },
+      {
+        "admits": 0,
+        "key": [
+          "ghz",
+          "balanced",
+          10000000,
+          "pareto",
+          "ghz.balance.v1"
+        ],
+        "trials": 2
+      },
+      {
+        "admits": 2,
+        "key": [
+          "ghz",
+          "chain",
+          100000,
+          "pareto",
+          "ghz.balance.v1"
+        ],
+        "trials": 2
+      },
+      {
+        "admits": 2,
+        "key": [
+          "ghz",
+          "chain",
+          10000000,
+          "pareto",
+          "ghz.balance.v1"
+        ],
+        "trials": 2
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "chart",
+          100000,
+          "pareto",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "chart",
+          10000000,
+          "pareto",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 1,
+        "key": [
+          "phase",
+          "chart",
+          10000000,
+          "weighted-multiwire",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "complement",
+          10000000,
+          "weighted-multiwire",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 1,
+        "key": [
+          "phase",
+          "sandwich",
+          100000,
+          "pareto",
+          "phase.chart.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "sandwich",
+          100000,
+          "pareto",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 1,
+        "key": [
+          "phase",
+          "sandwich",
+          10000000,
+          "pareto",
+          "phase.chart.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "sandwich",
+          10000000,
+          "pareto",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 1,
+        "key": [
+          "phase",
+          "sandwich",
+          10000000,
+          "weighted-multiwire",
+          "phase.chart.v1"
+        ],
+        "trials": 1
+      },
+      {
+        "admits": 0,
+        "key": [
+          "phase",
+          "sandwich",
+          10000000,
+          "weighted-multiwire",
+          "phase.complement.v1"
+        ],
+        "trials": 1
+      }
+    ],
+    "version": "qos.typed-selector.v1"
+  }
+}

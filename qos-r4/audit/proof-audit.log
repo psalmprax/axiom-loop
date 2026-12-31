@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "positive": 24,
+  "negative": 102,
+  "amplitudes": 55104,
+  "choi_entries": 45846528,
+  "mixed_entries": 220416,
+  "controls": {
+    "candidate_only_cross_link": true,
+    "cross_run_pinned_reuse": true,
+    "unanchored_old_cache_ignored": true,
+    "tampered_cache_original_anchor": true,
+    "wrong_anchor": true,
+    "forged_rehashed_untrusted_without_anchor": true,
+    "forged_rehashed_with_real_external_anchor": true,
+    "all_controls_passed": true,
+    "partition_cap_refusal": true
+  },
+  "trust_boundary": {
+    "self_rehashed_digest_deliberately_trusted_accepts_false_equivalence": true,
+    "warning": "requires caller to violate external authenticated anchor contract; no-anchor and real-anchor cases refuse"
+  },
+  "actual100k": [
+    {
+      "tag": "primary",
+      "source": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+      "candidate": "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+      "regions": 1171,
+      "proofs": 1171,
+      "fresh_work": 31125610,
+      "dirty_wire_bit_checks": 6400000,
+      "all_equal": true,
+      "proof_seconds": 17.30772299299997,
+      "source_metric": {
+        "gates": 1268458,
+        "toffoli_like": 1268458
+      },
+      "candidate_metric": {
+        "gates": 412066,
+        "toffoli_like": 10786
+      }
+    },
+    {
+      "tag": "heldout",
+      "source": "41783a7a83d94258ddd3267668ac60103811998ee342461d030d8b18ea9d6078",
+      "candidate": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+      "regions": 1159,
+      "proofs": 1159,
+      "fresh_work": 28999716,
+      "dirty_wire_bit_checks": 6400000,
+      "all_equal": true,
+      "proof_seconds": 17.553906752000103,
+      "source_metric": {
+        "gates": 1202942,
+        "toffoli_like": 1202942
+      },
+      "candidate_metric": {
+        "gates": 475532,
+        "toffoli_like": 12142
+      }
+    }
+  ],
+  "source_hash": {
+    "version": "qos.support-components.v1",
+    "implementation_sha256": "147d4b85386e639439c1bcd758faf211783864268082e98008901954c71e21fd",
+    "r3_semantics_version": "qos.semantic.anf.v1",
+    "r3_semantics_sha256": "5ced8ce7ea282b4737684d4d0b690c8b18501491b000f21bf57b48957006e65e",
+    "default_limits": {
+      "max_gates": 3000000,
+      "max_qubits": 10000000,
+      "max_terms_per_wire": 100000,
+      "max_live_terms": 5000000,
+      "max_work": 100000000,
+      "max_degree": 64
+    }
+  }
+}
