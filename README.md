@@ -27,6 +27,9 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 
 ## Cross-project verified research pilot
 
+[AXIOM-NEXUS R1](docs/nexus_r1/README.md) is a bounded five-repository integration runner: a strict mathematical contract, transactional work/evidence ledger, finite geometry transfers, and independent quantum and non-quantum pipelines. It does not replace existing benchmarks, claim a full 887Q decoder, or train model weights on held-out evidence.
+
+
 [AXIOM-LOOP × AXIOM-GTC × AXIOM-Q](docs/CROSS_VERIFIED_RESEARCH_WORKFLOW.md): bounded shared experiment ledger with independent proof and circuit gates, pinned APEDP certificate checks, and explicit holdout confirmation. Research only; no default or competition promotion.
 
 ## Long-program research
