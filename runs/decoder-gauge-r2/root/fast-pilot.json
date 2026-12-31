@@ -1,0 +1,77 @@
+{
+  "scope": "native original verifier sampler/core, identical seed pair; not official full CLI or leaderboard; reaction depth separately measured",
+  "source_sha256": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09",
+  "candidate_sha256": "213e17c5f43a6bf00b068ab702354ce5e9159bacb1384ff04111f8a36d38f256",
+  "shots_each": 128,
+  "requested_shots": 128,
+  "seed_sequence": 202612311428,
+  "arms": [
+    {
+      "tag": "source",
+      "errors": 0,
+      "mask_errors": 0,
+      "active_T_sum": 40361819,
+      "mean_T": 315326.7109375,
+      "effective_error": 0.5,
+      "score": null,
+      "instructions": 14289863521,
+      "seconds": 0.9817757099999653
+    },
+    {
+      "tag": "candidate",
+      "errors": 0,
+      "mask_errors": 0,
+      "active_T_sum": 40361588,
+      "mean_T": 315324.90625,
+      "effective_error": 0.5,
+      "score": null,
+      "instructions": 11143459738,
+      "seconds": 0.8156211320000466
+    }
+  ],
+  "matched": true,
+  "rows": [
+    {
+      "batch": 0,
+      "shots": 128,
+      "rng": 107324302533999443816061030682709637958189604213281248285220647473046632527882,
+      "simseed": 34997531265861055907883590229022752556508083473706125006276442423887685246401,
+      "input_digest": "87100d3d8be00fd03724c8bef0bf8eafd8345b21eaf1885e98b62b6fc4dd8c76",
+      "mask_input_digest": "6bb66baa1ca707f1423c07adfea49eb6b0fd46c5c1de034701d816dd04180302",
+      "source": {
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0,
+        "ancilla_errors": 0,
+        "T": 40361819,
+        "instructions": 14289863521,
+        "seconds": 0.9817757099999653,
+        "value_indices": [],
+        "phase_indices": [],
+        "mask_indices": [],
+        "phase_digest": "62ae6c123f80385943e9665f75d43ba3220a834cc394b387595b1410c271921e",
+        "value_digest": "87100d3d8be00fd03724c8bef0bf8eafd8345b21eaf1885e98b62b6fc4dd8c76",
+        "ancilla_digest": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "mask_digest": "6bb66baa1ca707f1423c07adfea49eb6b0fd46c5c1de034701d816dd04180302"
+      },
+      "candidate": {
+        "value_errors": 0,
+        "exclusive_phase_errors": 0,
+        "raw_phase_errors": 0,
+        "mask_errors": 0,
+        "ancilla_errors": 0,
+        "T": 40361588,
+        "instructions": 11143459738,
+        "seconds": 0.8156211320000466,
+        "value_indices": [],
+        "phase_indices": [],
+        "mask_indices": [],
+        "phase_digest": "62ae6c123f80385943e9665f75d43ba3220a834cc394b387595b1410c271921e",
+        "value_digest": "87100d3d8be00fd03724c8bef0bf8eafd8345b21eaf1885e98b62b6fc4dd8c76",
+        "ancilla_digest": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "mask_digest": "6bb66baa1ca707f1423c07adfea49eb6b0fd46c5c1de034701d816dd04180302"
+      }
+    }
+  ]
+}

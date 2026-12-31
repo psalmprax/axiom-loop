@@ -1,0 +1,29 @@
+name: Exact decoder gauge and kernel ABI checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/decoder_gauge_r2/**'
+      - 'docs/decoder_gauge_r2/**'
+      - '.github/workflows/decoder-gauge-r2.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'research/decoder_gauge_r2/**'
+      - 'docs/decoder_gauge_r2/**'
+      - '.github/workflows/decoder-gauge-r2.yml'
+permissions:
+  contents: read
+jobs:
+  exact-math:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest==9.0.2 numpy==2.3.5
+      - run: python -m pytest -q research/decoder_gauge_r2/root/test_gauge.py research/decoder_gauge_r2/runtime/test_kernel_admission.py

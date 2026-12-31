@@ -1,0 +1,354 @@
+{
+  "affine_rank_probe_first_obstruction": {
+    "depth": 0,
+    "index": 110493834,
+    "note": "abstract symbolic rank, not mathematical impossibility",
+    "rank": 900
+  },
+  "artifacts": {
+    "borrow.tsv.borrow": "9389b84efd3fb37a62e5c9d7e51092877e8ec979eaa6d5e95ab9c9ad080fb4ea",
+    "first-peak-original.kmb": "caf381f7d9b04563c64ef2e1d570b8992c359c9a9b339038c361ca1480b5d5bb",
+    "first-peak-result.json": "b8a6b257b3fdafac09179ed15e49e665513fd70212d8c937d4ae4aace9acda10",
+    "first-peak-virtual.kmb": "751e169b3c46af71827189a319d56480e23c9fd310f4b53bb943da23f19fb782",
+    "lifetimes.tsv": "e8342f1b5f52eb913b13584bcce409cb18ab32fa9130cc596c844b1fec11a021",
+    "motions.tsv": "856d3e14c7c6521da90ba791283e297bde1b2bb226d6f3312b6034a237b68dc1",
+    "rank.tsv.rank": "9f927de3ea1256a51fd3861a4b873d35d6a7579a04773a16c48dfd89f253cb64",
+    "second-peak-original.kmb": "359b742ec4eb49688ec31ccbae9be10ccbccd778ae9a2feacdb9cd531b29147d",
+    "second-peak-result.json": "8301e5d948462a782ff26c2611ac9821fc3ee1c20744da6897ecb2358c626354",
+    "second-peak-virtual.kmb": "d206becc96b69d5814c511e861bab60f101b84d305dfbdbde921d6a946042ef3"
+  },
+  "complete_decoder_promoted": false,
+  "initial_peak_affine_rank_checks": 886,
+  "instructions": 161250044,
+  "lifetime_count": 4323,
+  "max_live_scratch": 60,
+  "merged_uncovered_segments": 4753,
+  "motion_proposals": 1678,
+  "native_windows": [
+    {
+      "freed_wire": 885,
+      "native": [
+        {
+          "equal_values_and_phase": true,
+          "new_active_T": 18432,
+          "old_active_T": 14336,
+          "seed": 851,
+          "shots": 2048
+        },
+        {
+          "equal_values_and_phase": true,
+          "new_active_T": 18432,
+          "old_active_T": 14336,
+          "seed": 852,
+          "shots": 2048
+        }
+      ],
+      "new_operations": 106,
+      "new_static_T": 9,
+      "old_operations": 97,
+      "old_static_T": 7,
+      "omitted_wire": 899,
+      "scope": "actual local peak window, omitted input initially zero and physical hole passes to HMR reset wire at exit; not complete decoder",
+      "source_indices": [
+        110493811,
+        110493907
+      ],
+      "stats": {
+        "eliminated_target_updates": 4,
+        "expanded_control_uses": 0,
+        "final_polynomial": [
+          [
+            874,
+            892
+          ],
+          [
+            874,
+            893
+          ],
+          [
+            886,
+            893
+          ],
+          [
+            887,
+            892
+          ],
+          [
+            892,
+            893
+          ],
+          [
+            893,
+            894
+          ]
+        ],
+        "max_degree": 2,
+        "peak_terms": 10
+      }
+    },
+    {
+      "freed_wire": 878,
+      "native": [
+        {
+          "equal_values_and_phase": true,
+          "new_active_T": 22528,
+          "old_active_T": 8192,
+          "seed": 851,
+          "shots": 2048
+        },
+        {
+          "equal_values_and_phase": true,
+          "new_active_T": 22528,
+          "old_active_T": 8192,
+          "seed": 852,
+          "shots": 2048
+        }
+      ],
+      "new_operations": 189,
+      "new_static_T": 11,
+      "old_operations": 77,
+      "old_static_T": 4,
+      "omitted_wire": 872,
+      "scope": "actual local peak window, omitted input initially zero and physical hole passes to HMR reset wire at exit; not complete decoder",
+      "source_indices": [
+        142480328,
+        142480404
+      ],
+      "stats": {
+        "eliminated_target_updates": 1,
+        "expanded_control_uses": 7,
+        "final_polynomial": [
+          [
+            770
+          ],
+          [
+            841
+          ],
+          [
+            158,
+            206
+          ],
+          [
+            158,
+            210
+          ],
+          [
+            158,
+            770
+          ],
+          [
+            158,
+            841
+          ],
+          [
+            206,
+            654
+          ],
+          [
+            206,
+            768
+          ],
+          [
+            206,
+            770
+          ],
+          [
+            206,
+            841
+          ],
+          [
+            210,
+            654
+          ],
+          [
+            210,
+            768
+          ],
+          [
+            210,
+            770
+          ],
+          [
+            210,
+            841
+          ],
+          [
+            654,
+            770
+          ],
+          [
+            654,
+            841
+          ],
+          [
+            768,
+            770
+          ],
+          [
+            768,
+            841
+          ]
+        ],
+        "max_degree": 2,
+        "peak_terms": 36
+      }
+    }
+  ],
+  "optimistic_motion_cover": 4588,
+  "optimistic_motion_still_uncovered": 1510923,
+  "passed": true,
+  "peak_60_operations": 38046961,
+  "peak_panel": {
+    "accepted": [
+      {
+        "end": 110493907,
+        "freed": 885,
+        "hole": 899,
+        "new_T": 9,
+        "new_ops": 106,
+        "old_T": 7,
+        "old_ops": 97,
+        "start": 110493811,
+        "stats": {
+          "eliminated_target_updates": 4,
+          "expanded_control_uses": 0,
+          "final_polynomial": [
+            [
+              874,
+              892
+            ],
+            [
+              874,
+              893
+            ],
+            [
+              886,
+              893
+            ],
+            [
+              887,
+              892
+            ],
+            [
+              892,
+              893
+            ],
+            [
+              893,
+              894
+            ]
+          ],
+          "max_degree": 2,
+          "peak_terms": 10
+        }
+      },
+      {
+        "end": 142480404,
+        "freed": 878,
+        "hole": 872,
+        "new_T": 11,
+        "new_ops": 189,
+        "old_T": 4,
+        "old_ops": 77,
+        "start": 142480328,
+        "stats": {
+          "eliminated_target_updates": 1,
+          "expanded_control_uses": 7,
+          "final_polynomial": [
+            [
+              770
+            ],
+            [
+              841
+            ],
+            [
+              158,
+              206
+            ],
+            [
+              158,
+              210
+            ],
+            [
+              158,
+              770
+            ],
+            [
+              158,
+              841
+            ],
+            [
+              206,
+              654
+            ],
+            [
+              206,
+              768
+            ],
+            [
+              206,
+              770
+            ],
+            [
+              206,
+              841
+            ],
+            [
+              210,
+              654
+            ],
+            [
+              210,
+              768
+            ],
+            [
+              210,
+              770
+            ],
+            [
+              210,
+              841
+            ],
+            [
+              654,
+              770
+            ],
+            [
+              654,
+              841
+            ],
+            [
+              768,
+              770
+            ],
+            [
+              768,
+              841
+            ]
+          ],
+          "max_degree": 2,
+          "peak_terms": 36
+        }
+      }
+    ],
+    "counts": {
+      "accepted": 2,
+      "chart expression budget": 23,
+      "guard unsupported": 8,
+      "measurement consumes required chart variable": 47,
+      "multiple_boundary": 1,
+      "non_HMR_closure": 15,
+      "outside_length_budget": 261,
+      "same_hole_closure": 496,
+      "swap involving hole unsupported": 1,
+      "virtual control depends on target": 34
+    },
+    "peak_count": 888,
+    "scope": "bounded local reconstruction proposals; first peak independently native-tested, others not yet native-replayed"
+  },
+  "proved_zero_end_count": 4311,
+  "registered_borrow_intervals": 92762,
+  "scope": "bounded full-stream clean-liveness/borrowing/motion audit and two exact local one-hole chart replays; no complete 899Q implementation or score improvement",
+  "source_sha256": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09",
+  "uncovered_peak_operations": 1515511
+}

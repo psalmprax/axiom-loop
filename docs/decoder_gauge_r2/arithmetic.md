@@ -1,0 +1,24 @@
+# Actual R39+ arithmetic predicate/inverse reduction investigation
+
+Source: exact frozen GEO R39+ Swarm100 native KMB SHA `b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09`, actual 900Q, 161,250,044 instructions, 317,207 Toffoli-like gates. Local evidence only; no complete decoder or score improvement from this track. A separate coordinator score experiment is not attributed to these searches.
+
+## Exact native investigations
+
+- 32 contiguous same-quantum-selector affine windows, including 4×24 controlled arithmetic gates, all have branch difference rank equal to original CCX count. This is a lower bound for that affine conditional map on arbitrary dirty inputs, not a universal circuit impossibility.
+- 22,714 clean AND predicate origins from conservative known-initial-zero and value propagation; conditional facts tracked through original native instructions. No later CCX has an operand fixed by one of these active flags. Incomplete abstraction allowed, no speculative deletion.
+- 281,647 adjacent R39+ CCX pairs with arbitrary intervening positive affine gates (up to 512, support≤64), and 4,910 more wide/long (up to8192), checked with exact truth table of two pulled-back products modulo affine output. No two→one candidate in this scope. Separately 272,860 analogous 889Q pairs (cost58, narrow scan) also have no admissible algebraic signature.
+- 270,356 exact R39+ triples (width refusals 5,846), 29,117 have nonlinear output quotient rank≤2, but rank/polar filter leaves only 16 literal instances of one 12-wire cubic pattern. For the representative, exhaustive all 4,096 dirty input states and allowable first-gate factor/direction decomposition leave second-target quadratic polar rank4 or6, not rank2. These are potential signatures rejected, not valid candidate rewrites.
+
+## Actual inverse site
+
+Sixteen occurrences of the same low-width 19T GF64 inverse can be located by a three-CCX GF8 in-place norm inversion and 16 identical 12-wire cubic motifs. Representative inverse prefix starts at instruction110493739 and first16 CCX are unconditional reversible gates on six arbitrary precomputed norm-bit inputs plus eight initially clean scratch words, proved by the width track's lifetime ledger. The first 15T parent norm starts110493560; external 12 inputs are q24,25,27,861,862,864,865,866,869,870,871,872; local clean scratch q874,878,884,885,886,887,888..899. Independently exact 4,096 basis-word Boolean truth-table replay through 110494052 proves all four HMR phase coefficients cancel; no output/input-phase debt dropped. Local parent+child T=34 (15+19). No affine replacement admitted, including use of all live parent variables.
+
+Four additional live parent scratch functions q888..891 are each affine-independent over the twelve actual parent inputs plus six norm coordinates; exact entry rank22. They cannot be treated as clean scratch without nonlinear transformation. Width track's pinned global ledger certifies zero extra clean scratch wires or idle registered-zero borrowing intervals spanning each of the 16 local inverse windows. The available internal footprint is14 (6 source+8 scratch). Public18 chart has a pure fixed-presentation forward frontier16; two dynamic cap14 consuming lowering runs (beam24 and64, different order/seed) stall at stage14. Additional 12,396 rebase/order probes reduce affine parity objective 295→247 but keep forward frontier16. No phase-matched drop-in. No new public-plan invention claim.
+
+Reached-domain exact chart search on all64 source words, with proven clean scratch: every single-CCX product fails an affine replacement, one two-CCX rank-codimension1/1 window tested on all1,023 first-factor directions (no product); five monotone chart-growth requests examined with 3,702 exact first-factor directions across ten states, no shorter transition. These tests are scoped and do not rule out non-monotone wider nonlinear transformations or another algebraic representation.
+
+## Reproduction
+
+All own executable sources are under this directory. `selector_scan.cpp`, `selector_rank.py`, `flag_implication.cpp`, `pair_factor.cpp`, `pair_factor_wide.cpp`, `triple_factor.cpp`, `triple_factor_filtered.cpp`, `triple_threewire.cpp`, `dump_windows.py`, `check_triple.py`, `reachable_inverse.py`, `reachable_parent.py`, `reachable_chart*.py`, `search_chart.py`, `search_growth.py`. C++ compiled using `g++ -O3 -march=native -std=c++17`. Native paths supplied as arguments. Python source `dump_windows.py` reads literal KMB sections using pinned format; no original competition kit copied into this research deliverable. Public18 exploratory tests use the archived original prototype from stage `docs/evidence/axiom-geo-r10/raw-evidence.zip`, original authors credited there; only our new wrapper scripts and result receipts need packaging. Actual lifetimes in width workstream.
+
+No new source, stage branch, or score candidate was published by this workstream.
