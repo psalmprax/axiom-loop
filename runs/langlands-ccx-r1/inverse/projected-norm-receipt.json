@@ -1,0 +1,4316 @@
+{
+  "scope": "native source-preserving dirty trace-projected norm component only; no confirmed complete decoder occurrence or score",
+  "native_sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+  "pinned_source": {
+    "tower_inverse.py": "4b3956a1e02a0e61c2daf983c9a556a5997774d012267bd4ca17c94a8463027e"
+  },
+  "native_tower": {
+    "degree": 12,
+    "half": 6,
+    "delta": 42,
+    "to_tower": [
+      339,
+      3100,
+      1234,
+      1142,
+      2678,
+      3776,
+      2974,
+      746,
+      2404,
+      3336,
+      1584,
+      2048
+    ],
+    "from_tower": [
+      2467,
+      1612,
+      2806,
+      1156,
+      448,
+      3544,
+      1818,
+      1826,
+      2356,
+      4008,
+      1968,
+      2048
+    ]
+  },
+  "field_input_checks": 4096,
+  "trace_maps_analytic_checked": 189,
+  "representative_binary_pairs": 93,
+  "native_signed_lanes": 2310144,
+  "wrong_lambda_detected_inputs": 2080,
+  "rows": [
+    {
+      "k": 1,
+      "lam": 1,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 176,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3e8bf7bbb898b6b0bb4540d901910b5fb51a7821dc05e4a2dc1407b7530f8f1b"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 134,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "be78d4f2593b2092136b1fae1e65a779f5d202832b89f2afe156960c85f5c190"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          33,
+          16,
+          8,
+          4,
+          2,
+          1
+        ],
+        "lambda": 1,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 2,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 171,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b174ec661676833a6f04176320e2e15990b6f986ff0b409b694f60dbec56eea6"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 135,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1c9436716ace095c0d1160290fe6892bf682f7eede3d64ea20c73c05b080ec73"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          49,
+          8,
+          4,
+          2,
+          1,
+          33
+        ],
+        "lambda": 2,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 3,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 191,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1acda49334c724b7eb8a1311bf4a06edf3c07d4c06f443dfe9d97b0d07becdc2"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 143,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "91321282ec093381c333585aae13fa6a2c4538b34e739c5f763f275452d09e22"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          31,
+          49,
+          57,
+          61,
+          63,
+          62
+        ],
+        "lambda": 3,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 4,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 175,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "802c4fa51da275ecf2371af15bb13924122cc8c5a3f07b67e8c65785034cabfd"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 137,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "aef53d31d1e0a894fe42d81741c714c68442fe9cf1a80e4b88bee5a9fa8b6e4d"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          57,
+          4,
+          2,
+          1,
+          33,
+          49
+        ],
+        "lambda": 4,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 5,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 169,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b18fcc7598405e0ce81cb5aa55c0c8515a070cbada525c8fa1b96981ddc9f883"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 149,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "613889f6cd896dc07c5bafdf5232126e9e5211199721a096a3a5b0f4d5da450d"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          52,
+          46,
+          23,
+          42,
+          21,
+          43
+        ],
+        "lambda": 5,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 6,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 204,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "2e89873ce160bac3d616d00c4d0e0e9464c6e20021bce2e9fbae1d39488a5068"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 146,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b36293f071b80f2af7a762166b9329182ac0a9ae682c226d58ca3e395c6a3100"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          46,
+          57,
+          61,
+          63,
+          62,
+          31
+        ],
+        "lambda": 6,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 7,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 206,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f4ff19f57d677b5428dccde517ce1cfc5c27449c7c360345766d54cd734c6f45"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 154,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e9c8271f56d7219e85bbca582f916150a677a4746700100c0aace849711d9616"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          22,
+          29,
+          47,
+          54,
+          27,
+          44
+        ],
+        "lambda": 7,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 8,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 171,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6b8b357ccdba2c576df2a89495569de7a2222645a6d6169f3547637f1edb1686"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 139,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e0f1d34db1e7abdf7624c334f11f305748ee370f6023561f868cd567201fb2e9"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          61,
+          2,
+          1,
+          33,
+          49,
+          57
+        ],
+        "lambda": 8,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 9,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 203,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "59418b8c8bb251b80ab70074df4fa4dcbad1f36279e060cf1a256a7ad2967b36"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 153,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "cdea98c3857d2a8fd6e20bf6a5e4b23afe262c76eb02f1e7d387fc2f27609b72"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          51,
+          11,
+          36,
+          18,
+          9,
+          37
+        ],
+        "lambda": 9,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 10,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 172,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "074cd7c879e229f0fb644c0311e6af7e8b65720c6ffabe1a7bb29dac8bf7ea8c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 156,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4c50b90999effc86599b6c97be7aed357c1d78f8a9e3d5c5318d97b692fe9606"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          26,
+          23,
+          42,
+          21,
+          43,
+          52
+        ],
+        "lambda": 10,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 11,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 212,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6fd46e715b99ccf4699d549b9bef4cc1edc487184f80c45936c987421c069bf4"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 166,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b4ed497f99de77deb74e327aa24de628533ccffa455bd72c4228e8fdeb00ae75"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          14,
+          9,
+          37,
+          51,
+          56,
+          28
+        ],
+        "lambda": 11,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 12,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 172,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "bf42be10e1f997d71c7cb16edac57c12c9949a141cae890e4342ca9c2bb7f3fc"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 142,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "944ad18391cfc6571732fb91dbd05163c62c17bc167b453d08a2d42247e96301"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          23,
+          61,
+          63,
+          62,
+          31,
+          46
+        ],
+        "lambda": 12,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 13,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 190,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a5afec0df75de389f37574ecb730b17bb76b8122d22be91561c4051ce0d0f8ad"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 160,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6adf01f77b08f7438ab847ba345aa1381844627f74219bf9e459ed173f8a949d"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          20,
+          30,
+          15,
+          38,
+          19,
+          40
+        ],
+        "lambda": 13,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 14,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 195,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "ca21a5fc15ff894ad7686df6cce3c989b00da8374a6f253d84225c49fd14c7cc"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 155,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d176e012d1fbae12804135f0951b7119eb53e26b2264c60478f46b602561b2a0"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          11,
+          47,
+          54,
+          27,
+          44,
+          22
+        ],
+        "lambda": 14,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 15,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 177,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b010864f89900cb5b8edbd2a759caf8d506c12acb0c67a3cbd567d6abe263846"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 161,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d9ebc7fec8a7cba1faa5e86ea42aee7cef637c73448ca8ae1678c680b4b57682"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          45,
+          26,
+          13,
+          39,
+          50,
+          25
+        ],
+        "lambda": 15,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 16,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 202,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d104a0caaaa67dfcd2df84d9d72bc66ae68ed619b66eeefa68ef692689de6ae7"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 140,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "91c3020089db9276b110056190d0c54571077457f9136427f4ccd9c74593c65e"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          63,
+          1,
+          33,
+          49,
+          57,
+          61
+        ],
+        "lambda": 16,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 17,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 170,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "75e22ae34a0bd68b09368333bb5c0ebcb6b8d1ca548549be2006ba73afc6de8e"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 154,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "5c313035b028e8c51182a2c21bac7251cdb8f7833ebe7d6dc68a4387f71d3465"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          27,
+          55,
+          58,
+          29,
+          47,
+          54
+        ],
+        "lambda": 17,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 18,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 185,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c3c3513ba9aefb953acd957fd1f829713dfb3edb2e5d0c97f72deea6933296f9"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 159,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "bd20a78de3e2e14f40828781c13cb77e5db246562fc2f5bb160510a48553fc51"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          56,
+          36,
+          18,
+          9,
+          37,
+          51
+        ],
+        "lambda": 18,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 19,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 177,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "aeccbb6fd28736432164b76209c7a177de648f5fe6451ba447790a14cadf8ff8"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 165,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1fa4672e1e7787f5d7c45a921efee8e4005367f932909039a7b4aec90e49f8c1"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          50,
+          43,
+          52,
+          26,
+          13,
+          39
+        ],
+        "lambda": 19,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 20,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 213,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "fb2087b30ec17115839f25e5f10290b54f3b17599fb8b8f3951cef16f1d6228b"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 157,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b5d0a75bfe5afb73c13d30d3bcc2238b18ecf8912ce931c44e5077998e2ba153"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          13,
+          42,
+          21,
+          43,
+          52,
+          26
+        ],
+        "lambda": 20,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 21,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 203,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "0c57efd29d0f6cbc542b1db4825f4ebdd73bc4a68bcd90f1b08227f3be33c710"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 175,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1823cc776d67a5456f930d94a00a20aabd29bfb64be879f7af2804c22d4eaa51"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          48,
+          40,
+          20,
+          10,
+          5,
+          35
+        ],
+        "lambda": 21,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 22,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 214,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "8a2c3e2f4385f9241b78e4596fe386b3e9306df817d0f387caff4bc9cd80ac18"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 168,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3d446f3e566f2efd6ac4833b9210633996708d88f672ee219c9f2a787e229aa1"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          7,
+          37,
+          51,
+          56,
+          28,
+          14
+        ],
+        "lambda": 22,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 23,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 192,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f44238aab8749404bbb03ac2cbfe78aeb6cfa17f2c17bfb2d586f9c30432904d"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 178,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b6a098ec9d98c7b8c1f0fc2cdbfee511b6ac565c2911dc65f8a8614e9b300d1d"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          12,
+          10,
+          5,
+          35,
+          48,
+          24
+        ],
+        "lambda": 23,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 24,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 201,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "70c21a535bd048e44e23dd39535a27d430837cb377d31d106d41e2eabf81ef66"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 145,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3adaa20e7e5742c3cfb95a712244bf6433f13b2e2bd43bbbd7d55165757f52e6"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          42,
+          63,
+          62,
+          31,
+          46,
+          23
+        ],
+        "lambda": 24,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 25,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 189,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "869f8be0ef7545e6a4f6df6f8f35a7cf6e8893db74b36b965f30e6361017892f"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 161,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b1335e84bef3dadd67b549777fd60dca9e372c06cdead0e353e8cd820fa2a7cb"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          38,
+          53,
+          59,
+          60,
+          30,
+          15
+        ],
+        "lambda": 25,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 26,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 230,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "246c8584b5348f8cd2f296f7f11a6623b8fcb1a74722eb575f842cce4c6b5ef3"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 164,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "cf512fd9fb279eb33c259885e2ca2239134bdc050cccfbe53d697d8cb4f15fe0"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          10,
+          15,
+          38,
+          19,
+          40,
+          20
+        ],
+        "lambda": 26,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 27,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 206,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "fd790b5dd281451dbc1f870b5be2e7507ac8f6ad5700aaaf3fe39d5ce341046c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 172,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "8fdc5f5d4b09664ba4b9c0cbbc91950eedf0d042f99533df4b5c5142cd56d02d"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          17,
+          56,
+          28,
+          14,
+          7,
+          34
+        ],
+        "lambda": 27,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 28,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 206,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "22116ddca90d495ba21e216460862e90b30c3d0ff3411c389b69ea3ed9df75ac"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 150,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1b1a7e1e70e975f8905ef3926753f9acc28f231b06aee726dd913d9891f50299"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          36,
+          54,
+          27,
+          44,
+          22,
+          11
+        ],
+        "lambda": 28,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 29,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 176,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4a913c7b8eaf4465c7624b21c9a3a45ecc96d8ad4c45552cd2542a3525a1e5ea"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 166,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b62813455b48f5aa9653fa20dbce00c69e1e51b0ebda7d15c919a65e934eedf0"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          59,
+          7,
+          34,
+          17,
+          41,
+          53
+        ],
+        "lambda": 29,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 30,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 217,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "029018a7222c1b987d7048c069eacc319a04952a1c1bc8c817a91488a7d71660"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 161,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e05646d91e38af63df166d9790c66e10bb18863e368c85bced32ae0962dc5ce9"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          55,
+          13,
+          39,
+          50,
+          25,
+          45
+        ],
+        "lambda": 30,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 31,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 211,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d8391b683745fcd647c2fbcbd160b24b522d6006ed63221989b3db1e2580013c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 169,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "271075dbcb5029e1b9f81d2ba63488603b15b42a1b727791c6944086cfd26261"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          3,
+          35,
+          48,
+          24,
+          12,
+          6
+        ],
+        "lambda": 31,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 32,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 229,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a4e243736bccb84aa864eb83b9f0915bf8c1954f02cb52541f86e9bfd714581c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 147,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d6417995bbe891ed310b404127b4f20dfb777e13fdf26b4fccd52ce8fd60604a"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          62,
+          33,
+          49,
+          57,
+          61,
+          63
+        ],
+        "lambda": 32,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 33,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 187,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "0cc0855d2d079571e3e3bd3d8d8b7a45b82437b46909fe354deb740c03364f4d"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 131,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "40613783fa1a5ef2eac4f3224af6a59e39ecfca59dba0d6a54e6411933687cbe"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          1,
+          32,
+          16,
+          8,
+          4,
+          2
+        ],
+        "lambda": 33,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 34,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 230,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "7df5b96d44bd08b57041195b65505e5d6963079c3d0a45ccebfe066d271844c0"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 160,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "ac596008e6610ee773fb0f8d66e1703e8fd083258a73dc599dceae31e3ef9598"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          44,
+          58,
+          29,
+          47,
+          54,
+          27
+        ],
+        "lambda": 34,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 35,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 216,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "64e161f8b7c4beaa4363166231274d03dd2ab269a5bf5754f33ccd3390cb17ee"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 148,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "649fda6f5d0dfdf88b089b8912b94770d5c783ba0ca400c670581a5240e0fc54"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          43,
+          31,
+          46,
+          23,
+          42,
+          21
+        ],
+        "lambda": 35,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 36,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 180,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "dffeb5b1656830ce2be3f6569bc4e27f8fc04a25cd9dbdb782f51be8069d871b"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 164,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "fe724d300a397ab5209123853a519f1b142e3585401f0a6822e80720949ad18b"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          28,
+          18,
+          9,
+          37,
+          51,
+          56
+        ],
+        "lambda": 36,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 37,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 196,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f7344bed11fa7331b0093e64c27bc80556bb62d23821cd750d479fcc5bf67c63"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 152,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "dcd808c168122ebfe521c4fbdf774e2f01583d48b482b71b2a969231a738126b"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          37,
+          22,
+          11,
+          36,
+          18,
+          9
+        ],
+        "lambda": 37,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 38,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 199,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "859737d56a7a4b6e5a8e9e98bcd452716a9c6ce4de68bfd9a0a49a23db3db1b3"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 169,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b6796bf77f8225012e8a980dc6365145aaa40c8a17bb30c56e99570d7b7d4f13"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          25,
+          52,
+          26,
+          13,
+          39,
+          50
+        ],
+        "lambda": 38,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 39,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 207,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "11df0b655c48349b40b8c4d8854a4e0789b11d3519b2943628a876d6ccd01c46"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 161,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d86eed5d11d923a9e0a194841bd831f8dc33bcfaec681f2150db6140febe68bf"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          40,
+          60,
+          30,
+          15,
+          38,
+          19
+        ],
+        "lambda": 39,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 40,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 196,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e086495fdbc23b1ef7d5ee8d60e9e3852035679e8569b14402db412e7f6d5c80"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 168,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "bf90fa46f4efa5a81669e1a468b6eed73743945ca543638dcef4de3f1a6c0c4b"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          39,
+          21,
+          43,
+          52,
+          26,
+          13
+        ],
+        "lambda": 40,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 41,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 174,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "7499aa672e839890206674dea8a629c48f6dbec6bff06dbc15b358c69c0c91af"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 154,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "7154cb7569936a4e7fb2a810daeade279ad6c8fb97d2a149c4e5b02347dc394a"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          54,
+          45,
+          55,
+          58,
+          29,
+          47
+        ],
+        "lambda": 41,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 42,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 223,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4ffce038af34e8b53ab87270e9553cd40bdc999f55a7e377bd8017e93df7b960"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 181,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "446e4d3f1cc68c2f078e1234dea3fc872759b4dbebc0584eae135687e8fbcecd"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          24,
+          20,
+          10,
+          5,
+          35,
+          48
+        ],
+        "lambda": 42,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 43,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 193,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "293d462988077ebce02b012dde301c7dd435c73d90630516fbaf1cde6569c841"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 171,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "85a10013fb6cef2282eb21ad5ac32d1c3c1c4873f9a75d7f232df0dacb2bc81a"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          35,
+          19,
+          40,
+          20,
+          10,
+          5
+        ],
+        "lambda": 43,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 44,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 189,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "7eddd36c86b26edcc49d16fba546f0586754639cfe28a9b8814d795dcde53909"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 173,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "610123b57a4ce00e6b738a781093c664674b3d4755e4fa32d09d44340f6a7e32"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          34,
+          51,
+          56,
+          28,
+          14,
+          7
+        ],
+        "lambda": 44,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 45,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 185,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d80d98a5f10ae7030ce6433d62307a3b9c63c52894e857f5df456e2c4c4adfbd"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 159,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "0513b2f2de92d7540c5cebb99465e76eaf278beaeec13411ae122ed571080c55"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          15,
+          41,
+          53,
+          59,
+          60,
+          30
+        ],
+        "lambda": 45,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 46,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 198,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "0ec8c9501771dc664e4f5d14fdab8d7d100ca271ada87ef93ee19d9b3c402460"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 178,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b375edb419e373e3e14cc587a64cb24b5fd179b2d7244899e71ce786aeb758d1"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          6,
+          5,
+          35,
+          48,
+          24,
+          12
+        ],
+        "lambda": 46,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 47,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 222,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3d8969c541328004bbb1d3da8a441fece55c66ddc2157732c5998520ec4de1d4"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 168,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4a7280fce616b34e5e3ae17b61e000933f14037c7db1662f1078642cba4ad520"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          53,
+          14,
+          7,
+          34,
+          17,
+          41
+        ],
+        "lambda": 47,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 48,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 179,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "918260b31049c8a76f946360f908b18198ba2912c572deedc674c521c2868a1e"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 145,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1d922cccbb2eff7c3a34ed7a2ded4861f6e51ddcda0d4ca9dee61fd6ecfa4188"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          21,
+          62,
+          31,
+          46,
+          23,
+          42
+        ],
+        "lambda": 48,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 49,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 205,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3c9cb0c68ed8505bf113776056e55391e83027e7a0d9917dda4e10d46bf27c9b"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 135,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "18ad7c5e1c7c0dc9b9e696050f4397252f88bde9625c1a800f7dca3ba17d2d76"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          2,
+          3,
+          32,
+          16,
+          8,
+          4
+        ],
+        "lambda": 49,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 50,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 10,
+        "operations": 208,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "80fc43a6d8d41b5b95696682b18bb48ee0f629a889afb769a0aaf91c1c9bd22d"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 160,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9f22b8ec8016dba63bd9d2d698b519aced5247f04c4d021c9c9d1c693a53c111"
+      },
+      "saved": 4,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          19,
+          59,
+          60,
+          30,
+          15,
+          38
+        ],
+        "lambda": 50,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 51,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 202,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "8a06327d590fdc52d8cfcc3e39cb0d87a8ffef83297a3de26d546a19eed3600e"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 150,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "8412dd120c1c5e2e2b5e67e51988f761bbc51bf252792df52ba2df3ca778e225"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          9,
+          44,
+          22,
+          11,
+          36,
+          18
+        ],
+        "lambda": 51,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 52,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 170,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b3bef4d105a4ae26d80870235b3f674ae55fd80a04252d3ae0c8d08d4cd61533"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 168,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "473c8fb97760c3396a766f0d60b83efe40f2e4a418ced3ef2021da0caed68764"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          5,
+          38,
+          19,
+          40,
+          20,
+          10
+        ],
+        "lambda": 52,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 53,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 170,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "467f713cbff9075e533c3ba428ec5d44fcdca3ac30f08f7b36794657621e8e21"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 150,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "5fc441decc4194292b8fd59ea176a8d85c55fb52b19e84177373d37ff5e9e03e"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          47,
+          25,
+          45,
+          55,
+          58,
+          29
+        ],
+        "lambda": 53,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 54,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 177,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "12924df4f321ff13450d52164f31a45992cc7c20590c33311ff57c342c00dcf3"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 171,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6521d358609897f7c50771a76505e2fd7ffe07cc9f39193bf53b5cda67294a33"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          41,
+          28,
+          14,
+          7,
+          34,
+          17
+        ],
+        "lambda": 54,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 55,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 189,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "0d06013da34a72bfd9a91f026a648fb5e0f38769b76c7efe0135f0a50e4b572c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 161,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "854ba9bf07214942806063a299ffe1ac1eb8a2d8cbe83f750ed5b57088f1a5fc"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          30,
+          17,
+          41,
+          53,
+          59,
+          60
+        ],
+        "lambda": 55,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 56,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 174,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a886fe2202ea4f6726bcf7fd5c72943b768cf83054cfe6c6dadc13191d3c68ea"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 154,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "ab627daf632abd57a5a98bb74dd7163da8a2046fa5e7e38891b9020cfbeba5a5"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          18,
+          27,
+          44,
+          22,
+          11,
+          36
+        ],
+        "lambda": 56,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 57,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 176,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c5c2f0bfd71e49c6eb91b41117a426fc312ffd4b8cdb48fa32615720c32e1e64"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 138,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c1127f70a34b9ec26b24e7bc0bc43a6035c68af154505f45b0e20ba12f0e48bd"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          4,
+          6,
+          3,
+          32,
+          16,
+          8
+        ],
+        "lambda": 57,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 58,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 173,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1b9919ee3213dfc31d86b591261f87278398b869b86dca02b24bf12d281c9a8c"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 165,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "ef46f0212ca568e4541cfb7bf3b0dee28dcf9c7a292cb41925d298e45d28b811"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          60,
+          34,
+          17,
+          41,
+          53,
+          59
+        ],
+        "lambda": 58,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 59,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 187,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "49ae1f76ce0520eeeba2893d480fb7be1b1548518b7674419b746b7243fe7376"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 157,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a54d054e22a027a74a1d9f476e7b7df8e5a17177db0bfe5534cefeb4fc14b424"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          29,
+          50,
+          25,
+          45,
+          55,
+          58
+        ],
+        "lambda": 59,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 60,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 167,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "29268fea10de0150e255cdecd73ea6246d1b8357b643c6480740f381512e5eeb"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 157,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "098db79f1305715cfb2286fa216f76fb02eae36b9e7463eec5ae94a4082258df"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          58,
+          39,
+          50,
+          25,
+          45,
+          55
+        ],
+        "lambda": 60,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 61,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 191,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "58a4fa813abf80751fe6c0754739f2d3856b4e6fba018ecc0f1cc185bbe906e5"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 145,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9f80ed0d0801c57898fad9e2fbcec5f313378c7989fcfe082e5a8005111729f8"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          8,
+          12,
+          6,
+          3,
+          32,
+          16
+        ],
+        "lambda": 61,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 62,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 8,
+        "operations": 188,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b92e8ad1f0f545edb430e40b66ecc58652795a5a369eab847d72b19d5d420f27"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 164,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b6625ca8655b71c507b9865591fb90d44181335ce46a2e49f5754c6d3dd29480"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          32,
+          48,
+          24,
+          12,
+          6,
+          3
+        ],
+        "lambda": 62,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 1,
+      "lam": 63,
+      "orbit_size": 1,
+      "baseline": {
+        "width": 13,
+        "T": 6,
+        "operations": 180,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e06f6411d72e60457768cc9ce0c2775ba4df63e34d8a6cec32781173d8ad71a3"
+      },
+      "candidate": {
+        "width": 13,
+        "T": 6,
+        "operations": 152,
+        "lanes": 8192,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "04d41fdeedb2e7051eeb7ea67cad458709fc86902a7fc3be091c1339791dffee"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "trace_dual_basis": [
+          16,
+          24,
+          12,
+          6,
+          3,
+          32
+        ],
+        "lambda": 63,
+        "subfield_embedding": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 1,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 218,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "db9fa2ca5378588b34f2daa8bbabc969942af0365e919b5e4eccb1ab7f0bba11"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 210,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "693e7d78510cacf117781557fa4abf739b874079e7a70b49bccec17b17c2567c"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          7,
+          5,
+          3
+        ],
+        "lambda": 1,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 2,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 212,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "fa9b76973d6a5907a5e9c89bb2631627c3e540cb437509fd919866c1c5e49315"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 196,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "06b98114a4c4c74a2dad811ce2bb01dce76635aa50c75dea0130918068b3742b"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          34,
+          35,
+          32
+        ],
+        "lambda": 2,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 3,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 12,
+        "operations": 238,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "506785188a97f669b4a44b40a34f3be596b54e8ac13ca67d544a336b0941d6af"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 209,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "301d67208ec581db2c88086b22163f58b777feb72610cabcc90a2c8d22c20ae6"
+      },
+      "saved": 3,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          60,
+          3,
+          1
+        ],
+        "lambda": 3,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 4,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 216,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "73af2b5ca9fc3b24fa8eae7e43fb6d30893d8ae75f96816c9fc2ce22afccdf5e"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 200,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "081442ca2ca8372828b7142ec5110cfbb70a7b4edc04b6359a46b8c663231670"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          17,
+          48,
+          16
+        ],
+        "lambda": 4,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 5,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 221,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "993904422d4ccd1d4ae1e84958777e4826e8e6f5c655e7cc07a7ab5c1dc0ce1c"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 213,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "1e47d6e62dded50fb227a16ec453d628b30893c29cc21f5345f7319017860dd9"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          20,
+          1,
+          62
+        ],
+        "lambda": 5,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 6,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 271,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9e06c54dc966e8490ef0b76d3ef7462101b4e753d79abaf465de2814206aacac"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 209,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b03c445dc5a75f4e6867cfcb3a861f2d4f37a8ee98236a983d374c7d04841d57"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          30,
+          32,
+          33
+        ],
+        "lambda": 6,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 7,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 274,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d2e45b8d4e98de49965d116771ee7bf4c0361f4444e86436d5a667e55bd76f81"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 208,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e0337905dd472e79639f1efbf5766678a49bafb47f2107e23113292bad68e76d"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          1,
+          26,
+          55
+        ],
+        "lambda": 7,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 8,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 212,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6c68143c82abe4fdcdb3b6f0d56895b657f45264436b352da1bba76882c3713a"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 200,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "eec277e05e14d38ad518734ce816bfc3b708147b73b1bbfaba1bfe3e8d009091"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          41,
+          24,
+          8
+        ],
+        "lambda": 8,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 9,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 275,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c7746f32c9c415bad76802ef28c78d604114aa7e76d5aecdeafa631d007567b2"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 213,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "e985e010ee1b3cb9917089a257709ed1bfc58a041c0d784979f37cc13ae38de2"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          62,
+          55,
+          44
+        ],
+        "lambda": 9,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 10,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 223,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "ae2ffe6ea3b751bbef3b6d3a09fe46be356f3478bb3c52c37dad7df66ecd2af2"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 223,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "5003a4fd689fe1e42713d2e0a51a88c7a2e809ea8cd09a7553dbf854a152a308"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          10,
+          33,
+          31
+        ],
+        "lambda": 10,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 11,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 272,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b03167b5c4ba7d67fc141124c50c5b52c500e7321875075d1222f07e9bca4c33"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 226,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a9c03000f4acaf29530d7a19851eab51a4afe8223bcbd56a4cf687df3e9a8c39"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          23,
+          47,
+          36
+        ],
+        "lambda": 11,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 12,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 205,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c6efb6689cc797a27882639af84c53d268c0dddb233d32c957dbb716dce19fa7"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 209,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "399c2daf54a8b7cc3734e0f46d4adb82ea98106083c0771cca0bf9d992197616"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          15,
+          16,
+          49
+        ],
+        "lambda": 12,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 15,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 213,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9be609789532845902d31e7d0396aa03e22b844bb455e85c4220f4fa3b01af18"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 221,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3d7d8f1d8e9b9fa712a3d91a49ba8e840899a6c784e47048a4c1340f9e23cacf"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          12,
+          62,
+          43
+        ],
+        "lambda": 15,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 16,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 273,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "abdd9d4d58a7123a7894f74a1e944f25ff32008b5962700026f857d24cfe4734"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 207,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "fd3f24c533a07968b8adb789856eb0b9bce24c03d235ead85f4a9140093a6af5"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          53,
+          12,
+          4
+        ],
+        "lambda": 16,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 19,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 221,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f608e295eee6e8b82bc4eddea20da64ee956afcc20e405e18ae420c94fa6a169"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 229,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "37e4a00efe25d9bc84b706e5892e8413e05f7d40de2d9006442c0017088a9f79"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          48,
+          61,
+          42
+        ],
+        "lambda": 19,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 21,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 12,
+        "operations": 238,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d44c60d4f361b11a46c58b6afddee02f4a7f9c1c31b16b605ce56c2541cd5b25"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 205,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "45ff4d2623da135f8e2176c5f179973d298e476cdd0248fe6f705c733467d23f"
+      },
+      "saved": 3,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          44,
+          41,
+          38
+        ],
+        "lambda": 21,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 22,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 12,
+        "operations": 250,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9cf3323e405edd2b605fdc4f289c97b0d0736c1db83380efcd85f7457f040887"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 233,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "28d1a1fc38830d0761a6cf24523bf26e0fd912c89649a5d75f478f0893c71ed7"
+      },
+      "saved": 3,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          42,
+          54,
+          18
+        ],
+        "lambda": 22,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 24,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 12,
+        "operations": 247,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b56a6f4b73603c6dc14be5046c1f343af9bb6fdcd404be8c6921e5db59272565"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 206,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "93ca434da52b1b905c3c96f9b0261dcce2da5466c5c7ebb51f663a50a8dfb704"
+      },
+      "saved": 3,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          38,
+          8,
+          57
+        ],
+        "lambda": 24,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 27,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 12,
+        "operations": 249,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "7e19d0c85829a2be1bd29ffb566c91d226eef86323969aae80f30ac348f06ab3"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 228,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "2f6ff24ffc9857cccf03c7443683c9ff7d6880f1f5186908df9dd795c559a110"
+      },
+      "saved": 3,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          43,
+          44,
+          37
+        ],
+        "lambda": 27,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 29,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 9,
+        "operations": 214,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d10325e0bfe8b4553c9e3aadd93f3b9338090831410b9c8a02edfd08cc512bd5"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 214,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "eb47fff2f51dd15233a7d551391fd7558acc5c955830ae7c2b9a6bf71ea653b5"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          13,
+          36,
+          28
+        ],
+        "lambda": 29,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 2,
+      "lam": 30,
+      "orbit_size": 3,
+      "baseline": {
+        "width": 14,
+        "T": 15,
+        "operations": 276,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "b6c1237716aba25596cc986b5071719aa9d5bc12bf3a51e226bd4ee21a464ddf"
+      },
+      "candidate": {
+        "width": 14,
+        "T": 9,
+        "operations": 222,
+        "lanes": 16384,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f09aa18a0e04afb780a0c78c2a849ea5fa651b033904f257b730329e7d14a8b8"
+      },
+      "saved": 6,
+      "certificate": {
+        "basis": [
+          1,
+          2,
+          4
+        ],
+        "trace_dual_basis": [
+          6,
+          31,
+          52
+        ],
+        "lambda": 30,
+        "subfield_embedding": [
+          0,
+          1,
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 1,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 12,
+        "operations": 271,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "6ca74860c3bbccc2ae37cdcf8b5a410f5badb7914e14c69ffc03d6b364ab0a57"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 263,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "c05db6bc7ad2d592bcfa2cd130443eb32de985b29385c9f61c7f62d92baced12"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          45,
+          22
+        ],
+        "lambda": 1,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 2,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 275,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "8355ee4a24fc66ad370466b36bba6cdcaec988db2c28b3c3c4a9b376df6e6616"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 269,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "aea0a59c6831071aff7bfcaf6ab10a6c7590781a8e98f51784c7808b8800d5fa"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          55,
+          11
+        ],
+        "lambda": 2,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 3,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 12,
+        "operations": 252,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "65a16c0c2a01d5049a2dd89efbb1a769c864bb5f4227fdc982428347ecbcbe6f"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 250,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "d36162eed3ccd06583a12e5f15d4f5ce913f0a4191f520038572f0cc3a25f146"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          27,
+          51
+        ],
+        "lambda": 3,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 4,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 272,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "365b49e634e2681959e3e53f9671dbee093a7ac4ade0c79673d5d58036cc4133"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 272,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "46da9c1e89057a40929bd93768c002866d7c28087bfef5a2a219372511a3a598"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          58,
+          36
+        ],
+        "lambda": 4,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 5,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 12,
+        "operations": 247,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "22fb7ce61ef09dc057fb288f705bacea00a252836af3e9f4e15ce839326a8325"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 255,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "f381e1e5d15eaf2143ceaa72748ab5af98aa547682cb9caea7f5a4318aaa8229"
+      },
+      "saved": 0,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          9,
+          17
+        ],
+        "lambda": 5,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 6,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 289,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "a58a6a09e991677c83aec7466b01037f13fe8bbd26ddad98f914b94f6435feb2"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 251,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4bdbfe31e96366a806a384f29f9d72d15f26a84220c6ecb118c0af94e3169943"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          44,
+          56
+        ],
+        "lambda": 6,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 7,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 294,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "9a20901d75165e2efa17c7919477111a2a09a7864ad6b8b760476ca0ab6a2233"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 254,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "20e973a1e77be1fe0fbd53439b552e9283646dc620dcc9633525b2e2393b263a"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          15,
+          48
+        ],
+        "lambda": 7,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 9,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 278,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "203f6cd252a190ab8865ec2b66368aba51ff04e08fd3794eb8e748516634a1f0"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 248,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "be17f053c0ac8c8b867033fa5e582337afed9323c2208363dd86a4d1641bd99a"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          5,
+          16
+        ],
+        "lambda": 9,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "lam": 10,
+      "orbit_size": 7,
+      "baseline": {
+        "width": 15,
+        "T": 14,
+        "operations": 284,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "4fbc8b4783243ac04bfbde232bd9d6a698525b70dbbb9a28fa8f7ec68e37cff3"
+      },
+      "candidate": {
+        "width": 15,
+        "T": 12,
+        "operations": 254,
+        "lanes": 32768,
+        "errors": 0,
+        "phase_errors": 0,
+        "sha256": "3aea1982a074b1e31a20306b3ad9e4f813d9f203817026333d83a8b7ac0be7b8"
+      },
+      "saved": 2,
+      "certificate": {
+        "basis": [
+          1,
+          2
+        ],
+        "trace_dual_basis": [
+          37,
+          41
+        ],
+        "lambda": 10,
+        "subfield_embedding": [
+          0,
+          1,
+          14,
+          15,
+          23,
+          22,
+          25,
+          24
+        ]
+      }
+    }
+  ]
+}

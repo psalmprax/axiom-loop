@@ -1,0 +1,203 @@
+{
+  "complete_decoder_promoted": false,
+  "controls": [
+    {
+      "kind": "cancel",
+      "scan": "ops 5 considered 1 candidate_comparisons 1 cancels 1 merges 0 sinks 0 T saving 2 longest 2"
+    },
+    {
+      "kind": "merge",
+      "scan": "ops 4 considered 1 candidate_comparisons 1 cancels 0 merges 1 sinks 0 T saving 1 longest 1"
+    },
+    {
+      "kind": "fanout",
+      "scan": "ops 5 considered 1 candidate_comparisons 1 cancels 0 merges 1 sinks 0 T saving 1 longest 2"
+    },
+    {
+      "kind": "sink",
+      "scan": "ops 4 considered 1 candidate_comparisons 0 cancels 0 merges 0 sinks 1 T saving 1 longest 1"
+    },
+    {
+      "kind": "mixed",
+      "scan": "ops 4 considered 1 candidate_comparisons 0 cancels 0 merges 1 sinks 0 T saving 1 longest 1"
+    },
+    {
+      "kind": "phase_merge",
+      "scan": "ops 4 considered 1 candidate_comparisons 1 cancels 0 merges 1 sinks 0 T saving 1 longest 1"
+    }
+  ],
+  "native_controls": [
+    {
+      "kind": "cancel",
+      "matched_signed": true,
+      "new_T_total": 0,
+      "old_T_total": 256,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "cancel",
+      "matched_signed": true,
+      "new_T_total": 0,
+      "old_T_total": 256,
+      "seed": 456,
+      "shots": 128
+    },
+    {
+      "kind": "merge",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "merge",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 456,
+      "shots": 128
+    },
+    {
+      "kind": "fanout",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "fanout",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 456,
+      "shots": 128
+    },
+    {
+      "kind": "sink",
+      "matched_signed": true,
+      "new_T_total": 0,
+      "old_T_total": 128,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "sink",
+      "matched_signed": true,
+      "new_T_total": 0,
+      "old_T_total": 128,
+      "seed": 456,
+      "shots": 128
+    },
+    {
+      "kind": "phase_merge",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "phase_merge",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 456,
+      "shots": 128
+    },
+    {
+      "kind": "mixed",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 123,
+      "shots": 128
+    },
+    {
+      "kind": "mixed",
+      "matched_signed": true,
+      "new_T_total": 128,
+      "old_T_total": 256,
+      "seed": 456,
+      "shots": 128
+    }
+  ],
+  "passed": true,
+  "scans": {
+    "cost52": {
+      "ccx": {
+        "candidate_rows": 0,
+        "scan": "ops 49659995 checks 1112823 disjoint wins 0 cancel 0 share 0 merge 0 static T saved 0",
+        "tsv_sha256": "ef3670f91ebe95d48cb17cbd0c2fa0dd4deabf1e21811bd21dcb476da6fd3fe2"
+      },
+      "mixed": {
+        "candidate_rows": 0,
+        "scan": "ops 49659995 considered 325330 candidate_comparisons 22682386 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "phase": {
+        "candidate_rows": 0,
+        "scan": "ops 49659995 considered 7994 candidate_comparisons 216 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "relation": {
+        "candidate_rows": 0,
+        "scan": "ops 49659995 T scanned 333324 drop 0 linear 0 static T saved 0 nonlinear_atoms 340602 expr_ids 603025 total_atoms 4345892",
+        "tsv_sha256": "c2734c782ec37a8de8bb814b03e51bcc96cc6e08c69232331d7c3ceca34689c0"
+      }
+    },
+    "cost58": {
+      "ccx": {
+        "candidate_rows": 0,
+        "scan": "ops 49659761 checks 1112948 disjoint wins 0 cancel 0 share 0 merge 0 static T saved 0",
+        "tsv_sha256": "ef3670f91ebe95d48cb17cbd0c2fa0dd4deabf1e21811bd21dcb476da6fd3fe2"
+      },
+      "mixed": {
+        "candidate_rows": 0,
+        "scan": "ops 49659761 considered 325372 candidate_comparisons 22682380 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "phase": {
+        "candidate_rows": 0,
+        "scan": "ops 49659761 considered 7946 candidate_comparisons 0 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "relation": {
+        "candidate_rows": 0,
+        "scan": "ops 49659761 T scanned 333318 drop 0 linear 0 static T saved 0 nonlinear_atoms 340548 expr_ids 602953 total_atoms 4346102",
+        "tsv_sha256": "c2734c782ec37a8de8bb814b03e51bcc96cc6e08c69232331d7c3ceca34689c0"
+      }
+    },
+    "r39plus": {
+      "ccx": {
+        "candidate_rows": 0,
+        "scan": "ops 161250044 checks 863490 disjoint wins 0 cancel 0 share 0 merge 0 static T saved 0",
+        "tsv_sha256": "ef3670f91ebe95d48cb17cbd0c2fa0dd4deabf1e21811bd21dcb476da6fd3fe2"
+      },
+      "mixed": {
+        "candidate_rows": 0,
+        "scan": "ops 161250044 considered 310734 candidate_comparisons 21164676 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "phase": {
+        "candidate_rows": 0,
+        "scan": "ops 161250044 considered 6473 candidate_comparisons 30366 cancels 0 merges 0 sinks 0 T saving 0 longest 0",
+        "tsv_sha256": "36df7cf5bc3b3cfee8608983c63f0667bb906a9f358bb51f38491adb1cc31935"
+      },
+      "relation": {
+        "candidate_rows": 0,
+        "scan": "ops 161250044 T scanned 317207 drop 0 linear 0 static T saved 0 nonlinear_atoms 322700 expr_ids 629719 total_atoms 5625229",
+        "tsv_sha256": "c2734c782ec37a8de8bb814b03e51bcc96cc6e08c69232331d7c3ceca34689c0"
+      }
+    }
+  },
+  "scope": "bounded full-stream affine/dual-frame nonlinear candidate search; native matched signed synthetic local controls; candidate rows are proposals, not admitted full-circuit improvements",
+  "sources": {
+    "cost52": "69125120a53eb04af8608ce6626d51e6113b1404700ccb1cded67519147945df",
+    "cost58": "66927a3a273f74a9ae43ee24be2f00cc3547c25e9c6b34644fe401d78c192f7b",
+    "kickmix": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e",
+    "r39plus": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09"
+  }
+}

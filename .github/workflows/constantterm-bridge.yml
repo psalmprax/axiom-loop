@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'research/constantterm_bridge/**'
+      - 'research/langlands_ccx/**'
+      - 'docs/langlands_ccx/**'
       - 'tests/test_constantterm*.py'
       - 'docs/constantterm_r1/**'
       - '.github/workflows/constantterm-bridge.yml'
@@ -11,6 +13,8 @@ on:
     branches: [stage]
     paths:
       - 'research/constantterm_bridge/**'
+      - 'research/langlands_ccx/**'
+      - 'docs/langlands_ccx/**'
       - 'tests/test_constantterm*.py'
       - 'docs/constantterm_r1/**'
       - '.github/workflows/constantterm-bridge.yml'
@@ -61,7 +65,7 @@ jobs:
           lean --version
           (cd "$RUNNER_TEMP/ct-stage" && bash scripts/test_langlands.sh)
           mkdir -p "$RUNNER_TEMP/ct-lean"
-          for src in research/constantterm_bridge/*.lean; do
+          for src in research/constantterm_bridge/*.lean research/langlands_ccx/bank/CCXDescent.lean; do
             lean -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/ct-lean/$(basename "$src").log"
             if grep -Fq sorryAx "$RUNNER_TEMP/ct-lean/$(basename "$src").log"; then exit 1; fi
           done
@@ -85,6 +89,7 @@ jobs:
           # bare stage adapter module names. Isolate their import caches.
           python -m pytest -q tests/test_constantterm*.py
           python -m pytest -q research/constantterm_bridge/test_motives.py
+          python -m pytest -q research/langlands_ccx/bank/test_ccx_descent.py research/langlands_ccx/rank/test_langlands_frob_rank.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
