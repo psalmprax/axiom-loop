@@ -10,7 +10,7 @@
 #include "memory.c"
 #include "storage.c"
 #include "input.c"
-#include "desktop.c"
+#include "desktop_fhd.c"
 
 static DesktopState state;
 static NxProcess processes[NX_JOBS];
@@ -18,22 +18,24 @@ static unsigned ready_marker,dirty,checkpoint_final;
 static uint64_t last_draw;
 static NxJob *job(unsigned i){return (NxJob*)(uintptr_t)processes[i].data;}
 static void serial_num(uint64_t v){char b[32];unsigned n=0;do{b[n++]=(char)('0'+v%10);v/=10;}while(v);char c[2]={0,0};while(n){c[0]=b[--n];serial(c);}}
-static void report_job(unsigned i){NxJob *j=job(i);serial("NX02:JOB_DONE:");serial_num(i);serial(":");serial_num(j->done);serial(":");serial_num(j->counts[0]);serial(":");serial_num(j->counts[1]);serial(":");serial_num(j->hash);serial(":");serial_num(j->exp);serial("\r\n");}
+static void report_job(unsigned i){NxJob *j=job(i);serial("NX02:JOB_DONE:");serial_num(i);serial(":");serial_num(j->done);serial(":");serial_num(j->counts[0]);serial(":");serial_num(j->counts[1]);serial(":");serial_num(j->hash);serial(":");serial_num(j->exp);serial("\r\n");serial("NX02:COUNTS:");serial_num(i);serial(":");serial_num(j->outcomes);for(unsigned n=0;n<j->outcomes;n++){serial(":");serial_num(j->counts[n]);}serial("\r\n");}
 static void preset(unsigned i){const NxJob *p=i==0?&preset_stream_10m:i==1?&preset_entangle:&preset_phase;copy_bytes(job(i),p,sizeof(*p));job(i)->cookie=processes[i].canary;}
 static void reset_jobs(void){for(unsigned i=0;i<NX_JOBS;i++)preset(i);state.completed=0;state.paused=0;state.restored=0;state.active=0;checkpoint_final=0;dirty=1;serial("NX02:RERUN\r\n");}
 static int checkpoint(void){if(!state.storage_ok)return 0;if(save_job(job(0),&state.checkpoint_seq)){serial("NX02:CHECKPOINT_SAVED:");serial_num(state.checkpoint_seq);serial(":");serial_num(job(0)->done);serial("\r\n");dirty=1;return 1;}state.storage_ok=0;dirty=1;serial("NX02:CHECKPOINT_FAILED\r\n");return 0;}
 static void recover(void){if(!state.storage_ok)return;uint64_t seq=recover_job(job(0));if(seq){state.checkpoint_seq=seq;state.restored=1;state.paused=0;checkpoint_final=0;dirty=1;serial("NX02:RECOVERED:");serial_num(seq);serial(":");serial_num(job(0)->done);serial("\r\n");}}
 static void keyboard(unsigned sc){
     if(sc>=2&&sc<=6){state.view=sc-2;state.overlay=0;serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
-    else if(sc==0x13)reset_jobs();else if(sc==0x19)state.paused=!state.paused;else if(sc==0x1f)checkpoint();else if(sc==0x26)recover();else if(sc==0x14){state.overlay=!state.overlay;serial(state.overlay?"NX02:WINDOW_OPEN\r\n":"NX02:WINDOW_CLOSED\r\n");}else if(sc==1){state.overlay=0;serial("NX02:WINDOW_CLOSED\r\n");}else return;
+    else if(sc==0x1e||sc==0x30||sc==0x2e){state.selected_job=sc==0x1e?0:sc==0x30?1:2;state.view=1;state.overlay=0;serial("NX02:JOB_VIEW:");serial_num(state.selected_job);serial("\r\n");}
+    else if(sc==0x13)reset_jobs();else if(sc==0x19){state.paused=!state.paused;serial(state.paused?"NX02:PAUSED\r\n":"NX02:RESUMED\r\n");}else if(sc==0x1f)checkpoint();else if(sc==0x26)recover();else if(sc==0x14){state.overlay=!state.overlay;serial(state.overlay?"NX02:WINDOW_OPEN\r\n":"NX02:WINDOW_CLOSED\r\n");}else if(sc==1){state.overlay=0;serial("NX02:WINDOW_CLOSED\r\n");}else return;
     dirty=1;
 }
 static void click_at(unsigned sx,unsigned sy){
-    if(!screen.width||!screen.height)return;
-    unsigned x=(unsigned)((uint64_t)sx*CW/screen.width),y=(unsigned)((uint64_t)sy*CH/screen.height);serial("NX02:MOUSE_CLICK\r\n");
-    if(state.overlay){if(x>=1023&&x<=1080&&y>=183&&y<=228)keyboard(1);return;}
-    if(x>=14&&x<214&&y>=126&&y<396){unsigned i=(y-126)/54;if(i<5)keyboard(i+2);}
-    else if(y>=67&&y<=103&&x>=1035&&x<1138)keyboard(0x19);else if(y>=67&&y<=103&&x>=1148&&x<1247)keyboard(0x13);else if(y>=755&&y<=791&&x>=884&&x<=984)keyboard(0x1f);else if(y>=755&&y<=791&&x>=995&&x<=1097)keyboard(0x26);else if(y>=755&&y<=791&&x>=1108&&x<=1247)keyboard(0x14);
+    unsigned x,y;if(!nx_pointer(sx,sy,&x,&y))return;serial("NX02:MOUSE_CLICK\r\n");
+    if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)keyboard(1);return;}
+    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+5*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<5&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    else if(state.view==1&&y>=190&&y<242&&x>=MAIN&&x<MAIN+930){unsigned i=(x-MAIN)/310;if(i<3&&(x-MAIN)%310<294)keyboard(i==0?0x1e:i==1?0x30:0x2e);}
+    else if(y>=88&&y<=136&&x>=1578&&x<1720)keyboard(0x19);else if(y>=88&&y<=136&&x>=1734&&x<1880)keyboard(0x13);
+    else if(y>=1025&&y<=1073&&x>=1400&&x<=1545)keyboard(0x1f);else if(y>=1025&&y<=1073&&x>=1558&&x<=1703)keyboard(0x26);else if(y>=1025&&y<=1073&&x>=1716&&x<=1880)keyboard(0x14);
 }
 static void scheduler_step(void){
     if(state.paused)return;
@@ -83,7 +85,7 @@ static void run_desktop(void){
     NxProcess probe=make_process();NxJob *p=(NxJob*)(uintptr_t)probe.data;p->kind=3;
     if(invoke(&probe)!=-14)nx_panic("kernel read not isolated");state.faults++;serial("NX02:RING3_KERNEL_READ_BLOCKED\r\n");
     if(nx_nx){p->kind=4;if(invoke(&probe)!=-14)nx_panic("NX fault not isolated");state.faults++;serial("NX02:RING3_NX_BLOCKED\r\n");}
-    rust_sparse_probe();
+    rust_sparse_probe();state.sparse_verified=1;
     serial("NX02:ISOLATED_USER_JOBS\r\n");
     input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");
     state.nx_enabled=nx_nx;state.mouse_present=mouse_enabled;dirty=1;
@@ -96,12 +98,34 @@ static void run_desktop(void){
         if(state.completed==NX_JOBS||state.paused)__asm__ volatile("hlt");
     }
 }
+/* Select a genuine firmware-supported high-resolution GOP mode before exit.
+ * Legacy v0.1 firmware handshake remains unchanged. Query allocations are
+ * released via the UEFI FreePool slot, then capture_display validates mapping. */
+static void select_display_v02(BootServices*b){
+    Gop*g=0;if(EFI_ERROR(b->locate_protocol(&gop_guid,0,(void**)&g))||!g||!g->mode||!g->query||!g->set||!b->before_exit[1])return;
+    status_t (EFI *query)(Gop*,uint32_t,uint64_t*,ModeInfo**)=(void*)g->query;
+    status_t (EFI *set)(Gop*,uint32_t)=(void*)g->set;
+    status_t (EFI *release)(void*)=(void*)b->before_exit[1];
+    unsigned best=g->mode->mode;uint64_t best_score=0;
+    for(unsigned m=0;m<g->mode->max_mode&&m<256;m++){
+        uint64_t bytes=0;ModeInfo*i=0;if(EFI_ERROR(query(g,m,&bytes,&i))||!i)continue;
+        if(bytes>=sizeof(ModeInfo)&&i->format<=1&&i->width>=640&&i->width<=1920&&i->height>=400&&i->height<=1080&&i->stride>=i->width){
+            uint64_t score=(uint64_t)i->width*i->height;
+            if(i->width*9u==i->height*16u)score+=UINT64_C(10000000);
+            if(score>best_score){best_score=score;best=m;}
+        }
+        release(i);
+    }
+    if(best_score&&best!=g->mode->mode)set(g,best);
+}
 status_t EFI efi_main(void *image,SystemTable *st){
     serial_init();serial("NEXUS:EFI_ENTRY\r\n");
     if(!st||st->hdr.signature!=UINT64_C(0x5453595320494249)||st->hdr.size<sizeof(SystemTable)||!st->boot)return EFI_INVALID_PARAMETER;
     BootServices *b=st->boot;if(b->hdr.signature!=UINT64_C(0x56524553544f4f42)||b->hdr.size<offsetof(BootServices,locate_protocol)+sizeof(void*))return EFI_INVALID_PARAMETER;
     if(EFI_ERROR(b->set_watchdog(0,0,0,0)))return EFI_INVALID_PARAMETER;
+    select_display_v02(b);
     capture_display(b);
+    serial("NX02:GOP:");serial_num(screen.width);serial(":");serial_num(screen.height);serial("\r\n");
     arena_base=UINT64_C(0xffffffff);nx_pool=UINT64_C(0xffffffff);
     if(EFI_ERROR(b->allocate_pages(1,2,ARENA_PAGES,&arena_base))||!arena_base||arena_base%PAGE)return EFI_INVALID_PARAMETER;
     if(EFI_ERROR(b->allocate_pages(1,2,NX_POOL_PAGES,&nx_pool))||!nx_pool||nx_pool%PAGE)return EFI_INVALID_PARAMETER;

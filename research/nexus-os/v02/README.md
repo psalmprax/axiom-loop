@@ -38,3 +38,13 @@ The latter performs one billion independent logical slots (25 million width-40 p
 Full native V4 and arbitrary application/CPython loading; general process/virtual-memory management, preemptive scheduling and security audit; general desktop window manager; actual VMware boot; network-distributed execution; actual GPU/QPU integration and physical measurements; benchmark comparisons with equivalent classical algorithms. Existing hosted V4 GPU paths are preserved but not a native driver.
 
 Hosted verification: [native v0.2 workflow](https://github.com/psalmprax/axiom-loop/actions/workflows/nexus-os-v02.yml).
+
+## FHD mission control (native compositor refresh)
+
+The guest now prefers a **1920x1080** graphics output protocol mode at UEFI startup, with 16:9 priority and bounded fallback modes. The renderer draws a real 1920x1080 framebuffer with an OFL Inter / DejaVu Sans Mono antialiased atlas. Smaller firmware modes are letterboxed and bilinearly filtered; the identical viewport drives pointer hit-testing. This is a startup mode preference, not a dynamic-resize or VMware graphics driver. The existing renderer source is preserved; `desktop_fhd.c` is the active native compositor.
+
+- Five workspaces plus an overlay; actual source-derived gate trace with explicit GHZ fanout folding. Circuit tab A/B/C selects GHZ, Bell or phase job and displays all actual terminal outcomes. The chart compares observed finite-grid counts to the rounded ideal cyclotomic probabilities. No invented measurements.
+- Independent stream slots = preparations times template width, **not** simultaneously coherent qubits. The 40-wire GHZ preset and separate successful bounded 64-wire Rust sparse probe are explicitly distinct. No physical QPU, GPU backend or hardware QEC validation is claimed.
+- Keyboard and mouse controls remain native. Keys 1–5 switch workspace, A–C select circuit job, P pause/resume, R rerun, S save, L recover, T console and Esc close. The console is a read-only status view; the source panel is not an editor.
+- `test_desktop.c` executes the real compositor and native preset math on the host for FHD/fallback visual preflight. It is not a VM boot. Hosted QEMU acceptance captures all five actual guest workspaces, the three circuit jobs, modal console, semantic mouse navigation, recovery, full native distributions, and original Rust isolation/checkpoint tests. VMware VMX and VMDK packaging is provided; actual VMware execution is not validated.
+- Regenerate font atlas with `python tools/font.py kernel/font.b64 --base64-gzip --interdir <Inter-font-directory> --monodir <DejaVu-font-directory>` from this directory. Inter OFL and DejaVu licensing are supplied separately.

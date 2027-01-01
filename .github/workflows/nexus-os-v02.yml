@@ -64,6 +64,12 @@ jobs:
           python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
+      - name: Native compositor host QA and fallback viewport
+        run: |
+          mkdir -p "$RUNNER_TEMP/nx02-host-preflight"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -DNX_HOST -I"$RUNNER_TEMP/nx02-build" research/nexus-os/v02/kernel/test_desktop.c research/nexus-os/v02/kernel/user.c "$RUNNER_TEMP/nx02-build/assets.o" -o "$RUNNER_TEMP/nx02-desktop-tests"
+          "$RUNNER_TEMP/nx02-desktop-tests" "$RUNNER_TEMP/nx02-host-preflight" | tee "$RUNNER_TEMP/nx02-evidence/host-renderer-preflight.log"
+          cp "$RUNNER_TEMP/nx02-host-preflight/fallback-1280x800.ppm" "$RUNNER_TEMP/nx02-evidence/host-renderer-fallback-1280x800.ppm"
       - name: Rust freestanding sparse executor and linked-byte reference
         run: |
           rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/sparse.rs -o "$RUNNER_TEMP/sparse-tests"

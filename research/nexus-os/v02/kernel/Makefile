@@ -31,7 +31,7 @@ $(BUILD)/assets.o: $(BUILD)/assets.S
 $(BUILD)/arch.o: arch.S
 	mkdir -p $(BUILD)
 	$(CC) -c $< -o $@
-$(BUILD)/kernel.o: kernel.c memory.c storage.c input.c desktop.c platform.h desktop.h journal.h abi.h ../../kernel/boot.c $(BUILD)/generated_programs.h
+$(BUILD)/kernel.o: kernel.c memory.c storage.c input.c desktop_fhd.c platform.h desktop.h journal.h abi.h ../../kernel/boot.c $(BUILD)/generated_programs.h
 	$(CC) $(CFLAGS) -I$(BUILD) -c $< -o $@
 $(BUILD)/BOOTX64.EFI: $(BUILD)/kernel.o $(BUILD)/arch.o $(BUILD)/assets.o
 	$(LD) -mi386pep --subsystem 10 --image-base 0x400000 --enable-reloc-section --no-insert-timestamp -e efi_main -o $@ $^
