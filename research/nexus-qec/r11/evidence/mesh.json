@@ -1,0 +1,257 @@
+{
+  "scope": "counterfactual square mesh native nearest-neighbor CX with independent bridge and record checks; nominal analytic profile and correlated stress; not a device",
+  "rows": [
+    {
+      "code": "rotated",
+      "basis": "x",
+      "mapping": {
+        "side": 5,
+        "physical_sites": 17,
+        "cx": 120,
+        "mapping": [
+          8,
+          2,
+          22,
+          6,
+          12,
+          16,
+          10,
+          13,
+          19,
+          3,
+          17,
+          11,
+          14,
+          7,
+          21,
+          5,
+          18
+        ],
+        "budget": 16000
+      },
+      "resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 1085,
+        "duration_ns": 23130,
+        "idle_qubit_ns": 279800,
+        "H": 46,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 1404,
+        "CX": 120,
+        "layers_CX": 69,
+        "M": 33,
+        "layers_M": 4
+      },
+      "file": "mesh-rotated-x.stim",
+      "sha256": "1e26d769fcaa0aca3cb512eb4118a1f8ca7121ba5be4c1fc92d13904918d17c8",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 311855,
+          "failures": 464,
+          "invalid_syndromes": 0,
+          "upper95": 0.2423069872885212
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 311956,
+          "failures": 691,
+          "invalid_syndromes": 0,
+          "upper95": 0.3549970505856714
+        }
+      ]
+    },
+    {
+      "code": "rotated",
+      "basis": "z",
+      "mapping": {
+        "side": 5,
+        "physical_sites": 17,
+        "cx": 120,
+        "mapping": [
+          8,
+          2,
+          22,
+          6,
+          12,
+          16,
+          10,
+          13,
+          19,
+          3,
+          17,
+          11,
+          14,
+          7,
+          21,
+          5,
+          18
+        ],
+        "budget": 16000
+      },
+      "resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 1086,
+        "duration_ns": 23095,
+        "idle_qubit_ns": 279835,
+        "H": 28,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 1387,
+        "CX": 120,
+        "layers_CX": 69,
+        "M": 33,
+        "layers_M": 4
+      },
+      "file": "mesh-rotated-z.stim",
+      "sha256": "a4b2e7b2d63da9e3566e8b8cfaeb2bba52c53ddc14cbe0fe9040c46d53fdef88",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 311856,
+          "failures": 412,
+          "invalid_syndromes": 0,
+          "upper95": 0.21629989952340015
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 311957,
+          "failures": 518,
+          "invalid_syndromes": 0,
+          "upper95": 0.2692299019450249
+        }
+      ]
+    },
+    {
+      "code": "systematic-9",
+      "basis": "x",
+      "mapping": {
+        "side": 5,
+        "physical_sites": 18,
+        "cx": 132,
+        "mapping": [
+          13,
+          17,
+          7,
+          3,
+          1,
+          11,
+          9,
+          23,
+          16,
+          2,
+          22,
+          8,
+          12,
+          14,
+          10,
+          6,
+          18
+        ],
+        "budget": 16000
+      },
+      "resource": {
+        "R": 42,
+        "layers_R": 5,
+        "idle_qubit_intervals": 1271,
+        "duration_ns": 25330,
+        "idle_qubit_ns": 335830,
+        "thermal_qubit_intervals": 1614,
+        "H": 46,
+        "layers_H": 8,
+        "CX": 132,
+        "layers_CX": 75,
+        "M": 33,
+        "layers_M": 4
+      },
+      "file": "mesh-systematic-9-x.stim",
+      "sha256": "8380166a333f2285361dc9f42b8aa38c3759196afed7b1ee3d2d6f65489d8b0b",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 311855,
+          "failures": 573,
+          "invalid_syndromes": 0,
+          "upper95": 0.29657235605964943
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 311956,
+          "failures": 700,
+          "invalid_syndromes": 0,
+          "upper95": 0.35944095394035325
+        }
+      ]
+    },
+    {
+      "code": "systematic-9",
+      "basis": "z",
+      "mapping": {
+        "side": 5,
+        "physical_sites": 18,
+        "cx": 132,
+        "mapping": [
+          13,
+          17,
+          7,
+          3,
+          1,
+          11,
+          9,
+          23,
+          16,
+          2,
+          22,
+          8,
+          12,
+          14,
+          10,
+          6,
+          18
+        ],
+        "budget": 16000
+      },
+      "resource": {
+        "R": 42,
+        "layers_R": 5,
+        "idle_qubit_intervals": 1271,
+        "duration_ns": 25295,
+        "idle_qubit_ns": 335830,
+        "thermal_qubit_intervals": 1596,
+        "H": 28,
+        "layers_H": 7,
+        "CX": 132,
+        "layers_CX": 75,
+        "M": 33,
+        "layers_M": 4
+      },
+      "file": "mesh-systematic-9-z.stim",
+      "sha256": "cd7af0bbba8ec2396dbe24d042b57e46e6e9a19213d97db17039e2f09e7a6842",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 311856,
+          "failures": 386,
+          "invalid_syndromes": 0,
+          "upper95": 0.2032630599934605
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 311957,
+          "failures": 505,
+          "invalid_syndromes": 0,
+          "upper95": 0.262755796277681
+        }
+      ]
+    }
+  ]
+}

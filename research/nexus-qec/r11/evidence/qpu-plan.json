@@ -1,0 +1,47 @@
+{
+  "status": "not submitted",
+  "total_shots": 16384,
+  "circuits": [
+    {
+      "architecture": -1,
+      "policy": "original",
+      "basis": "x",
+      "shots": 4096,
+      "binary": "async-a-1-original-x.qpy",
+      "sha256": "d867ece3ada53a47fd9cff71b2d6e5afb9a6e94482644c2094630be476e6486a"
+    },
+    {
+      "architecture": -1,
+      "policy": "original",
+      "basis": "z",
+      "shots": 4096,
+      "binary": "async-a-1-original-z.qpy",
+      "sha256": "b368d94b1205a60a7af7af60bc7131a22edf941d70f89b6a30318385ab4abd02"
+    },
+    {
+      "architecture": 1,
+      "policy": "all",
+      "basis": "x",
+      "shots": 4096,
+      "binary": "async-a1-all-x.qpy",
+      "sha256": "738fe87653545c75afc5efd7ec35639f2bd77612de4fc53a44e574c822f50dde"
+    },
+    {
+      "architecture": 1,
+      "policy": "all",
+      "basis": "z",
+      "shots": 4096,
+      "binary": "async-a1-all-z.qpy",
+      "sha256": "91edd4d896a1ce81f1b8762541b9c19071c761494d11687bc233f4b5db776142"
+    }
+  ],
+  "requirements": [
+    "live accessible backend and current target edge/direction support; no stale physical mapping assumed",
+    "same calibration and interleaved randomized arm order recorded",
+    "mid-circuit measurement and reset support",
+    "actual scheduled pulse/idle/crosstalk constraints must be checked; removal of barriers is not a hardware timing guarantee",
+    "raw counts, provider job identifier, backend name, timestamp and target identity",
+    "separate future calibration and holdout batches; no credentials in repository"
+  ],
+  "acceptance": "Fixed equal-method marginal decoder and all stratum error/resource checks; no physical record claim without authenticated provider data"
+}

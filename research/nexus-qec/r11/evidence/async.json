@@ -1,0 +1,1225 @@
+{
+  "scope": "Offline historic calibration, exact nonbarrier gate sequence, optimistic ASAP rescheduling, synthetic drift and added ZZ per CX stress; no cross-gate hardware crosstalk fit",
+  "training": [
+    {
+      "architecture": -1,
+      "basis": "x",
+      "policy": "original",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 83043.55555555572
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1848,
+          "seed": 310110,
+          "upper95": 0.4641057770806768
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1930,
+          "seed": 310210,
+          "upper95": 0.48415479517039434
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1968,
+          "seed": 310310,
+          "upper95": 0.4934387760476803
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "policy": "original",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 82986.66666666683
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1553,
+          "seed": 310111,
+          "upper95": 0.3918029090836428
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1789,
+          "seed": 310211,
+          "upper95": 0.44966735289606496
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1796,
+          "seed": 310311,
+          "upper95": 0.45138095498570113
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "x",
+      "policy": "half",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 80035.55555555574
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1830,
+          "seed": 310110,
+          "upper95": 0.45970198496439685
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1939,
+          "seed": 310210,
+          "upper95": 0.48635403387316356
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1918,
+          "seed": 310310,
+          "upper95": 0.4812220891017132
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "policy": "half",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 79978.66666666685
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1564,
+          "seed": 310111,
+          "upper95": 0.39450401794291573
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1786,
+          "seed": 310211,
+          "upper95": 0.44893290495789545
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1776,
+          "seed": 310311,
+          "upper95": 0.4464845410549331
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "x",
+      "policy": "round",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 77866.66666666685
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1894,
+          "seed": 310110,
+          "upper95": 0.4753553455466967
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1921,
+          "seed": 310210,
+          "upper95": 0.48195530719026397
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1949,
+          "seed": 310310,
+          "upper95": 0.4887973402900544
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "policy": "round",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 77752.88888888907
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1647,
+          "seed": 310111,
+          "upper95": 0.4148722012395364
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1814,
+          "seed": 310211,
+          "upper95": 0.45578665591996076
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1839,
+          "seed": 310311,
+          "upper95": 0.4619040069994914
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "x",
+      "policy": "all",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 66026.66666666688
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1599,
+          "seed": 310110,
+          "upper95": 0.40309577633657706
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1799,
+          "seed": 310210,
+          "upper95": 0.45211530887639007
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1845,
+          "seed": 310310,
+          "upper95": 0.4633718816942318
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "policy": "all",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 65969.77777777798
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1644,
+          "seed": 310111,
+          "upper95": 0.41413639498595906
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1831,
+          "seed": 310211,
+          "upper95": 0.4599466665323051
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1836,
+          "seed": 310311,
+          "upper95": 0.461170027666273
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "policy": "original",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 80035.55555555574
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1966,
+          "seed": 310110,
+          "upper95": 0.4929502560617614
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 2049,
+          "seed": 310210,
+          "upper95": 0.513213529747958
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1996,
+          "seed": 310310,
+          "upper95": 0.5002767673503308
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "policy": "original",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 79978.66666666685
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1847,
+          "seed": 310111,
+          "upper95": 0.4638611483921984
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1896,
+          "seed": 310211,
+          "upper95": 0.47584430872284
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1911,
+          "seed": 310311,
+          "upper95": 0.47951113905494724
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "policy": "half",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 70954.6666666669
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1974,
+          "seed": 310110,
+          "upper95": 0.4949042623492109
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 2027,
+          "seed": 310210,
+          "upper95": 0.5078445973996837
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 2039,
+          "seed": 310310,
+          "upper95": 0.5107732896983774
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "policy": "half",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 70897.77777777801
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1751,
+          "seed": 310111,
+          "upper95": 0.4403622540353464
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1910,
+          "seed": 310211,
+          "upper95": 0.47926670529080634
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1898,
+          "seed": 310311,
+          "upper95": 0.4763332595485496
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "policy": "round",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 65358.22222222242
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1927,
+          "seed": 310110,
+          "upper95": 0.48342166021723576
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 2058,
+          "seed": 310210,
+          "upper95": 0.5154094839640654
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1981,
+          "seed": 310310,
+          "upper95": 0.4966138567653503
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "policy": "round",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 65244.44444444464
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1783,
+          "seed": 310111,
+          "upper95": 0.4481984287711305
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1902,
+          "seed": 310211,
+          "upper95": 0.4773111241593211
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1962,
+          "seed": 310311,
+          "upper95": 0.4919731792533693
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "policy": "all",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 60828.444444444634
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1856,
+          "seed": 310110,
+          "upper95": 0.4660626947951353
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1939,
+          "seed": 310210,
+          "upper95": 0.48635403387316356
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1927,
+          "seed": 310310,
+          "upper95": 0.48342166021723576
+        }
+      ]
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "policy": "all",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 60771.555555555744
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1820,
+          "seed": 310111,
+          "upper95": 0.4572549978872891
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1984,
+          "seed": 310211,
+          "upper95": 0.49734649407624426
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1916,
+          "seed": 310311,
+          "upper95": 0.48073326163935914
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "original",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 85866.66666666679
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1782,
+          "seed": 310110,
+          "upper95": 0.44795359709528065
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 2017,
+          "seed": 310210,
+          "upper95": 0.5054036835808822
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1923,
+          "seed": 310310,
+          "upper95": 0.48244410384927994
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "original",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 85809.7777777779
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1604,
+          "seed": 310111,
+          "upper95": 0.4043228396017606
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1751,
+          "seed": 310211,
+          "upper95": 0.4403622540353464
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1707,
+          "seed": 310311,
+          "upper95": 0.42958222320761447
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "half",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 80554.66666666682
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1603,
+          "seed": 310110,
+          "upper95": 0.4040774335351427
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1734,
+          "seed": 310210,
+          "upper95": 0.4361979709483917
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1740,
+          "seed": 310310,
+          "upper95": 0.43766782245305974
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "half",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 80497.77777777793
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1506,
+          "seed": 310111,
+          "upper95": 0.38025721895164566
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1726,
+          "seed": 310211,
+          "upper95": 0.4342379912177786
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1786,
+          "seed": 310311,
+          "upper95": 0.44893290495789545
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "round",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 76956.44444444461
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1489,
+          "seed": 310110,
+          "upper95": 0.37607926857148655
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1760,
+          "seed": 310210,
+          "upper95": 0.44256650442033035
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1690,
+          "seed": 310310,
+          "upper95": 0.4254155588853455
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "round",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 76899.55555555572
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1618,
+          "seed": 310111,
+          "upper95": 0.4077581794715563
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1757,
+          "seed": 310211,
+          "upper95": 0.4418317827118164
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1825,
+          "seed": 310311,
+          "upper95": 0.4584785303923974
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "all",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1373,
+          "seed": 310110,
+          "upper95": 0.3475439690320994
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1619,
+          "seed": 310210,
+          "upper95": 0.40800353628642627
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1543,
+          "seed": 310310,
+          "upper95": 0.3893470037646808
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "all",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 4096,
+          "failures": 1532,
+          "seed": 310111,
+          "upper95": 0.3866451193513564
+        },
+        {
+          "profile": "drift",
+          "shots": 4096,
+          "failures": 1725,
+          "seed": 310211,
+          "upper95": 0.4339929794534771
+        },
+        {
+          "profile": "correlated",
+          "shots": 4096,
+          "failures": 1758,
+          "seed": 310311,
+          "upper95": 0.4420766931041802
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    [
+      -1,
+      "original"
+    ],
+    [
+      1,
+      "all"
+    ],
+    [
+      1,
+      "half"
+    ],
+    [
+      1,
+      "round"
+    ]
+  ],
+  "holdout": [
+    {
+      "architecture": -1,
+      "basis": "x",
+      "policy": "original",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 83043.55555555572
+      },
+      "qpy": "async-a-1-original-x.qpy",
+      "qpy_sha256": "d867ece3ada53a47fd9cff71b2d6e5afb9a6e94482644c2094630be476e6486a",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 1.0000000000000082,
+        "modeled_bayes_failure": 0.44615355808987034
+      },
+      "decision_sha256": "6d074fb9b2a86515d1882c813ab2cbd71e1ca2e16edddebaaa0cda51c33061f7",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111900,
+          "shots": 16384,
+          "reference_failures": 7537,
+          "posterior_failures": 7404,
+          "posterior_upper95": 0.4583361763570731
+        },
+        {
+          "profile": "drift",
+          "seed": 3112001,
+          "shots": 16384,
+          "reference_failures": 7892,
+          "posterior_failures": 7763,
+          "posterior_upper95": 0.4802658980421998
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112102,
+          "shots": 16384,
+          "reference_failures": 7855,
+          "posterior_failures": 7680,
+          "posterior_upper95": 0.47519690009304805
+        }
+      ]
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "policy": "original",
+      "resources": {
+        "ecr": 306,
+        "qubits": 17,
+        "duration_ns": 82986.66666666683
+      },
+      "qpy": "async-a-1-original-z.qpy",
+      "qpy_sha256": "b368d94b1205a60a7af7af60bc7131a22edf941d70f89b6a30318385ab4abd02",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 1.0000000000000044,
+        "modeled_bayes_failure": 0.3622280061285422
+      },
+      "decision_sha256": "8d61aa83f425847719371866702abf347114ee0571cb98d6885db09b10989481",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111901,
+          "shots": 16384,
+          "reference_failures": 6435,
+          "posterior_failures": 5907,
+          "posterior_upper95": 0.36675335372181106
+        },
+        {
+          "profile": "drift",
+          "seed": 3112002,
+          "shots": 16384,
+          "reference_failures": 7187,
+          "posterior_failures": 6891,
+          "posterior_upper95": 0.4269775060963852
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112103,
+          "shots": 16384,
+          "reference_failures": 7160,
+          "posterior_failures": 6946,
+          "posterior_upper95": 0.4303407869682908
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "all",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245
+      },
+      "qpy": "async-a1-all-x.qpy",
+      "qpy_sha256": "738fe87653545c75afc5efd7ec35639f2bd77612de4fc53a44e574c822f50dde",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999719,
+        "modeled_bayes_failure": 0.2910426938416908
+      },
+      "decision_sha256": "b221015585f6c563154e8d760a4afb921ec82eeae2a048369a36bba6702aac83",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111900,
+          "shots": 16384,
+          "reference_failures": 5442,
+          "posterior_failures": 4837,
+          "posterior_upper95": 0.3011458051758058
+        },
+        {
+          "profile": "drift",
+          "seed": 3112001,
+          "shots": 16384,
+          "reference_failures": 6275,
+          "posterior_failures": 5629,
+          "posterior_upper95": 0.34972026200393186
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112102,
+          "shots": 16384,
+          "reference_failures": 6300,
+          "posterior_failures": 5737,
+          "posterior_upper95": 0.3563384439146452
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "all",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245
+      },
+      "qpy": "async-a1-all-z.qpy",
+      "qpy_sha256": "91edd4d896a1ce81f1b8762541b9c19071c761494d11687bc233f4b5db776142",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999785,
+        "modeled_bayes_failure": 0.33613622880708893
+      },
+      "decision_sha256": "19774e2b026946e4364becba48ffeec1359922c3a73899a899a6f0341d624204",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111901,
+          "shots": 16384,
+          "reference_failures": 6152,
+          "posterior_failures": 5492,
+          "posterior_upper95": 0.3413230982633722
+        },
+        {
+          "profile": "drift",
+          "seed": 3112002,
+          "shots": 16384,
+          "reference_failures": 6996,
+          "posterior_failures": 6471,
+          "posterior_upper95": 0.40128426958528274
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112103,
+          "shots": 16384,
+          "reference_failures": 6942,
+          "posterior_failures": 6543,
+          "posterior_upper95": 0.40569009203279033
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "half",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 80554.66666666682
+      },
+      "qpy": "async-a1-half-x.qpy",
+      "qpy_sha256": "397b4f352c4c28d666599423d33ec21d1cfd2c5d68490edc175e81105566e503",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999688,
+        "modeled_bayes_failure": 0.3494395250021386
+      },
+      "decision_sha256": "7a5cae1d14f25cc5e216739858140289d0cf812d0b69819232a17148981af88c",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111900,
+          "shots": 16384,
+          "reference_failures": 6387,
+          "posterior_failures": 5782,
+          "posterior_upper95": 0.3590956392393197
+        },
+        {
+          "profile": "drift",
+          "seed": 3112001,
+          "shots": 16384,
+          "reference_failures": 7143,
+          "posterior_failures": 6579,
+          "posterior_upper95": 0.4078928050643169
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112102,
+          "shots": 16384,
+          "reference_failures": 7115,
+          "posterior_failures": 6582,
+          "posterior_upper95": 0.4080763585364159
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "half",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 80497.77777777793
+      },
+      "qpy": "async-a1-half-z.qpy",
+      "qpy_sha256": "1191634c98f3fe9e4cf8ff57d207de8352ee8496a49daaaceb0db299b287b64e",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999757,
+        "modeled_bayes_failure": 0.3526977673480143
+      },
+      "decision_sha256": "7b460643746d1625ea4781f4d4417d46ae0f91b30ad12b2b77dfd14f78fde06d",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111901,
+          "shots": 16384,
+          "reference_failures": 6207,
+          "posterior_failures": 5844,
+          "posterior_upper95": 0.36289407822392983
+        },
+        {
+          "profile": "drift",
+          "seed": 3112002,
+          "shots": 16384,
+          "reference_failures": 6924,
+          "posterior_failures": 6695,
+          "posterior_upper95": 0.41498954218684553
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112103,
+          "shots": 16384,
+          "reference_failures": 7075,
+          "posterior_failures": 6885,
+          "posterior_upper95": 0.4266105845434561
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "policy": "round",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 76956.44444444461
+      },
+      "qpy": "async-a1-round-x.qpy",
+      "qpy_sha256": "69bac7478fc6b66f63325e8873ab5b1502b05fccf59f7afeaeb3b3150678482d",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999686,
+        "modeled_bayes_failure": 0.3344447571743976
+      },
+      "decision_sha256": "9c58a7fa2763c4ba06c607ad7338e6ab78eb3133781cefb7d3f21d63706e9589",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111900,
+          "shots": 16384,
+          "reference_failures": 5974,
+          "posterior_failures": 5429,
+          "posterior_upper95": 0.33746091453651506
+        },
+        {
+          "profile": "drift",
+          "seed": 3112001,
+          "shots": 16384,
+          "reference_failures": 6861,
+          "posterior_failures": 6245,
+          "posterior_upper95": 0.38745141820363194
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112102,
+          "shots": 16384,
+          "reference_failures": 6963,
+          "posterior_failures": 6480,
+          "posterior_upper95": 0.4018350263687764
+        }
+      ]
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "policy": "round",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 76899.55555555572
+      },
+      "qpy": "async-a1-round-z.qpy",
+      "qpy_sha256": "1f8eb03b285f918769d2966e4dd2ee1c90e6d4d70b155c3e9f4ef59bdaee0ae2",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999757,
+        "modeled_bayes_failure": 0.3561534807911557
+      },
+      "decision_sha256": "73224839ac77f3d2fdcebab22329bd17f78af14ba6dc3b351e2d42a7f1a2ce77",
+      "ideal": {
+        "shots": 64,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "seed": 3111901,
+          "shots": 16384,
+          "reference_failures": 6448,
+          "posterior_failures": 5897,
+          "posterior_upper95": 0.36614079903165664
+        },
+        {
+          "profile": "drift",
+          "seed": 3112002,
+          "shots": 16384,
+          "reference_failures": 7170,
+          "posterior_failures": 6744,
+          "posterior_upper95": 0.4179868939791473
+        },
+        {
+          "profile": "correlated",
+          "seed": 3112103,
+          "shots": 16384,
+          "reference_failures": 7221,
+          "posterior_failures": 6764,
+          "posterior_upper95": 0.4192102335552997
+        }
+      ]
+    }
+  ]
+}

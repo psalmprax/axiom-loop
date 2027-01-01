@@ -1,0 +1,309 @@
+{
+  "scope": "exact nearest-neighbor four-lane Clifford linear map, separately modeled repeated extraction and synthetic correlated stress; not universal or hardware validated",
+  "goal": [
+    1,
+    2,
+    5,
+    9
+  ],
+  "baseline": [
+    [
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ]
+  ],
+  "optimal": [
+    [
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ]
+  ],
+  "certificate": {
+    "explored_states": 2873,
+    "cycles": 5,
+    "gates": 6,
+    "minimum_cx_count": 6
+  },
+  "rows": [
+    {
+      "name": "prior_bridge",
+      "basis": "x",
+      "cx_count": 12,
+      "cycles": 12,
+      "truth_shots": 256,
+      "resources": {
+        "R": 612,
+        "layers_R": 21,
+        "idle_qubit_intervals": 5740,
+        "duration_ns": 97303,
+        "idle_qubit_ns": 3172642,
+        "thermal_qubit_intervals": 10432,
+        "H": 632,
+        "layers_H": 42,
+        "CX": 1740,
+        "layers_CX": 80,
+        "M": 580,
+        "layers_M": 21
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 311721,
+          "failures": 856,
+          "invalid_syndromes": 0,
+          "upper95": 0.8547283413011226
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 311822,
+          "failures": 942,
+          "invalid_syndromes": 0,
+          "upper95": 0.9334508790567559
+        }
+      ]
+    },
+    {
+      "name": "prior_bridge",
+      "basis": "z",
+      "cx_count": 12,
+      "cycles": 12,
+      "truth_shots": 256,
+      "resources": {
+        "R": 612,
+        "layers_R": 21,
+        "idle_qubit_intervals": 5594,
+        "duration_ns": 97075,
+        "idle_qubit_ns": 3164320,
+        "thermal_qubit_intervals": 10214,
+        "H": 560,
+        "layers_H": 38,
+        "CX": 1740,
+        "layers_CX": 80,
+        "M": 580,
+        "layers_M": 21
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 311722,
+          "failures": 799,
+          "invalid_syndromes": 0,
+          "upper95": 0.8014287393710082
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 311823,
+          "failures": 884,
+          "invalid_syndromes": 0,
+          "upper95": 0.8806380427348203
+        }
+      ]
+    },
+    {
+      "name": "joint",
+      "basis": "x",
+      "cx_count": 6,
+      "cycles": 5,
+      "truth_shots": 256,
+      "resources": {
+        "R": 388,
+        "layers_R": 14,
+        "idle_qubit_intervals": 3580,
+        "duration_ns": 60427,
+        "idle_qubit_ns": 2009294,
+        "thermal_qubit_intervals": 6372,
+        "H": 408,
+        "layers_H": 28,
+        "CX": 1014,
+        "layers_CX": 45,
+        "M": 356,
+        "layers_M": 14
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 311721,
+          "failures": 732,
+          "invalid_syndromes": 0,
+          "upper95": 0.7380602553033943
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 311822,
+          "failures": 849,
+          "invalid_syndromes": 0,
+          "upper95": 0.8482196697141394
+        }
+      ]
+    },
+    {
+      "name": "joint",
+      "basis": "z",
+      "cx_count": 6,
+      "cycles": 5,
+      "truth_shots": 256,
+      "resources": {
+        "R": 388,
+        "layers_R": 14,
+        "idle_qubit_intervals": 3434,
+        "duration_ns": 60199,
+        "idle_qubit_ns": 2000972,
+        "thermal_qubit_intervals": 6154,
+        "H": 336,
+        "layers_H": 24,
+        "CX": 1014,
+        "layers_CX": 45,
+        "M": 356,
+        "layers_M": 14
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 311722,
+          "failures": 618,
+          "invalid_syndromes": 0,
+          "upper95": 0.6289036669610553
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 311823,
+          "failures": 766,
+          "invalid_syndromes": 0,
+          "upper95": 0.7703015850770007
+        }
+      ]
+    }
+  ],
+  "binaries": [
+    {
+      "file": "logical-prior-x.stim",
+      "sha256": "e67595e5df2459fec65c1a0cddbf798a1a157bba50e7703f09aa3006ab89e5c7",
+      "basis": "x",
+      "name": "prior"
+    },
+    {
+      "file": "logical-prior-z.stim",
+      "sha256": "404ba07d0398326747f15e43d7c78f3e1290b4b3aed99192fe30ab7122843476",
+      "basis": "z",
+      "name": "prior"
+    },
+    {
+      "file": "logical-joint-x.stim",
+      "sha256": "dab503a6dd279aa4e75a6facf3f0d0f567e34eadf5658f0a3d36c303e81fb767",
+      "basis": "x",
+      "name": "joint"
+    },
+    {
+      "file": "logical-joint-z.stim",
+      "sha256": "da7fd35187e77fae26be88ad753d5a73f14087a19d16082ff9d5870656d806d3",
+      "basis": "z",
+      "name": "joint"
+    }
+  ]
+}

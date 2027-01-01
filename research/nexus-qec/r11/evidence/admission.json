@@ -1,0 +1,78 @@
+{
+  "scope": "simultaneous Bonferroni one-sided Clopper-Pearson model-sampling bounds; no device reliability or general RSI claim",
+  "confidence": 0.95,
+  "seed": 202701949902,
+  "rows": [
+    {
+      "stratum": "x-correlated",
+      "shots": 32768,
+      "baseline_failures": 15566,
+      "candidate_failures": 11589,
+      "baseline_lower": 0.4677474688814672,
+      "candidate_upper": 0.36067350020552325,
+      "separated": true
+    },
+    {
+      "stratum": "x-drift",
+      "shots": 32768,
+      "baseline_failures": 15385,
+      "candidate_failures": 11208,
+      "baseline_lower": 0.46222909845976634,
+      "candidate_upper": 0.3489939437762934,
+      "separated": true
+    },
+    {
+      "stratum": "x-nominal",
+      "shots": 32768,
+      "baseline_failures": 14563,
+      "candidate_failures": 9512,
+      "baseline_lower": 0.43717905511024036,
+      "candidate_upper": 0.2969452732192672,
+      "separated": true
+    },
+    {
+      "stratum": "z-correlated",
+      "shots": 32768,
+      "baseline_failures": 13775,
+      "candidate_failures": 12999,
+      "baseline_lower": 0.4131826948131969,
+      "candidate_upper": 0.40385855685739447,
+      "separated": true
+    },
+    {
+      "stratum": "z-drift",
+      "shots": 32768,
+      "baseline_failures": 13499,
+      "candidate_failures": 12832,
+      "baseline_lower": 0.40478200138222464,
+      "candidate_upper": 0.39874680967151294,
+      "separated": true
+    },
+    {
+      "stratum": "z-nominal",
+      "shots": 32768,
+      "baseline_failures": 11889,
+      "candidate_failures": 10936,
+      "baseline_lower": 0.3558219136005919,
+      "candidate_upper": 0.34065296655963373,
+      "separated": true
+    }
+  ],
+  "baseline": {
+    "duration_ns": 83044,
+    "ecr": 306,
+    "fault_locations": 1506,
+    "location_alternatives": 8124,
+    "posterior_states": 33554432,
+    "qubits": 17
+  },
+  "candidate": {
+    "duration_ns": 68175,
+    "ecr": 237,
+    "fault_locations": 1076,
+    "location_alternatives": 6006,
+    "posterior_states": 33554432,
+    "qubits": 17
+  },
+  "admission": true
+}
