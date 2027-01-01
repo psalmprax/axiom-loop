@@ -80,10 +80,16 @@ unsafe extern "C" fn memcmp(a:*const u8,b:*const u8,n:usize)->i32{for i in 0..n{
 #[path="parameterized.rs"] mod parameterized;
 #[cfg(feature="geometry")]
 #[path="geometry_guest.rs"] mod geometry_guest;
+#[cfg(feature="classical")]
+#[path="control.rs"] mod control;
+#[cfg(feature="filesystem")]
+#[path="filesystem2.rs"] mod filesystem2;
 #[cfg(feature="filesystem")]
 #[path="filesystem.rs"] mod filesystem;
 #[cfg(feature="qec")]
 #[path="qec.rs"] mod qec;
+#[cfg(feature="qec")]
+#[path="qecmodel.rs"] mod qecmodel;
 
 #[cfg(test)]
 mod tests{use super::*;

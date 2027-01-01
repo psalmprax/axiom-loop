@@ -8,6 +8,8 @@
 #include "../kernel/desktop.h"
 #include "../kernel/services.h"
 #include "../kernel/hardware.h"
+#include "../kernel/host_bridge.h"
+volatile uint64_t nx_ticks;
 #include "../rust/filesystem.h"
 static const uint8_t nx_opt_identity[32]={0};
 static DesktopState state;static NxProcess processes[3];static unsigned dirty,mutation_calls,read_calls;
@@ -51,18 +53,36 @@ int nx_eval_parameterized(const uint8_t*p,uint32_t n,const int64_t*a,uint32_t c,
 int nx_geo_guest(const uint8_t*p,uint32_t n,NxGeoGuest*r){(void)p;(void)n;(void)r;return 1;}
 int nx_target_admit(uint32_t w,const NxGate*g,uint32_t n,const NxGate*a,uint32_t c,uint32_t m,uint32_t d,NxTargetReport*r){(void)w;(void)g;(void)n;(void)a;(void)c;(void)m;(void)d;(void)r;return -1;}
 int nx_hardware_probe(NxHardwareInventory*h){(void)h;return 0;}
+/* Old editor test runs without privileged device or real FS2 transport. */
+static unsigned files_visible_indices(const DesktopState*d,unsigned ids[NX_EXPLORER_MAX]){unsigned n=d->file_count>NX_EXPLORER_MAX?NX_EXPLORER_MAX:d->file_count;for(unsigned i=0;i<n;i++)ids[i]=i;return n;}
+static unsigned files_page(const DesktopState*d,unsigned n){(void)d;(void)n;return 0;}
+static int files_selected_visible(const DesktopState*d,const unsigned*ids,unsigned n){for(unsigned i=0;i<n;i++)if(ids[i]==d->file_selected)return 1;return 0;}
+int nxfs2_mount(void){return -2;}int nxfs2_format(void){return -4;}
+int nxfs2_mkdir(const uint8_t*p,uint32_t n){(void)p;(void)n;return -1;}
+int nxfs2_create_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){(void)p;(void)n;(void)d;(void)z;return -1;}
+int nxfs2_write(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){return nxfs2_create_data(p,n,d,z);}
+int nxfs2_write_if(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z,uint64_t g,const uint8_t*h,uint32_t hlen){(void)g;(void)h;(void)hlen;return nxfs2_create_data(p,n,d,z);}
+int nxfs2_read(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){(void)p;(void)n;(void)b;(void)c;return -1;}
+int nxfs2_rename(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m){(void)p;(void)n;(void)q;(void)m;return -1;}
+int nxfs2_delete(const uint8_t*p,uint32_t n){(void)p;(void)n;return -1;}
+int nxfs2_list(const uint8_t*p,uint32_t n,uint32_t i,uint8_t*b,uint32_t c){(void)i;return nxfs2_read(p,n,b,c);}
+int nxfs2_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){return nxfs2_read(p,n,b,c);}
+int nx_eval_control(const uint8_t*p,uint32_t n,const int64_t*a,uint32_t c,NxControl*r){(void)p;(void)n;(void)a;(void)c;(void)r;return 1;}
+#define NX_TEST_EDITOR_PROBE 1
+static int nx_dynamic_command(const char*a,const char*b,const char*c){(void)a;(void)b;(void)c;return 0;}
+int nx_qecmodel_eval(const uint8_t*a,uint32_t b,void*c,uint32_t d,NxQecModelReceipt*e,uint8_t*f,uint32_t g){(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;return 1;}
 #include "../kernel/services_runtime.c"
 
 #include <assert.h>
 static void line(const char*s){strcopy(state.term_input,s,sizeof state.term_input);input_len=strn(s);execute_command();}
 int main(void){
-state.fs_ready=1;state.view=4;state.file_count=1;strcpy(state.file_names[0],"/edit");payload_len=960;memset(payload,'x',sizeof payload);editor_open_selected();assert(input_len==960&&state.edit_cursor==960&&state.edit_mode);service_keyboard(0x1e);assert(input_len==960&&state.term_input[960]==0);
+state.fs_ready=1;state.view=4;state.file_count=1;state.file_selected=0;strcpy(state.file_names[0],"/edit");payload_len=960;memset(payload,'x',sizeof payload);editor_open_selected();assert(input_len==960&&state.edit_cursor==960&&state.edit_mode);service_keyboard(0x1e);assert(input_len==960&&state.term_input[960]==0);
 service_keyboard(0xe0);service_keyboard(0x47);service_keyboard(0xe0);service_keyboard(0x53);assert(input_len==959&&state.edit_cursor==0);service_keyboard(0x1e);assert(input_len==960&&state.term_input[0]=='a'&&state.term_input[960]==0);service_keyboard(0x1c);assert(!state.edit_mode&&mutation_calls==1&&written[0]=='a'&&strlen(written)==960);
-state.file_count=1;strcpy(state.file_names[0],"/edit");payload_len=4;memcpy(payload,"abc!",4);editor_open_selected();service_keyboard(1);assert(!state.edit_mode&&mutation_calls==1);
-payload[0]=1;state.file_count=1;editor_open_selected();assert(!state.edit_mode&&mutation_calls==1);
+state.file_count=1;state.file_selected=0;strcpy(state.file_names[0],"/edit");payload_len=4;memcpy(payload,"abc!",4);editor_open_selected();service_keyboard(1);assert(!state.edit_mode&&mutation_calls==1);
+payload[0]=1;state.file_count=1;state.file_selected=0;editor_open_selected();assert(!state.edit_mode&&mutation_calls==1);
 line("plan /policy /circuit");assert(strstr(state.term_reply,"HOST")||strstr(state.term_reply,"host verification"));line("planfield /field");assert(strstr(state.term_reply,"host only"));line("plan /.nexus-opt /circuit");assert(strstr(state.term_reply,"Reserved"));line("plan /policy /circuit extra");assert(strstr(state.term_reply,"Usage"));line("plan /policy /missing");assert(strstr(state.term_reply,"refused"));assert(executions==0&&mutation_calls==1);
 puts("actual parser: full-cap insert/delete/safe save, cancel/nonprintable refusal, actual Rust plan/field/reserved/arity/missing; zero execution or plan mutations PASS");
-state.file_count=1;strcpy(state.file_names[0],"/edit");payload[0]='x';state.fs_ready=1;editor_open_selected();assert(state.edit_mode);mutation_rc=-4;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready);
+state.file_count=1;state.file_selected=0;strcpy(state.file_names[0],"/edit");payload[0]='x';state.fs_ready=1;editor_open_selected();assert(state.edit_mode);mutation_rc=-4;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready);
 unsigned before=mutation_calls;mount_rc=-3;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready&&mutation_calls==before);
 mount_rc=1;mutation_rc=1;service_keyboard(0x1c);assert(!state.edit_mode&&input_len==0&&state.fs_ready&&mutation_calls==before+1&&written[0]=='x'&&mount_calls==2);
 puts("storage write error preserved draft; corrupt remount refused without mutation; remount then retry saved exact draft PASS");return 0;

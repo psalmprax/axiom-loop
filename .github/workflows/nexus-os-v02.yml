@@ -118,9 +118,35 @@ jobs:
           python "$root/tools/filesystem_reference_r9.py" --host "$RUNNER_TEMP/nexus-fs-r9" --legacy "$RUNNER_TEMP/nexus-fs-legacy" --output "$RUNNER_TEMP/nx02-evidence/filesystem-r9-reference.json"
           gcc -DNX_HW_HOST -std=c17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie "$root/kernel/hardware.c" "$root/kernel/test_hardware.c" -o "$RUNNER_TEMP/hardware-tests"
           ASAN_OPTIONS=detect_leaks=0 "$RUNNER_TEMP/hardware-tests" | tee "$RUNNER_TEMP/nx02-evidence/hardware-tests.log"
+      - name: R10 native models, dynamic queue and hierarchical filesystem independent proofs
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nexus-r10"; mkdir -p "$b"
+          evidence="$RUNNER_TEMP/nx02-evidence"
+          rust=(rustc +1.85.1 --edition=2021)
+          "${rust[@]}" --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/filesystem2.rs" -o "$b/filesystem2-host.a"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -I"$root/rust" "$root/tests/filesystem2_host.c" "$b/filesystem2-host.a" -lpthread -ldl -lm -o "$b/filesystem2-host"
+          python "$root/tools/filesystem2_reference.py" --host "$b/filesystem2-host" --legacy "$RUNNER_TEMP/nexus-fs-r9" --out "$evidence/filesystem2-reference.json"
+          gcc -DNX_HOST -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -I"$root/kernel" "$root/tests/job_queue_test.c" "$root/kernel/user.c" -o "$b/job-queue-tests"
+          "$b/job-queue-tests" | tee "$evidence/job-queue-tests.json"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/control.rs" -o "$b/libcontrol.so"
+          python "$root/tools/control_reference.py" --library "$b/libcontrol.so" --output "$evidence/control-reference.json"
+          "${rust[@]}" --test -O "$root/rust/control.rs" -o "$b/control-tests"; "$b/control-tests"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/qecmodel_harness.rs" -o "$b/libqecmodel.so"
+          python "$root/tools/qecmodel_reference.py" "$b/libqecmodel.so" "$evidence/qecmodel-reference.json"
+          gcc -DNX_BRIDGE_HOST -std=c17 -O2 -Wall -Wextra -Werror -fPIC -shared -fsanitize=undefined "$root/kernel/host_bridge.c" -o "$b/nx-bridge.so"
+          "${rust[@]}" -O -D warnings "$root/rust/nexus_distributed.rs" -o "$b/nx-bridge-worker"
+          python "$root/tools/test_host_bridge.py" "$b/nx-bridge.so" "$b/nx-bridge-worker" "$evidence/host-bridge-proof.json"
       - name: Actual native boot, isolation, graphics, input and cold recovery
         run: |
           python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
+      - name: Actual R10 hierarchical Explorer, control, queue and QEC two-cold-boot proof
+        run: |
+          python research/nexus-os/v02/tools/boot_filesystem2.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence"
+      - name: Actual R10 guest COM2 verified host worker transport
+        run: |
+          python research/nexus-os/v02/tools/boot_host_bridge.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nexus-r10/nx-bridge-worker" "$RUNNER_TEMP/nx02-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -237,7 +263,7 @@ jobs:
           python "$root/tools/classical_reference.py" "$b/classical-driver" "$RUNNER_TEMP/nx02-evidence/classical-reference.json"
           "${rust[@]}" --test -O "$root/rust/discover_harness.rs" -o "$b/objective-tests"; "$b/objective-tests"
           "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/discover_harness.rs" -o "$b/libnexus_discover.so"
-          gcc -std=c17 -g -O1 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fsanitize=address,undefined -no-pie "$root/tests/editor_plan_probe.c" -L"$b" -Wl,-rpath,"$b" -lnexus_discover -o "$b/editor-plan-probe"
+          gcc -DNX_BRIDGE_HOST -std=c17 -g -O1 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fsanitize=address,undefined -no-pie "$root/tests/editor_plan_probe.c" "$root/kernel/host_bridge.c" -L"$b" -Wl,-rpath,"$b" -lnexus_discover -o "$b/editor-plan-probe"
           ASAN_OPTIONS=detect_leaks=0 "$b/editor-plan-probe" | tee "$RUNNER_TEMP/nx02-evidence/editor-plan-probe.log"
           "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$root/rust/objective_field.rs" -o "$b/objective-field"
           "${rust[@]}" --test -O "$root/rust/objective_field.rs" -o "$b/objective-field-tests"; "$b/objective-field-tests"
@@ -289,6 +315,27 @@ jobs:
           python "$r9/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial" --seed 20270101417 --cases 48 --out "$evidence/compiler-r9-second.json"
           python "$r9/target_replay.py" --library "$b/libtarget_admit.so" --benchmark "$evidence/compiler-r9-first.json" --out "$evidence/target-r9-first.json"
           python "$r9/target_replay.py" --library "$b/libtarget_admit.so" --benchmark "$evidence/compiler-r9-second.json" --out "$evidence/target-r9-second.json"
+      - name: R10 wide exact CPU, copy-on-write lineage and cached compiler continuation
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nexus-r10-host"; mkdir -p "$b"
+          evidence="$RUNNER_TEMP/nx02-evidence"
+          native="$RUNNER_TEMP/nexus-scientific-native"
+          rust=(rustc +1.85.1 --edition=2021)
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes -D warnings "$root/rust/wide_harness.rs" -o "$b/libwide_compute.so"
+          python "$root/tools/tensor_wide_reference.py" "$b/libwide_compute.so" "$root/rust/wide_compute.rs" "$evidence/tensor-wide-reference.json"
+          python "$root/tools/lineage_reference.py" --native-dir "$native" --output "$evidence/lineage-r10-reference.json"
+          r9="$root/r9_compiler";r10="$root/r10_compiler"
+          "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$r9/monomial.rs" -o "$b/monomial-r9"
+          "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$r10/monomial_r10.rs" -o "$b/monomial-r10"
+          "${rust[@]}" -D warnings --test "$r10/monomial_r10.rs" -o "$b/monomial-r10-tests"; "$b/monomial-r10-tests"
+          export PYTHONPATH="$PWD/$r9:$PWD/axiom_loop/nexusq/scientific:$PYTHONPATH"
+          NEXUS_R9_MONOMIAL="$b/monomial-r9" NEXUS_R10_MONOMIAL="$b/monomial-r10" NEXUS_DISCOVER_LIBRARY="$native/libnexus_discover.so" NEXUS_GEO_DRIVER="$native/geo-driver" python "$r10/test_r10.py"
+          python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --out "$evidence/compiler-r10-first.json"
+          python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --seed 20270101437 --cases 48 --long --out "$evidence/compiler-r10-long.json"
+          python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --seed 20270101443 --cases 12 --cold --out "$evidence/compiler-r10-cold.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

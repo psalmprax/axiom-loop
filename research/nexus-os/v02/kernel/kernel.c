@@ -8,6 +8,7 @@
 #include "journal.h"
 #include "services.h"
 #include "hardware.h"
+#include "host_bridge.h"
 #include "generated_programs.h"
 #include "services_identity.h"
 #include "memory.c"
@@ -26,7 +27,7 @@ static void preset(unsigned i){const NxJob *p=i==0?&preset_stream_10m:i==1?&pres
 static void reset_jobs(void){for(unsigned i=0;i<NX_JOBS;i++)preset(i);state.completed=0;state.paused=0;state.restored=0;state.active=0;checkpoint_final=0;dirty=1;serial("NX02:RERUN\r\n");}
 static int checkpoint(void){if(!state.storage_ok)return 0;if(save_job(job(0),&state.checkpoint_seq)){serial("NX02:CHECKPOINT_SAVED:");serial_num(state.checkpoint_seq);serial(":");serial_num(job(0)->done);serial("\r\n");dirty=1;return 1;}state.storage_ok=0;dirty=1;serial("NX02:CHECKPOINT_FAILED\r\n");return 0;}
 static void recover(void){if(!state.storage_ok)return;uint64_t seq=recover_job(job(0));if(seq){state.checkpoint_seq=seq;state.restored=1;state.paused=0;checkpoint_final=0;dirty=1;serial("NX02:RECOVERED:");serial_num(seq);serial(":");serial_num(job(0)->done);serial("\r\n");}}
-static void reply(const char*s);static int service_keyboard(unsigned sc);static void file_select(unsigned i);static void editor_open_selected(void);static void run_selected(void);static void science_action(unsigned action);
+static void reply(const char*s);static int service_keyboard(unsigned sc);static void file_select(unsigned i);static void editor_open_selected(void);static void run_selected(void);static void science_action(unsigned action);static void explorer_action(unsigned action);static int explorer_keyboard(unsigned sc);
 static unsigned shell_drag_type,shell_drag_app;static int drag_dx,drag_dy;
 static void shell_event(const char*name,unsigned app){serial("NX02:SHELL_");serial(name);serial(":");serial_num(app);serial("\r\n");dirty=1;}
 static void shell_next(void){unsigned i,best=0,z=0;for(i=0;i<NX_DESKTOP_APPS;i++)if(state.windows[i].opened&&!state.windows[i].minimized&&state.windows[i].z>=z){z=state.windows[i].z;best=i+1;}state.shell_focus=best;if(best)state.view=best-1;}
@@ -39,6 +40,7 @@ static void keyboard(unsigned sc){
     if(sc==0x57){shell_drag_type=0;state.shell_enabled=!state.shell_enabled;state.shell_launcher=0;state.overlay=0;if(state.shell_enabled&&state.shell_focus)state.view=state.shell_focus-1;serial(state.shell_enabled?"NX02:SHELL_DESKTOP\r\n":"NX02:SHELL_FULLSCREEN\r\n");dirty=1;return;}
     if(state.shell_enabled&&sc==0x44){shell_toggle_launcher();return;}
     if(state.shell_enabled&&state.shell_launcher){if(sc==1){shell_toggle_launcher();return;}if(sc>=2&&sc<=8){shell_raise(sc-2);return;}return;}
+    if(explorer_keyboard(sc))return;
     if((!state.shell_enabled||state.shell_focus==5||sc==0x2a||sc==0x36||sc==0xaa||sc==0xb6)&&service_keyboard(sc))return;
     if(state.view==6&&(!state.shell_enabled||state.shell_focus==7)){if(sc==0x1c){science_action(NX_SCI_RUN);return;}if(sc==0x1a||sc==0x1b){science_action(1+(state.scientific_selection+(sc==0x1a?5:1))%6);return;}if(sc==0x3b){science_action(NX_SCI_HELP);return;}if(sc==1){science_action(NX_SCI_BACK);return;}}
     if(sc>=2&&sc<=8){if(state.shell_enabled)shell_raise(sc-2);else{state.view=sc-2;state.overlay=0;}serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
@@ -51,9 +53,7 @@ static void workspace_click(unsigned x,unsigned y){
     if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)keyboard(1);return;}
     if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+NX_DESKTOP_APPS*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<NX_DESKTOP_APPS&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
     else if(state.view==6){unsigned action=scientific_workspace_action(x,y);if(action)science_action(action);}
-    else if(state.view==5&&x>=MAIN+24&&x<MAIN+590&&y>=298&&y<298+8*66){file_select((y-298)/66);}
-    else if(state.view==5&&y>=527&&y<575&&x>=1490&&x<1650)editor_open_selected();
-    else if(state.view==5&&y>=527&&y<575&&x>=1670&&x<1850)run_selected();
+    else if(state.view==5){unsigned action=files_workspace_action(&state,x,y);if(action)explorer_action(action);}
     else if(state.view==1&&y>=190&&y<242&&x>=MAIN&&x<MAIN+930){unsigned i=(x-MAIN)/310;if(i<3&&(x-MAIN)%310<294)keyboard(i==0?0x1e:i==1?0x30:0x2e);}
     else if(y>=88&&y<=136&&x>=1578&&x<1720)keyboard(0x19);else if(y>=88&&y<=136&&x>=1734&&x<1880)keyboard(0x13);
     else if(y>=1025&&y<=1073&&x>=1400&&x<=1545)keyboard(0x1f);else if(y>=1025&&y<=1073&&x>=1558&&x<=1703)keyboard(0x26);else if(y>=1025&&y<=1073&&x>=1716&&x<=1880)keyboard(0x14);
@@ -69,7 +69,7 @@ static void shell_pointer(unsigned sx,unsigned sy,unsigned button_down,unsigned 
     if(state.shell_launcher){unsigned app=shell_launcher_app_at(x,y);if(app<NX_DESKTOP_APPS){shell_raise(app);return;}shell_toggle_launcher();return;}
     unsigned top=NX_DESKTOP_APPS,z=0;for(unsigned i=0;i<NX_DESKTOP_APPS;i++){NxWindow*w=&state.windows[i];if(w->opened&&!w->minimized&&w->z>=z&&between((int)x,w->x,w->x+w->w)&&between((int)y,w->y,w->y+w->h)){top=i;z=w->z;}}
     if(top<NX_DESKTOP_APPS){NxWindow*w=&state.windows[top];if(state.shell_focus!=top+1)shell_raise(top);int xx=(int)x-w->x,yy=(int)y-w->y;if(yy<53){int bx=w->w-153;if(yy>=9&&yy<42&&xx>=bx&&xx<bx+141&&(xx-bx)%47<43){unsigned action=(unsigned)(xx-bx)/47;if(action==0)shell_minimize(top);else if(action==1)shell_maximize(top);else shell_close(top);return;}if(!w->maximized){shell_drag_type=1;shell_drag_app=top;drag_dx=xx;drag_dy=yy;}return;}
-        if(!w->maximized&&xx>=w->w-24&&yy>=w->h-24){shell_drag_type=2;shell_drag_app=top;drag_dx=w->w-xx;drag_dy=w->h-yy;return;}if(top==6){unsigned action=scientific_client_action(w,x,y);if(action)science_action(action);}else{unsigned ox,oy;if(shell_to_workspace(w,x,y,&ox,&oy))workspace_click(ox,oy);}return;}
+        if(!w->maximized&&xx>=w->w-24&&yy>=w->h-24){shell_drag_type=2;shell_drag_app=top;drag_dx=w->w-xx;drag_dy=w->h-yy;return;}if(top==6){unsigned action=scientific_client_action(w,x,y);if(action)science_action(action);}else if(top==5){unsigned action=files_client_action(&state,w,x,y);if(action)explorer_action(action);}else{unsigned ox,oy;if(shell_to_workspace(w,x,y,&ox,&oy))workspace_click(ox,oy);}return;}
     unsigned app=shell_shortcut_app_at(x,y);if(app<NX_DESKTOP_APPS){shell_raise(app);return;}
     state.shell_focus=0;dirty=1;
 }
@@ -127,15 +127,15 @@ static void run_desktop(void){
     if(nx_nx){p->kind=4;if(invoke(&probe)!=-14)nx_panic("NX fault not isolated");state.faults++;serial("NX02:RING3_NX_BLOCKED\r\n");}
     rust_sparse_probe();state.sparse_verified=1;kernel_policy_probe();
     serial("NX02:ISOLATED_USER_JOBS\r\n");
-    input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");service_boot();
+    input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");service_boot();nx_dynamic_boot();
     state.nx_enabled=nx_nx;state.mouse_present=mouse_enabled;state.shell_enabled=1;dirty=1;
     uint64_t tick=nx_ticks;__asm__ volatile("sti":::"memory");
     for(unsigned spin=0;spin<20&&nx_ticks==tick;spin++)__asm__ volatile("hlt");
     if(nx_ticks==tick)nx_panic("timer stalled");serial("NX02:TIMER_TICK\r\n");
     serial("NX02:DESKTOP_READY\r\n");
-    for(;;){unsigned ox=mouse_x,oy=mouse_y;input_events(keyboard,shell_pointer);if(ox!=mouse_x||oy!=mouse_y)dirty=1;scheduler_step();state.ticks=nx_ticks;state.mouse_x=mouse_x;state.mouse_y=mouse_y;
+    for(;;){unsigned ox=mouse_x,oy=mouse_y;input_events(keyboard,shell_pointer);if(ox!=mouse_x||oy!=mouse_y)dirty=1;scheduler_step();nx_dynamic_tick();bridge_poll();state.ticks=nx_ticks;state.mouse_x=mouse_x;state.mouse_y=mouse_y;
         if(dirty||state.ticks-last_draw>=50){nx_draw(&state);dirty=0;last_draw=state.ticks;if(ready_marker==1){ready_marker=2;serial("NX02:FRAMEBUFFER_DONE\r\n");}}
-        if(state.completed==NX_JOBS||state.paused)__asm__ volatile("hlt");
+        if((state.completed==NX_JOBS&&!dyn_active(&nx_dynamic))||state.paused)__asm__ volatile("hlt");
     }
 }
 /* Select a genuine firmware-supported high-resolution GOP mode before exit.

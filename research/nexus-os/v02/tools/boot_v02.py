@@ -49,10 +49,10 @@ def shell_ppm(path,page):
     return {'width':w,'height':h,'page':page,'distinct_main_colors':len(hist),'distinct_dock_colors':len(dock),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
 class VM:
-    def __init__(self,root,disk,state,firmware,vars_template,tag,out):
+    def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None):
         self.out=out;self.tag=tag;self.serial=out/f'{tag}-serial.log';self.serial.unlink(missing_ok=True);self.stderr=(out/f'{tag}-stderr.log').open('wb');self.qmp=root/f'{tag}.sock';self.vars=root/f'{tag}-vars.fd';shutil.copyfile(vars_template,self.vars)
         qemu=shutil.which('qemu-system-x86_64');assert qemu
-        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown','-net','none','-monitor','none','-serial',f'file:{self.serial.resolve()}','-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr)
+        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown','-net','none','-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr)
         self.sock=None
     def text(self):return self.serial.read_text(errors='replace') if self.serial.exists() else ''
     def wait(self,marker,timeout=100,after=0):
@@ -242,23 +242,20 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
             vm.terminal('create /invalid.nq','NX02:FILE_OK:CREATE');vm.terminal('write /invalid.nq not-a-circuit','NX02:FILE_OK:WRITE');vm.terminal('run /invalid.nq','NX02:SOURCE_REFUSED');vm.terminal('simulate /invalid.nq 2','NX02:STRUCTURED_REFUSED')
             vm.terminal('write /invalid.nq classical invalid','NX02:FILE_OK:WRITE');vm.terminal('run /invalid.nq','NX02:CLASSICAL_REFUSED');vm.terminal('write /invalid.nq not-a-circuit','NX02:FILE_OK:WRITE')
-            vm.terminal('classical /matrix.nq','NX02:FILE_OK:CLASSICAL_EXAMPLE');after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1750,550);vm.wait('NX02:CLASSICAL_DONE:5:2:2:4:5/1:11/1:11/1:25/1',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-classical'),'classical'));vm.terminal('delete /matrix.nq','NX02:FILE_OK:DELETE')
+            vm.terminal('classical /matrix.nq','NX02:FILE_OK:CLASSICAL_EXAMPLE');after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],600,444);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1846,986);vm.wait('NX02:CLASSICAL_DONE:5:2:2:4:5/1:11/1:11/1:25/1',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-classical'),'classical'));vm.terminal('delete /matrix.nq','NX02:FILE_OK:DELETE')
             vm.terminal('ls','NX02:FILE_LIST:3');after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:];time.sleep(.6);pages.append(ppm(vm.shot('desktop-terminal-services'),'terminal-services'))
             capture('6','NX02:VIEW:5','files')
-            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-file-selected'),'file-selected'))
-            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1560,550);vm.wait('NX02:EDITOR_OPEN',after=after);vm.key('end');time.sleep(.2);vm.key('minus');time.sleep(.15);vm.key('v');time.sleep(.15);vm.key('2');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:14:{fnv(NOTE+b"-v2")}')
-            after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1560,550);vm.wait('NX02:EDITOR_OPEN',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-editor'),'editor'));vm.key('end');time.sleep(.2)
+            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],600,444);vm.wait('NX02:FILE_SELECTED:1',after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-file-selected'),'file-selected'))
+            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1735,986);vm.wait('NX02:EDITOR_OPEN',after=after);vm.key('end');time.sleep(.2);vm.key('minus');time.sleep(.15);vm.key('v');time.sleep(.15);vm.key('2');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:14:{fnv(NOTE+b"-v2")}')
+            after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],600,444);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1735,986);vm.wait('NX02:EDITOR_OPEN',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-editor'),'editor'));vm.key('end');time.sleep(.2)
             for _ in range(3):vm.key('backspace');time.sleep(.15)
             after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
 
             after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_DESKTOP',after=after);after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after)
-            # Independently map native Files window client into original app coordinates;
-            # exercise actual windowed file selection/editor/Run rather than only legacy.
+            # R10 direct responsive Explorer client; same actual file operations.
             def file_window_click(ox,oy,marker):
-                x,y,w,h=230,75,1320,865;aw,ah=w-16,h-62;cw,ch=aw,aw*1080//1640
-                if ch>ah:ch=ah;cw=ah*1640//1080
-                cx,cy=x+8+(aw-cw)//2,y+54+(ah-ch)//2
-                return shell_click(cx+(ox-280)*cw//1640,cy+oy*ch//1080,marker)
+                coords={(500,390):(600,407),(500,457):(600,481),(1560,550):(1357,900),(1750,550):(1466,900)}
+                return shell_click(*coords[(ox,oy)],marker)
             file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');vm.key('end');time.sleep(.2);vm.key('z');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:12:{fnv(NOTE+b"z")}')
             after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-shell-editor'),'shell-editor'));vm.key('end');time.sleep(.2);vm.key('backspace');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
             after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,457,'NX02:FILE_SELECTED:2');seen=file_window_click(1750,550,app_counts);assert app_marker in seen and 'NX02:OPT_REUSED:2' in seen;time.sleep(.5);shell_pages.append(shell_ppm(vm.shot('desktop-shell-files-terminal'),'shell-files-terminal'))

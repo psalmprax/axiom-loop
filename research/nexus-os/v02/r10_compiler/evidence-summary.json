@@ -1,0 +1,198 @@
+{
+  "aggregate": {
+    "cases": 124,
+    "cold_wall_r10": 2.1307067319999646,
+    "cold_wall_r9": 2.5084303429998727,
+    "fallback_matches": 124,
+    "promoted": 19,
+    "totals": {
+      "r10": {
+        "ccx": 121,
+        "ccz": 116,
+        "gates": 2035,
+        "logical_depth": 1396,
+        "native_cx": 2254,
+        "native_depth": 4305,
+        "native_gates": 6525,
+        "native_t": 1959,
+        "native_t_depth": 1151,
+        "peak_workspace": 395
+      },
+      "r9": {
+        "ccx": 123,
+        "ccz": 123,
+        "gates": 2067,
+        "logical_depth": 1422,
+        "native_cx": 2314,
+        "native_depth": 4436,
+        "native_gates": 6705,
+        "native_t": 2026,
+        "native_t_depth": 1187,
+        "peak_workspace": 395
+      }
+    },
+    "warm_wall_r10": 22.16238813699991,
+    "warm_wall_r9": 27.874052317000064
+  },
+  "base_commit": "cde344e87304d06e7a8400c5f195ff4e5f42dbaa",
+  "base_source_pins": {
+    "prior_host": "673aca45dce79307bfd424187af7874455c583b6b2b101acbdebed5868c6311c",
+    "r9_host": "1864c99098b29e93ed73f74b7da8ff7913063c113fa1868220761e3aa1e50d83",
+    "r9_monomial": "dabb08055fcc4d401a3fcf746d9f4f6cb868e775cff55ecbab348d3d8a094d55"
+  },
+  "panels": [
+    {
+      "cache": {
+        "builds": 3,
+        "hits": 207,
+        "queries": 210,
+        "query_s": 0.24215793399997665
+      },
+      "cases": 64,
+      "cold_session_per_request": false,
+      "long": false,
+      "promoted": 7,
+      "r10_additional_inspections": 66,
+      "r10_session_setup_shutdown_s": 0.005160340999992741,
+      "r10_wall_s": 8.273396015999992,
+      "r9_exact_fallback_matches": 64,
+      "r9_wall_s": 10.966841524000074,
+      "schema": "nexus.r10.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101431,
+      "totals": {
+        "r10": {
+          "ccx": 44,
+          "ccz": 40,
+          "gates": 883,
+          "logical_depth": 617,
+          "native_cx": 857,
+          "native_depth": 1689,
+          "native_gates": 2523,
+          "native_t": 724,
+          "native_t_depth": 438,
+          "peak_workspace": 191
+        },
+        "r9": {
+          "ccx": 44,
+          "ccz": 42,
+          "gates": 902,
+          "logical_depth": 629,
+          "native_cx": 873,
+          "native_depth": 1730,
+          "native_gates": 2580,
+          "native_t": 742,
+          "native_t_depth": 447,
+          "peak_workspace": 191
+        }
+      },
+      "unplanted": true
+    },
+    {
+      "cache": {
+        "builds": 2,
+        "hits": 160,
+        "queries": 162,
+        "query_s": 0.2399838059999979
+      },
+      "cases": 48,
+      "cold_session_per_request": false,
+      "long": true,
+      "promoted": 9,
+      "r10_additional_inspections": 56,
+      "r10_session_setup_shutdown_s": 0.001752263999975412,
+      "r10_wall_s": 13.888992120999916,
+      "r9_exact_fallback_matches": 48,
+      "r9_wall_s": 16.90721079299999,
+      "schema": "nexus.r10.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101437,
+      "totals": {
+        "r10": {
+          "ccx": 70,
+          "ccz": 68,
+          "gates": 986,
+          "logical_depth": 657,
+          "native_cx": 1233,
+          "native_depth": 2293,
+          "native_gates": 3530,
+          "native_t": 1104,
+          "native_t_depth": 633,
+          "peak_workspace": 168
+        },
+        "r9": {
+          "ccx": 70,
+          "ccz": 71,
+          "gates": 992,
+          "logical_depth": 666,
+          "native_cx": 1253,
+          "native_depth": 2335,
+          "native_gates": 3584,
+          "native_t": 1125,
+          "native_t_depth": 645,
+          "peak_workspace": 168
+        }
+      },
+      "unplanted": true
+    },
+    {
+      "cache": {
+        "builds": 12,
+        "hits": 32,
+        "queries": 44,
+        "query_s": 0.3955502129999786
+      },
+      "cases": 12,
+      "cold_session_per_request": true,
+      "long": false,
+      "promoted": 3,
+      "r10_additional_inspections": 12,
+      "r10_session_setup_shutdown_s": 9.109999723477813e-07,
+      "r10_wall_s": 2.1307067319999646,
+      "r9_exact_fallback_matches": 12,
+      "r9_wall_s": 2.5084303429998727,
+      "schema": "nexus.r10.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101443,
+      "totals": {
+        "r10": {
+          "ccx": 7,
+          "ccz": 8,
+          "gates": 166,
+          "logical_depth": 122,
+          "native_cx": 164,
+          "native_depth": 323,
+          "native_gates": 472,
+          "native_t": 131,
+          "native_t_depth": 80,
+          "peak_workspace": 36
+        },
+        "r9": {
+          "ccx": 9,
+          "ccz": 10,
+          "gates": 173,
+          "logical_depth": 127,
+          "native_cx": 188,
+          "native_depth": 371,
+          "native_gates": 541,
+          "native_t": 159,
+          "native_t_depth": 95,
+          "peak_workspace": 36
+        }
+      },
+      "unplanted": true
+    }
+  ],
+  "sha256": {
+    "compiler_r10.py": "b2cf7d671c1ac00eaf3e9a6a0edd5dd36a046254029db83f65a9caf5f5ac3002",
+    "fresh-cold.json": "73c10b5b212bd263f779b857052cd1b9820f7ea35cbd4927639eb2d5ea2642ce",
+    "fresh-long.json": "28283f5fc6dc600e2c30d0b8fdf2bc32ea2b453e47c56dd52a235ecddb43ddfa",
+    "fresh.json": "139ef4aa8d2f73646d0a8d29b505f095342526fbf4baf26db8319411254c27e8",
+    "monomial-r10": "130e6225471a5f34f6e0de458b11b469b32c35729e79ff714288fb53a2e834d3",
+    "monomial-tests.log": "9cb154a35645c2b5f1ddb64cac5b340f65ce2cec36d675b931ce2e133582fcf5",
+    "monomial_r10.rs": "c63ee10f6753bcb3220536a2c4a8991a336554dddf1f0a48ef13e1c782d5d5d4",
+    "run_bench.py": "0fbb1bd6fa1ae27aab96c661ac71a09909804bdd55c8e3302753198826e434e0",
+    "test-r10.log": "e71675f8277d1cc5d03e800305c77a9d6cce8870ea2e300573ee8aee901b7196",
+    "test_r10.py": "aeca10fb2c3c00d6ef0ad0e56ec45be7a661016d963316dc451ec29931df8e9d"
+  }
+}

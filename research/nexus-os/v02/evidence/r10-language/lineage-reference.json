@@ -1,0 +1,338 @@
+{
+  "schema": "nexus.r10.lineage-reference.v1",
+  "fresh_parent_calls": 4,
+  "actual_new_processes": 3,
+  "real_child_replays": 4,
+  "promotion_count": 1,
+  "parent_bytes_preserved": true,
+  "controls": {
+    "child_tamper": true,
+    "origin_tamper": true,
+    "history_prefix_tamper": true,
+    "stale_plan": true
+  },
+  "rounds": [
+    {
+      "fresh_verification_this_invocation": true,
+      "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+      "origin_anchor": "b12224a7793151214278c9edabc1b7ac7caed1f75d07cd7a184b80ba4450d4e0",
+      "origin_files_preserved": true,
+      "portfolio_run": {
+        "attempts": [
+          {
+            "child_rollback": false,
+            "decision": "promoted_verified_reuse",
+            "exact_result_sha256": "6f974fd262b7db87a77e8ec604d0d012acf9d6ffd76af33c24901c7db5b61eeb",
+            "id": "equations",
+            "observed_cost": {
+              "proposal_runs": 0
+            },
+            "receipt_sha256": "287c44fae8633eae1b05d2aa3b16b6ef2116627b36b3d6db667869591c457f54",
+            "round": 2,
+            "verified_this_attempt": true
+          },
+          {
+            "child_rollback": false,
+            "decision": "retained_verified_incumbent",
+            "exact_result_sha256": "5719d56f876846156bc620db4694f7a13282c96da0de5e044512cc5409bbdbaa",
+            "id": "paths",
+            "observed_cost": {
+              "retained_solver_total_work": 25
+            },
+            "receipt_sha256": "f0b973a2741e9ce5eb171f700ddceed1a786924eba71a3733966b2f046bc59e1",
+            "round": 2,
+            "verified_this_attempt": true
+          }
+        ],
+        "checkpoint_sha256": "4ee6a8128a5316a4bb1ac96c05d1a7a94ec94ccb6ccc0b250cc2cd0554e914e8",
+        "incumbent_summaries": {
+          "equations": {
+            "attempts": 2,
+            "cost": {
+              "proposal_runs": 0
+            },
+            "historical_verified_receipt_sha256": "287c44fae8633eae1b05d2aa3b16b6ef2116627b36b3d6db667869591c457f54"
+          },
+          "paths": {
+            "attempts": 2,
+            "cost": {
+              "retained_solver_total_work": 25
+            },
+            "historical_verified_receipt_sha256": "f0b973a2741e9ce5eb171f700ddceed1a786924eba71a3733966b2f046bc59e1"
+          },
+          "qec": {
+            "attempts": 1,
+            "cost": {},
+            "historical_verified_receipt_sha256": "73784bf4cade67790b5d053f2e4b77cf60b384cd9a439907d75d3bf8a4603e53"
+          },
+          "tensor": {
+            "attempts": 1,
+            "cost": {},
+            "historical_verified_receipt_sha256": "c41fc67c8a2bd3bc6cfd421a30139379806da28ae6019c19c206b65d43310a77"
+          }
+        },
+        "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+        "metrics": {
+          "attempted": 2,
+          "completed_operations": 2,
+          "fresh_router_calls": 0,
+          "promoted_reuse": 1,
+          "refused": 0,
+          "replay_router_calls": 2
+        },
+        "schema": "nexus.scientific.portfolio-result.v1",
+        "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+        "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+        "status": "replayed",
+        "verified": true
+      },
+      "schema": "nexus.scientific.lineage-result.v1",
+      "scope": "immutable R9 snapshot; exact child replay, fixed operation budgets; no global or cross-domain superiority",
+      "source": {
+        "lineage_source_sha256": "e4bbcc762c382c83a8cb2e9be3cd1f5d188f0bd585c1b04b2370f81e32555864",
+        "r9_commit": "cde344e87304d06e7a8400c5f195ff4e5f42dbaa",
+        "source_pins": {
+          "portfolio": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+          "router": "eea003a89261fb854f659df507dda686cb4dd456b95c77b5de14aa8cc92d3181"
+        }
+      },
+      "status": "pending_or_refused",
+      "tracks": {
+        "equations": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "promoted_verified_reuse",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "paths": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "qec": {
+          "independent_replayed": false,
+          "inherited_attempts": 1,
+          "last_decision": null,
+          "new_attempts": 0,
+          "new_verified_attempts": 0
+        },
+        "tensor": {
+          "independent_replayed": false,
+          "inherited_attempts": 1,
+          "last_decision": null,
+          "new_attempts": 0,
+          "new_verified_attempts": 0
+        }
+      },
+      "verified": false
+    },
+    {
+      "fresh_verification_this_invocation": true,
+      "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+      "origin_anchor": "b12224a7793151214278c9edabc1b7ac7caed1f75d07cd7a184b80ba4450d4e0",
+      "origin_files_preserved": true,
+      "portfolio_run": {
+        "attempts": [
+          {
+            "child_rollback": false,
+            "decision": "retained_verified_incumbent",
+            "exact_result_sha256": "c22cc871c3fa578f54e00eac5403932902fc3acee6ccbdb902e56e989e22bf0b",
+            "id": "tensor",
+            "observed_cost": {},
+            "receipt_sha256": "b03f08be9ed2e779b10787aa2019fafdbafcb4f45860a3fb90a5249a98938bfa",
+            "round": 2,
+            "verified_this_attempt": true
+          },
+          {
+            "child_rollback": false,
+            "decision": "retained_verified_incumbent",
+            "exact_result_sha256": "3b7ed48285824a7d7e7a591219fcbca9fc4ad21c55cba5293b8b403687b73a7b",
+            "id": "qec",
+            "observed_cost": {},
+            "receipt_sha256": "e41cbc6febf92340ee0fe3f7e1f9d9d082be066a3275a6615c2568f8feae4110",
+            "round": 2,
+            "verified_this_attempt": true
+          }
+        ],
+        "checkpoint_sha256": "3289162505c986f1f47fe9fdc1e1404bb097e026b39aafff54b9af9da9a90ec0",
+        "incumbent_summaries": {
+          "equations": {
+            "attempts": 2,
+            "cost": {
+              "proposal_runs": 0
+            },
+            "historical_verified_receipt_sha256": "287c44fae8633eae1b05d2aa3b16b6ef2116627b36b3d6db667869591c457f54"
+          },
+          "paths": {
+            "attempts": 2,
+            "cost": {
+              "retained_solver_total_work": 25
+            },
+            "historical_verified_receipt_sha256": "f0b973a2741e9ce5eb171f700ddceed1a786924eba71a3733966b2f046bc59e1"
+          },
+          "qec": {
+            "attempts": 2,
+            "cost": {},
+            "historical_verified_receipt_sha256": "73784bf4cade67790b5d053f2e4b77cf60b384cd9a439907d75d3bf8a4603e53"
+          },
+          "tensor": {
+            "attempts": 2,
+            "cost": {},
+            "historical_verified_receipt_sha256": "c41fc67c8a2bd3bc6cfd421a30139379806da28ae6019c19c206b65d43310a77"
+          }
+        },
+        "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+        "metrics": {
+          "attempted": 2,
+          "completed_operations": 4,
+          "fresh_router_calls": 0,
+          "promoted_reuse": 0,
+          "refused": 0,
+          "replay_router_calls": 2
+        },
+        "schema": "nexus.scientific.portfolio-result.v1",
+        "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+        "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+        "status": "replayed",
+        "verified": true
+      },
+      "schema": "nexus.scientific.lineage-result.v1",
+      "scope": "immutable R9 snapshot; exact child replay, fixed operation budgets; no global or cross-domain superiority",
+      "source": {
+        "lineage_source_sha256": "e4bbcc762c382c83a8cb2e9be3cd1f5d188f0bd585c1b04b2370f81e32555864",
+        "r9_commit": "cde344e87304d06e7a8400c5f195ff4e5f42dbaa",
+        "source_pins": {
+          "portfolio": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+          "router": "eea003a89261fb854f659df507dda686cb4dd456b95c77b5de14aa8cc92d3181"
+        }
+      },
+      "status": "verified_child_lineage",
+      "tracks": {
+        "equations": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "promoted_verified_reuse",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "paths": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "qec": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "tensor": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        }
+      },
+      "verified": true
+    },
+    {
+      "fresh_verification_this_invocation": false,
+      "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+      "origin_anchor": "b12224a7793151214278c9edabc1b7ac7caed1f75d07cd7a184b80ba4450d4e0",
+      "origin_files_preserved": true,
+      "portfolio_run": {
+        "attempts": [],
+        "checkpoint_sha256": "3289162505c986f1f47fe9fdc1e1404bb097e026b39aafff54b9af9da9a90ec0",
+        "incumbent_summaries": {
+          "equations": {
+            "attempts": 2,
+            "cost": {
+              "proposal_runs": 0
+            },
+            "historical_verified_receipt_sha256": "287c44fae8633eae1b05d2aa3b16b6ef2116627b36b3d6db667869591c457f54"
+          },
+          "paths": {
+            "attempts": 2,
+            "cost": {
+              "retained_solver_total_work": 25
+            },
+            "historical_verified_receipt_sha256": "f0b973a2741e9ce5eb171f700ddceed1a786924eba71a3733966b2f046bc59e1"
+          },
+          "qec": {
+            "attempts": 2,
+            "cost": {},
+            "historical_verified_receipt_sha256": "73784bf4cade67790b5d053f2e4b77cf60b384cd9a439907d75d3bf8a4603e53"
+          },
+          "tensor": {
+            "attempts": 2,
+            "cost": {},
+            "historical_verified_receipt_sha256": "c41fc67c8a2bd3bc6cfd421a30139379806da28ae6019c19c206b65d43310a77"
+          }
+        },
+        "input_sha256": "3a00d61776ca9cbab9efcbf5382b9c8f831cfeb984f6184e96f15599d46e1620",
+        "metrics": {
+          "attempted": 0,
+          "completed_operations": 4,
+          "fresh_router_calls": 0,
+          "promoted_reuse": 0,
+          "refused": 0,
+          "replay_router_calls": 0
+        },
+        "schema": "nexus.scientific.portfolio-result.v1",
+        "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+        "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+        "status": "no_new_work",
+        "verified": false
+      },
+      "schema": "nexus.scientific.lineage-result.v1",
+      "scope": "immutable R9 snapshot; exact child replay, fixed operation budgets; no global or cross-domain superiority",
+      "source": {
+        "lineage_source_sha256": "e4bbcc762c382c83a8cb2e9be3cd1f5d188f0bd585c1b04b2370f81e32555864",
+        "r9_commit": "cde344e87304d06e7a8400c5f195ff4e5f42dbaa",
+        "source_pins": {
+          "portfolio": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+          "router": "eea003a89261fb854f659df507dda686cb4dd456b95c77b5de14aa8cc92d3181"
+        }
+      },
+      "status": "already_verified_lineage",
+      "tracks": {
+        "equations": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "promoted_verified_reuse",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "paths": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "qec": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        },
+        "tensor": {
+          "independent_replayed": true,
+          "inherited_attempts": 1,
+          "last_decision": "retained_verified_incumbent",
+          "new_attempts": 1,
+          "new_verified_attempts": 1
+        }
+      },
+      "verified": true
+    }
+  ]
+}

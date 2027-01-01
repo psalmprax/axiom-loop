@@ -2,6 +2,19 @@
 #define NX_DESKTOP_H
 #include "abi.h"
 #define NX_DESKTOP_APPS 7u
+#define NX_EXPLORER_MAX 32u
+#define NX_FILE_ROWS 6u
+#define NX_FILE_ROW 200u
+#define NX_FILE_UP 300u
+#define NX_FILE_REFRESH 301u
+#define NX_FILE_SEARCH 302u
+#define NX_FILE_CLEAR 303u
+#define NX_FILE_PREV 304u
+#define NX_FILE_NEXT 305u
+#define NX_FILE_EDIT 306u
+#define NX_FILE_RUN 307u
+#define NX_FILE_OPEN 308u
+#define NX_FILE_VOLUME 310u
 #define NX_SCI_SELECT_0 1u
 #define NX_SCI_RUN 100u
 #define NX_SCI_HELP 101u
@@ -22,7 +35,10 @@ typedef struct {
     char scientific_title[64],scientific_detail[160];
     char structured_preview[160];
     char classical_preview[160];
-    char file_names[8][33],file_preview[128],term_input[1024],term_reply[160];
+    unsigned file_kind[NX_EXPLORER_MAX],file_sizes[NX_EXPLORER_MAX];
+    unsigned file_search_mode,file_page,file_volume,fs2_ready;
+    char file_path[60],file_query[60],file_status[96];
+    char file_names[NX_EXPLORER_MAX][60],file_preview[128],term_input[1024],term_reply[160];
 } DesktopState;
 static void nx_draw(const DesktopState*);
 #endif
