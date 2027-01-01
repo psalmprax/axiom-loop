@@ -47,7 +47,7 @@ typedef struct {uint64_t id,source_hash,target,done,result_hash;unsigned state,v
 typedef struct {
     NxJob *jobs[3];
     unsigned active,view,completed,faults,nx_enabled,storage_ok,restored,paused,overlay,selected_job,sparse_verified;
-    unsigned mouse_x,mouse_y,mouse_present;
+    unsigned mouse_x,mouse_y,mouse_present,display_live;
     unsigned shell_enabled,shell_launcher,shell_focus,shell_serial;
     NxWindow windows[NX_DESKTOP_APPS];
     uint64_t ticks,switches,checkpoint_seq;

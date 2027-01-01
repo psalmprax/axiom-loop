@@ -8,13 +8,14 @@ from pathlib import Path
 from image_v02 import build
 
 EXPECTED = {
-    "displayname":"NEXUS-QOS R15",
+    "displayname":"NEXUS-QOS R16",
     "firmware":"efi",
     "svga.present":"TRUE",
     "svga.autodetect":"FALSE",
     "svga.maxwidth":"3840",
     "svga.maxheight":"2160",
     "svga.vramsize":"67108864",
+    "mks.enable3d":"FALSE",
     "ethernet0.present":"TRUE",
     "ethernet0.virtualdev":"e1000",
     "ethernet0.connectiontype":"nat",
@@ -38,13 +39,13 @@ def test(efi):
             assert config.get(k)==v,(k,config.get(k),v)
         assert not any(k.startswith("ethernet1.") for k in config)
         assert int(config["svga.maxwidth"])*int(config["svga.maxheight"])*4<=int(config["svga.vramsize"])
-        assert manifest["revision"]=="R15" and manifest["actual_vmware_boot"]=="not tested"
+        assert manifest["revision"]=="R16" and manifest["actual_vmware_boot"]=="not tested"
         assert manifest["format_verification"]
         assert (out/"BOOTX64.EFI").read_bytes()==efi.read_bytes()
         for name,expected in manifest["files"].items():
             data=(out/name).read_bytes()
             assert len(data)==expected["bytes"] and hashlib.sha256(data).hexdigest()==expected["sha256"]
-        print("R15 VMX/disk package: 13 authoritative settings, no duplicate keys, 6 file hashes, verified EFI and disk manifest; PASS")
+        print("R16 VMX/disk package: 14 authoritative settings, no duplicate keys, 6 file hashes, verified EFI and disk manifest; PASS")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

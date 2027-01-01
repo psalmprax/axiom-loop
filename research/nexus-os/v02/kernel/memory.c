@@ -48,10 +48,9 @@ static void paging_init(void){
 /* Shared low-4GiB supervisor identity mapping. A known virtual device BAR
  * can be split from a 2MiB identity PDE into exact 4KiB pages. No user bit,
  * and only the validated device pages receive UC+NX. */
-int nx_net_mmio_allow(uint32_t base32,uint32_t length){
-    uint64_t base=base32,span=length;
-    if(!nx_kernel_root||read_cpl()!=0||nx_boot_map_size>sizeof(memory_map)||
-       !nx_mmio_policy(base,span,memory_map,nx_boot_map_size,nx_boot_map_stride,nx_original_fb_base,nx_original_fb_size))return 0;
+static int nx_map_uc_supervisor(uint64_t base,uint64_t span){
+    if(!nx_kernel_root||read_cpl()!=0||!span||base%PAGE||span%PAGE||
+       base>=UINT64_C(0x100000000)||span>UINT64_C(0x100000000)-base)return 0;
     uint32_t a,b,c,d;__asm__ volatile("cpuid":"=a"(a),"=b"(b),"=c"(c),"=d"(d):"a"(1u),"c"(0));
     if(!(d&(1u<<16)))return 0;
     uint64_t patbits;if(!nx_mmio_pat_bits(msr_read(0x277u),&patbits))return 0;
@@ -83,6 +82,13 @@ int nx_net_mmio_allow(uint32_t base32,uint32_t length){
     for(unsigned j=0;j<n;j++){uintptr_t addr=(uintptr_t)(base+((uint64_t)j<<12));__asm__ volatile("invlpg (%0)"::"r"(addr):"memory");}
     return 1;
 }
+int nx_net_mmio_allow(uint32_t base32,uint32_t length){
+    if(nx_boot_map_size>sizeof(memory_map)||
+       !nx_mmio_policy(base32,length,memory_map,nx_boot_map_size,nx_boot_map_stride,nx_original_fb_base,nx_original_fb_size))return 0;
+    return nx_map_uc_supervisor(base32,length);
+}
+/* Caller independently validates SVGA FIFO PCI identity and entire EFI map. */
+static int nx_live_map_fifo_uc(uint64_t base,uint64_t span){return nx_map_uc_supervisor(base,span);}
 static NxProcess make_process(void){
     NxProcess p={0};p.root=mk_root();uint64_t *pdpt=pdpt_for(p.root);uint64_t pd=new_page(),pt=new_page();pdpt[(NX_USER_BASE>>30)&511]=pd|PTE_P|PTE_W|PTE_U;
     ((uint64_t*)(uintptr_t)pd)[(NX_USER_BASE>>21)&511]=pt|PTE_P|PTE_W|PTE_U;uint64_t *leaves=(void*)(uintptr_t)pt;

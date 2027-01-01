@@ -217,7 +217,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net, native-net-e1000, dynamic-nql, algorithms, algorithm-challengers, math-discovery, desktop-welcome-r15, science-studio-r15]
+        route: [stream-volume, persist-jobs, native-net, native-net-e1000, dynamic-nql, algorithms, algorithm-challengers, math-discovery, desktop-welcome-r15, science-studio-r15, live-display-r16]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -318,6 +318,14 @@ jobs:
       - name: Actual R15 welcome cards and native Grover experiment
         if: matrix.route == 'desktop-welcome-r15'
         run: python research/nexus-os/v02/tools/boot_welcome_r15.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: R16 bounded display requests and real SVGA-II mode changes
+        if: matrix.route == 'live-display-r16'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"; v="$RUNNER_TEMP/nx11-vm"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fsanitize=undefined "$root/kernel/test_display_live.c" -o "$b/display-live-tests"
+          "$b/display-live-tests" | tee "$e/display-live-tests.log"
+          python "$root/tools/boot_display_r16.py" "$v/NEXUS-KERNEL-flat.vmdk" "$v/NEXUS-STATE-flat.vmdk" "$e"
       - name: Independent R15 actual target-linked Science Studio service
         if: matrix.route == 'science-studio-r15'
         run: |

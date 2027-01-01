@@ -23,6 +23,8 @@ static uint64_t last_draw;
 static NxJob *job(unsigned i){return (NxJob*)(uintptr_t)processes[i].data;}
 static void serial_num(uint64_t v){char b[32];unsigned n=0;do{b[n++]=(char)('0'+v%10);v/=10;}while(v);char c[2]={0,0};while(n){c[0]=b[--n];serial(c);}}
 #include "network_ui_runtime.c"
+static void reply(const char*s);
+#include "display_live.c"
 static void report_job(unsigned i){NxJob *j=job(i);serial("NX02:JOB_DONE:");serial_num(i);serial(":");serial_num(j->done);serial(":");serial_num(j->counts[0]);serial(":");serial_num(j->counts[1]);serial(":");serial_num(j->hash);serial(":");serial_num(j->exp);serial("\r\n");serial("NX02:COUNTS:");serial_num(i);serial(":");serial_num(j->outcomes);for(unsigned n=0;n<j->outcomes;n++){serial(":");serial_num(j->counts[n]);}serial("\r\n");}
 static void preset(unsigned i){const NxJob *p=i==0?&preset_stream_10m:i==1?&preset_entangle:&preset_phase;copy_bytes(job(i),p,sizeof(*p));job(i)->cookie=processes[i].canary;}
 static void reset_jobs(void){for(unsigned i=0;i<NX_JOBS;i++)preset(i);state.completed=0;state.paused=0;state.restored=0;state.active=0;checkpoint_final=0;dirty=1;serial("NX02:RERUN\r\n");}
@@ -146,14 +148,14 @@ static void run_desktop(void){
     if(nx_nx){p->kind=4;if(invoke(&probe)!=-14)nx_panic("NX fault not isolated");state.faults++;serial("NX02:RING3_NX_BLOCKED\r\n");}
     rust_sparse_probe();state.sparse_verified=1;kernel_policy_probe();
     serial("NX02:ISOLATED_USER_JOBS\r\n");
-    input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");service_boot();nx_dynamic_boot();task_refresh();network_inventory_refresh(1);
+    nx_live_init();input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");service_boot();nx_dynamic_boot();task_refresh();network_inventory_refresh(1);
     state.nx_enabled=nx_nx;state.mouse_present=mouse_enabled;state.shell_enabled=1;dirty=1;
     uint64_t tick=nx_ticks;__asm__ volatile("sti":::"memory");
     for(unsigned spin=0;spin<20&&nx_ticks==tick;spin++)__asm__ volatile("hlt");
     if(nx_ticks==tick)nx_panic("timer stalled");serial("NX02:TIMER_TICK\r\n");
     serial("NX02:DESKTOP_READY\r\n");
-    for(;;){unsigned ox=mouse_x,oy=mouse_y;input_events(keyboard,shell_pointer);if(ox!=mouse_x||oy!=mouse_y)dirty=1;scheduler_step();nx_dynamic_tick();bridge_poll();net_poll();task_refresh();if(state.view==3)network_inventory_refresh(0);state.ticks=nx_ticks;state.mouse_x=mouse_x;state.mouse_y=mouse_y;
-        if(dirty||state.ticks-last_draw>=50){nx_draw(&state);dirty=0;last_draw=state.ticks;if(ready_marker==1){ready_marker=2;serial("NX02:FRAMEBUFFER_DONE\r\n");}}
+    for(;;){unsigned ox=mouse_x,oy=mouse_y;input_events(keyboard,shell_pointer);if(nx_live_poll())shell_drag_type=0;if(ox!=mouse_x||oy!=mouse_y)dirty=1;scheduler_step();nx_dynamic_tick();bridge_poll();net_poll();task_refresh();if(state.view==3)network_inventory_refresh(0);state.ticks=nx_ticks;state.mouse_x=mouse_x;state.mouse_y=mouse_y;
+        if(dirty||state.ticks-last_draw>=50){nx_draw(&state);nx_live_flush();dirty=0;last_draw=state.ticks;if(ready_marker==1){ready_marker=2;serial("NX02:FRAMEBUFFER_DONE\r\n");}}
         if((state.completed==NX_JOBS&&!dyn_active(&nx_dynamic))||state.paused)__asm__ volatile("hlt");
     }
 }

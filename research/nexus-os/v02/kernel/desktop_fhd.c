@@ -123,7 +123,7 @@ static void system_view(const DesktopState*d){
     system_card(MAIN,188,770,386,"Isolation & kernel",k1,v1,g1,5);
     system_card(MAIN+790,188,772,386,"Execution capabilities",k2,v2,g2,5);
     system_card(MAIN,594,770,405,"Display & persistence",k3,v3,g3,5);
-    text(MAIN+24,991,6,"Boot-fixed firmware mode. F11 toggles workspace; window maximize is separate.",DIM);
+    text(MAIN+24,991,6,d->display_live>=2?"VMware resize channel registered. Drag host window to resize.":d->display_live?"Live SVGA. Terminal: display WIDTH HEIGHT.":"Boot-fixed mode; virtual display driver unavailable.",DIM);
     network_system_card(MAIN+790,594,772,405,d);
 }
 static void console_view(const DesktopState*d,int x,int y,int w,int h,int window){panel(x,y,w,h);rounded(x+1,y+1,w-2,58,17,0x22334b);dot(x+25,y+29,6,MINT);text(x+45,y+38,7,"Native status console",INK);if(window)button(x+w-74,y+5,57,"X",0);int yy=y+104;const char* logs[]={"[kernel] UEFI boot services exited; native address space active", "[security] Ring-3 isolated processes and fault-return probes", d->sparse_verified?"[runtime] Rust sparse ring-3 oracle probe: PASS":"[runtime] Rust sparse probe not verified",d->storage_ok?"[storage] dedicated dual-slot ATA journal available":"[storage] no validated dedicated disk","[device] physical GPU and QPU not attached"};for(unsigned i=0;i<5;i++)text(x+26,yy+(int)i*38,4,logs[i],i<3?MINT:MUTED);char b[32];text(x+26,yy+213,0,"Timer ticks",DIM);text(x+170,yy+213,7,number(d->ticks,b),INK);text(x+26,yy+253,0,"Context switches",DIM);text(x+207,yy+253,7,number(d->switches,b),INK);text(x+26,yy+308,0,"1-7 workspace  |  P pause  |  R rerun  |  S save  |  L recover  |  T console",MUTED);if(h>550){

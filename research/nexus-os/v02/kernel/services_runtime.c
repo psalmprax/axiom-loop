@@ -163,6 +163,7 @@ reply("Command too long; refused without executing truncated input.");serial("NX
     if(nx_dynamic_command(cmd,path,p))goto finished;
 #ifndef NX_TEST_EDITOR_PROBE
     if(net_command(cmd,path,p))goto finished;
+    if(display_command(cmd,path,p))goto finished;
     if(r12_command(cmd,path,p))goto finished;
     if(r14_command(cmd,path,p))goto finished;
 #endif
