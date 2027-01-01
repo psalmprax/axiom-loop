@@ -7,6 +7,7 @@
 #include "../kernel/platform.h"
 #include "../kernel/desktop.h"
 #include "../kernel/services.h"
+#include "../kernel/hardware.h"
 #include "../rust/filesystem.h"
 static const uint8_t nx_opt_identity[32]={0};
 static DesktopState state;static NxProcess processes[3];static unsigned dirty,mutation_calls,read_calls;
@@ -40,6 +41,16 @@ int nx_job_equivalent(const NxJob*a,const NxJob*b){(void)a;(void)b;return 0;}
 int nx_qec_exact(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;return -1;}
 int nx_qec_exact_dense(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){return nx_qec_exact(a,b,c,d,e,f,g,h,i,j,k);}
 int nx_qec_exact_span(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){return nx_qec_exact(a,b,c,d,e,f,g,h,i,j,k);}
+/* New services are exercised separately in actual ABI/guest tests; here
+ * fail-closed mocks retain the original editor-plan mutation oracle. */
+int nxfs_user_create_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){(void)d;(void)z;if(n==11&&!memcmp(p,"/.nexus-opt",11))return -13;return nxfs_create(p,n);}
+int nxfs_user_copy(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m){(void)p;(void)n;(void)q;(void)m;return -1;}
+int nxfs_user_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){(void)p;(void)n;(void)b;(void)c;return -1;}
+int nxfs_user_export(uint8_t*b,uint32_t c){(void)b;(void)c;return -1;}
+int nx_eval_parameterized(const uint8_t*p,uint32_t n,const int64_t*a,uint32_t c,NxParameterized*r){(void)p;(void)n;(void)a;(void)c;(void)r;return 1;}
+int nx_geo_guest(const uint8_t*p,uint32_t n,NxGeoGuest*r){(void)p;(void)n;(void)r;return 1;}
+int nx_target_admit(uint32_t w,const NxGate*g,uint32_t n,const NxGate*a,uint32_t c,uint32_t m,uint32_t d,NxTargetReport*r){(void)w;(void)g;(void)n;(void)a;(void)c;(void)m;(void)d;(void)r;return -1;}
+int nx_hardware_probe(NxHardwareInventory*h){(void)h;return 0;}
 #include "../kernel/services_runtime.c"
 
 #include <assert.h>

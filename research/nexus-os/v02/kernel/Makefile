@@ -15,11 +15,11 @@ $(BUILD)/sparse.a: ../rust/sparse.rs
 	mkdir -p $(BUILD)
 	$(RUSTC) --edition=2021 --target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes $< -o $@
 # Kernel policy/service crate is linked separately; user ELF bytes stay unchanged.
-$(BUILD)/services.a: ../rust/services.rs ../rust/compiler.rs ../rust/discover.rs ../rust/classical.rs ../rust/filesystem.rs ../rust/qec.rs
+$(BUILD)/services.a: ../rust/services.rs ../rust/compiler.rs ../r9_compiler/target_admit.rs ../rust/discover.rs ../rust/classical.rs ../rust/parameterized.rs ../rust/geometry_guest.rs ../rust/filesystem.rs ../rust/qec.rs
 	mkdir -p $(BUILD)
-	$(RUSTC) --edition=2021 --target x86_64-unknown-none --crate-type staticlib --cfg 'feature="compiler"' --cfg 'feature="classical"' --cfg 'feature="discovery"' --cfg 'feature="filesystem"' --cfg 'feature="kernel_service"' --cfg 'feature="qec"' -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes $< -o $@
+	$(RUSTC) --edition=2021 --target x86_64-unknown-none --crate-type staticlib --cfg 'feature="compiler"' --cfg 'feature="classical"' --cfg 'feature="geometry"' --cfg 'feature="discovery"' --cfg 'feature="filesystem"' --cfg 'feature="kernel_service"' --cfg 'feature="qec"' -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes $< -o $@
 $(BUILD)/services.o: $(BUILD)/services.a services.ld ../tools/elf_got.py
-	$(LD) -r --gc-sections -T services.ld -u nx_user_offset -u nx_job_transition -u nx_job_equivalent -u nx_source_hash -u nx_compile_nq -u nx_eval_classical -u nx_discover_compile -u nx_discover_field_plan -u nxfs_mount -u nxfs_format -u nxfs_create -u nxfs_write -u nxfs_read -u nxfs_list -u nxfs_rename -u nxfs_delete -u nx_qec_exact -u nx_qec_exact_dense -u nx_qec_exact_span $< -o $(BUILD)/services-raw.o
+	$(LD) -r --gc-sections -T services.ld -u nx_user_offset -u nx_job_transition -u nx_job_equivalent -u nx_source_hash -u nx_compile_nq -u nx_target_admit -u nx_eval_classical -u nx_eval_parameterized -u nx_geo_guest -u nx_discover_compile -u nx_discover_field_plan -u nxfs_mount -u nxfs_format -u nxfs_create -u nxfs_write -u nxfs_read -u nxfs_list -u nxfs_rename -u nxfs_delete -u nxfs_user_create_data -u nxfs_user_copy -u nxfs_user_copy_if -u nxfs_user_stat -u nxfs_user_export -u nx_qec_exact -u nx_qec_exact_dense -u nx_qec_exact_span $< -o $(BUILD)/services-raw.o
 	$(PYTHON) ../tools/elf_got.py generate $(BUILD)/services-raw.o $(BUILD)/services-got.json $(BUILD)/services-got.S
 	$(CC) -c $(BUILD)/services-got.S -o $(BUILD)/services-got.o
 	$(LD) -r -T services.ld $(BUILD)/services-raw.o $(BUILD)/services-got.o -o $(BUILD)/services-withgot.o
@@ -47,9 +47,11 @@ $(BUILD)/arch.o: arch.S
 	$(CC) -c $< -o $@
 $(BUILD)/services_identity.h: ../rust/compiler.rs ../rust/services.rs services_runtime.c $(BUILD)/user.bin
 	$(PYTHON) -c 'import hashlib,pathlib;h=hashlib.sha256();[(h.update(len(b).to_bytes(8,"little")),h.update(b)) for b in (pathlib.Path(p).read_bytes() for p in ("../rust/compiler.rs","../rust/services.rs","services_runtime.c","$(BUILD)/user.bin"))];pathlib.Path("$@").write_text("static const uint8_t nx_opt_identity[32]={"+",".join(str(x) for x in h.digest())+"};\n")'
-$(BUILD)/kernel.o: kernel.c memory.c storage.c input.c desktop_fhd.c desktop_shell.c platform.h desktop.h journal.h abi.h services.h services_runtime.c ../../kernel/boot.c $(BUILD)/generated_programs.h $(BUILD)/services_identity.h
+$(BUILD)/kernel.o: kernel.c memory.c storage.c input.c desktop_fhd.c desktop_shell.c desktop_scientific.c platform.h desktop.h journal.h abi.h services.h services_runtime.c hardware.h ../../kernel/boot.c $(BUILD)/generated_programs.h $(BUILD)/services_identity.h
 	$(CC) $(CFLAGS) -I$(BUILD) -c $< -o $@
-$(BUILD)/BOOTX64.EFI: $(BUILD)/kernel.o $(BUILD)/arch.o $(BUILD)/assets.o $(BUILD)/services.o
+$(BUILD)/hardware.o: hardware.c hardware.h
+	$(CC) $(CFLAGS) -c $< -o $@
+$(BUILD)/BOOTX64.EFI: $(BUILD)/kernel.o $(BUILD)/hardware.o $(BUILD)/arch.o $(BUILD)/assets.o $(BUILD)/services.o
 	$(LD) -mi386pep --subsystem 10 --image-base 0x400000 --enable-reloc-section --no-insert-timestamp -e efi_main -o $@ $^
 clean:
 	rm -f $(BUILD)/user.o $(BUILD)/sparse.a $(BUILD)/services.a $(BUILD)/services.o $(BUILD)/user.elf $(BUILD)/user.bin $(BUILD)/kernel.o $(BUILD)/arch.o $(BUILD)/assets.o $(BUILD)/assets.S $(BUILD)/font.bin $(BUILD)/wallpaper.bin $(BUILD)/generated_programs.h $(BUILD)/BOOTX64.EFI

@@ -319,6 +319,155 @@ unsafe fn cpath<'a>(p:*const u8,len:u32)->Option<&'a[u8]> {
     let Some(n)=(unsafe{cpath(p,len)})else{return INVALID;};service(|s|delete(s,n))
 }
 
+// User-facing additive file services. They share the original journal and
+// lock, and neither change NXFSv001 nor expose the optimizer checkpoint.
+pub const USER_CAPACITY: usize = 7;
+pub const STAT_LEN: usize = 56;
+pub const EXPORT_MAX: usize = 64 + MAX_FILES * (40 + MAX_NAME + 1 + MAX_DATA);
+pub const STALE: i32 = -12;
+pub const RESERVED: i32 = -13;
+const RESERVED_NAME: &[u8] = b".nexus-opt";
+const EXPORT_MAGIC: &[u8;8] = b"NXUSER01";
+
+fn user_reserved(n:&[u8])->bool { n == RESERVED_NAME }
+fn user_count(p:&Payload)->usize {
+    (0..count(p)).filter(|&i| !user_reserved(name(file_record(p,i)))).count()
+}
+
+// FIPS 180-4 SHA-256, bounded no_std implementation, for portable content
+// identity. This is not a signature or authorization mechanism.
+const SHA_K:[u32;64]=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+];
+fn sha_block(h:&mut[u32;8],block:&[u8]){
+    let mut w=[0u32;64];
+    for i in 0..16 { w[i]=u32::from_be_bytes(block[i*4..i*4+4].try_into().unwrap()); }
+    for i in 16..64 {
+        let a=w[i-15];let b=w[i-2];
+        let s0=a.rotate_right(7)^a.rotate_right(18)^(a>>3);
+        let s1=b.rotate_right(17)^b.rotate_right(19)^(b>>10);
+        w[i]=w[i-16].wrapping_add(s0).wrapping_add(w[i-7]).wrapping_add(s1);
+    }
+    let(mut a,mut b,mut c,mut d,mut e,mut f,mut g,mut hh)=(h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7]);
+    for i in 0..64 {
+        let s1=e.rotate_right(6)^e.rotate_right(11)^e.rotate_right(25);
+        let ch=(e&f)^(!e&g);
+        let t1=hh.wrapping_add(s1).wrapping_add(ch).wrapping_add(SHA_K[i]).wrapping_add(w[i]);
+        let s0=a.rotate_right(2)^a.rotate_right(13)^a.rotate_right(22);
+        let maj=(a&b)^(a&c)^(b&c);
+        let t2=s0.wrapping_add(maj);
+        hh=g;g=f;f=e;e=d.wrapping_add(t1);d=c;c=b;b=a;a=t1.wrapping_add(t2);
+    }
+    for (x,y) in h.iter_mut().zip([a,b,c,d,e,f,g,hh]) {*x=x.wrapping_add(y);}
+}
+fn sha256(data:&[u8])->[u8;32] {
+    let mut h=[0x6a09e667u32,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    let mut chunks=data.chunks_exact(64);
+    for block in &mut chunks {sha_block(&mut h,block);}
+    let rem=chunks.remainder();let mut tail=[0u8;128];tail[..rem.len()].copy_from_slice(rem);tail[rem.len()]=0x80;
+    let used=if rem.len()<56 {64}else{128};
+    tail[used-8..used].copy_from_slice(&((data.len() as u64)*8).to_be_bytes());
+    for block in tail[..used].chunks_exact(64){sha_block(&mut h,block);}
+    let mut out=[0u8;32];for (i,x) in h.iter().enumerate(){out[i*4..i*4+4].copy_from_slice(&x.to_be_bytes());}out
+}
+
+fn insert_user_record(s:&mut State,n:&[u8],data:&[u8])->i32{
+    if user_reserved(n){return RESERVED;}
+    if !s.mounted{return NOT_MOUNTED;}
+    if lookup(&s.active,n).is_some(){return EXISTS;}
+    let len=count(&s.active);
+    if len==MAX_FILES||user_count(&s.active)>=USER_CAPACITY{return FULL;}
+    let i=(0..len).find(|&j|name(file_record(&s.active,j))>n).unwrap_or(len);
+    s.work.copy_from_slice(&s.active);
+    s.work.copy_within(i*RECORD..len*RECORD,(i+1)*RECORD);
+    let r=file_record_mut(&mut s.work,i);
+    r.fill(0);fill_name(r,n);r[2..4].copy_from_slice(&(data.len() as u16).to_le_bytes());
+    r[DATA_OFFSET..DATA_OFFSET+data.len()].copy_from_slice(data);
+    commit(s)
+}
+fn copy_user(s:&mut State,n:&[u8],new:&[u8],guard:Option<(u64,&[u8])>)->i32{
+    if user_reserved(n)||user_reserved(new){return RESERVED;}
+    if !s.mounted{return NOT_MOUNTED;}
+    let Some(i)=lookup(&s.active,n)else{return NOT_FOUND;};
+    if lookup(&s.active,new).is_some(){return EXISTS;}
+    let r=file_record(&s.active,i);let len=size(r);
+    let data=&r[DATA_OFFSET..DATA_OFFSET+len];
+    if let Some((seq,digest))=guard {
+        if seq!=s.seq||digest!=sha256(data){return STALE;}
+    }
+    let mut local=[0u8;MAX_DATA];local[..len].copy_from_slice(data);
+    insert_user_record(s,new,&local[..len])
+}
+
+#[no_mangle] pub unsafe extern "C" fn nxfs_user_create_data(p:*const u8,len:u32,data:*const u8,data_len:u32)->i32{
+    let Some(n)=(unsafe{cpath(p,len)})else{return INVALID;};
+    if data_len>MAX_DATA as u32||(data.is_null()&&data_len!=0){return INVALID;}
+    let bytes=if data_len==0{&[][..]}else{unsafe{core::slice::from_raw_parts(data,data_len as usize)}};
+    service(|s|insert_user_record(s,n,bytes))
+}
+#[no_mangle] pub unsafe extern "C" fn nxfs_user_copy(p:*const u8,len:u32,new:*const u8,new_len:u32)->i32{
+    let Some(n)=(unsafe{cpath(p,len)})else{return INVALID;};
+    let Some(nn)=(unsafe{cpath(new,new_len)})else{return INVALID;};
+    service(|s|copy_user(s,n,nn,None))
+}
+#[no_mangle] pub unsafe extern "C" fn nxfs_user_copy_if(p:*const u8,len:u32,new:*const u8,new_len:u32,expected_generation:u64,expected_sha:*const u8,expected_sha_len:u32)->i32{
+    let Some(n)=(unsafe{cpath(p,len)})else{return INVALID;};
+    let Some(nn)=(unsafe{cpath(new,new_len)})else{return INVALID;};
+    if expected_generation==0||expected_sha_len!=32||expected_sha.is_null(){return INVALID;}
+    let sha=unsafe{core::slice::from_raw_parts(expected_sha,32)};
+    service(|s|copy_user(s,n,nn,Some((expected_generation,sha))))
+}
+#[no_mangle] pub unsafe extern "C" fn nxfs_user_stat(p:*const u8,len:u32,out:*mut u8,cap:u32)->i32{
+    let Some(n)=(unsafe{cpath(p,len)})else{return INVALID;};
+    service(|s|{
+        if user_reserved(n){return RESERVED;}
+        if !s.mounted{return NOT_MOUNTED;}
+        let Some(i)=lookup(&s.active,n)else{return NOT_FOUND;};
+        if cap<STAT_LEN as u32{return BUFFER;}if out.is_null(){return INVALID;}
+        let r=file_record(&s.active,i);let len=size(r);let data=&r[DATA_OFFSET..DATA_OFFSET+len];
+        let mut b=[0u8;STAT_LEN];
+        put32(&mut b,0,1);put32(&mut b,4,len as u32);put64(&mut b,8,s.seq);
+        put32(&mut b,16,crc32(data));b[24..56].copy_from_slice(&sha256(data));
+        unsafe{core::ptr::copy_nonoverlapping(b.as_ptr(),out,STAT_LEN);}
+        STAT_LEN as i32
+    })
+}
+#[no_mangle] pub unsafe extern "C" fn nxfs_user_export(out:*mut u8,cap:u32)->i32{
+    service(|s|{
+        if !s.mounted{return NOT_MOUNTED;}
+        // Calculate entire required capacity before writing a single byte.
+        // Legacy volumes with eight nonreserved files can still be exported.
+        let mut need=64usize;
+        for i in 0..count(&s.active){
+            let r=file_record(&s.active,i);if !user_reserved(name(r)){need+=40+name(r).len()+1+size(r);}
+        }
+        if need>cap as usize{return BUFFER;}if out.is_null(){return INVALID;}
+        let b=unsafe{core::slice::from_raw_parts_mut(out,need)};
+        b[..64].fill(0);let mut at=64;
+        for i in 0..count(&s.active){
+            let r=file_record(&s.active,i);let n=name(r);if user_reserved(n){continue;}
+            let len=size(r);let data=&r[DATA_OFFSET..DATA_OFFSET+len];let path_len=n.len()+1;
+            b[at..at+2].copy_from_slice(&(path_len as u16).to_le_bytes());
+            b[at+2..at+4].copy_from_slice(&(len as u16).to_le_bytes());
+            put32(b,at+4,crc32(data));b[at+8..at+40].copy_from_slice(&sha256(data));at+=40;
+            b[at]=b'/';b[at+1..at+path_len].copy_from_slice(n);at+=path_len;
+            b[at..at+len].copy_from_slice(data);at+=len;
+        }
+        debug_assert_eq!(at,need);
+        let digest=sha256(&b[64..]);
+        b[..8].copy_from_slice(EXPORT_MAGIC);put32(b,8,1);put32(b,12,user_count(&s.active) as u32);
+        put64(b,16,s.seq);put32(b,24,(need-64) as u32);b[32..64].copy_from_slice(&digest);
+        need as i32
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

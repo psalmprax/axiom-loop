@@ -22,10 +22,11 @@
 #define NAV_STEP 66
 static uint32_t desktop_pixels[CW*CH],app_pixels[CW*CH],wallpaper_pixels[CW*CH];
 static uint32_t *canvas=desktop_pixels;
+static int clip_x=0,clip_y=0,clip_r=(int)CW,clip_b=(int)CH;
 extern __attribute__((visibility("hidden"))) const unsigned char nx_font_start[],nx_font_end[];
-static void pixel(int x,int y,uint32_t c){if((unsigned)x<CW&&(unsigned)y<CH)canvas[(unsigned)y*CW+(unsigned)x]=c;}
-static void fill(int x,int y,int w,int h,uint32_t c){if(w<=0||h<=0)return;int a=x<0?0:x,b=y<0?0:y,r=x+w>(int)CW?(int)CW:x+w,t=y+h>(int)CH?(int)CH:y+h;for(int j=b;j<t;j++)for(int i=a;i<r;i++)canvas[(unsigned)j*CW+(unsigned)i]=c;}
-static void blend(int x,int y,uint32_t c,unsigned alpha){if((unsigned)x>=CW||(unsigned)y>=CH||!alpha)return;uint32_t dst=canvas[(unsigned)y*CW+(unsigned)x];if(alpha==255){canvas[(unsigned)y*CW+(unsigned)x]=c;return;}unsigned b=((dst&255)*(255-alpha)+(c&255)*alpha+127)/255,g=(((dst>>8)&255)*(255-alpha)+((c>>8)&255)*alpha+127)/255,r=(((dst>>16)&255)*(255-alpha)+((c>>16)&255)*alpha+127)/255;canvas[(unsigned)y*CW+(unsigned)x]=(r<<16)|(g<<8)|b;}
+static void pixel(int x,int y,uint32_t c){if((unsigned)x<CW&&(unsigned)y<CH&&x>=clip_x&&x<clip_r&&y>=clip_y&&y<clip_b)canvas[(unsigned)y*CW+(unsigned)x]=c;}
+static void fill(int x,int y,int w,int h,uint32_t c){if(w<=0||h<=0)return;int a=x<0?0:x,b=y<0?0:y,r=x+w>(int)CW?(int)CW:x+w,t=y+h>(int)CH?(int)CH:y+h;if(a<clip_x)a=clip_x;if(b<clip_y)b=clip_y;if(r>clip_r)r=clip_r;if(t>clip_b)t=clip_b;for(int j=b;j<t;j++)for(int i=a;i<r;i++)canvas[(unsigned)j*CW+(unsigned)i]=c;}
+static void blend(int x,int y,uint32_t c,unsigned alpha){if((unsigned)x>=CW||(unsigned)y>=CH||x<clip_x||x>=clip_r||y<clip_y||y>=clip_b||!alpha)return;uint32_t dst=canvas[(unsigned)y*CW+(unsigned)x];if(alpha==255){canvas[(unsigned)y*CW+(unsigned)x]=c;return;}unsigned b=((dst&255)*(255-alpha)+(c&255)*alpha+127)/255,g=(((dst>>8)&255)*(255-alpha)+((c>>8)&255)*alpha+127)/255,r=(((dst>>16)&255)*(255-alpha)+((c>>16)&255)*alpha+127)/255;canvas[(unsigned)y*CW+(unsigned)x]=(r<<16)|(g<<8)|b;}
 static void rounded(int x,int y,int w,int h,int radius,uint32_t c){if(w<radius*2||h<radius*2)return;fill(x+radius,y,w-radius*2,h,c);fill(x,y+radius,radius,h-radius*2,c);fill(x+w-radius,y+radius,radius,h-radius*2,c);for(int dy=0;dy<radius;dy++)for(int dx=0;dx<radius;dx++){int a=radius-1-dx,b=radius-1-dy,dist=a*a+b*b;if(dist<=radius*radius){unsigned alpha=dist>(radius-1)*(radius-1)?180:255;blend(x+dx,y+dy,c,alpha);blend(x+w-1-dx,y+dy,c,alpha);blend(x+dx,y+h-1-dy,c,alpha);blend(x+w-1-dx,y+h-1-dy,c,alpha);}}}
 static void panel(int x,int y,int w,int h){rounded(x,y,w,h,14,LINE);rounded(x+1,y+1,w-2,h-2,13,PANEL);}
 static unsigned le16(const unsigned char *p){return (unsigned)p[0]|((unsigned)p[1]<<8);}
@@ -45,7 +46,7 @@ static void icon(int x,int y,unsigned n,uint32_t c){
     else if(n==1){for(int i=0;i<3;i++){fill(x,y+4+i*8,25,2,c);rounded(x+4+i*6,y+i*8,7,10,2,c);}}
     else if(n==2){for(int i=0;i<3;i++){dot(x+3,y+4+i*8,2,c);fill(x+9,y+3+i*8,15,2,c);}}
     else if(n==3){rounded(x,y,25,25,5,c);rounded(x+3,y+3,19,19,3,SIDEBAR);rounded(x+9,y+9,7,7,2,c);}
-    else if(n==4){thick(x+1,y+4,x+9,y+12,c);thick(x+9,y+12,x+1,y+20,c);fill(x+14,y+20,10,2,c);}else{rounded(x,y+5,25,20,3,c);rounded(x+2,y,11,8,2,c);rounded(x+3,y+8,19,14,2,SIDEBAR);fill(x+6,y+12,13,2,c);fill(x+6,y+17,10,2,c);}
+    else if(n==6){/* Scientific studio: bounded geometry and verification mark. */line(x+2,y+22,x+12,y+2,c);line(x+12,y+2,x+23,y+22,c);line(x+23,y+22,x+2,y+22,c);dot(x+2,y+22,3,c);dot(x+12,y+2,3,c);dot(x+23,y+22,3,c);dot(x+12,y+15,3,c);line(x+2,y+22,x+12,y+15,c);line(x+12,y+15,x+23,y+22,c);}else if(n==4){thick(x+1,y+4,x+9,y+12,c);thick(x+9,y+12,x+1,y+20,c);fill(x+14,y+20,10,2,c);}else{rounded(x,y+5,25,20,3,c);rounded(x+2,y,11,8,2,c);rounded(x+3,y+8,19,14,2,SIDEBAR);fill(x+6,y+12,13,2,c);fill(x+6,y+17,10,2,c);}
 }
 static const char *names[]={"Biased GHZ","Bell pair","Phase probe"};
 static const char *subnames[]={"40-wire template","2-wire circuit","3-wire circuit"};
@@ -57,16 +58,16 @@ static void bar(int x,int y,int w,int h,uint64_t n,uint64_t total,uint32_t c){ro
 static void nav(const DesktopState*d){
     fill(0,0,SX,CH,SIDEBAR);fill(SX-1,0,1,CH,LINE);
     rounded(27,30,55,55,15,0x18394a);thick(38,70,38,43,MINT);thick(38,43,69,70,MINT);thick(69,70,69,43,MINT);dot(38,43,4,MINT);dot(69,70,4,MINT);text(97,58,2,"NEXUS",INK);text(98,80,6,"Q U A N T U M   O S",CYAN);
-    fill(26,113,228,1,LINE);text(28,158,6,"WORKSPACE",DIM);const char* labels[]={"Overview","Circuit lab","Job queue","System","Terminal","Files"};
-    for(unsigned i=0;i<6;i++){int y=NAV_Y+(int)i*NAV_STEP;uint32_t c=i==d->view?MINT:DIM;if(i==d->view){rounded(14,y,252,55,12,0x20384a);rounded(14,y+10,4,35,2,MINT);}icon(30,y+14,i,c);text(73,y+34,1,labels[i],i==d->view?INK:MUTED);char b[2]={(char)('1'+i),0};right(246,y+33,6,b,DIM);}
-    rounded(20,616,240,230,15,0x152638);text(36,650,6,"EXECUTION PROFILE",CYAN);dot(42,681,5,MINT);text(57,688,7,"Native CPU",INK);text(36,725,0,"Ideal circuit model",MUTED);text(36,753,6,"No physical QPU attached",DIM);fill(36,775,208,1,LINE);text(36,803,6,"SPARSE RUST PILOT",DIM);text(36,830,0,d->sparse_verified?"64-wire probe passed":"Not verified",d->sparse_verified?MINT:GOLD);
+    fill(26,113,228,1,LINE);text(28,158,6,"WORKSPACE",DIM);const char* labels[]={"Overview","Circuit lab","Job queue","System","Terminal","Files","Scientific Studio"};
+    for(unsigned i=0;i<NX_DESKTOP_APPS;i++){int y=NAV_Y+(int)i*NAV_STEP;uint32_t c=i==d->view?MINT:DIM;if(i==d->view){rounded(14,y,252,55,12,0x20384a);rounded(14,y+10,4,35,2,MINT);}icon(30,y+14,i,c);text(73,y+34,i==6?0:1,labels[i],i==d->view?INK:MUTED);char b[2]={(char)('1'+i),0};right(246,y+33,6,b,DIM);}
+    rounded(20,665,240,214,15,0x152638);text(36,691,6,"EXECUTION PROFILE",CYAN);dot(42,720,5,MINT);text(57,727,7,"Native CPU",INK);text(36,760,0,"Ideal circuit model",MUTED);text(36,788,6,"No physical QPU attached",DIM);fill(36,805,208,1,LINE);text(36,828,6,"SPARSE RUST PILOT",DIM);text(36,852,0,d->sparse_verified?"64-wire probe passed":"Not verified",d->sparse_verified?MINT:GOLD);
     fill(26,931,228,1,LINE);text(28,966,6,"NEXUS-KERNEL  /  0.2",MUTED);text(28,994,6,"Developer preview",DIM);text(28,1025,6,"VM guest  |  x86-64",DIM);
 }
 static void metric(int x,int y,int w,const char* label,const char* val,const char* note,uint32_t c){panel(x,y,w,142);fill(x+18,y+21,4,24,c);text(x+34,y+40,0,label,MUTED);text(x+23,y+94,3,val,INK);text(x+23,y+121,6,note,c);}
 static void top(const DesktopState*d){
     text(MAIN,44,6,"NEXUS  /  CONTROL CENTER",CYAN);badge(1614,20,266,d->paused?"SCHEDULER PAUSED":"NATIVE RUNTIME ONLINE",d->paused?GOLD:MINT,d->paused?0x423629:0x173b38);
-    const char* title[]={"Quantum mission control","Circuit lab","Execution queue","System capabilities","Runtime terminal","File manager"};
-    const char* subtitle[]={"Inspect native execution, model measurements and checkpoint state.","Inspect compiled gates and measured output of each native job.","Monitor bounded ring-3 jobs and actual scheduler activity.","Inspect verified guest isolation, runtime limits and device availability.","Live kernel state and bounded native file/program commands.","Persistent native files on the dedicated Rust filesystem."};
+    const char* title[]={"Quantum mission control","Circuit lab","Execution queue","System capabilities","Runtime terminal","File manager","Scientific Studio"};
+    const char* subtitle[]={"Inspect native execution, model measurements and checkpoint state.","Inspect compiled gates and measured output of each native job.","Monitor bounded ring-3 jobs and actual scheduler activity.","Inspect verified guest isolation, runtime limits and device availability.","Live kernel state and bounded native file/program commands.","Persistent native files on the dedicated Rust filesystem.","Choose a bounded scientific route and inspect its verified operation receipt."};
     text(MAIN,108,3,title[d->view],INK);text(MAIN,148,1,subtitle[d->view],MUTED);button(1578,88,142,d->paused?"Resume":"Pause",0);button(1734,88,146,"Run again",1);
 }
 static void gatebox(int x,int y,const char*s,uint32_t c){rounded(x-22,y-22,44,44,8,c==VIOLET?0x40385e:0x204b55);centered(x-22,y+8,44,7,s,c);}
@@ -133,8 +134,9 @@ static void nx_viewport(unsigned sw,unsigned sh,unsigned *x,unsigned *y,unsigned
 static int nx_pointer(unsigned sx,unsigned sy,unsigned *x,unsigned *y){unsigned vx,vy,vw,vh;nx_viewport(screen.width,screen.height,&vx,&vy,&vw,&vh);if(!vw||!vh||sx<vx||sy<vy||sx-vx>=vw||sy-vy>=vh)return 0;*x=(unsigned)((uint64_t)(sx-vx)*CW/vw);*y=(unsigned)((uint64_t)(sy-vy)*CH/vh);return 1;}
 static uint32_t mixrgb(uint32_t a,uint32_t b,unsigned f){unsigned r=(((a>>16)&255)*(256-f)+((b>>16)&255)*f+128)>>8,g=(((a>>8)&255)*(256-f)+((b>>8)&255)*f+128)>>8,bl=((a&255)*(256-f)+(b&255)*f+128)>>8;return(r<<16)|(g<<8)|bl;}
 static uint32_t sample_canvas(uint64_t fx,uint64_t fy){unsigned x=(unsigned)(fx>>16),y=(unsigned)(fy>>16),dx=(unsigned)(fx>>8)&255,dy=(unsigned)(fy>>8)&255;unsigned x1=x+1<CW?x+1:x,y1=y+1<CH?y+1:y;return mixrgb(mixrgb(canvas[y*CW+x],canvas[y*CW+x1],dx),mixrgb(canvas[y1*CW+x],canvas[y1*CW+x1],dx),dy);}
-static void render_workspace(const DesktopState*d){for(unsigned y=0;y<CH;y++)fill(0,(int)y,CW,1,BG+((y/400)<<16)+((y/280)<<8)+(y/220));nav(d);top(d);if(d->view==0)overview(d);else if(d->view==1)lab(d);else if(d->view==2)scheduler(d);else if(d->view==3)system_view(d);else if(d->view==5)files_view(d);else console_view(d,MAIN,188,1562,811,0);
-    fill(SX,1018,CW-SX,62,0x111d2e);fill(SX,1018,CW-SX,1,LINE);dot(MAIN+6,1049,5,d->paused?GOLD:MINT);text(MAIN+20,1055,0,d->paused?"Paused":"Runtime online",d->paused?GOLD:MINT);text(MAIN+245,1055,6,"Ideal model  |  1-6 workspace  |  A-C circuit",MUTED);button(1400,1025,145,"Checkpoint",0);button(1558,1025,145,"Recover",0);button(1716,1025,164,"Console",0);
+#include "desktop_scientific.c"
+static void render_workspace(const DesktopState*d){for(unsigned y=0;y<CH;y++)fill(0,(int)y,CW,1,BG+((y/400)<<16)+((y/280)<<8)+(y/220));nav(d);top(d);if(d->view==0)overview(d);else if(d->view==1)lab(d);else if(d->view==2)scheduler(d);else if(d->view==3)system_view(d);else if(d->view==5)files_view(d);else if(d->view==6)scientific_draw(d,sci_workspace());else console_view(d,MAIN,188,1562,811,0);
+    fill(SX,1018,CW-SX,62,0x111d2e);fill(SX,1018,CW-SX,1,LINE);dot(MAIN+6,1049,5,d->paused?GOLD:MINT);text(MAIN+20,1055,0,d->paused?"Paused":"Runtime online",d->paused?GOLD:MINT);text(MAIN+245,1055,6,"Ideal model  |  1-7 workspace  |  A-C circuit",MUTED);button(1400,1025,145,"Checkpoint",0);button(1558,1025,145,"Recover",0);button(1716,1025,164,"Console",0);
     if(d->overlay){for(unsigned yy=0;yy<CH;yy++)for(unsigned xx=0;xx<CW;xx++)blend((int)xx,(int)yy,0x050a11,105);console_view(d,490,250,1040,480,1);}
 }
 #include "desktop_shell.c"

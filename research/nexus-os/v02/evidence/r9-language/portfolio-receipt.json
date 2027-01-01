@@ -1,0 +1,322 @@
+{
+  "schema": "nexus.portfolio-test.v1",
+  "fresh": 4,
+  "replays": 4,
+  "promotions": 1,
+  "rollback": true,
+  "stale_refused": true,
+  "tamper_refused": true,
+  "all_rounds": [
+    {
+      "schema": "nexus.scientific.portfolio-result.v1",
+      "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+      "input_sha256": "348e63edd59902cae5951901886b69bdff718f442f349ac537f95fefd1eacec7",
+      "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+      "verified": true,
+      "status": "replayed",
+      "metrics": {
+        "fresh_router_calls": 2,
+        "replay_router_calls": 0,
+        "promoted_reuse": 0,
+        "refused": 0,
+        "attempted": 2,
+        "completed_operations": 0
+      },
+      "attempts": [
+        {
+          "id": "equations",
+          "round": 1,
+          "decision": "admitted_baseline",
+          "verified_this_attempt": true,
+          "observed_cost": {
+            "proposal_runs": 1
+          },
+          "receipt_sha256": "448aad56f34156d3bde4917cdb49f3a972167b2b0b8be5a397c62826925c9fa1",
+          "exact_result_sha256": "1d22313d482bf78cfba5277424cf85d37593596ada84cf6b8e4e6c86d9f5e2d8",
+          "child_rollback": false
+        },
+        {
+          "id": "paths",
+          "round": 1,
+          "decision": "admitted_baseline",
+          "verified_this_attempt": true,
+          "observed_cost": {
+            "retained_solver_total_work": 25
+          },
+          "receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c",
+          "exact_result_sha256": "cfc995291a5d870c34e08ef22d6ef4fa81936b7640cbf67bb8bc0fad419cf67f",
+          "child_rollback": false
+        }
+      ],
+      "checkpoint_sha256": "bf62b99d4e96216c11357e6ac63cc0dd4dc467bfcdb33cdddb447d5bc958db0a",
+      "incumbent_summaries": {
+        "equations": {
+          "cost": {
+            "proposal_runs": 1
+          },
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "448aad56f34156d3bde4917cdb49f3a972167b2b0b8be5a397c62826925c9fa1"
+        },
+        "paths": {
+          "cost": {
+            "retained_solver_total_work": 25
+          },
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c"
+        }
+      }
+    },
+    {
+      "schema": "nexus.scientific.portfolio-result.v1",
+      "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+      "input_sha256": "348e63edd59902cae5951901886b69bdff718f442f349ac537f95fefd1eacec7",
+      "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+      "verified": true,
+      "status": "replayed",
+      "metrics": {
+        "fresh_router_calls": 2,
+        "replay_router_calls": 0,
+        "promoted_reuse": 0,
+        "refused": 0,
+        "attempted": 2,
+        "completed_operations": 0
+      },
+      "attempts": [
+        {
+          "id": "tensor",
+          "round": 1,
+          "decision": "admitted_baseline",
+          "verified_this_attempt": true,
+          "observed_cost": {},
+          "receipt_sha256": "d5db60a684e3582f0d941d8cdfe3df1a2f2440cc4e08e06842451bab8956db5b",
+          "exact_result_sha256": "10f39a39c0d9e3665456cabd6e2410e73feb8e0d213315b3e9bd7dae35aa344e",
+          "child_rollback": false
+        },
+        {
+          "id": "qec",
+          "round": 1,
+          "decision": "admitted_baseline",
+          "verified_this_attempt": true,
+          "observed_cost": {},
+          "receipt_sha256": "c33b5fe3377c0bf216993888a06ee11888a28add302c3b45fcb24a094b313423",
+          "exact_result_sha256": "950f95ea638ee69ee886fe180548c3ae5ff3faa91786ecf09e8f7ceb09f50520",
+          "child_rollback": false
+        }
+      ],
+      "checkpoint_sha256": "d15bae8e46dc6e14ca591db5f8c5369619d3c5e937527cc0e647ba78f02d18c6",
+      "incumbent_summaries": {
+        "equations": {
+          "cost": {
+            "proposal_runs": 1
+          },
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "448aad56f34156d3bde4917cdb49f3a972167b2b0b8be5a397c62826925c9fa1"
+        },
+        "paths": {
+          "cost": {
+            "retained_solver_total_work": 25
+          },
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c"
+        },
+        "tensor": {
+          "cost": {},
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "d5db60a684e3582f0d941d8cdfe3df1a2f2440cc4e08e06842451bab8956db5b"
+        },
+        "qec": {
+          "cost": {},
+          "attempts": 1,
+          "historical_verified_receipt_sha256": "c33b5fe3377c0bf216993888a06ee11888a28add302c3b45fcb24a094b313423"
+        }
+      }
+    },
+    {
+      "schema": "nexus.scientific.portfolio-result.v1",
+      "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+      "input_sha256": "348e63edd59902cae5951901886b69bdff718f442f349ac537f95fefd1eacec7",
+      "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+      "verified": true,
+      "status": "replayed",
+      "metrics": {
+        "fresh_router_calls": 0,
+        "replay_router_calls": 4,
+        "promoted_reuse": 1,
+        "refused": 0,
+        "attempted": 4,
+        "completed_operations": 4
+      },
+      "attempts": [
+        {
+          "id": "equations",
+          "round": 2,
+          "decision": "promoted_verified_reuse",
+          "verified_this_attempt": true,
+          "observed_cost": {
+            "proposal_runs": 0
+          },
+          "receipt_sha256": "ac87e9a4c05900759342f155bbb90ee1aed5e5ecda1dc6d68beaf2188fc3c9bb",
+          "exact_result_sha256": "1d22313d482bf78cfba5277424cf85d37593596ada84cf6b8e4e6c86d9f5e2d8",
+          "child_rollback": false
+        },
+        {
+          "id": "paths",
+          "round": 2,
+          "decision": "retained_verified_incumbent",
+          "verified_this_attempt": true,
+          "observed_cost": {
+            "retained_solver_total_work": 25
+          },
+          "receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c",
+          "exact_result_sha256": "cfc995291a5d870c34e08ef22d6ef4fa81936b7640cbf67bb8bc0fad419cf67f",
+          "child_rollback": false
+        },
+        {
+          "id": "tensor",
+          "round": 2,
+          "decision": "retained_verified_incumbent",
+          "verified_this_attempt": true,
+          "observed_cost": {},
+          "receipt_sha256": "1628d7ee567387b97a47cad9c5ae2b16a604e106ace04970d5573145f99aabe3",
+          "exact_result_sha256": "10f39a39c0d9e3665456cabd6e2410e73feb8e0d213315b3e9bd7dae35aa344e",
+          "child_rollback": false
+        },
+        {
+          "id": "qec",
+          "round": 2,
+          "decision": "retained_verified_incumbent",
+          "verified_this_attempt": true,
+          "observed_cost": {},
+          "receipt_sha256": "701da6f5937e5afac234278d37db13d348aae7b5bad4d6d4bd25c254e1739289",
+          "exact_result_sha256": "950f95ea638ee69ee886fe180548c3ae5ff3faa91786ecf09e8f7ceb09f50520",
+          "child_rollback": false
+        }
+      ],
+      "checkpoint_sha256": "ae846909460d450ddc47093790607a82539e617466f04ad0ac7a16c089584d63",
+      "incumbent_summaries": {
+        "equations": {
+          "cost": {
+            "proposal_runs": 0
+          },
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "ac87e9a4c05900759342f155bbb90ee1aed5e5ecda1dc6d68beaf2188fc3c9bb"
+        },
+        "paths": {
+          "cost": {
+            "retained_solver_total_work": 25
+          },
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c"
+        },
+        "qec": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "c33b5fe3377c0bf216993888a06ee11888a28add302c3b45fcb24a094b313423"
+        },
+        "tensor": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "d5db60a684e3582f0d941d8cdfe3df1a2f2440cc4e08e06842451bab8956db5b"
+        }
+      }
+    },
+    {
+      "schema": "nexus.scientific.portfolio-result.v1",
+      "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+      "input_sha256": "348e63edd59902cae5951901886b69bdff718f442f349ac537f95fefd1eacec7",
+      "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+      "verified": false,
+      "status": "no_new_work",
+      "metrics": {
+        "fresh_router_calls": 0,
+        "replay_router_calls": 0,
+        "promoted_reuse": 0,
+        "refused": 0,
+        "attempted": 0,
+        "completed_operations": 4
+      },
+      "attempts": [],
+      "checkpoint_sha256": "ae846909460d450ddc47093790607a82539e617466f04ad0ac7a16c089584d63",
+      "incumbent_summaries": {
+        "equations": {
+          "cost": {
+            "proposal_runs": 0
+          },
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "ac87e9a4c05900759342f155bbb90ee1aed5e5ecda1dc6d68beaf2188fc3c9bb"
+        },
+        "paths": {
+          "cost": {
+            "retained_solver_total_work": 25
+          },
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c"
+        },
+        "qec": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "c33b5fe3377c0bf216993888a06ee11888a28add302c3b45fcb24a094b313423"
+        },
+        "tensor": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "d5db60a684e3582f0d941d8cdfe3df1a2f2440cc4e08e06842451bab8956db5b"
+        }
+      }
+    },
+    {
+      "schema": "nexus.scientific.portfolio-result.v1",
+      "source_sha256": "a91077223f2775a5bed29753aadabf8b633fa37ac6732d4ea2d6292902bd9ea6",
+      "input_sha256": "348e63edd59902cae5951901886b69bdff718f442f349ac537f95fefd1eacec7",
+      "scope": "bounded fixed-operation independent replays; deterministic per-route work only, no runtime or cross-domain superiority; no code modification",
+      "verified": false,
+      "status": "partial_or_refused",
+      "metrics": {
+        "fresh_router_calls": 0,
+        "replay_router_calls": 0,
+        "promoted_reuse": 0,
+        "refused": 1,
+        "attempted": 1,
+        "completed_operations": 1
+      },
+      "attempts": [
+        {
+          "id": "equations",
+          "round": 3,
+          "decision": "refused_retained_incumbent",
+          "verified_this_attempt": false,
+          "reason": "child checkpoint changed; incumbent retained, no fresh verification",
+          "child_rollback": false
+        }
+      ],
+      "checkpoint_sha256": "c9d6b36cbd3dd87fd40fba955f9a2a4c390ab8ef6c26445d8b98c2ad35c6b78f",
+      "incumbent_summaries": {
+        "equations": {
+          "cost": {
+            "proposal_runs": 0
+          },
+          "attempts": 3,
+          "historical_verified_receipt_sha256": "ac87e9a4c05900759342f155bbb90ee1aed5e5ecda1dc6d68beaf2188fc3c9bb"
+        },
+        "paths": {
+          "cost": {
+            "retained_solver_total_work": 25
+          },
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "0dfece37b9047ba4e63d218d35e799c75f2c8dd12ca6e0b07528e796f45a506c"
+        },
+        "qec": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "c33b5fe3377c0bf216993888a06ee11888a28add302c3b45fcb24a094b313423"
+        },
+        "tensor": {
+          "cost": {},
+          "attempts": 2,
+          "historical_verified_receipt_sha256": "d5db60a684e3582f0d941d8cdfe3df1a2f2440cc4e08e06842451bab8956db5b"
+        }
+      }
+    }
+  ],
+  "invalid_request_controls": 6
+}

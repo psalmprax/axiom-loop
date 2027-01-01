@@ -7,6 +7,7 @@
 #include "desktop.h"
 #include "journal.h"
 #include "services.h"
+#include "hardware.h"
 #include "generated_programs.h"
 #include "services_identity.h"
 #include "memory.c"
@@ -25,11 +26,11 @@ static void preset(unsigned i){const NxJob *p=i==0?&preset_stream_10m:i==1?&pres
 static void reset_jobs(void){for(unsigned i=0;i<NX_JOBS;i++)preset(i);state.completed=0;state.paused=0;state.restored=0;state.active=0;checkpoint_final=0;dirty=1;serial("NX02:RERUN\r\n");}
 static int checkpoint(void){if(!state.storage_ok)return 0;if(save_job(job(0),&state.checkpoint_seq)){serial("NX02:CHECKPOINT_SAVED:");serial_num(state.checkpoint_seq);serial(":");serial_num(job(0)->done);serial("\r\n");dirty=1;return 1;}state.storage_ok=0;dirty=1;serial("NX02:CHECKPOINT_FAILED\r\n");return 0;}
 static void recover(void){if(!state.storage_ok)return;uint64_t seq=recover_job(job(0));if(seq){state.checkpoint_seq=seq;state.restored=1;state.paused=0;checkpoint_final=0;dirty=1;serial("NX02:RECOVERED:");serial_num(seq);serial(":");serial_num(job(0)->done);serial("\r\n");}}
-static void reply(const char*s);static int service_keyboard(unsigned sc);static void file_select(unsigned i);static void editor_open_selected(void);static void run_selected(void);
+static void reply(const char*s);static int service_keyboard(unsigned sc);static void file_select(unsigned i);static void editor_open_selected(void);static void run_selected(void);static void science_action(unsigned action);
 static unsigned shell_drag_type,shell_drag_app;static int drag_dx,drag_dy;
 static void shell_event(const char*name,unsigned app){serial("NX02:SHELL_");serial(name);serial(":");serial_num(app);serial("\r\n");dirty=1;}
-static void shell_next(void){unsigned i,best=0,z=0;for(i=0;i<6;i++)if(state.windows[i].opened&&!state.windows[i].minimized&&state.windows[i].z>=z){z=state.windows[i].z;best=i+1;}state.shell_focus=best;if(best)state.view=best-1;}
-static void shell_raise(unsigned app){if(app>=6)return;NxWindow*w=&state.windows[app];if(!w->opened){static const int sx[]={176,245,280,320,570,230},sy[]={74,83,102,115,138,75},sw[]={1580,1500,1440,1420,1290,1320},sh[]={880,870,840,830,810,865};*w=(NxWindow){.x=sx[app],.y=sy[app],.w=sw[app],.h=sh[app],.opened=1};}if(state.shell_serial==UINT32_MAX){unsigned done=0,next=0;for(unsigned p=0;p<6;p++){unsigned q=6,z=UINT32_MAX;for(unsigned i=0;i<6;i++)if(!(done&(1u<<i))&&state.windows[i].opened&&state.windows[i].z<=z){q=i;z=state.windows[i].z;}if(q==6)break;done|=1u<<q;state.windows[q].z=++next;}state.shell_serial=next;}w->minimized=0;w->z=++state.shell_serial;state.shell_focus=app+1;state.view=app;state.overlay=0;state.shell_launcher=0;shell_event("OPEN",app);}
+static void shell_next(void){unsigned i,best=0,z=0;for(i=0;i<NX_DESKTOP_APPS;i++)if(state.windows[i].opened&&!state.windows[i].minimized&&state.windows[i].z>=z){z=state.windows[i].z;best=i+1;}state.shell_focus=best;if(best)state.view=best-1;}
+static void shell_raise(unsigned app){if(app>=NX_DESKTOP_APPS)return;NxWindow*w=&state.windows[app];if(!w->opened){static const int sx[]={176,245,280,320,570,230,200},sy[]={74,83,102,115,138,75,64},sw[]={1580,1500,1440,1420,1290,1320,1520},sh[]={880,870,840,830,810,865,900};*w=(NxWindow){.x=sx[app],.y=sy[app],.w=sw[app],.h=sh[app],.opened=1};}if(state.shell_serial==UINT32_MAX){unsigned done=0,next=0;for(unsigned p=0;p<NX_DESKTOP_APPS;p++){unsigned q=NX_DESKTOP_APPS,z=UINT32_MAX;for(unsigned i=0;i<NX_DESKTOP_APPS;i++)if(!(done&(1u<<i))&&state.windows[i].opened&&state.windows[i].z<=z){q=i;z=state.windows[i].z;}if(q==NX_DESKTOP_APPS)break;done|=1u<<q;state.windows[q].z=++next;}state.shell_serial=next;}w->minimized=0;w->z=++state.shell_serial;state.shell_focus=app+1;state.view=app;state.overlay=0;state.shell_launcher=0;shell_event("OPEN",app);}
 static void shell_minimize(unsigned app){if(shell_drag_app==app)shell_drag_type=0;state.windows[app].minimized=1;shell_next();shell_event("MINIMIZED",app);}
 static void shell_close(unsigned app){if(shell_drag_app==app)shell_drag_type=0;if(app==4&&state.edit_mode){reply("Save or cancel the unsaved file before closing.");shell_event("CLOSE_REFUSED",app);return;}state.windows[app].opened=0;state.windows[app].minimized=0;state.windows[app].maximized=0;if(app==4){state.command_mode=0;state.edit_mode=0;state.edit_cursor=0;state.term_input[0]=0;}shell_next();shell_event("CLOSED",app);}
 static void shell_maximize(unsigned app){if(shell_drag_app==app)shell_drag_type=0;NxWindow*w=&state.windows[app];if(w->maximized){w->x=w->restore_x;w->y=w->restore_y;w->w=w->restore_w;w->h=w->restore_h;w->maximized=0;shell_event("RESTORED",app);}else{w->restore_x=w->x;w->restore_y=w->y;w->restore_w=w->w;w->restore_h=w->h;w->x=8;w->y=54;w->w=1904;w->h=928;w->maximized=1;shell_event("MAXIMIZED",app);}}
@@ -37,17 +38,19 @@ static void shell_toggle_launcher(void){state.shell_launcher=!state.shell_launch
 static void keyboard(unsigned sc){
     if(sc==0x57){shell_drag_type=0;state.shell_enabled=!state.shell_enabled;state.shell_launcher=0;state.overlay=0;if(state.shell_enabled&&state.shell_focus)state.view=state.shell_focus-1;serial(state.shell_enabled?"NX02:SHELL_DESKTOP\r\n":"NX02:SHELL_FULLSCREEN\r\n");dirty=1;return;}
     if(state.shell_enabled&&sc==0x44){shell_toggle_launcher();return;}
-    if(state.shell_enabled&&state.shell_launcher){if(sc==1){shell_toggle_launcher();return;}if(sc>=2&&sc<=7){shell_raise(sc-2);return;}return;}
+    if(state.shell_enabled&&state.shell_launcher){if(sc==1){shell_toggle_launcher();return;}if(sc>=2&&sc<=8){shell_raise(sc-2);return;}return;}
     if((!state.shell_enabled||state.shell_focus==5||sc==0x2a||sc==0x36||sc==0xaa||sc==0xb6)&&service_keyboard(sc))return;
-    if(sc>=2&&sc<=7){if(state.shell_enabled)shell_raise(sc-2);else{state.view=sc-2;state.overlay=0;}serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
+    if(state.view==6&&(!state.shell_enabled||state.shell_focus==7)){if(sc==0x1c){science_action(NX_SCI_RUN);return;}if(sc==0x1a||sc==0x1b){science_action(1+(state.scientific_selection+(sc==0x1a?5:1))%6);return;}if(sc==0x3b){science_action(NX_SCI_HELP);return;}if(sc==1){science_action(NX_SCI_BACK);return;}}
+    if(sc>=2&&sc<=8){if(state.shell_enabled)shell_raise(sc-2);else{state.view=sc-2;state.overlay=0;}serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
     else if(sc==0x1e||sc==0x30||sc==0x2e){state.selected_job=sc==0x1e?0:sc==0x30?1:2;if(state.shell_enabled)shell_raise(1);state.view=1;state.overlay=0;serial("NX02:JOB_VIEW:");serial_num(state.selected_job);serial("\r\n");}
-    else if(state.shell_enabled&&sc==0x0f){unsigned start=state.shell_focus?state.shell_focus-1:5;for(unsigned i=1;i<=6;i++){unsigned n=(start+i)%6;if(state.windows[n].opened){shell_raise(n);break;}}}
+    else if(state.shell_enabled&&sc==0x0f){unsigned start=state.shell_focus?state.shell_focus-1:NX_DESKTOP_APPS-1;for(unsigned i=1;i<=NX_DESKTOP_APPS;i++){unsigned n=(start+i)%NX_DESKTOP_APPS;if(state.windows[n].opened){shell_raise(n);break;}}}
     else if(sc==0x13)reset_jobs();else if(sc==0x19){state.paused=!state.paused;serial(state.paused?"NX02:PAUSED\r\n":"NX02:RESUMED\r\n");}else if(sc==0x1f)checkpoint();else if(sc==0x26)recover();else if(sc==0x14){if(state.shell_enabled)shell_raise(4);else{state.overlay=!state.overlay;serial(state.overlay?"NX02:WINDOW_OPEN\r\n":"NX02:WINDOW_CLOSED\r\n");}}else if(sc==1){state.overlay=0;serial("NX02:WINDOW_CLOSED\r\n");}else return;
     dirty=1;
 }
 static void workspace_click(unsigned x,unsigned y){
     if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)keyboard(1);return;}
-    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+6*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<6&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+NX_DESKTOP_APPS*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<NX_DESKTOP_APPS&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    else if(state.view==6){unsigned action=scientific_workspace_action(x,y);if(action)science_action(action);}
     else if(state.view==5&&x>=MAIN+24&&x<MAIN+590&&y>=298&&y<298+8*66){file_select((y-298)/66);}
     else if(state.view==5&&y>=527&&y<575&&x>=1490&&x<1650)editor_open_selected();
     else if(state.view==5&&y>=527&&y<575&&x>=1670&&x<1850)run_selected();
@@ -61,13 +64,13 @@ static void shell_pointer(unsigned sx,unsigned sy,unsigned button_down,unsigned 
     if(shell_drag_type&&button_down&&was_down){NxWindow*w=&state.windows[shell_drag_app];if(shell_drag_type==1){w->x=clampi((int)x-drag_dx,0,1920-w->w);w->y=clampi((int)y-drag_dy,SHELL_TOP,SHELL_BOTTOM-w->h);}else{w->w=clampi((int)x-w->x+drag_dx,860,1920-w->x);w->h=clampi((int)y-w->y+drag_dy,620,SHELL_BOTTOM-w->y);}dirty=1;return;}
     if(shell_drag_type&&!button_down){NxWindow*w=&state.windows[shell_drag_app];serial(shell_drag_type==1?"NX02:SHELL_MOVED:":"NX02:SHELL_RESIZED:");serial_num(shell_drag_app);serial(":");serial_num(shell_drag_type==1?(unsigned)w->x:(unsigned)w->w);serial(":");serial_num(shell_drag_type==1?(unsigned)w->y:(unsigned)w->h);serial("\r\n");shell_drag_type=0;dirty=1;return;}
     if(!button_down||was_down)return;serial("NX02:MOUSE_CLICK\r\n");
-    if(y>=SHELL_DOCK_Y&&y<SHELL_DOCK_Y+SHELL_DOCK_H&&x>=SHELL_DOCK_X&&x<SHELL_DOCK_X+SHELL_DOCK_W){if(x<SHELL_DOCK_X+69){shell_toggle_launcher();return;}if(x>=SHELL_DOCK_X+75){unsigned app=(x-SHELL_DOCK_X-75)/71;if(app<6){if(state.shell_focus==app+1&&state.windows[app].opened&&!state.windows[app].minimized)shell_minimize(app);else shell_raise(app);return;}}}
+    if(y>=SHELL_DOCK_Y&&y<SHELL_DOCK_Y+SHELL_DOCK_H&&x>=SHELL_DOCK_X&&x<SHELL_DOCK_X+SHELL_DOCK_W){if(x<SHELL_DOCK_X+69){shell_toggle_launcher();return;}if(x>=SHELL_DOCK_X+75){unsigned app=(x-SHELL_DOCK_X-75)/71;if(app<NX_DESKTOP_APPS){if(state.shell_focus==app+1&&state.windows[app].opened&&!state.windows[app].minimized)shell_minimize(app);else shell_raise(app);return;}}}
     if(y<SHELL_TOP&&x<145){shell_toggle_launcher();return;}
-    if(state.shell_launcher){if(x>=654&&x<1262&&y>=521&&y<849){unsigned i=(x-654)/207,j=(y-521)/174;if(i<3&&j<2&&(x-654)%207<194&&(y-521)%174<154){shell_raise(j*3+i);return;}}shell_toggle_launcher();return;}
-    unsigned top=6,z=0;for(unsigned i=0;i<6;i++){NxWindow*w=&state.windows[i];if(w->opened&&!w->minimized&&w->z>=z&&between((int)x,w->x,w->x+w->w)&&between((int)y,w->y,w->y+w->h)){top=i;z=w->z;}}
-    if(top<6){NxWindow*w=&state.windows[top];if(state.shell_focus!=top+1)shell_raise(top);int xx=(int)x-w->x,yy=(int)y-w->y;if(yy<53){int bx=w->w-153;if(yy>=9&&yy<42&&xx>=bx&&xx<bx+141&&(xx-bx)%47<43){unsigned action=(unsigned)(xx-bx)/47;if(action==0)shell_minimize(top);else if(action==1)shell_maximize(top);else shell_close(top);return;}if(!w->maximized){shell_drag_type=1;shell_drag_app=top;drag_dx=xx;drag_dy=yy;}return;}
-        if(!w->maximized&&xx>=w->w-24&&yy>=w->h-24){shell_drag_type=2;shell_drag_app=top;drag_dx=w->w-xx;drag_dy=w->h-yy;return;}unsigned ox,oy;if(shell_to_workspace(w,x,y,&ox,&oy))workspace_click(ox,oy);return;}
-    if(x<165&&y>=92&&y<630){unsigned i=(y-92)/140;if(i<4&&(y-92)%140<111){static const unsigned shortcuts[]={0,1,5,4};shell_raise(shortcuts[i]);return;}}
+    if(state.shell_launcher){unsigned app=shell_launcher_app_at(x,y);if(app<NX_DESKTOP_APPS){shell_raise(app);return;}shell_toggle_launcher();return;}
+    unsigned top=NX_DESKTOP_APPS,z=0;for(unsigned i=0;i<NX_DESKTOP_APPS;i++){NxWindow*w=&state.windows[i];if(w->opened&&!w->minimized&&w->z>=z&&between((int)x,w->x,w->x+w->w)&&between((int)y,w->y,w->y+w->h)){top=i;z=w->z;}}
+    if(top<NX_DESKTOP_APPS){NxWindow*w=&state.windows[top];if(state.shell_focus!=top+1)shell_raise(top);int xx=(int)x-w->x,yy=(int)y-w->y;if(yy<53){int bx=w->w-153;if(yy>=9&&yy<42&&xx>=bx&&xx<bx+141&&(xx-bx)%47<43){unsigned action=(unsigned)(xx-bx)/47;if(action==0)shell_minimize(top);else if(action==1)shell_maximize(top);else shell_close(top);return;}if(!w->maximized){shell_drag_type=1;shell_drag_app=top;drag_dx=xx;drag_dy=yy;}return;}
+        if(!w->maximized&&xx>=w->w-24&&yy>=w->h-24){shell_drag_type=2;shell_drag_app=top;drag_dx=w->w-xx;drag_dy=w->h-yy;return;}if(top==6){unsigned action=scientific_client_action(w,x,y);if(action)science_action(action);}else{unsigned ox,oy;if(shell_to_workspace(w,x,y,&ox,&oy))workspace_click(ox,oy);}return;}
+    unsigned app=shell_shortcut_app_at(x,y);if(app<NX_DESKTOP_APPS){shell_raise(app);return;}
     state.shell_focus=0;dirty=1;
 }
 /* Actual dedicated process data mapping. Rust checks the capability window

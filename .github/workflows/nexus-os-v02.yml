@@ -103,9 +103,21 @@ jobs:
           export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
           python "$root/tools/compiler_reference.py" "$RUNNER_TEMP/compiler-driver" "$PWD" "$PWD/companions/axiom-gtc" "$RUNNER_TEMP/nx02-build/user.elf" "$RUNNER_TEMP/nx02-build/user.bin" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json"
           python -c 'import json,sys,hashlib; from pathlib import Path; old,new,driver,user=map(Path,sys.argv[1:]); a=json.loads(old.read_bytes()); b=json.loads(new.read_bytes()); assert b.pop("native_sparse_image_sha256")==hashlib.sha256(user.read_bytes()).hexdigest(); assert b.pop("compiler_driver_sha256")==hashlib.sha256(driver.read_bytes()).hexdigest(); a.pop("native_sparse_image_sha256"); a.pop("compiler_driver_sha256"); assert a==b' "$root/evidence/compiler-reference.json" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json" "$RUNNER_TEMP/compiler-driver" "$RUNNER_TEMP/nx02-build/user.bin"
-          python -c 'import json,sys; from pathlib import Path; norm=lambda x:{k:norm(v) for k,v in x.items() if k!="seconds"} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(json.loads(Path(sys.argv[1]).read_bytes()))==norm(json.loads(Path(sys.argv[2]).read_bytes()))' "$root/evidence/filesystem-reference.json" "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
+          python -c 'import json,sys; from pathlib import Path; norm=lambda x:{k:norm(v) for k,v in x.items() if k not in ("seconds","source_sha256")} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(json.loads(Path(sys.argv[1]).read_bytes()))==norm(json.loads(Path(sys.argv[2]).read_bytes()))' "$root/evidence/filesystem-reference.json" "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
           rustc +1.85.1 --edition=2021 -O --test "$root/rust/qec.rs" -o "$RUNNER_TEMP/nexus-qec-tests"
           "$RUNNER_TEMP/nexus-qec-tests"
+      - name: R9 atomic filesystem and read-only hardware proof replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          echo "d607e2287eca348118737e0ec91122d3c9ee5401517f8d21860b688ab5fb0cbc  $root/rust/filesystem_r8_baseline.rs" | sha256sum -c -
+          echo "eba9abdadd4a52c81a43f3002af6bfd233a087cedd6230b1603c1bc307377cb7  $root/rust/filesystem.rs" | sha256sum -c -
+          rustc +1.85.1 --edition=2021 --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/filesystem_r8_baseline.rs" -o "$RUNNER_TEMP/nexus-fs-legacy.a"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation "$root/tests/filesystem_host.c" "$RUNNER_TEMP/nexus-fs-legacy.a" -lpthread -ldl -lm -o "$RUNNER_TEMP/nexus-fs-legacy"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -I"$root/rust" "$root/tests/filesystem_host_r9.c" "$RUNNER_TEMP/nexus-fs-host.a" -lpthread -ldl -lm -o "$RUNNER_TEMP/nexus-fs-r9"
+          python "$root/tools/filesystem_reference_r9.py" --host "$RUNNER_TEMP/nexus-fs-r9" --legacy "$RUNNER_TEMP/nexus-fs-legacy" --output "$RUNNER_TEMP/nx02-evidence/filesystem-r9-reference.json"
+          gcc -DNX_HW_HOST -std=c17 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie "$root/kernel/hardware.c" "$root/kernel/test_hardware.c" -o "$RUNNER_TEMP/hardware-tests"
+          ASAN_OPTIONS=detect_leaks=0 "$RUNNER_TEMP/hardware-tests" | tee "$RUNNER_TEMP/nx02-evidence/hardware-tests.log"
       - name: Actual native boot, isolation, graphics, input and cold recovery
         run: |
           python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
@@ -251,6 +263,32 @@ jobs:
           python -m axiom_loop.nexusq scientific --capabilities --native-dir "$RUNNER_TEMP/nexus-scientific-native" --output "$RUNNER_TEMP/nx02-evidence/scientific-capabilities.json"
           anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-resume.json")
           python "$root/tools/scientific_reference.py" --native-dir "$RUNNER_TEMP/nexus-scientific-native" --gtc-root "$PWD/companions/axiom-gtc" --rustc "$rustc_path" --fleet-work "$RUNNER_TEMP/nexus-optimizer" --fleet-anchor "$anchor" --output "$RUNNER_TEMP/nx02-evidence/scientific-cli-reference.json"
+      - name: R9 native typed language, CPU acceleration, compiler and rollback portfolio
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nexus-r9"; mkdir -p "$b"
+          evidence="$RUNNER_TEMP/nx02-evidence"
+          native="$RUNNER_TEMP/nexus-scientific-native"
+          rust=(rustc +1.85.1 --edition=2021)
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/parameterized.rs" -o "$b/libparameterized.so"
+          python "$root/tools/parameterized_reference.py" --library "$b/libparameterized.so" --output "$evidence/parameterized-reference.json"
+          "${rust[@]}" --test -O "$root/rust/parameterized.rs" -o "$b/parameterized-tests"; "$b/parameterized-tests"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes -D warnings "$root/rust/geometry_cpu_harness.rs" -o "$b/libgeometry_cpu.so"
+          python "$root/tools/tensor_cpu_reference.py" "$b/libgeometry_cpu.so" "$root/rust/geometry_cpu_base.rs" "$evidence/tensor-cpu-reference.json"
+          python "$root/tools/portfolio_reference.py" --native-dir "$native" --output-dir "$evidence/portfolio-r9"
+          python "$root/tools/portfolio_rollback_reference.py" --output "$evidence/portfolio-rollback-reference.json"
+          r9="$root/r9_compiler"
+          "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$r9/monomial.rs" -o "$b/monomial"
+          "${rust[@]}" -D warnings --test "$r9/monomial.rs" -o "$b/monomial-tests"; "$b/monomial-tests"
+          "${rust[@]}" -D warnings --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$r9/target_admit.rs" -o "$b/libtarget_admit.so"
+          "${rust[@]}" -D warnings --test "$r9/target_admit.rs" -o "$b/target-tests"; "$b/target-tests"
+          export PYTHONPATH="$PWD/axiom_loop/nexusq/scientific:$PYTHONPATH"
+          python "$r9/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial" --out "$evidence/compiler-r9-first.json"
+          python "$r9/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial" --seed 20270101417 --cases 48 --out "$evidence/compiler-r9-second.json"
+          python "$r9/target_replay.py" --library "$b/libtarget_admit.so" --benchmark "$evidence/compiler-r9-first.json" --out "$evidence/target-r9-first.json"
+          python "$r9/target_replay.py" --library "$b/libtarget_admit.so" --benchmark "$evidence/compiler-r9-second.json" --out "$evidence/target-r9-second.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

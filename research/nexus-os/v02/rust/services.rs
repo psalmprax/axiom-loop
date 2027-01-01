@@ -70,10 +70,16 @@ unsafe extern "C" fn memcmp(a:*const u8,b:*const u8,n:usize)->i32{for i in 0..n{
 
 #[cfg(feature="compiler")]
 #[path="compiler.rs"] mod compiler;
+#[cfg(feature="compiler")]
+#[path="../r9_compiler/target_admit.rs"] mod target_admit;
 #[cfg(feature="discovery")]
 #[path="discover.rs"] mod discover;
 #[cfg(feature="classical")]
 #[path="classical.rs"] mod classical;
+#[cfg(feature="classical")]
+#[path="parameterized.rs"] mod parameterized;
+#[cfg(feature="geometry")]
+#[path="geometry_guest.rs"] mod geometry_guest;
 #[cfg(feature="filesystem")]
 #[path="filesystem.rs"] mod filesystem;
 #[cfg(feature="qec")]
