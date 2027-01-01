@@ -1,0 +1,164 @@
+{
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "source_pins": {
+    "qos-nexus-qec-r5/gate/receipt.json": "6d33eee9730c4c4c803f06ec2775cba5d4b6e817b7647472aed1769b35f1d014",
+    "qos-nexus-qec-r5/decoder/receipt.json": "e1fd513061373654f932eacfa2f802c07ede34a8c00d114b8c0312cd0cf74d09",
+    "qos-nexus-qec-r5/decoder/api.py": "d05748ff7dac463b296b45a7d2448ad47cd12efaa74640a25a9f4f4b8a9dbec9",
+    "qos-nexus-qec-r5/decoder/order3": "1eaa963bd9e188529cee0ce61a4124b755e68e4c66d48902b457955ba07acea0"
+  },
+  "scope": "native-basis d3 transversal two-patch Bell readout, full physical categorical p=.001. Order2/3 are exact truncated posteriors, fallback correlated matching. Not general gate fault tolerance.",
+  "rows": [
+    {
+      "passed": true,
+      "basis": "x",
+      "shots": 100000,
+      "seed": 20270105110000,
+      "detectors": 96,
+      "failures": {
+        "correlated": 399,
+        "single_lookup_hybrid": 376,
+        "order2": 314,
+        "order3": 288
+      },
+      "paired": {
+        "order2_vs_correlated": {
+          "baseline_only_failure": 107,
+          "candidate_only_failure": 22,
+          "one_sided_p": 6.635638785765104e-15
+        },
+        "order2_vs_single_lookup_hybrid": {
+          "baseline_only_failure": 84,
+          "candidate_only_failure": 22,
+          "one_sided_p": 5.084144673770917e-10
+        },
+        "order3_vs_correlated": {
+          "baseline_only_failure": 149,
+          "candidate_only_failure": 38,
+          "one_sided_p": 4.896384576132578e-17
+        },
+        "order3_vs_single_lookup_hybrid": {
+          "baseline_only_failure": 126,
+          "candidate_only_failure": 38,
+          "one_sided_p": 1.6072963649850959e-12
+        },
+        "order3_vs_order2": {
+          "baseline_only_failure": 42,
+          "candidate_only_failure": 16,
+          "one_sided_p": 0.00043089112027106327
+        }
+      },
+      "catalogue": {
+        "locations": 887,
+        "physical_alternatives": 5737,
+        "zero_signature_alternatives": 447,
+        "direct_injection_cases": 64,
+        "odds_and_domain_counts": [
+          [
+            1,
+            1,
+            244
+          ],
+          [
+            1,
+            3,
+            346
+          ],
+          [
+            1,
+            15,
+            297
+          ]
+        ]
+      },
+      "stats": "A 1191 E2 638271 C 1191 locations 887 total 13305 E2sum 88411725 E3sum 391221883125",
+      "unique_syndromes": 18552,
+      "circuit_sha256": "d78c213193e32c997f2facf46f0f67fabf0270ed9e44c6fd33e9df4031986936",
+      "syndrome_sha256": "84d945e566a923a23c257513de06ba257cb3d7d2c634c39c35dcad596e407606",
+      "observable_sha256": "48fd2d1999e98402066efaacd0bf9b8b96b2d4908b2aee9b37a6f9f2250bc730",
+      "prediction_sha256": {
+        "correlated": "d7a9cb724f0d077b6cfffcda16d69bf943509d4ba9d534ce1332847f916de145",
+        "single_lookup_hybrid": "b7554d0f034cae0c4982fbfc6a7f07491a7a5b07752ebb18ba9f8a93dba0c9bf",
+        "order2": "c3a1942873dfc2bbc60cf3d4d675bc1b6f12e0a04069ae155e57d99028c31dc1",
+        "order3": "6ef829a1fa11797c81a4bc13c7aab2af6bda593bd48bb08a2517633c6cc9ffac"
+      },
+      "hybrid_ns": 139492595,
+      "posterior_ns": 6688036651
+    },
+    {
+      "passed": true,
+      "basis": "z",
+      "shots": 100000,
+      "seed": 20270105110001,
+      "detectors": 96,
+      "failures": {
+        "correlated": 465,
+        "single_lookup_hybrid": 412,
+        "order2": 353,
+        "order3": 303
+      },
+      "paired": {
+        "order2_vs_correlated": {
+          "baseline_only_failure": 139,
+          "candidate_only_failure": 27,
+          "one_sided_p": 1.136239874378774e-19
+        },
+        "order2_vs_single_lookup_hybrid": {
+          "baseline_only_failure": 86,
+          "candidate_only_failure": 27,
+          "one_sided_p": 1.1703066467908415e-08
+        },
+        "order3_vs_correlated": {
+          "baseline_only_failure": 201,
+          "candidate_only_failure": 39,
+          "one_sided_p": 8.808914565158428e-28
+        },
+        "order3_vs_single_lookup_hybrid": {
+          "baseline_only_failure": 148,
+          "candidate_only_failure": 39,
+          "one_sided_p": 1.8915042230593792e-16
+        },
+        "order3_vs_order2": {
+          "baseline_only_failure": 69,
+          "candidate_only_failure": 19,
+          "one_sided_p": 3.9183123156734e-08
+        }
+      },
+      "catalogue": {
+        "locations": 887,
+        "physical_alternatives": 5737,
+        "zero_signature_alternatives": 445,
+        "direct_injection_cases": 64,
+        "odds_and_domain_counts": [
+          [
+            1,
+            1,
+            244
+          ],
+          [
+            1,
+            3,
+            346
+          ],
+          [
+            1,
+            15,
+            297
+          ]
+        ]
+      },
+      "stats": "A 1189 E2 634576 C 1189 locations 887 total 13305 E2sum 88411725 E3sum 391221883125",
+      "unique_syndromes": 18336,
+      "circuit_sha256": "45681eda851a4fab95852c3e51decb7c89ecb98f4cc1a3316c9753365727ddd8",
+      "syndrome_sha256": "8d0db5b291966aebdb432951ade76abf28f3788afa67479734123d0cdbf490dc",
+      "observable_sha256": "a1480223cd0842a213aa8d070694cd4e44596e04002fe5316259b2f822e87903",
+      "prediction_sha256": {
+        "correlated": "eda5deff7a2b1f376a5ce32901745a99bee9e5a58bec0e98178ff22dece62825",
+        "single_lookup_hybrid": "1be325bc902940580cfbc38744408304e1689963fc4cfcdee493e7675c9e7dc9",
+        "order2": "8f1ee23b5db3bad6775104607ae54ed4709a7d04b0343555adc8ca8da355ff7a",
+        "order3": "01c45e684c43c14471d2d06c4b1f15a44ac7afddf25577c0d8638363f72e3253"
+      },
+      "hybrid_ns": 201243877,
+      "posterior_ns": 5638325393
+    }
+  ]
+}

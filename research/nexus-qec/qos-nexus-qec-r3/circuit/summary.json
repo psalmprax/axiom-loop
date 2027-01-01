@@ -1,0 +1,77 @@
+{
+  "actual_decoder_receipt": {
+    "actual_sha256": "cc0d33d6970a63b0309224bc638f197f8b3272630699f77302d851750c4464e1",
+    "basis": "x",
+    "distance": 31,
+    "failures": 0,
+    "graph_sha256": "d2494dd6aeab55edd6d150a98e9bec9f14ddfd73e1b4ffd03ae7d57ed1541aaa",
+    "one_sided_upper_alpha_0.0125": 0.00043810666670277817,
+    "passed": true,
+    "prediction_sha256": "cc0d33d6970a63b0309224bc638f197f8b3272630699f77302d851750c4464e1",
+    "projected_syndrome_sha256": "652879288cb594f5d83abb07acf557387b3fe11519498f43e581a68a83eb0796",
+    "scope": "actual projected integer-weight MWPM, separate decoder from full correlated matching; finite shots do not certify joint probability",
+    "seed": 20270101230142,
+    "shots": 10000,
+    "wall_seconds": 9.258776003000037
+  },
+  "campaign_file_sha256": "7782c36a8e391a760df614c03261fcad3c121f23cf7c3b8fb243b63d5c6d2c0f",
+  "campaign_id": "c4fcff248e1556737a49b9c2fec4b21dc46d56c57b142f15199d270af68b3339",
+  "files": {
+    "README.md": "8e327ed10e6ccdf4cd3d3d4fd309e1418aebc0bf30157a37bd4c0660a9a7717b",
+    "decoder-x31.json": "6ea7978d12117f4aad3439500dfe3be39a24172a6d7f4136def80b2248416751",
+    "pair-x13.json": "3a8e62e47031f9d1a8c4ee8cc95536d14ae4350f293d1f5878ae1615ed946598",
+    "pair-x3.json": "6b31614b0fe4091aa81d9a74a25c7a08c4a5b6c20ec715f4c58c40e8bbef80d1",
+    "pair-x31.json": "cb9341f676d9758229ab3dd4568bf10e45d514c917907b699a79d13613bb8515",
+    "pair-z13.json": "d825a28d7986e1e1ba73b05ef7363fb7a92319d156f61572cb691ec06b740d0b",
+    "pair_bound.py": "cc1ba6c9d7fa5c121a0f64ab574e76a2770b07164b0a6d1cace1bb76ec31f6ae",
+    "pair_projection.py": "e1b4e6d989585b4f2695dd03355b8541813fd06c53073e5e8fd9e4b75867c7bd",
+    "test_pair_bound.py": "a41c3fb52533c474331bad935524181b5f0e2e0056089b3c44a2f2b6b98a9b72",
+    "tests.log": "f305d7d717c13d32e930e5c66886d783f3d76ca6aa06be85ae11c5b5f71a38f5",
+    "tight-x13.json": "e23f44b6de431d95a62268e059fd8da50f81c6cb700afe946a1cdd6009a5d6a9",
+    "tight-x31.json": "76c007c9acee3f59d6aaf2033239bc7e300750bb1c630aab96b8a4858cc383a9",
+    "tight-z13.json": "2011faca4d006b9a5b16bd29553f0017e092778351c4c436b9630fff3f4ed042",
+    "tighten_tail.py": "9cde131e6b4c2345cedb2a7fab3139f6c0a7becf4ded0fdff2afd89e86858189"
+  },
+  "passed": true,
+  "r2_source_and_graph_pins": {
+    "bound-x13.json": "78ecb0509b4b1bfbc9811ea57f57c7e3c47329123be7699f32d92d3928c7feaf",
+    "bound-x31.json": "c6c0995c4e2a037d9af8095f3523d30671f0091d314cd68b5c029b2e9cf75ecf",
+    "bound-z13.json": "83fee333d749e030f1a194a4d734a81c3dd2f3212d5d5d8acb62c417074566cb",
+    "graph-x13.json": "915c9a9d0886153dea682ee8841f1e5201fdc2350564d5b2f5daff21a160b488",
+    "graph-x3.json": "3b73f4b28fa388ef72143e0ae00b9b4bffa5182ddc28ff74b34076c7955abd05",
+    "graph-x31.json": "d2494dd6aeab55edd6d150a98e9bec9f14ddfd73e1b4ffd03ae7d57ed1541aaa",
+    "graph-z13.json": "08bdedeaf5cfeffa9cab2943bfd94c5ab83805cadab5dcb73f0250ded3b8302a",
+    "graph-z3.json": "a9bae9cb5c21cf33edecb8fce5dc77833a9355c8b8bed2088d7b7f8d3e5b70c5",
+    "projected_bound.py": "5836eb045b119dbfa51db974e8c164f9fe9915e52f97743b029ea9f2f07e7269",
+    "projected_decoder.py": "dda581920a7e59e149efec785d60ce614242661ea54c8145bccb5c66035a42e0",
+    "summary.json": "9478a7055a51aaed877aeea5d28f95e5b1f63b3da0565fbcddd06688dce16b44"
+  },
+  "results": [
+    {
+      "basis": "x",
+      "distance": 13,
+      "new_upper": "194860084753309786939927134512069238696978424570957443097/18462529785607761412776366576875000000000000000000000000000",
+      "new_upper_display": 0.010554354523246894,
+      "old_upper": "6181538552941433708751382320173031/563029400000000000000000000000000000",
+      "relative_reduction_display": 0.038684003388875156
+    },
+    {
+      "basis": "z",
+      "distance": 13,
+      "new_upper": "242477165910345799504227785637866032246549025348970699539/23078686155136342900552908338656250000000000000000000000000",
+      "new_upper_display": 0.010506541155783282,
+      "old_upper": "46152503173539292968278243846641033/4222720500000000000000000000000000000",
+      "relative_reduction_display": 0.038704649327529664
+    },
+    {
+      "basis": "x",
+      "distance": 31,
+      "new_upper": "148237251000665294936358786878508586741085668493987537/2779010049830858858806295507000000000000000000000000000000",
+      "new_upper_display": 5.3341747004364944e-05,
+      "old_upper": "532853346752471811598594387865309/8445441000000000000000000000000000000",
+      "relative_reduction_display": 0.15456179470791487
+    }
+  ],
+  "scope": "exact negative-associated categorical occupancy pair bound and multistep tail, same projected integer matching circuit-noise decoder; distinct from ideal endpoint",
+  "target_met": false
+}

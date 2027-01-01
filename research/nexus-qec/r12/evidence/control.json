@@ -1,0 +1,53 @@
+{
+  "scope": "synthetic coherent and dissipative two-transmon exchange, separate from historical ECR circuit model",
+  "proposals": 1722,
+  "feasible": 1659,
+  "train_scenarios": 20,
+  "holdout_scenarios": 64,
+  "open_scenarios": 20,
+  "baseline": {
+    "ns": 24.0,
+    "amplitude": 0.995,
+    "detune": 0.0,
+    "c1": 0.0,
+    "c2": 0.0,
+    "c3": 0.0,
+    "chirp": 0.0
+  },
+  "selected": {
+    "ns": 24,
+    "amplitude": 0.9944443234441974,
+    "detune": -0.00014619989382470865,
+    "c1": -0.24435962163468455,
+    "c2": -0.2440980982048002,
+    "c3": -0.23599338465308664,
+    "chirp": -0.0010757980927106718
+  },
+  "coherent_baseline": {
+    "mean_infidelity": 0.0010526272097506305,
+    "worst_infidelity": 0.0016720542180076459,
+    "mean_leakage": 0.0005257214837851142,
+    "worst_leakage": 0.001100150831617852
+  },
+  "coherent_candidate": {
+    "mean_infidelity": 0.0006290654476746853,
+    "worst_infidelity": 0.0007911893816551219,
+    "mean_leakage": 2.212840842872113e-05,
+    "worst_leakage": 4.7042252806828166e-05
+  },
+  "coherent_convergence": 5.822719950643318e-08,
+  "open_baseline": {
+    "mean_infidelity": 0.0013160446164384055,
+    "worst_infidelity": 0.001851571792137685,
+    "mean_leakage": 0.0005905258705667882,
+    "worst_leakage": 0.001044725913037281
+  },
+  "open_candidate": {
+    "mean_infidelity": 0.0008288792707737081,
+    "worst_infidelity": 0.0009518536219917939,
+    "mean_leakage": 2.5093139838155976e-05,
+    "worst_leakage": 4.508923553503408e-05
+  },
+  "open_convergence": 5.523294732689976e-08,
+  "admission": true
+}

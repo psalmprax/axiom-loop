@@ -1,0 +1,125 @@
+name: NEXUS-QOS native desktop and isolated execution 0.2
+on:
+  push:
+    branches: [stage, 'research/nexus-os-v02*']
+    paths:
+      - 'research/nexus-os/v02/**'
+      - '.github/workflows/nexus-os-v02.yml'
+  pull_request:
+    paths:
+      - 'axiom_loop/nexusq/**'
+      - 'axiom_loop/vqc/**'
+      - 'research/nexus-os/**'
+      - '.github/workflows/nexus-os-v02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned runtime and QEMU
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+          rustc +1.85.1 --version
+      - name: Independent native mathematical reference
+        run: |
+          mkdir -p "$RUNNER_TEMP/nx02-evidence"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python research/nexus-os/v02/tools/host_reference.py "$RUNNER_TEMP/nx02-evidence/host-reference.json"
+      - name: Verify native checkpoint semantic replay and negative controls
+        run: |
+          gcc -std=c17 -O2 -Wall -Wextra -Werror research/nexus-os/v02/kernel/test_journal.c -o "$RUNNER_TEMP/nexus-journal-tests"
+          "$RUNNER_TEMP/nexus-journal-tests"
+      - name: Reproducible image and independent disk checks
+        run: |
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-build" PYTHON=python RUSTC="rustc +1.85.1"
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-rebuild" PYTHON=python RUSTC="rustc +1.85.1"
+          cmp "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-rebuild/BOOTX64.EFI"
+          python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
+          qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
+          qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
+      - name: Rust freestanding sparse executor and linked-byte reference
+        run: |
+          rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/sparse.rs -o "$RUNNER_TEMP/sparse-tests"
+          "$RUNNER_TEMP/sparse-tests"
+          python research/nexus-os/v02/tools/sparse_reference.py "$RUNNER_TEMP/nx02-build/user.elf" "$RUNNER_TEMP/nx02-build/user.bin" "$RUNNER_TEMP/nx02-evidence/sparse-reference.json"
+      - name: Rust bounded worker and independent stream validation
+        run: |
+          rustc +1.85.1 --version
+          rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream-tests"
+          "$RUNNER_TEMP/nexus-stream-tests"
+          rustc +1.85.1 --edition=2021 -O research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream"
+          "$RUNNER_TEMP/nexus-stream" coordinate 250000 4 > "$RUNNER_TEMP/nx02-evidence/rust-10m.json"
+          "$RUNNER_TEMP/nexus-stream" coordinate 25000000 4 > "$RUNNER_TEMP/nx02-evidence/rust-1b.json"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads((p/"rust-10m.json").read_text()); x=json.loads((p/"host-reference.json").read_text())["examples"][0]; assert [r["zero"],r["one"]]==x["counts"] and int(r["serial_fnv64"])==x["fnv64"]' "$RUNNER_TEMP/nx02-evidence"
+      - name: Actual native boot, isolation, graphics, input and cold recovery
+        run: |
+          python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-qos-native-v02-and-evidence
+          path: |
+            ${{ runner.temp }}/nx02-vm/
+            ${{ runner.temp }}/nx02-evidence/
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run existing VQC and v0.1 suites
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/native.c -o "$RUNNER_TEMP/vqc_native.so"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/factor_native.c -o "$RUNNER_TEMP/vqc_factor_native.so"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/hybrid_native.c -o "$RUNNER_TEMP/vqc_hybrid_native.so"
+          export VQC_NATIVE="$RUNNER_TEMP/vqc_native.so" VQC_FACTOR_NATIVE="$RUNNER_TEMP/vqc_factor_native.so" VQC_HYBRID_NATIVE="$RUNNER_TEMP/vqc_hybrid_native.so"
+          python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py

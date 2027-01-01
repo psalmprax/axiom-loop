@@ -1,0 +1,404 @@
+{
+  "scope": "equal requested process-CPU budget inclusive of pilot, scheduling, rejection and search; observed timing not deterministic; bounded allocation improvement, not general RSI",
+  "rows": [
+    {
+      "mode": "fixed",
+      "seed": 311251,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000025968,
+      "evaluated": 30464,
+      "valid": 2112,
+      "sparse": 1386,
+      "allocations": {
+        "7": 7616,
+        "9": 7616,
+        "11": 7616,
+        "13": 7616
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          26,
+          6
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          35,
+          4
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311251,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000029561,
+      "evaluated": 21167,
+      "valid": 2889,
+      "sparse": 1763,
+      "allocations": {
+        "7": 1997,
+        "9": 2009,
+        "11": 4771,
+        "13": 12390
+      },
+      "frontier": [
+        null,
+        [
+          27,
+          5
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          34,
+          4
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "fixed",
+      "seed": 311252,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000001891,
+      "evaluated": 32034,
+      "valid": 2327,
+      "sparse": 1532,
+      "allocations": {
+        "7": 8009,
+        "9": 8009,
+        "11": 8008,
+        "13": 8008
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          36,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311252,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000067168,
+      "evaluated": 20665,
+      "valid": 2837,
+      "sparse": 1757,
+      "allocations": {
+        "7": 2133,
+        "9": 2668,
+        "11": 4057,
+        "13": 11807
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          36,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "fixed",
+      "seed": 311253,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000015505,
+      "evaluated": 29284,
+      "valid": 2088,
+      "sparse": 1395,
+      "allocations": {
+        "7": 7321,
+        "9": 7321,
+        "11": 7321,
+        "13": 7321
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          29,
+          5
+        ],
+        [
+          36,
+          4
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311253,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000162140,
+      "evaluated": 20997,
+      "valid": 2675,
+      "sparse": 1699,
+      "allocations": {
+        "7": 1998,
+        "9": 2105,
+        "11": 6300,
+        "13": 10594
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          27,
+          5
+        ],
+        [
+          29,
+          5
+        ],
+        [
+          36,
+          4
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "fixed",
+      "seed": 311254,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000000536,
+      "evaluated": 28675,
+      "valid": 2060,
+      "sparse": 1367,
+      "allocations": {
+        "7": 7169,
+        "9": 7169,
+        "11": 7169,
+        "13": 7168
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          36,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311254,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000086443,
+      "evaluated": 19775,
+      "valid": 2300,
+      "sparse": 1490,
+      "allocations": {
+        "7": 1820,
+        "9": 3187,
+        "11": 5816,
+        "13": 8952
+      },
+      "frontier": [
+        null,
+        [
+          27,
+          5
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          36,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "fixed",
+      "seed": 311255,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1001822012,
+      "evaluated": 32056,
+      "valid": 2284,
+      "sparse": 1491,
+      "allocations": {
+        "7": 8014,
+        "9": 8014,
+        "11": 8014,
+        "13": 8014
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          30,
+          4
+        ],
+        [
+          35,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311255,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000007723,
+      "evaluated": 16599,
+      "valid": 2262,
+      "sparse": 1396,
+      "allocations": {
+        "7": 1520,
+        "9": 1595,
+        "11": 4172,
+        "13": 9312
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          6
+        ],
+        [
+          30,
+          6
+        ],
+        [
+          35,
+          5
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "fixed",
+      "seed": 311256,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000004640,
+      "evaluated": 29234,
+      "valid": 2063,
+      "sparse": 1337,
+      "allocations": {
+        "7": 7309,
+        "9": 7309,
+        "11": 7308,
+        "13": 7308
+      },
+      "frontier": [
+        [
+          24,
+          6
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          38,
+          4
+        ]
+      ],
+      "pilot_included": true
+    },
+    {
+      "mode": "adaptive",
+      "seed": 311256,
+      "requested_cpu_ns": 1000000000,
+      "actual_cpu_ns": 1000008197,
+      "evaluated": 20268,
+      "valid": 2735,
+      "sparse": 1688,
+      "allocations": {
+        "7": 1863,
+        "9": 2303,
+        "11": 4667,
+        "13": 11435
+      },
+      "frontier": [
+        null,
+        [
+          27,
+          5
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          34,
+          5
+        ]
+      ],
+      "pilot_included": true
+    }
+  ]
+}

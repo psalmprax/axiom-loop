@@ -1,0 +1,98 @@
+{
+  "scope": "Offline historical snapshot, not current live QPU; effective active gate errors, asymmetric readout, twirled idle relaxation; ideal reset error; reference decoder.",
+  "metadata": {
+    "backend": "ibm_sherbrooke",
+    "calibration_date": "2025-02-26T14:43:10-05:00",
+    "source": "https://github.com/Qiskit/qiskit-ibm-runtime/blob/main/qiskit_ibm_runtime/fake_provider/backends/sherbrooke/props_sherbrooke.json",
+    "source_blob_sha": "5791b9fa73079af21cc9da42088ef4080210655c",
+    "normalized_sha256": "18746dd69576a7b87f53f3aaa923ca5055a69df1ed624ea4b47154a9dae1a79d",
+    "qubits": 127,
+    "directed_ecr_links": 144,
+    "admitted_ecr_links": 134,
+    "excluded_readout_qubits": [
+      6,
+      84,
+      92
+    ],
+    "median_T1_us": 278.41972084544125,
+    "median_T2_us": 170.0127424244177,
+    "median_readout_error": 0.019775390625,
+    "median_ecr_error": 0.00778809624800933,
+    "median_ecr_ns": 533.3333333333333,
+    "median_readout_ns": 1216
+  },
+  "rows": [
+    {
+      "basis": "x",
+      "distance": 3,
+      "source_qubits": 17,
+      "target_qubits": 127,
+      "native_gate_counts": {
+        "rz": 1033,
+        "sx": 696,
+        "ecr": 306,
+        "reset": 41,
+        "x": 40,
+        "measure": 33,
+        "barrier": 28
+      },
+      "depth": 474,
+      "file_sha256": "3ee2c8c80da45ed1ca57f04292d138c7747ce13f8d7207f2c9f0a577c5a9c883",
+      "ideal": {
+        "shots": 256,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "resources": {
+        "asap_duration_ns": 83043.55555555572,
+        "idle_active_wire_ns": 951153.7777777775,
+        "idle_gaps": 431,
+        "used_qubits": 17
+      },
+      "snapshot_noisy": {
+        "shots": 2048,
+        "raw_syndrome_shots": 2048,
+        "raw_observable_flips": 931,
+        "decoded_failures": 961,
+        "decoded_rate": 0.46923828125,
+        "decoded_95_upper": 0.4876454175792532
+      }
+    },
+    {
+      "basis": "z",
+      "distance": 3,
+      "source_qubits": 17,
+      "target_qubits": 127,
+      "native_gate_counts": {
+        "rz": 997,
+        "sx": 678,
+        "ecr": 306,
+        "reset": 41,
+        "x": 40,
+        "measure": 33,
+        "barrier": 27
+      },
+      "depth": 471,
+      "file_sha256": "fc6d70edfeb49ee3cd0c81175780ebd3958ee68b2981c1c19294cb26765b4607",
+      "ideal": {
+        "shots": 256,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "resources": {
+        "asap_duration_ns": 82986.66666666683,
+        "idle_active_wire_ns": 951210.6666666665,
+        "idle_gaps": 432,
+        "used_qubits": 17
+      },
+      "snapshot_noisy": {
+        "shots": 2048,
+        "raw_syndrome_shots": 2046,
+        "raw_observable_flips": 862,
+        "decoded_failures": 856,
+        "decoded_rate": 0.41796875,
+        "decoded_95_upper": 0.4362186629187744
+      }
+    }
+  ]
+}

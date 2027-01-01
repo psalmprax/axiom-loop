@@ -1,0 +1,217 @@
+{
+  "passed": true,
+  "scope": "d5 native two-patch Bell same R5 p=.001 contract; finite empirical holdout; no hardware claim",
+  "adapter_sha256": "c398fb86745d2dc8565fe3b085eda72ae6f57f1f09156bb3dfff86de0384f712",
+  "prior_gate_receipt_sha256": "6d33eee9730c4c4c803f06ec2775cba5d4b6e817b7647472aed1769b35f1d014",
+  "fresh_unique_shots": 500000,
+  "rows": [
+    {
+      "config": {
+        "distance": 5,
+        "mode": "baseline"
+      },
+      "result": {
+        "scope": "R6 repeated categorical circuit-level p=.001 native RX/MRX two-patch transversal Bell preparation, X/Z separate readouts; actual finite samples, no joint extreme tail hardware guarantee",
+        "empirical_error": {
+          "fails": 47,
+          "shots": 100000
+        },
+        "resources": {
+          "ticks": 51,
+          "idle_tick_locations": 1218,
+          "gate_2q_locations": 1625,
+          "gate_1q_locations": 0,
+          "physical_qubits": 98
+        },
+        "strata": {
+          "x": {
+            "fails": 20,
+            "shots": 50000
+          },
+          "z": {
+            "fails": 27,
+            "shots": 50000
+          }
+        },
+        "artifacts": {
+          "detail.json": "b12af04cf4a64baf21d391708aa7467a19cd04da44b03a86370a00b52a1612f7",
+          "x.stim": "1aae58752e260dccf05a1a86949cd93d1a75c2c70406dbea6e49f9586bd0b895",
+          "z.stim": "c3300d8a6b7065e53b98547b1972275072165e1fe5e7dbc6efaa07623ff68943"
+        }
+      },
+      "verified": true
+    },
+    {
+      "config": {
+        "distance": 5,
+        "mode": "fused"
+      },
+      "result": {
+        "scope": "R6 repeated categorical circuit-level p=.001 native RX/MRX two-patch transversal Bell preparation, X/Z separate readouts; actual finite samples, no joint extreme tail hardware guarantee",
+        "empirical_error": {
+          "fails": 43,
+          "shots": 100000
+        },
+        "resources": {
+          "ticks": 50,
+          "idle_tick_locations": 1120,
+          "gate_2q_locations": 1625,
+          "gate_1q_locations": 0,
+          "physical_qubits": 98
+        },
+        "strata": {
+          "x": {
+            "fails": 25,
+            "shots": 50000
+          },
+          "z": {
+            "fails": 18,
+            "shots": 50000
+          }
+        },
+        "artifacts": {
+          "detail.json": "8bbcbd870566dffa987187085340fbc7db93d058d27df5df08714c569ab56618",
+          "x.stim": "c0177164010a500ef5b961d9c8fda615f9e843b48df6268efe4eecd226e99d5b",
+          "z.stim": "3a36b8b3ea382c46156c6d6c9abcbd54dded1177e3a30c31f0bbfd10b85b30ec"
+        }
+      },
+      "verified": true
+    },
+    {
+      "config": {
+        "distance": 5,
+        "mode": "early"
+      },
+      "result": {
+        "scope": "R6 repeated categorical circuit-level p=.001 native RX/MRX two-patch transversal Bell preparation, X/Z separate readouts; actual finite samples, no joint extreme tail hardware guarantee",
+        "empirical_error": {
+          "fails": 55,
+          "shots": 100000
+        },
+        "resources": {
+          "ticks": 50,
+          "idle_tick_locations": 1120,
+          "gate_2q_locations": 1625,
+          "gate_1q_locations": 0,
+          "physical_qubits": 98
+        },
+        "strata": {
+          "x": {
+            "fails": 30,
+            "shots": 50000
+          },
+          "z": {
+            "fails": 25,
+            "shots": 50000
+          }
+        },
+        "artifacts": {
+          "detail.json": "b2c3982a4312ac77f820fef3040f1b3db39a3afdff3c79167e411c101a570f06",
+          "x.stim": "3f5972e53de6a2a9e680dda92ecbe4e62d3a6d068b655df5bd999551f2fa6527",
+          "z.stim": "c918e54838f055775827db6264b6ca2ea38b3e60d4c7ba503a3f32d518721fad"
+        }
+      },
+      "verified": true
+    },
+    {
+      "config": {
+        "distance": 5,
+        "mode": "late"
+      },
+      "result": {
+        "scope": "R6 repeated categorical circuit-level p=.001 native RX/MRX two-patch transversal Bell preparation, X/Z separate readouts; actual finite samples, no joint extreme tail hardware guarantee",
+        "empirical_error": {
+          "fails": 33,
+          "shots": 100000
+        },
+        "resources": {
+          "ticks": 50,
+          "idle_tick_locations": 1120,
+          "gate_2q_locations": 1625,
+          "gate_1q_locations": 0,
+          "physical_qubits": 98
+        },
+        "strata": {
+          "x": {
+            "fails": 22,
+            "shots": 50000
+          },
+          "z": {
+            "fails": 11,
+            "shots": 50000
+          }
+        },
+        "artifacts": {
+          "detail.json": "6e78e22ce49cc9b3547f8736d3c37fe071327fe53ce61ade19f8be5b4a87ceef",
+          "x.stim": "d3915d8c39f53bfc3fc1c4b8b70e2e93e892f0a0f1722bbb46bb6a5d4e2a006a",
+          "z.stim": "b2bbe62e55a5b5dd6559d4aac57f65500a6d43ffef82baf8bdf61f34da5a3b1a"
+        }
+      },
+      "verified": true
+    },
+    {
+      "config": {
+        "distance": 5,
+        "mode": "both"
+      },
+      "result": {
+        "scope": "R6 repeated categorical circuit-level p=.001 native RX/MRX two-patch transversal Bell preparation, X/Z separate readouts; actual finite samples, no joint extreme tail hardware guarantee",
+        "empirical_error": {
+          "fails": 37,
+          "shots": 100000
+        },
+        "resources": {
+          "ticks": 50,
+          "idle_tick_locations": 1120,
+          "gate_2q_locations": 1625,
+          "gate_1q_locations": 0,
+          "physical_qubits": 98
+        },
+        "strata": {
+          "x": {
+            "fails": 16,
+            "shots": 50000
+          },
+          "z": {
+            "fails": 21,
+            "shots": 50000
+          }
+        },
+        "artifacts": {
+          "detail.json": "0260484c7ae95db1ab7f3510e5df4a546cff27def9174d3eef1a920e056c15d7",
+          "x.stim": "abf355151e07e149d5ae9ecdad59712cb8114b1a99369c11faa5bb8d39b7dc6e",
+          "z.stim": "20685145ff9e66598ead52d075f947e2ae22b76870d65a255a073f24247def0c"
+        }
+      },
+      "verified": true
+    }
+  ],
+  "negative": {
+    "tampered_failures_refused": true,
+    "tampered_resources_refused": true,
+    "tampered_artifact_hash_refused": true
+  },
+  "files": {
+    "holdout.log": "a40d47ba10d7048aff711de7525c5af01a049b3fd93f3e9c127faac434fe4439",
+    "holdout.py": "791560b7a76583c710a5b6392250986cac52896fab272c1d0524b5bea75cdf67",
+    "negative.json": "6940f00b21933ad6fbd20a620b3d08a0260954a84f156b36db2c8c215212c5d3",
+    "holdout.json": "33a38171931124082e268546f9179034c52c213dd74d57a87b29773eac159a15",
+    "README.md": "5447813b3d129e48975716aec5b2bf29fe9a3afba6a85a13fdf1744179338f02",
+    "adapter.py": "c398fb86745d2dc8565fe3b085eda72ae6f57f1f09156bb3dfff86de0384f712",
+    "holdout/late/x.stim": "d3915d8c39f53bfc3fc1c4b8b70e2e93e892f0a0f1722bbb46bb6a5d4e2a006a",
+    "holdout/late/z.stim": "b2bbe62e55a5b5dd6559d4aac57f65500a6d43ffef82baf8bdf61f34da5a3b1a",
+    "holdout/late/detail.json": "6e78e22ce49cc9b3547f8736d3c37fe071327fe53ce61ade19f8be5b4a87ceef",
+    "holdout/early/x.stim": "3f5972e53de6a2a9e680dda92ecbe4e62d3a6d068b655df5bd999551f2fa6527",
+    "holdout/early/z.stim": "c918e54838f055775827db6264b6ca2ea38b3e60d4c7ba503a3f32d518721fad",
+    "holdout/early/detail.json": "b2c3982a4312ac77f820fef3040f1b3db39a3afdff3c79167e411c101a570f06",
+    "holdout/both/x.stim": "abf355151e07e149d5ae9ecdad59712cb8114b1a99369c11faa5bb8d39b7dc6e",
+    "holdout/both/z.stim": "20685145ff9e66598ead52d075f947e2ae22b76870d65a255a073f24247def0c",
+    "holdout/both/detail.json": "0260484c7ae95db1ab7f3510e5df4a546cff27def9174d3eef1a920e056c15d7",
+    "holdout/baseline/x.stim": "1aae58752e260dccf05a1a86949cd93d1a75c2c70406dbea6e49f9586bd0b895",
+    "holdout/baseline/z.stim": "c3300d8a6b7065e53b98547b1972275072165e1fe5e7dbc6efaa07623ff68943",
+    "holdout/baseline/detail.json": "b12af04cf4a64baf21d391708aa7467a19cd04da44b03a86370a00b52a1612f7",
+    "holdout/fused/x.stim": "c0177164010a500ef5b961d9c8fda615f9e843b48df6268efe4eecd226e99d5b",
+    "holdout/fused/z.stim": "3a36b8b3ea382c46156c6d6c9abcbd54dded1177e3a30c31f0bbfd10b85b30ec",
+    "holdout/fused/detail.json": "8bbcbd870566dffa987187085340fbc7db93d058d27df5df08714c569ab56618"
+  }
+}

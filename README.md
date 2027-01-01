@@ -27,6 +27,8 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 
 ## Cross-project verified research pilot
 
+[2027-01-01 NEXUS integration](docs/NEXUS-INTEGRATION-20270101.md) reconciles the research branch with the later stage implementation without rewriting history. The [R6 QEC optimizer](research/nexus-qec/README.md), [R8 circuit-model certificates](research/nexus-qec/r8/README.md), [R14 modeled hardware co-design](research/nexus-qec/r14/README.md), [VQC V4](research/nexus-vqc/v4/README.md) and [native NEXUS-QOS 0.2](research/nexus-os/v02/README.md) retain separate, bounded evidence contracts. They do not represent unrestricted state-vector simulation, general quantum advantage, or measured hardware reliability.
+
 [AXIOM-NEXUS R2](docs/nexus_r2/README.md) extends the linked research workflow with semantic deduplication, exact nonoverlapping search partitions, verified geometry improvements, a tested 887Q terminal component, guarded learned feedback, synthetic STEM transfer and signed evidence custody.
 
 [AXIOM-NEXUS R1](docs/nexus_r1/README.md) is a bounded five-repository integration runner: a strict mathematical contract, transactional work/evidence ledger, finite geometry transfers, and independent quantum and non-quantum pipelines. It does not replace existing benchmarks, claim a full 887Q decoder, or train model weights on held-out evidence.

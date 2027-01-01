@@ -1,0 +1,537 @@
+{
+  "scope": "canonical labeled systematic CSS subspaces, exact finite partitions; no permutation-isomorphism or total-domain enumeration claim",
+  "contract": {
+    "budget": 32768,
+    "pilot": 1024,
+    "multiplier": 11400714819323198485,
+    "offset": 711955308955,
+    "sources": {
+      "hardware_joint_search.py": "4a0a4df32f58a2ebc8b6870116c44bc4eb4fb4bb5014cd188d183ec58ad93973",
+      "hardware_rank_space.py": "e687ff751f00b22c38ffdd3ea1a84fd645a3601533de1dc2a4cb65deb8dd1bb6",
+      "nexus_hardware_r11.py": "d77b5691fcfb8bbef128298cb4ee6bcff8f7174315f51cfed0829034da9fe0d8",
+      "sparse_geometry_qec.py": "4dfbad68dbe3bf9087a82cbfd6348d27852f252c00cdb6c3e1378fab67b27fc4",
+      "hardware_css_geometry.py": "75509961843de2d1466b88d922daa7bebd03b5dc55b0484f7f945c4206cac173"
+    },
+    "schema": 2,
+    "driver_sha256": "ae2babd7be2619cfc9c9480408b9c45ad6082da8b58d6bef752f271b78dc3012"
+  },
+  "partition": {
+    "total": 281509353259008,
+    "agents": 10000000000000,
+    "small_size": 28,
+    "large_size": 29,
+    "large_count": 1509353259008
+  },
+  "boundary_checks": 5004,
+  "pilot_valid_counts": [
+    2,
+    3,
+    71,
+    220
+  ],
+  "pilot_sparse_counts": [
+    0,
+    3,
+    57,
+    111
+  ],
+  "panels": {
+    "fixed": {
+      "allocations": {
+        "7": 8192,
+        "9": 8192,
+        "11": 8192,
+        "13": 8192
+      },
+      "valid_counts": {
+        "7": 5,
+        "9": 58,
+        "11": 545,
+        "13": 1761
+      },
+      "frontier": [
+        {
+          "degree": 6,
+          "edges": 24,
+          "n": 7,
+          "rank": 14302,
+          "sx": [
+            27,
+            39,
+            77
+          ],
+          "sz": [
+            27,
+            39,
+            77
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            14,
+            14
+          ],
+          "check_weights": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "data_degrees": [
+            6,
+            4,
+            4,
+            4,
+            2,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 254
+        },
+        {
+          "degree": 4,
+          "edges": 24,
+          "n": 9,
+          "rank": 3205407,
+          "sx": [
+            24,
+            130,
+            77,
+            294
+          ],
+          "sz": [
+            65,
+            288,
+            60,
+            135
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            14,
+            25
+          ],
+          "check_weights": [
+            2,
+            2,
+            4,
+            4,
+            2,
+            2,
+            4,
+            4
+          ],
+          "data_degrees": [
+            3,
+            3,
+            4,
+            3,
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 1022
+        },
+        {
+          "degree": 4,
+          "edges": 31,
+          "n": 11,
+          "rank": 10417979709,
+          "sx": [
+            9,
+            130,
+            561,
+            774,
+            1061
+          ],
+          "sz": [
+            64,
+            1072,
+            1284,
+            525,
+            658
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            50,
+            41
+          ],
+          "check_weights": [
+            2,
+            2,
+            4,
+            4,
+            4,
+            1,
+            3,
+            3,
+            4,
+            4
+          ],
+          "data_degrees": [
+            4,
+            3,
+            4,
+            2,
+            3,
+            3,
+            1,
+            2,
+            2,
+            4,
+            3
+          ],
+          "exact_vectors_examined": 4094
+        },
+        {
+          "degree": 4,
+          "edges": 37,
+          "n": 13,
+          "rank": 244827632342085,
+          "sx": [
+            8,
+            1057,
+            2562,
+            788,
+            1158,
+            4417
+          ],
+          "sz": [
+            4160,
+            336,
+            518,
+            1184,
+            2178,
+            1285
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            273,
+            97
+          ],
+          "check_weights": [
+            1,
+            3,
+            3,
+            4,
+            4,
+            4,
+            2,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "data_degrees": [
+            3,
+            4,
+            4,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            3,
+            4,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 16382
+        }
+      ]
+    },
+    "adaptive": {
+      "allocations": {
+        "7": 2939,
+        "9": 3307,
+        "11": 9943,
+        "13": 16579
+      },
+      "valid_counts": {
+        "7": 3,
+        "9": 25,
+        "11": 674,
+        "13": 3501
+      },
+      "frontier": [
+        {
+          "degree": 6,
+          "edges": 24,
+          "n": 7,
+          "rank": 14302,
+          "sx": [
+            27,
+            39,
+            77
+          ],
+          "sz": [
+            27,
+            39,
+            77
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            14,
+            14
+          ],
+          "check_weights": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "data_degrees": [
+            6,
+            4,
+            4,
+            4,
+            2,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 254
+        },
+        {
+          "degree": 4,
+          "edges": 24,
+          "n": 9,
+          "rank": 3205407,
+          "sx": [
+            24,
+            130,
+            77,
+            294
+          ],
+          "sz": [
+            65,
+            288,
+            60,
+            135
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            14,
+            25
+          ],
+          "check_weights": [
+            2,
+            2,
+            4,
+            4,
+            2,
+            2,
+            4,
+            4
+          ],
+          "data_degrees": [
+            3,
+            3,
+            4,
+            3,
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 1022
+        },
+        {
+          "degree": 4,
+          "edges": 30,
+          "n": 11,
+          "rank": 26197675161,
+          "sx": [
+            17,
+            1032,
+            388,
+            586,
+            801
+          ],
+          "sz": [
+            66,
+            132,
+            49,
+            774,
+            1576
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            41,
+            292
+          ],
+          "check_weights": [
+            2,
+            2,
+            3,
+            4,
+            4,
+            2,
+            2,
+            3,
+            4,
+            4
+          ],
+          "data_degrees": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            3,
+            2,
+            2,
+            3,
+            4,
+            2
+          ],
+          "exact_vectors_examined": 4094
+        },
+        {
+          "degree": 5,
+          "edges": 36,
+          "n": 13,
+          "rank": 176268910986350,
+          "sx": [
+            9,
+            514,
+            162,
+            274,
+            4116,
+            2181
+          ],
+          "sz": [
+            64,
+            1024,
+            6148,
+            169,
+            285,
+            2946
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            49,
+            2057
+          ],
+          "check_weights": [
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            1,
+            1,
+            3,
+            4,
+            5,
+            5
+          ],
+          "data_degrees": [
+            4,
+            4,
+            4,
+            3,
+            3,
+            2,
+            1,
+            4,
+            3,
+            2,
+            1,
+            3,
+            2
+          ],
+          "exact_vectors_examined": 16382
+        },
+        {
+          "degree": 4,
+          "edges": 37,
+          "n": 13,
+          "rank": 244827632342085,
+          "sx": [
+            8,
+            1057,
+            2562,
+            788,
+            1158,
+            4417
+          ],
+          "sz": [
+            4160,
+            336,
+            518,
+            1184,
+            2178,
+            1285
+          ],
+          "k": 1,
+          "dx": 3,
+          "dz": 3,
+          "witnesses": [
+            273,
+            97
+          ],
+          "check_weights": [
+            1,
+            3,
+            3,
+            4,
+            4,
+            4,
+            2,
+            3,
+            3,
+            3,
+            3,
+            4
+          ],
+          "data_degrees": [
+            3,
+            4,
+            4,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            3,
+            4,
+            2,
+            2
+          ],
+          "exact_vectors_examined": 16382
+        }
+      ]
+    }
+  },
+  "actual_unique_evaluations": 42906,
+  "agents_with_evaluated_ranks": 35844,
+  "prior_committed_evaluations": 42906,
+  "new_evaluations": 0,
+  "checkpoint_sha256": "2dc98791d10badf7d1c895209e69e736eacf45b2620d1de87bc81b26a1e1834e",
+  "cpu_seconds": 1.00347704
+}

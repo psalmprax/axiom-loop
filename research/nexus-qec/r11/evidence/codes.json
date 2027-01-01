@@ -1,0 +1,2903 @@
+{
+  "scope": "bounded systematic CSS portfolio, independently exact extraction map, actual native routed model and separate counterfactual direct model; BP-OSD approximate DEM with all syndrome violations counted failures",
+  "training": [
+    {
+      "code": "rotated",
+      "basis": "x",
+      "n": 9,
+      "schedule": {
+        "layers": [
+          [
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              7,
+              16
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          [
+            [
+              1,
+              13
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              8,
+              16
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          [
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              16
+            ]
+          ],
+          [
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              4
+            ]
+          ]
+        ],
+        "depth": 5,
+        "proposals": 4096,
+        "unique": 4016,
+        "valid": 4
+      },
+      "geometry": {
+        "id": "rotated",
+        "n": 9,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          73,
+          7
+        ],
+        "sx": [
+          3,
+          54,
+          216,
+          384
+        ],
+        "sz": [
+          27,
+          36,
+          72,
+          432
+        ],
+        "check_weights": [
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "data_degrees": [
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          2,
+          3,
+          2
+        ],
+        "exact_vectors_examined": 1022
+      },
+      "mapping": [
+        118,
+        110,
+        99,
+        121,
+        120,
+        102,
+        124,
+        111,
+        106,
+        117,
+        100,
+        122,
+        105,
+        119,
+        101,
+        123,
+        104
+      ],
+      "native_resource": {
+        "ecr": 237,
+        "qubits": 18,
+        "duration_ns": 54350.222222222365
+      },
+      "direct_resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 263,
+        "duration_ns": 18407,
+        "idle_qubit_ns": 141224,
+        "H": 46,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 486,
+        "CX": 72,
+        "layers_CX": 15,
+        "M": 33,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 176,
+          "invalid_syndromes": 0,
+          "upper95": 0.37986386274453643
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 218,
+          "invalid_syndromes": 0,
+          "upper95": 0.46295304511616564
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 51,
+          "invalid_syndromes": 0,
+          "upper95": 0.12411275320610558
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 74,
+          "invalid_syndromes": 0,
+          "upper95": 0.17259604004853604
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "rotated-x.qpy",
+      "sha256": "6ab5588f198b3f8da565468cba6b3781bf367e04572ce85dad22ade86e8e7042",
+      "stored_file": "rotated-x.qpy.xz",
+      "stored_sha256": "521accce5d5b948b856638d831b5f524059ae047647fc1f8171714e1c241b25e"
+    },
+    {
+      "code": "rotated",
+      "basis": "z",
+      "n": 9,
+      "schedule": {
+        "layers": [
+          [
+            [
+              2,
+              14
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              7
+            ]
+          ],
+          [
+            [
+              0,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              6,
+              15
+            ],
+            [
+              7,
+              16
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              10,
+              2
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          [
+            [
+              1,
+              13
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              8,
+              16
+            ],
+            [
+              10,
+              4
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          [
+            [
+              4,
+              13
+            ],
+            [
+              5,
+              16
+            ]
+          ],
+          [
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              4
+            ]
+          ]
+        ],
+        "depth": 5,
+        "proposals": 4096,
+        "unique": 4016,
+        "valid": 4
+      },
+      "geometry": {
+        "id": "rotated",
+        "n": 9,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          73,
+          7
+        ],
+        "sx": [
+          3,
+          54,
+          216,
+          384
+        ],
+        "sz": [
+          27,
+          36,
+          72,
+          432
+        ],
+        "check_weights": [
+          2,
+          4,
+          4,
+          2,
+          4,
+          2,
+          2,
+          4
+        ],
+        "data_degrees": [
+          2,
+          3,
+          2,
+          3,
+          4,
+          3,
+          2,
+          3,
+          2
+        ],
+        "exact_vectors_examined": 1022
+      },
+      "mapping": [
+        118,
+        110,
+        99,
+        121,
+        120,
+        102,
+        124,
+        111,
+        106,
+        117,
+        100,
+        122,
+        105,
+        119,
+        101,
+        123,
+        104
+      ],
+      "native_resource": {
+        "ecr": 237,
+        "qubits": 18,
+        "duration_ns": 54293.333333333474
+      },
+      "direct_resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 264,
+        "duration_ns": 18350,
+        "idle_qubit_ns": 141281,
+        "H": 28,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 469,
+        "CX": 72,
+        "layers_CX": 15,
+        "M": 33,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 141,
+          "invalid_syndromes": 0,
+          "upper95": 0.30975619363322277
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 161,
+          "invalid_syndromes": 0,
+          "upper95": 0.3499220431753552
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 42,
+          "invalid_syndromes": 0,
+          "upper95": 0.10480926098344695
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 51,
+          "invalid_syndromes": 0,
+          "upper95": 0.12411275320610558
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "rotated-z.qpy",
+      "sha256": "7e6351946a6fb1ac6076d56bc756eeae66d34f3b1e089a7e24dcacfe04c145af",
+      "stored_file": "rotated-z.qpy.xz",
+      "stored_sha256": "cbc996b8511dec2b83ec5ba1e327b976f06fa9a50261e5aec4a892913cb4980a"
+    },
+    {
+      "code": "systematic-7",
+      "basis": "x",
+      "n": 7,
+      "schedule": {
+        "layers": [
+          [
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          [
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              12
+            ]
+          ]
+        ],
+        "depth": 6,
+        "proposals": 4096,
+        "unique": 4095,
+        "valid": 5
+      },
+      "geometry": {
+        "id": "systematic-7",
+        "degree": 6,
+        "edges": 24,
+        "n": 7,
+        "rank": 14302,
+        "sx": [
+          27,
+          39,
+          77
+        ],
+        "sz": [
+          27,
+          39,
+          77
+        ],
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          14,
+          14
+        ],
+        "check_weights": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "data_degrees": [
+          6,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "exact_vectors_examined": 254
+      },
+      "mapping": [
+        120,
+        121,
+        111,
+        110,
+        117,
+        124,
+        102,
+        118,
+        122,
+        101,
+        119,
+        123,
+        100
+      ],
+      "native_resource": {
+        "ecr": 360,
+        "qubits": 15,
+        "duration_ns": 120867.55555555546
+      },
+      "direct_resource": {
+        "R": 31,
+        "layers_R": 4,
+        "idle_qubit_intervals": 207,
+        "duration_ns": 20006,
+        "idle_qubit_ns": 111468,
+        "H": 35,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 411,
+        "CX": 72,
+        "layers_CX": 18,
+        "M": 25,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 236,
+          "invalid_syndromes": 0,
+          "upper95": 0.49824828149101946
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 228,
+          "invalid_syndromes": 0,
+          "upper95": 0.4825840228778301
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 77,
+          "invalid_syndromes": 0,
+          "upper95": 0.17885021027833428
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 112,
+          "invalid_syndromes": 0,
+          "upper95": 0.2509524745928188
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-7-x.qpy",
+      "sha256": "4d0cd98bf4a69997ac6777991f087d95815a2095ca1671b96bc149729e36cdfc",
+      "stored_file": "systematic-7-x.qpy.xz",
+      "stored_sha256": "787e0ae00213ed7485c1ba29afc2b2fd9b7d56a8193c0dfa4c1fb9a94e91b23c"
+    },
+    {
+      "code": "systematic-7",
+      "basis": "z",
+      "n": 7,
+      "schedule": {
+        "layers": [
+          [
+            [
+              1,
+              11
+            ],
+            [
+              3,
+              10
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              10
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              7,
+              3
+            ],
+            [
+              8,
+              1
+            ],
+            [
+              9,
+              6
+            ]
+          ],
+          [
+            [
+              3,
+              12
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              12
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              12
+            ]
+          ]
+        ],
+        "depth": 6,
+        "proposals": 4096,
+        "unique": 4095,
+        "valid": 5
+      },
+      "geometry": {
+        "id": "systematic-7",
+        "degree": 6,
+        "edges": 24,
+        "n": 7,
+        "rank": 14302,
+        "sx": [
+          27,
+          39,
+          77
+        ],
+        "sz": [
+          27,
+          39,
+          77
+        ],
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          14,
+          14
+        ],
+        "check_weights": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "data_degrees": [
+          6,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "exact_vectors_examined": 254
+      },
+      "mapping": [
+        120,
+        121,
+        111,
+        110,
+        117,
+        124,
+        102,
+        118,
+        122,
+        101,
+        119,
+        123,
+        100
+      ],
+      "native_resource": {
+        "ecr": 360,
+        "qubits": 15,
+        "duration_ns": 120867.55555555546
+      },
+      "direct_resource": {
+        "R": 31,
+        "layers_R": 4,
+        "idle_qubit_intervals": 208,
+        "duration_ns": 19949,
+        "idle_qubit_ns": 111525,
+        "H": 21,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 398,
+        "CX": 72,
+        "layers_CX": 18,
+        "M": 25,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 240,
+          "invalid_syndromes": 0,
+          "upper95": 0.5060670168929184
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 235,
+          "invalid_syndromes": 0,
+          "upper95": 0.49629220555008524
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 50,
+          "invalid_syndromes": 0,
+          "upper95": 0.12197899409687528
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 78,
+          "invalid_syndromes": 0,
+          "upper95": 0.18093190941466558
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-7-z.qpy",
+      "sha256": "d05a4fedb6b99babdd5aecd00727e5cfa61d60ff857a433c33e963ffc9b3aa7a",
+      "stored_file": "systematic-7-z.qpy.xz",
+      "stored_sha256": "1c471b9c5bd2675a87dad0dcf84564032c80770419181548f56335c645193ab9"
+    },
+    {
+      "code": "systematic-9",
+      "basis": "x",
+      "n": 9,
+      "schedule": {
+        "layers": [
+          [
+            [
+              9,
+              3
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          [
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          [
+            [
+              12,
+              8
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              8,
+              14
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          [
+            [
+              5,
+              15
+            ]
+          ]
+        ],
+        "depth": 7,
+        "proposals": 4096,
+        "unique": 4026,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-9",
+        "n": 9,
+        "rank": 3205407,
+        "sx": [
+          24,
+          130,
+          77,
+          294
+        ],
+        "sz": [
+          65,
+          288,
+          60,
+          135
+        ],
+        "edges": 24,
+        "degree": 4,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          14,
+          25
+        ],
+        "check_weights": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "data_degrees": [
+          3,
+          3,
+          4,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2
+        ],
+        "exact_vectors_examined": 1022
+      },
+      "mapping": [
+        120,
+        122,
+        111,
+        110,
+        101,
+        103,
+        117,
+        123,
+        106,
+        100,
+        124,
+        119,
+        104,
+        118,
+        105,
+        102,
+        121
+      ],
+      "native_resource": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 61404.44444444461
+      },
+      "direct_resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 365,
+        "duration_ns": 21605,
+        "idle_qubit_ns": 195590,
+        "H": 46,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 588,
+        "CX": 72,
+        "layers_CX": 21,
+        "M": 33,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 149,
+          "invalid_syndromes": 0,
+          "upper95": 0.32585753720635996
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 195,
+          "invalid_syndromes": 0,
+          "upper95": 0.41758318101392544
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 57,
+          "invalid_syndromes": 0,
+          "upper95": 0.13686440181623807
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 73,
+          "invalid_syndromes": 0,
+          "upper95": 0.17050820939448602
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-9-x.qpy",
+      "sha256": "2df9d0b3f18d7b7c3f91a4532c1461551871184b932238070e90cf706417e98d",
+      "stored_file": "systematic-9-x.qpy.xz",
+      "stored_sha256": "1490cd0675fc27d052e8e46637eba911cc310290d82313b2cb4635af688ba57b"
+    },
+    {
+      "code": "systematic-9",
+      "basis": "z",
+      "n": 9,
+      "schedule": {
+        "layers": [
+          [
+            [
+              9,
+              3
+            ],
+            [
+              10,
+              1
+            ],
+            [
+              11,
+              0
+            ]
+          ],
+          [
+            [
+              9,
+              4
+            ],
+            [
+              10,
+              7
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          [
+            [
+              11,
+              3
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          [
+            [
+              12,
+              8
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              5,
+              14
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              2,
+              16
+            ]
+          ],
+          [
+            [
+              8,
+              14
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          [
+            [
+              5,
+              15
+            ]
+          ]
+        ],
+        "depth": 7,
+        "proposals": 4096,
+        "unique": 4026,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-9",
+        "n": 9,
+        "rank": 3205407,
+        "sx": [
+          24,
+          130,
+          77,
+          294
+        ],
+        "sz": [
+          65,
+          288,
+          60,
+          135
+        ],
+        "edges": 24,
+        "degree": 4,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          14,
+          25
+        ],
+        "check_weights": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "data_degrees": [
+          3,
+          3,
+          4,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2
+        ],
+        "exact_vectors_examined": 1022
+      },
+      "mapping": [
+        120,
+        122,
+        111,
+        110,
+        101,
+        103,
+        117,
+        123,
+        106,
+        100,
+        124,
+        119,
+        104,
+        118,
+        105,
+        102,
+        121
+      ],
+      "native_resource": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 61347.55555555573
+      },
+      "direct_resource": {
+        "R": 41,
+        "layers_R": 4,
+        "idle_qubit_intervals": 366,
+        "duration_ns": 21548,
+        "idle_qubit_ns": 195647,
+        "H": 28,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 571,
+        "CX": 72,
+        "layers_CX": 21,
+        "M": 33,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 178,
+          "invalid_syndromes": 0,
+          "upper95": 0.3838449683770039
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 208,
+          "invalid_syndromes": 0,
+          "upper95": 0.44326497169203566
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 37,
+          "invalid_syndromes": 0,
+          "upper95": 0.09397465291602991
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 65,
+          "invalid_syndromes": 0,
+          "upper95": 0.15374562920799992
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-9-z.qpy",
+      "sha256": "eb2682eca8afb53f0475dfa8495fc538538361457ec5604b46db64fa7c8c5e5b",
+      "stored_file": "systematic-9-z.qpy.xz",
+      "stored_sha256": "7c9b91057eeb031c3dd11d7bde41c8f7772f14c64384a722ff734977d5d2bedd"
+    },
+    {
+      "code": "systematic-11",
+      "basis": "x",
+      "n": 11,
+      "schedule": {
+        "layers": [
+          [
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              14,
+              1
+            ]
+          ],
+          [
+            [
+              11,
+              4
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              2,
+              17
+            ]
+          ],
+          [
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              0,
+              18
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          [
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              2,
+              19
+            ]
+          ],
+          [
+            [
+              15,
+              9
+            ],
+            [
+              5,
+              18
+            ],
+            [
+              8,
+              19
+            ]
+          ],
+          [
+            [
+              9,
+              19
+            ],
+            [
+              5,
+              20
+            ]
+          ],
+          [
+            [
+              9,
+              20
+            ]
+          ],
+          [
+            [
+              10,
+              20
+            ]
+          ]
+        ],
+        "depth": 8,
+        "proposals": 4096,
+        "unique": 4082,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-11",
+        "n": 11,
+        "rank": 26197675161,
+        "sx": [
+          17,
+          1032,
+          388,
+          586,
+          801
+        ],
+        "sz": [
+          66,
+          132,
+          49,
+          774,
+          1576
+        ],
+        "edges": 30,
+        "degree": 4,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          41,
+          292
+        ],
+        "check_weights": [
+          2,
+          2,
+          3,
+          4,
+          4,
+          2,
+          2,
+          3,
+          4,
+          4
+        ],
+        "data_degrees": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2,
+          2,
+          3,
+          4,
+          2
+        ],
+        "exact_vectors_examined": 4094
+      },
+      "mapping": [
+        118,
+        122,
+        104,
+        99,
+        115,
+        110,
+        123,
+        103,
+        101,
+        120,
+        98,
+        116,
+        91,
+        102,
+        121,
+        119,
+        124,
+        105,
+        117,
+        111,
+        100
+      ],
+      "native_resource": {
+        "ecr": 357,
+        "qubits": 21,
+        "duration_ns": 117909.33333333331
+      },
+      "direct_resource": {
+        "R": 51,
+        "layers_R": 4,
+        "idle_qubit_intervals": 511,
+        "duration_ns": 23204,
+        "idle_qubit_ns": 273316,
+        "H": 57,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 789,
+        "CX": 90,
+        "layers_CX": 24,
+        "M": 41,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 236,
+          "invalid_syndromes": 0,
+          "upper95": 0.49824828149101946
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 245,
+          "invalid_syndromes": 0,
+          "upper95": 0.5158279389138031
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 82,
+          "invalid_syndromes": 0,
+          "upper95": 0.1892442023385641
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 106,
+          "invalid_syndromes": 0,
+          "upper95": 0.23869053150077033
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-11-x.qpy",
+      "sha256": "7e540acf8cef14dbe64d0a468502706f97dfe18c6bc6b8895ea725f1df78c4b8",
+      "stored_file": "systematic-11-x.qpy.xz",
+      "stored_sha256": "576b736278144da74be87285e8e6851f203e422e8ceed6019f8e08e2b2c0ebcd"
+    },
+    {
+      "code": "systematic-11",
+      "basis": "z",
+      "n": 11,
+      "schedule": {
+        "layers": [
+          [
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              14,
+              1
+            ]
+          ],
+          [
+            [
+              11,
+              4
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              3
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              2,
+              17
+            ]
+          ],
+          [
+            [
+              13,
+              8
+            ],
+            [
+              14,
+              6
+            ],
+            [
+              15,
+              5
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              0,
+              18
+            ],
+            [
+              1,
+              19
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          [
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              8
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              4,
+              18
+            ],
+            [
+              2,
+              19
+            ]
+          ],
+          [
+            [
+              15,
+              9
+            ],
+            [
+              5,
+              18
+            ],
+            [
+              8,
+              19
+            ]
+          ],
+          [
+            [
+              9,
+              19
+            ],
+            [
+              5,
+              20
+            ]
+          ],
+          [
+            [
+              9,
+              20
+            ]
+          ],
+          [
+            [
+              10,
+              20
+            ]
+          ]
+        ],
+        "depth": 8,
+        "proposals": 4096,
+        "unique": 4082,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-11",
+        "n": 11,
+        "rank": 26197675161,
+        "sx": [
+          17,
+          1032,
+          388,
+          586,
+          801
+        ],
+        "sz": [
+          66,
+          132,
+          49,
+          774,
+          1576
+        ],
+        "edges": 30,
+        "degree": 4,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          41,
+          292
+        ],
+        "check_weights": [
+          2,
+          2,
+          3,
+          4,
+          4,
+          2,
+          2,
+          3,
+          4,
+          4
+        ],
+        "data_degrees": [
+          3,
+          3,
+          3,
+          3,
+          2,
+          3,
+          2,
+          2,
+          3,
+          4,
+          2
+        ],
+        "exact_vectors_examined": 4094
+      },
+      "mapping": [
+        118,
+        122,
+        104,
+        99,
+        115,
+        110,
+        123,
+        103,
+        101,
+        120,
+        98,
+        116,
+        91,
+        102,
+        121,
+        119,
+        124,
+        105,
+        117,
+        111,
+        100
+      ],
+      "native_resource": {
+        "ecr": 357,
+        "qubits": 21,
+        "duration_ns": 117909.33333333331
+      },
+      "direct_resource": {
+        "R": 51,
+        "layers_R": 4,
+        "idle_qubit_intervals": 512,
+        "duration_ns": 23147,
+        "idle_qubit_ns": 273373,
+        "H": 35,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 768,
+        "CX": 90,
+        "layers_CX": 24,
+        "M": 41,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 212,
+          "invalid_syndromes": 0,
+          "upper95": 0.4511471194423913
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 230,
+          "invalid_syndromes": 0,
+          "upper95": 0.4865034473290065
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 46,
+          "invalid_syndromes": 0,
+          "upper95": 0.11341732265594792
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 72,
+          "invalid_syndromes": 0,
+          "upper95": 0.16841878153682374
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-11-z.qpy",
+      "sha256": "62cf7dd35b6dc091e20debaeff5b0cbc38c86024ec31575667a755574aa10453",
+      "stored_file": "systematic-11-z.qpy.xz",
+      "stored_sha256": "02c4ab428184b47e1d458864f07a60d0c33309c8cc8355c1224c39c68001d4bb"
+    },
+    {
+      "code": "systematic-13",
+      "basis": "x",
+      "n": 13,
+      "schedule": {
+        "layers": [
+          [
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              6,
+              19
+            ],
+            [
+              10,
+              20
+            ]
+          ],
+          [
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          [
+            [
+              15,
+              5
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          [
+            [
+              15,
+              7
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              2,
+              21
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          [
+            [
+              16,
+              8
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              5,
+              22
+            ],
+            [
+              2,
+              23
+            ]
+          ],
+          [
+            [
+              17,
+              12
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              3,
+              23
+            ]
+          ],
+          [
+            [
+              11,
+              21
+            ],
+            [
+              4,
+              23
+            ],
+            [
+              7,
+              24
+            ]
+          ],
+          [
+            [
+              12,
+              21
+            ],
+            [
+              8,
+              23
+            ]
+          ],
+          [
+            [
+              8,
+              24
+            ]
+          ],
+          [
+            [
+              9,
+              24
+            ]
+          ],
+          [
+            [
+              11,
+              24
+            ]
+          ]
+        ],
+        "depth": 11,
+        "proposals": 4096,
+        "unique": 4096,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-13",
+        "n": 13,
+        "rank": 176268910986350,
+        "sx": [
+          9,
+          514,
+          162,
+          274,
+          4116,
+          2181
+        ],
+        "sz": [
+          64,
+          1024,
+          6148,
+          169,
+          285,
+          2946
+        ],
+        "edges": 36,
+        "degree": 5,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          49,
+          2057
+        ],
+        "check_weights": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          1,
+          1,
+          3,
+          4,
+          5,
+          5
+        ],
+        "data_degrees": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          1,
+          4,
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        "exact_vectors_examined": 16382
+      },
+      "mapping": [
+        110,
+        123,
+        101,
+        117,
+        103,
+        120,
+        95,
+        119,
+        102,
+        124,
+        109,
+        104,
+        93,
+        116,
+        125,
+        121,
+        111,
+        105,
+        99,
+        94,
+        114,
+        106,
+        118,
+        100,
+        122
+      ],
+      "native_resource": {
+        "ecr": 528,
+        "qubits": 25,
+        "duration_ns": 152888.88888888858
+      },
+      "direct_resource": {
+        "R": 61,
+        "layers_R": 4,
+        "idle_qubit_intervals": 831,
+        "duration_ns": 28001,
+        "idle_qubit_ns": 443784,
+        "H": 68,
+        "layers_H": 8,
+        "thermal_qubit_intervals": 1164,
+        "CX": 108,
+        "layers_CX": 33,
+        "M": 49,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 242,
+          "invalid_syndromes": 0,
+          "upper95": 0.509973049745015
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 292,
+          "invalid_syndromes": 0,
+          "upper95": 0.6069031634621138
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320311,
+          "failures": 87,
+          "invalid_syndromes": 0,
+          "upper95": 0.19960350702916035
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320412,
+          "failures": 102,
+          "invalid_syndromes": 0,
+          "upper95": 0.23049540835275356
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-13-x.qpy",
+      "sha256": "3a1ab7e1a2edf262c2a8d7eb660bb66ebe6784f832853f5a992b5e824371df29",
+      "stored_file": "systematic-13-x.qpy.xz",
+      "stored_sha256": "535e12c17f822524c1203d61a6d6376d4c9f938d5905cc0e271c8c91ab9ca7d7"
+    },
+    {
+      "code": "systematic-13",
+      "basis": "z",
+      "n": 13,
+      "schedule": {
+        "layers": [
+          [
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              6,
+              19
+            ],
+            [
+              10,
+              20
+            ]
+          ],
+          [
+            [
+              13,
+              3
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              18,
+              0
+            ]
+          ],
+          [
+            [
+              15,
+              5
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              18,
+              2
+            ],
+            [
+              0,
+              22
+            ]
+          ],
+          [
+            [
+              15,
+              7
+            ],
+            [
+              16,
+              4
+            ],
+            [
+              2,
+              21
+            ],
+            [
+              3,
+              22
+            ],
+            [
+              0,
+              23
+            ],
+            [
+              1,
+              24
+            ]
+          ],
+          [
+            [
+              16,
+              8
+            ],
+            [
+              17,
+              4
+            ],
+            [
+              18,
+              7
+            ],
+            [
+              5,
+              22
+            ],
+            [
+              2,
+              23
+            ]
+          ],
+          [
+            [
+              17,
+              12
+            ],
+            [
+              18,
+              11
+            ],
+            [
+              7,
+              22
+            ],
+            [
+              3,
+              23
+            ]
+          ],
+          [
+            [
+              11,
+              21
+            ],
+            [
+              4,
+              23
+            ],
+            [
+              7,
+              24
+            ]
+          ],
+          [
+            [
+              12,
+              21
+            ],
+            [
+              8,
+              23
+            ]
+          ],
+          [
+            [
+              8,
+              24
+            ]
+          ],
+          [
+            [
+              9,
+              24
+            ]
+          ],
+          [
+            [
+              11,
+              24
+            ]
+          ]
+        ],
+        "depth": 11,
+        "proposals": 4096,
+        "unique": 4096,
+        "valid": 0
+      },
+      "geometry": {
+        "id": "systematic-13",
+        "n": 13,
+        "rank": 176268910986350,
+        "sx": [
+          9,
+          514,
+          162,
+          274,
+          4116,
+          2181
+        ],
+        "sz": [
+          64,
+          1024,
+          6148,
+          169,
+          285,
+          2946
+        ],
+        "edges": 36,
+        "degree": 5,
+        "k": 1,
+        "dx": 3,
+        "dz": 3,
+        "witnesses": [
+          49,
+          2057
+        ],
+        "check_weights": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          1,
+          1,
+          3,
+          4,
+          5,
+          5
+        ],
+        "data_degrees": [
+          4,
+          4,
+          4,
+          3,
+          3,
+          2,
+          1,
+          4,
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        "exact_vectors_examined": 16382
+      },
+      "mapping": [
+        110,
+        123,
+        101,
+        117,
+        103,
+        120,
+        95,
+        119,
+        102,
+        124,
+        109,
+        104,
+        93,
+        116,
+        125,
+        121,
+        111,
+        105,
+        99,
+        94,
+        114,
+        106,
+        118,
+        100,
+        122
+      ],
+      "native_resource": {
+        "ecr": 528,
+        "qubits": 25,
+        "duration_ns": 152831.99999999968
+      },
+      "direct_resource": {
+        "R": 61,
+        "layers_R": 4,
+        "idle_qubit_intervals": 832,
+        "duration_ns": 27944,
+        "idle_qubit_ns": 443841,
+        "H": 42,
+        "layers_H": 7,
+        "thermal_qubit_intervals": 1139,
+        "CX": 108,
+        "layers_CX": 33,
+        "M": 49,
+        "layers_M": 4
+      },
+      "search_budget": 32000,
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 257,
+          "invalid_syndromes": 0,
+          "upper95": 0.5391976971776051
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 261,
+          "invalid_syndromes": 0,
+          "upper95": 0.5469699323158597
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 512,
+          "seed": 320312,
+          "failures": 62,
+          "invalid_syndromes": 0,
+          "upper95": 0.14743009632535156
+        },
+        {
+          "profile": "correlated",
+          "shots": 512,
+          "seed": 320413,
+          "failures": 92,
+          "invalid_syndromes": 0,
+          "upper95": 0.20993048759648397
+        }
+      ],
+      "ideal": {
+        "shots": 32,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "systematic-13-z.qpy",
+      "sha256": "470b31552e273f455e41a12a27bccbf154a57f6091e8bbda6153e55dcb373737",
+      "stored_file": "systematic-13-z.qpy.xz",
+      "stored_sha256": "f25a59b7387eaa6e44c3cb78cabacc2c194346a42aed2505f57a4d71f42cbd25"
+    }
+  ],
+  "holdout": [
+    {
+      "code": "rotated",
+      "basis": "x",
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321119,
+          "failures": 738,
+          "invalid_syndromes": 0,
+          "upper95": 0.37818617077730465
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321220,
+          "failures": 882,
+          "invalid_syndromes": 0,
+          "upper95": 0.4489711003074122
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321119,
+          "failures": 209,
+          "invalid_syndromes": 0,
+          "upper95": 0.11372376688682997
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321220,
+          "failures": 317,
+          "invalid_syndromes": 0,
+          "upper95": 0.16854110316714227
+        }
+      ]
+    },
+    {
+      "code": "rotated",
+      "basis": "z",
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321120,
+          "failures": 592,
+          "invalid_syndromes": 0,
+          "upper95": 0.30600077736763176
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321221,
+          "failures": 690,
+          "invalid_syndromes": 0,
+          "upper95": 0.35450318152064925
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321120,
+          "failures": 175,
+          "invalid_syndromes": 0,
+          "upper95": 0.09630021737496795
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321221,
+          "failures": 246,
+          "invalid_syndromes": 0,
+          "upper95": 0.13258250705782337
+        }
+      ]
+    },
+    {
+      "code": "systematic-9",
+      "basis": "x",
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321119,
+          "failures": 626,
+          "invalid_syndromes": 0,
+          "upper95": 0.3228519222639427
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321220,
+          "failures": 761,
+          "invalid_syndromes": 0,
+          "upper95": 0.38951818061833293
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321119,
+          "failures": 252,
+          "invalid_syndromes": 0,
+          "upper95": 0.13563209901374437
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321220,
+          "failures": 348,
+          "invalid_syndromes": 0,
+          "upper95": 0.18416470041772404
+        }
+      ]
+    },
+    {
+      "code": "systematic-9",
+      "basis": "z",
+      "native": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321120,
+          "failures": 703,
+          "invalid_syndromes": 0,
+          "upper95": 0.36092188942271136
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321221,
+          "failures": 785,
+          "invalid_syndromes": 0,
+          "upper95": 0.4013320742471355
+        }
+      ],
+      "direct": [
+        {
+          "profile": "nominal",
+          "shots": 2048,
+          "seed": 321120,
+          "failures": 185,
+          "invalid_syndromes": 0,
+          "upper95": 0.10143542361768812
+        },
+        {
+          "profile": "correlated",
+          "shots": 2048,
+          "seed": 321221,
+          "failures": 231,
+          "invalid_syndromes": 0,
+          "upper95": 0.12494847884648114
+        }
+      ]
+    }
+  ]
+}

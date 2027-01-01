@@ -26,6 +26,7 @@ python -m pytest -q tests/test_omega*.py tests/test_artcog*.py tests/test_cross_
 # Isolate companion tests to avoid sharing import caches and pytest settings.
 # Explicit pytest arguments are reserved for focused LOOP investigations.
 if [[ $# -eq 0 ]]; then
+    python research/nexus-qec/verify.py --companions
     (cd "$root/axiom-gtc" && python -m pytest -q tests/test_axiom_ir*.py)
     (cd "$root/non-neural-program-search" && python -m pytest -q tests/test_omega_ir*.py)
     (cd "$root/science" && python -m pytest -q tests/test_axiom_ir*.py)

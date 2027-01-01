@@ -1,0 +1,81 @@
+{
+  "control": {
+    "scope": "coherent three-level rotating-wave model; no device pulse, decoherence or calibration measurement",
+    "candidates": 162,
+    "training_scenarios": 3,
+    "holdout_scenarios": 24,
+    "baseline": {
+      "ns": 24,
+      "drag": 0.0,
+      "amplitude": 1.0,
+      "detune": 0.0
+    },
+    "selected": {
+      "ns": 16,
+      "drag": -0.5,
+      "amplitude": 1.0,
+      "detune": 0.0
+    },
+    "baseline_training": {
+      "mean_infidelity": 0.00032065930108019874,
+      "worst_infidelity": 0.0006334855272012163,
+      "mean_leakage": 2.1970630381673573e-07,
+      "worst_leakage": 2.8403585594638514e-07
+    },
+    "selected_training": {
+      "mean_infidelity": 4.6884124032198216e-05,
+      "worst_infidelity": 7.770144517749156e-05,
+      "mean_leakage": 7.372512406123022e-07,
+      "worst_leakage": 1.5399367544466358e-06
+    },
+    "baseline_holdout": {
+      "mean_infidelity": 0.00040255015291843405,
+      "worst_infidelity": 0.001045348322881945,
+      "mean_leakage": 2.436865321105615e-07,
+      "worst_leakage": 3.2913605740869656e-07
+    },
+    "selected_holdout": {
+      "mean_infidelity": 0.00010490914608668929,
+      "worst_infidelity": 0.00021789890384571464,
+      "mean_leakage": 6.002888661380915e-07,
+      "worst_leakage": 1.7805246963487065e-06
+    },
+    "constrained": {
+      "ns": 20,
+      "drag": -0.5,
+      "amplitude": 1.0,
+      "detune": 0.0
+    },
+    "constrained_holdout": {
+      "mean_infidelity": 0.0001239083198249502,
+      "worst_infidelity": 0.00026702435388636925,
+      "mean_leakage": 1.522237022775578e-07,
+      "worst_leakage": 3.6806167535985423e-07
+    },
+    "constrained_admitted": false,
+    "convergence_infidelity_abs": 2.2698043444790983e-10,
+    "convergence_leakage_abs": 4.866929081970284e-11
+  },
+  "calibration": {
+    "scope": "synthetic hidden relaxation time; drift and missing observations; not real calibration history",
+    "panels": 32,
+    "holdout_days_per_panel": 8,
+    "stale_relative_mae": 0.2441920104029684,
+    "fitted_relative_mae": 0.025721190103298562,
+    "wins": 32
+  },
+  "leakage_proxy": [
+    {
+      "p_recover": 0.01,
+      "persistent_after_100": 0.060831955256222724
+    },
+    {
+      "p_recover": 0.1,
+      "persistent_after_100": 0.009900754784991882
+    },
+    {
+      "p_recover": 0.9,
+      "persistent_after_100": 0.0011098779134295228
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema": "vqc-v1-benchmark",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "omp_threads": "1",
+    "openblas_threads": "1",
+    "physical_qpu": false,
+    "vmware": false
+  },
+  "memory": {
+    "capacity": 10000000,
+    "allocated": 10000000,
+    "verified_unique_handles": 10000000,
+    "allocate_seconds": 0.10269115700066322,
+    "lookup_10000_seconds": 0.032343311000659014,
+    "release_seconds": 0.01933011399978568,
+    "resident_array_bytes": 90000000,
+    "stale_rejected": true,
+    "after_release": {
+      "capacity": 10000000,
+      "active": 0,
+      "resident_bytes": 0,
+      "resident_pages": 0,
+      "leases": 0,
+      "mode": "exact product Clifford / disjoint Bell components",
+      "physical_qubits": 0,
+      "product_kernel": "native-c"
+    },
+    "billion_sparse_boundary": {
+      "capacity": 1000000000,
+      "active": 1,
+      "resident_bytes": 465408,
+      "resident_pages": 1,
+      "leases": 1,
+      "mode": "exact product Clifford / disjoint Bell components",
+      "physical_qubits": 0,
+      "product_kernel": "native-c"
+    }
+  },
+  "product": {
+    "qubits": 10000000,
+    "gates_per_qubit": 36,
+    "gate_applications": 360000000,
+    "timing_seconds": {
+      "vqc": [
+        0.3614703510002073,
+        0.4175082969995856,
+        0.359428891000789
+      ],
+      "dense_product": [
+        1.3938309180002761,
+        1.1663553110001885,
+        1.0598860879999847
+      ],
+      "flat_lut": [
+        0.37373085799936234,
+        0.36403273599989916,
+        0.33675212600064697
+      ]
+    },
+    "median_seconds": {
+      "vqc": 0.3614703510002073,
+      "dense_product": 1.1663553110001885,
+      "flat_lut": 0.36403273599989916
+    },
+    "max_bloch_error": 4.440892098500626e-16,
+    "flat_state_disagreements": 0,
+    "full_state_sweep": 10000000,
+    "dense_state_bytes": 320000000,
+    "flat_state_bytes": 10000000,
+    "vqc_state_bytes": 10000000,
+    "vqc_metadata_bytes": 80000000,
+    "measurement": {
+      "zero": 4998729,
+      "one": 5001271,
+      "shots": 10000000,
+      "seconds": 0.05912289400021109
+    }
+  },
+  "bell": {
+    "pairs": 5000000,
+    "xx_plus": 0,
+    "xx_minus": 5000000,
+    "zz_plus": 0,
+    "zz_minus": 5000000,
+    "bell_counts": [
+      0,
+      0,
+      0,
+      5000000
+    ],
+    "reset_seconds": 0.02033902999937709,
+    "prepare_seconds": 0.023897223999483685,
+    "x_seconds": 0.05948334899949259,
+    "z_seconds": 0.05333404500015604,
+    "correlation_seconds": 0.06191389700052241,
+    "measurement_seconds": 0.05559931300012977,
+    "measurement": {
+      "outcomes": [
+        0,
+        2498890,
+        2501110,
+        0
+      ],
+      "parity_violations": 0
+    },
+    "independent_readback": [
+      0,
+      2498890,
+      2501110,
+      0
+    ],
+    "independent_pair_circuits": [
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 2,
+        "compiled_gates": 2,
+        "basis_probabilities": [
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 4,
+        "compiled_gates": 0,
+        "basis_probabilities": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 3,
+        "compiled_gates": 3,
+        "basis_probabilities": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 5,
+        "compiled_gates": 5,
+        "basis_probabilities": [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 3,
+        "compiled_gates": 3,
+        "basis_probabilities": [
+          0.5,
+          0.0,
+          0.0,
+          0.5
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 5,
+        "compiled_gates": 5,
+        "basis_probabilities": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 4,
+        "compiled_gates": 4,
+        "basis_probabilities": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      },
+      {
+        "scope": "isolated ideal exact simulation",
+        "qubits": 2,
+        "source_gates": 6,
+        "compiled_gates": 6,
+        "basis_probabilities": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exact_basis_certificate": true,
+        "physical_qubits": 0
+      }
+    ]
+  },
+  "checkpoint": {
+    "bytes": 90116565,
+    "sha256": "73b567c5dac719e8e95c47daf32f5ff37e61f5876c54bd41949f16183b326996",
+    "save_seconds": 0.6931103819997588,
+    "restore_seconds": 0.647084399999585,
+    "all_slots_verified": true
+  },
+  "peak_rss_bytes": 468697088
+}

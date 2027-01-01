@@ -1,0 +1,1474 @@
+{
+  "passed": true,
+  "campaign_id": "8c9546f7308bdc546fab8f64d4ff56db38243609dcc6e88772b368eb54f54756",
+  "campaign_sha256": "35388f2cf5807cfa403414a768356d81acab895bcdc736b62ec1a3d3880ce27f",
+  "contract_id": "surface_repeated_phenomenological_memory_v1",
+  "scope": "Separate live repeated-memory alternative. Independent X/Z component data errors and readout p=1/1000; ideal gates/reset; d rounds; same R2/R3 cardinality-first randomized tie decoder. Not the campaign endpoint single terminal readout, not physical hardware or full gate-level fault tolerance.",
+  "cross_contract_replacement": false,
+  "target_joint_probability": "1/100000000",
+  "same_model_prior_d13_joint_upper": "48506110888807420915929290016298971606282319740890493959189991233698621/288843894735204001301039941913735907176591420534952831221760000000000000000",
+  "same_model_prior_footprint": 3370000000,
+  "rows": [
+    {
+      "distance": 17,
+      "per_logical": 577,
+      "modeled_data_and_syndrome_qubits": 5770000000,
+      "exact_joint_bound": "305275163227593296356756225159687114276421995075341258206951785508802884430977/1246464651189811625322525000000000000000000000000000000000000000000000000000000000000",
+      "conservative_joint_upper": "12245640617894507/50000000000000000000000",
+      "conservative_joint_percent": "12245640617894507/500000000000000000000",
+      "target_met": false,
+      "generic_MAG_probability_reconciliation": {
+        "input": {
+          "unit": "dimensionless",
+          "expected_quantities": [
+            "x_upper",
+            "z_upper",
+            "joint_probability",
+            "joint_percent_numeric"
+          ],
+          "measurements": [
+            {
+              "id": "x_upper",
+              "unit": "dimensionless",
+              "nominal": "12245640617894507/1000000000000000000000000000000"
+            },
+            {
+              "id": "z_upper",
+              "unit": "dimensionless",
+              "nominal": "12245640617894507/1000000000000000000000000000000"
+            },
+            {
+              "id": "joint_probability",
+              "unit": "dimensionless",
+              "nominal": "12245640617894507/50000000000000000000000"
+            },
+            {
+              "id": "joint_percent_numeric",
+              "unit": "dimensionless",
+              "nominal": "12245640617894507/500000000000000000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "joint",
+              "terms": {
+                "x_upper": "10000000",
+                "z_upper": "10000000",
+                "joint_probability": "-1"
+              }
+            },
+            {
+              "id": "percent",
+              "terms": {
+                "joint_percent_numeric": "1/100",
+                "joint_probability": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_x_upper",
+                "u_z_upper",
+                "u_joint_probability",
+                "u_joint_percent_numeric"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_x_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "x_upper"
+                  ]
+                },
+                {
+                  "id": "u_z_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "z_upper"
+                  ]
+                },
+                {
+                  "id": "u_joint_probability",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_probability"
+                  ]
+                },
+                {
+                  "id": "u_joint_percent_numeric",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_percent_numeric"
+                  ]
+                }
+              ],
+              "errors": {
+                "x_upper": {
+                  "u_x_upper": "1"
+                },
+                "z_upper": {
+                  "u_z_upper": "1"
+                },
+                "joint_probability": {
+                  "u_joint_probability": "1"
+                },
+                "joint_percent_numeric": {
+                  "u_joint_percent_numeric": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "87bcc36dcab56f316e7e0f97f4a3fdcd6c65400ac299a4c07d9a4cb11b7a093b",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "joint": [
+                  "0",
+                  "0"
+                ],
+                "percent": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_x_upper": "0",
+                "u_z_upper": "0",
+                "u_joint_probability": "0",
+                "u_joint_percent_numeric": "0"
+              }
+            }
+          ]
+        }
+      },
+      "generic_MAG_footprint_reconciliation": {
+        "input": {
+          "unit": "qubit_count",
+          "expected_quantities": [
+            "modeled_data_and_syndrome",
+            "logical_width"
+          ],
+          "measurements": [
+            {
+              "id": "modeled_data_and_syndrome",
+              "unit": "qubit_count",
+              "nominal": "5770000000"
+            },
+            {
+              "id": "logical_width",
+              "unit": "qubit_count",
+              "nominal": "10000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "encoding",
+              "terms": {
+                "logical_width": "577",
+                "modeled_data_and_syndrome": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_modeled_data_and_syndrome",
+                "u_logical_width"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_modeled_data_and_syndrome",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "modeled_data_and_syndrome"
+                  ]
+                },
+                {
+                  "id": "u_logical_width",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "logical_width"
+                  ]
+                }
+              ],
+              "errors": {
+                "modeled_data_and_syndrome": {
+                  "u_modeled_data_and_syndrome": "1"
+                },
+                "logical_width": {
+                  "u_logical_width": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "d26f46d83d8048ddd001bc5210c50a434288033d866d9bacd189a8666f509b2a",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "encoding": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_modeled_data_and_syndrome": "0",
+                "u_logical_width": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "distance": 19,
+      "per_logical": 721,
+      "modeled_data_and_syndrome_qubits": 7210000000,
+      "exact_joint_bound": "6198240767060151109460141405862362764843577269130183849951785508802884430977/1009636367463747416511245250000000000000000000000000000000000000000000000000000000000",
+      "conservative_joint_upper": "306954115699617/50000000000000000000000",
+      "conservative_joint_percent": "306954115699617/500000000000000000000",
+      "target_met": true,
+      "generic_MAG_probability_reconciliation": {
+        "input": {
+          "unit": "dimensionless",
+          "expected_quantities": [
+            "x_upper",
+            "z_upper",
+            "joint_probability",
+            "joint_percent_numeric"
+          ],
+          "measurements": [
+            {
+              "id": "x_upper",
+              "unit": "dimensionless",
+              "nominal": "306954115699617/1000000000000000000000000000000"
+            },
+            {
+              "id": "z_upper",
+              "unit": "dimensionless",
+              "nominal": "306954115699617/1000000000000000000000000000000"
+            },
+            {
+              "id": "joint_probability",
+              "unit": "dimensionless",
+              "nominal": "306954115699617/50000000000000000000000"
+            },
+            {
+              "id": "joint_percent_numeric",
+              "unit": "dimensionless",
+              "nominal": "306954115699617/500000000000000000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "joint",
+              "terms": {
+                "x_upper": "10000000",
+                "z_upper": "10000000",
+                "joint_probability": "-1"
+              }
+            },
+            {
+              "id": "percent",
+              "terms": {
+                "joint_percent_numeric": "1/100",
+                "joint_probability": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_x_upper",
+                "u_z_upper",
+                "u_joint_probability",
+                "u_joint_percent_numeric"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_x_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "x_upper"
+                  ]
+                },
+                {
+                  "id": "u_z_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "z_upper"
+                  ]
+                },
+                {
+                  "id": "u_joint_probability",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_probability"
+                  ]
+                },
+                {
+                  "id": "u_joint_percent_numeric",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_percent_numeric"
+                  ]
+                }
+              ],
+              "errors": {
+                "x_upper": {
+                  "u_x_upper": "1"
+                },
+                "z_upper": {
+                  "u_z_upper": "1"
+                },
+                "joint_probability": {
+                  "u_joint_probability": "1"
+                },
+                "joint_percent_numeric": {
+                  "u_joint_percent_numeric": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "defa4ec7206bd3963ea1a45b473a45dec61a9afa3f59205ad4127014eac78542",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "joint": [
+                  "0",
+                  "0"
+                ],
+                "percent": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_x_upper": "0",
+                "u_z_upper": "0",
+                "u_joint_probability": "0",
+                "u_joint_percent_numeric": "0"
+              }
+            }
+          ]
+        }
+      },
+      "generic_MAG_footprint_reconciliation": {
+        "input": {
+          "unit": "qubit_count",
+          "expected_quantities": [
+            "modeled_data_and_syndrome",
+            "logical_width"
+          ],
+          "measurements": [
+            {
+              "id": "modeled_data_and_syndrome",
+              "unit": "qubit_count",
+              "nominal": "7210000000"
+            },
+            {
+              "id": "logical_width",
+              "unit": "qubit_count",
+              "nominal": "10000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "encoding",
+              "terms": {
+                "logical_width": "721",
+                "modeled_data_and_syndrome": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_modeled_data_and_syndrome",
+                "u_logical_width"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_modeled_data_and_syndrome",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "modeled_data_and_syndrome"
+                  ]
+                },
+                {
+                  "id": "u_logical_width",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "logical_width"
+                  ]
+                }
+              ],
+              "errors": {
+                "modeled_data_and_syndrome": {
+                  "u_modeled_data_and_syndrome": "1"
+                },
+                "logical_width": {
+                  "u_logical_width": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "49e25e07e69009bcd7a00baa85e6ef9d5ecc44d8d1f602dda12088573c04de9e",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "encoding": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_modeled_data_and_syndrome": "0",
+                "u_logical_width": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "distance": 21,
+      "per_logical": 881,
+      "modeled_data_and_syndrome_qubits": 8810000000,
+      "exact_joint_bound": "15254497843200436262720356821109281264384961311963272601166046565149016148217/100963636746374741651124525000000000000000000000000000000000000000000000000000000000000",
+      "conservative_joint_upper": "1888612862857/12500000000000000000000",
+      "conservative_joint_percent": "1888612862857/125000000000000000000",
+      "target_met": true,
+      "generic_MAG_probability_reconciliation": {
+        "input": {
+          "unit": "dimensionless",
+          "expected_quantities": [
+            "x_upper",
+            "z_upper",
+            "joint_probability",
+            "joint_percent_numeric"
+          ],
+          "measurements": [
+            {
+              "id": "x_upper",
+              "unit": "dimensionless",
+              "nominal": "1888612862857/250000000000000000000000000000"
+            },
+            {
+              "id": "z_upper",
+              "unit": "dimensionless",
+              "nominal": "1888612862857/250000000000000000000000000000"
+            },
+            {
+              "id": "joint_probability",
+              "unit": "dimensionless",
+              "nominal": "1888612862857/12500000000000000000000"
+            },
+            {
+              "id": "joint_percent_numeric",
+              "unit": "dimensionless",
+              "nominal": "1888612862857/125000000000000000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "joint",
+              "terms": {
+                "x_upper": "10000000",
+                "z_upper": "10000000",
+                "joint_probability": "-1"
+              }
+            },
+            {
+              "id": "percent",
+              "terms": {
+                "joint_percent_numeric": "1/100",
+                "joint_probability": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_x_upper",
+                "u_z_upper",
+                "u_joint_probability",
+                "u_joint_percent_numeric"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_x_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "x_upper"
+                  ]
+                },
+                {
+                  "id": "u_z_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "z_upper"
+                  ]
+                },
+                {
+                  "id": "u_joint_probability",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_probability"
+                  ]
+                },
+                {
+                  "id": "u_joint_percent_numeric",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_percent_numeric"
+                  ]
+                }
+              ],
+              "errors": {
+                "x_upper": {
+                  "u_x_upper": "1"
+                },
+                "z_upper": {
+                  "u_z_upper": "1"
+                },
+                "joint_probability": {
+                  "u_joint_probability": "1"
+                },
+                "joint_percent_numeric": {
+                  "u_joint_percent_numeric": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "c1f998f8e74adda864dc4756a0744a199d2cfbd49e1f60946873577d6088e96e",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "joint": [
+                  "0",
+                  "0"
+                ],
+                "percent": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_x_upper": "0",
+                "u_z_upper": "0",
+                "u_joint_probability": "0",
+                "u_joint_percent_numeric": "0"
+              }
+            }
+          ]
+        }
+      },
+      "generic_MAG_footprint_reconciliation": {
+        "input": {
+          "unit": "qubit_count",
+          "expected_quantities": [
+            "modeled_data_and_syndrome",
+            "logical_width"
+          ],
+          "measurements": [
+            {
+              "id": "modeled_data_and_syndrome",
+              "unit": "qubit_count",
+              "nominal": "8810000000"
+            },
+            {
+              "id": "logical_width",
+              "unit": "qubit_count",
+              "nominal": "10000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "encoding",
+              "terms": {
+                "logical_width": "881",
+                "modeled_data_and_syndrome": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_modeled_data_and_syndrome",
+                "u_logical_width"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_modeled_data_and_syndrome",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "modeled_data_and_syndrome"
+                  ]
+                },
+                {
+                  "id": "u_logical_width",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "logical_width"
+                  ]
+                }
+              ],
+              "errors": {
+                "modeled_data_and_syndrome": {
+                  "u_modeled_data_and_syndrome": "1"
+                },
+                "logical_width": {
+                  "u_logical_width": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "f1294a2cd447d9317d8ca98ac1b302d0840c435579b091b60c03bc294bb34895",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "encoding": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_modeled_data_and_syndrome": "0",
+                "u_logical_width": "0"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "distance": 23,
+      "per_logical": 1057,
+      "modeled_data_and_syndrome_qubits": 10570000000,
+      "exact_joint_bound": "2809678956144282838397394858758125176526174278341666951785508802884430977/701136366294269039243920312500000000000000000000000000000000000000000000000000000000",
+      "conservative_joint_upper": "100183041817/25000000000000000000000",
+      "conservative_joint_percent": "100183041817/250000000000000000000",
+      "target_met": true,
+      "generic_MAG_probability_reconciliation": {
+        "input": {
+          "unit": "dimensionless",
+          "expected_quantities": [
+            "x_upper",
+            "z_upper",
+            "joint_probability",
+            "joint_percent_numeric"
+          ],
+          "measurements": [
+            {
+              "id": "x_upper",
+              "unit": "dimensionless",
+              "nominal": "100183041817/500000000000000000000000000000"
+            },
+            {
+              "id": "z_upper",
+              "unit": "dimensionless",
+              "nominal": "100183041817/500000000000000000000000000000"
+            },
+            {
+              "id": "joint_probability",
+              "unit": "dimensionless",
+              "nominal": "100183041817/25000000000000000000000"
+            },
+            {
+              "id": "joint_percent_numeric",
+              "unit": "dimensionless",
+              "nominal": "100183041817/250000000000000000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "joint",
+              "terms": {
+                "x_upper": "10000000",
+                "z_upper": "10000000",
+                "joint_probability": "-1"
+              }
+            },
+            {
+              "id": "percent",
+              "terms": {
+                "joint_percent_numeric": "1/100",
+                "joint_probability": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_x_upper",
+                "u_z_upper",
+                "u_joint_probability",
+                "u_joint_percent_numeric"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_x_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "x_upper"
+                  ]
+                },
+                {
+                  "id": "u_z_upper",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "z_upper"
+                  ]
+                },
+                {
+                  "id": "u_joint_probability",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_probability"
+                  ]
+                },
+                {
+                  "id": "u_joint_percent_numeric",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "joint_percent_numeric"
+                  ]
+                }
+              ],
+              "errors": {
+                "x_upper": {
+                  "u_x_upper": "1"
+                },
+                "z_upper": {
+                  "u_z_upper": "1"
+                },
+                "joint_probability": {
+                  "u_joint_probability": "1"
+                },
+                "joint_percent_numeric": {
+                  "u_joint_percent_numeric": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "542475d97f1d03fe3b59ffbad2cb0c80c01884f3a97dfbb5b66f680f91a71a39",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "joint": [
+                  "0",
+                  "0"
+                ],
+                "percent": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_x_upper": "0",
+                "u_z_upper": "0",
+                "u_joint_probability": "0",
+                "u_joint_percent_numeric": "0"
+              }
+            }
+          ]
+        }
+      },
+      "generic_MAG_footprint_reconciliation": {
+        "input": {
+          "unit": "qubit_count",
+          "expected_quantities": [
+            "modeled_data_and_syndrome",
+            "logical_width"
+          ],
+          "measurements": [
+            {
+              "id": "modeled_data_and_syndrome",
+              "unit": "qubit_count",
+              "nominal": "10570000000"
+            },
+            {
+              "id": "logical_width",
+              "unit": "qubit_count",
+              "nominal": "10000000"
+            }
+          ],
+          "balances": [
+            {
+              "id": "encoding",
+              "terms": {
+                "logical_width": "1057",
+                "modeled_data_and_syndrome": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "exact"
+          ],
+          "models": [
+            {
+              "id": "exact",
+              "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+              "expected_uncertainties": [
+                "u_modeled_data_and_syndrome",
+                "u_logical_width"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_modeled_data_and_syndrome",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "modeled_data_and_syndrome"
+                  ]
+                },
+                {
+                  "id": "u_logical_width",
+                  "lower": "0",
+                  "upper": "0",
+                  "kind": "independent",
+                  "quantities": [
+                    "logical_width"
+                  ]
+                }
+              ],
+              "errors": {
+                "modeled_data_and_syndrome": {
+                  "u_modeled_data_and_syndrome": "1"
+                },
+                "logical_width": {
+                  "u_logical_width": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+        },
+        "certificate": {
+          "record_sha256": "96e2b885746740f838386a3cadd837cccc7333531e0d630738445a6b249861e5",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "exact",
+              "intervals": {
+                "encoding": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_modeled_data_and_syndrome": "0",
+                "u_logical_width": "0"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "best": {
+    "distance": 19,
+    "per_logical": 721,
+    "modeled_data_and_syndrome_qubits": 7210000000,
+    "exact_joint_bound": "6198240767060151109460141405862362764843577269130183849951785508802884430977/1009636367463747416511245250000000000000000000000000000000000000000000000000000000000",
+    "conservative_joint_upper": "306954115699617/50000000000000000000000",
+    "conservative_joint_percent": "306954115699617/500000000000000000000",
+    "target_met": true,
+    "generic_MAG_probability_reconciliation": {
+      "input": {
+        "unit": "dimensionless",
+        "expected_quantities": [
+          "x_upper",
+          "z_upper",
+          "joint_probability",
+          "joint_percent_numeric"
+        ],
+        "measurements": [
+          {
+            "id": "x_upper",
+            "unit": "dimensionless",
+            "nominal": "306954115699617/1000000000000000000000000000000"
+          },
+          {
+            "id": "z_upper",
+            "unit": "dimensionless",
+            "nominal": "306954115699617/1000000000000000000000000000000"
+          },
+          {
+            "id": "joint_probability",
+            "unit": "dimensionless",
+            "nominal": "306954115699617/50000000000000000000000"
+          },
+          {
+            "id": "joint_percent_numeric",
+            "unit": "dimensionless",
+            "nominal": "306954115699617/500000000000000000000"
+          }
+        ],
+        "balances": [
+          {
+            "id": "joint",
+            "terms": {
+              "x_upper": "10000000",
+              "z_upper": "10000000",
+              "joint_probability": "-1"
+            }
+          },
+          {
+            "id": "percent",
+            "terms": {
+              "joint_percent_numeric": "1/100",
+              "joint_probability": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "exact"
+        ],
+        "models": [
+          {
+            "id": "exact",
+            "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+            "expected_uncertainties": [
+              "u_x_upper",
+              "u_z_upper",
+              "u_joint_probability",
+              "u_joint_percent_numeric"
+            ],
+            "nuisances": [
+              {
+                "id": "u_x_upper",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "x_upper"
+                ]
+              },
+              {
+                "id": "u_z_upper",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "z_upper"
+                ]
+              },
+              {
+                "id": "u_joint_probability",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "joint_probability"
+                ]
+              },
+              {
+                "id": "u_joint_percent_numeric",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "joint_percent_numeric"
+                ]
+              }
+            ],
+            "errors": {
+              "x_upper": {
+                "u_x_upper": "1"
+              },
+              "z_upper": {
+                "u_z_upper": "1"
+              },
+              "joint_probability": {
+                "u_joint_probability": "1"
+              },
+              "joint_percent_numeric": {
+                "u_joint_percent_numeric": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+      },
+      "certificate": {
+        "record_sha256": "defa4ec7206bd3963ea1a45b473a45dec61a9afa3f59205ad4127014eac78542",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "exact",
+            "intervals": {
+              "joint": [
+                "0",
+                "0"
+              ],
+              "percent": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_x_upper": "0",
+              "u_z_upper": "0",
+              "u_joint_probability": "0",
+              "u_joint_percent_numeric": "0"
+            }
+          }
+        ]
+      }
+    },
+    "generic_MAG_footprint_reconciliation": {
+      "input": {
+        "unit": "qubit_count",
+        "expected_quantities": [
+          "modeled_data_and_syndrome",
+          "logical_width"
+        ],
+        "measurements": [
+          {
+            "id": "modeled_data_and_syndrome",
+            "unit": "qubit_count",
+            "nominal": "7210000000"
+          },
+          {
+            "id": "logical_width",
+            "unit": "qubit_count",
+            "nominal": "10000000"
+          }
+        ],
+        "balances": [
+          {
+            "id": "encoding",
+            "terms": {
+              "logical_width": "721",
+              "modeled_data_and_syndrome": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "exact"
+        ],
+        "models": [
+          {
+            "id": "exact",
+            "rationale": "Exact arithmetic on conservative rational model bounds; no measurement calibration",
+            "expected_uncertainties": [
+              "u_modeled_data_and_syndrome",
+              "u_logical_width"
+            ],
+            "nuisances": [
+              {
+                "id": "u_modeled_data_and_syndrome",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "modeled_data_and_syndrome"
+                ]
+              },
+              {
+                "id": "u_logical_width",
+                "lower": "0",
+                "upper": "0",
+                "kind": "independent",
+                "quantities": [
+                  "logical_width"
+                ]
+              }
+            ],
+            "errors": {
+              "modeled_data_and_syndrome": {
+                "u_modeled_data_and_syndrome": "1"
+              },
+              "logical_width": {
+                "u_logical_width": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "Live-memory graphlike model only; never endpoint, hardware, or empirical rate"
+      },
+      "certificate": {
+        "record_sha256": "49e25e07e69009bcd7a00baa85e6ef9d5ecc44d8d1f602dda12088573c04de9e",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "exact",
+            "intervals": {
+              "encoding": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_modeled_data_and_syndrome": "0",
+              "u_logical_width": "0"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "actual_memory_shots": {
+    "scope": "fresh d19 same phenomenological memory, not proof of joint 10M numerical target",
+    "rows": [
+      {
+        "basis": "x",
+        "distance": 19,
+        "independent_noise_seed": 910001,
+        "shots": 10000,
+        "logical_failures": 0,
+        "uncorrected_failures": 2680,
+        "batches": [
+          {
+            "batch": 0,
+            "secondary_seed": 920000,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "d75d70a3983d8baebdcfbe7e081d120e6740e2ba1f7f62ace971c2d63517be37"
+          },
+          {
+            "batch": 1,
+            "secondary_seed": 920001,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "6cff93eedaa90df0bc3a48e85bcc49dcb7c0dcbe7e94dc36a5b2641baa86a7e6"
+          },
+          {
+            "batch": 2,
+            "secondary_seed": 920002,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "322e38e907d656428e05c72fc8d05fd452e576b641e3208794be6bca32cba9ba"
+          },
+          {
+            "batch": 3,
+            "secondary_seed": 920003,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "f47c85b4f0b216a618c606889073aeb87aa2520587e96fc4ec126020fc5f6b77"
+          },
+          {
+            "batch": 4,
+            "secondary_seed": 920004,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "66240dc41d802e5cb43c7d0bbf2f376116fd90213e5a2022f815131a433220bd"
+          },
+          {
+            "batch": 5,
+            "secondary_seed": 920005,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "0e0973c7aba4409184131e8dc43d138baa28acc03cbb2a0ebbf39926861d6b41"
+          },
+          {
+            "batch": 6,
+            "secondary_seed": 920006,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "db2596b366b52d44b2edf294c6e49003466a09ef868a7de8a946abc8b7b49e73"
+          },
+          {
+            "batch": 7,
+            "secondary_seed": 920007,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "dc67e0deb6faf5d87ba2dddff1cf7e4e8cbac071e7756affd29cf3604967eafc"
+          },
+          {
+            "batch": 8,
+            "secondary_seed": 920008,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "10e5293811910638c529ee2b420824fd3c94a15d76103b614f7aa7d68becaf18"
+          },
+          {
+            "batch": 9,
+            "secondary_seed": 920009,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "68247c0044ea288ff44fd4cea5928bc5a55a71ccb43da05177168dcd8eeea216"
+          }
+        ]
+      },
+      {
+        "basis": "z",
+        "distance": 19,
+        "independent_noise_seed": 910002,
+        "shots": 10000,
+        "logical_failures": 0,
+        "uncorrected_failures": 2580,
+        "batches": [
+          {
+            "batch": 0,
+            "secondary_seed": 920100,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "0bf5878d5b957146421f18f011a7b185fdc313a00a02dcbf74661283e30a65a6"
+          },
+          {
+            "batch": 1,
+            "secondary_seed": 920101,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "4f9340662195f8fba4dea92584c63bdac6d63ffa25589e250de9cc0b966549a5"
+          },
+          {
+            "batch": 2,
+            "secondary_seed": 920102,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "0491203f931f7838be5dc4f2bc90e1cc35d39c93a644318f26d826504211f5e6"
+          },
+          {
+            "batch": 3,
+            "secondary_seed": 920103,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "e56c64def37ea193bdf32243cdeeef0c3b52aebe40cb47d6be6e86a3a2e3ef4b"
+          },
+          {
+            "batch": 4,
+            "secondary_seed": 920104,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "6e5e23725088dc34c588779e1c94abb3f9a68a1220c0cb4977523decc6abcaf3"
+          },
+          {
+            "batch": 5,
+            "secondary_seed": 920105,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "759669f983eb99bfeb708a8ada520a90f54d9bdb8075d05c91b1e116c22a1ff9"
+          },
+          {
+            "batch": 6,
+            "secondary_seed": 920106,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "37e3e5fedffa90419db445308c00df1bf998fdfacbdd17e884029d372e8f56a6"
+          },
+          {
+            "batch": 7,
+            "secondary_seed": 920107,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "59de6f752b25061d26205211bd6cf0882b8c734def031cf651410ce8f0a21078"
+          },
+          {
+            "batch": 8,
+            "secondary_seed": 920108,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "719d7637512c2d50529be8d725df29a121047f8bfce2e476631c0371c345082f"
+          },
+          {
+            "batch": 9,
+            "secondary_seed": 920109,
+            "failures": 0,
+            "max_weight": 1249606,
+            "secondary_hash": "12e7532c7558dcc3c5ea907a44467efcac1c11646d55c2f8ba66a102ad0d79b1"
+          }
+        ]
+      }
+    ]
+  },
+  "runtime_source_sha256": {
+    "high_precision_walk.py": "5b6ca9c7550a963c98ae147ee1aa9dc22d946c08d8cccabd725ff52016364be6",
+    "test_precision.py": "ce17c2dbe3f8e686da73377e25dd890a74d3cf980f5c59838431d298f17b0415",
+    "graph_bound.py": "5d2f6fc1cbe42988a37cb4d89a01b311027f69563f84ec3318e99d5675bef8c6",
+    "graph_tight.py": "7e16d92860dc59cae2f5e82e25cf7da8891c13bf484ef96151aeb67bf8eb6079"
+  },
+  "artifacts": {
+    "final-low.json": "5f682efd12b04f10796514b29dc7413ce762621fe83ab9a58af7569e7505656e",
+    "final-high.json": "773cdefc89742bb838710a1c4a24bb8386b2086b91656023774a17b6105c1e3c",
+    "shot-replay.json": "69d8beb920ad9eaab7b2485b71993c9c2d51c7ada59b6e7572a45f6e04255ab8",
+    "tests.log": "4f5c9555d55317fcca06f379ae83917504ca80667dfad0f88417e3229664b2bd"
+  },
+  "MAG_generic_reconciliation": {
+    "repository": "psalmprax/mag-grav",
+    "commit": "5db5b2cf60a8163d654f2ae66f63d21e70e7e4fc",
+    "source_pins": {
+      "metrology/scalable_ledger.py": "eb6b823fd8921909b111853cc917a482e32236943705bd577b2ba05f8712457d",
+      "metrology/ledger_reconciliation.py": "d8eae0dbee1e68e21ae0c443d3033fb163dbe55844034157066be4027c91a443"
+    },
+    "scope": "Verifies bound arithmetic and units, not theorem or hardware"
+  }
+}

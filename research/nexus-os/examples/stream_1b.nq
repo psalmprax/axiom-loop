@@ -1,0 +1,9 @@
+quantum fn biased_ghz() {
+    template = qubits[40]();
+    H(template[0]);
+    T(template[0]);
+    H(template[0]);
+    for i in 1..40 { CX(template[0], template[i]); }
+    ensemble = repeat_independent(template, copies = 25_000_000);
+    execute_stream(ensemble);
+}

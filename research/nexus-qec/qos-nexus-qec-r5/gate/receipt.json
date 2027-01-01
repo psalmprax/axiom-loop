@@ -1,0 +1,392 @@
+{
+  "passed": true,
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "campaign_sha256": "225ba9e4c20f1d447d9b1be7691abe5629f3d297a11e0588e873f0a4859a6dd3",
+  "scope": "two-patch transversal Bell preparation with categorical physical location faults, direct RX/MRX conditional, exact single-fault correction and approximate hypergraph fallback; no whole-system gate target or hardware claim",
+  "extraction_receipt_sha256": "ac9c5d8a8a04a2b9f81fdfeb8e42a1f543f56ca04e60aa8e8928f84e97324599",
+  "actual_unique_noisy_shots": 1600000,
+  "noiseless_raw_shots": 16384,
+  "independent_physical_alternatives": 153704,
+  "negative": [
+    {
+      "basis": "x",
+      "control": "missing_CNOT",
+      "refused": true
+    },
+    {
+      "basis": "x",
+      "control": "old_temporal_detector_rule",
+      "refused": true
+    },
+    {
+      "basis": "z",
+      "control": "missing_CNOT",
+      "refused": true
+    },
+    {
+      "basis": "z",
+      "control": "old_temporal_detector_rule",
+      "refused": true
+    }
+  ],
+  "fresh_rows": [
+    {
+      "basis": "x",
+      "distance": 3,
+      "direct_native_x": false,
+      "counts": {
+        "gate_1q_locations": 96,
+        "gate_2q_locations": 297,
+        "idle_tick_locations": 658,
+        "reset_locations": 130,
+        "readout_locations": 114,
+        "ticks": 43
+      },
+      "physical_qubits": 34,
+      "detectors": 96,
+      "graphlike_distance": 3,
+      "circuit_sha256": "349d77edcc853f237fcfd268f26f89db84de58a028e7ddaaa630b019eb3c5492",
+      "dem_sha256": "1031bfe6276d05caa91f60e717cbe3eb5b112414b8cc0f20a6fadbe544615be8",
+      "single_fault_census": {
+        "total_pauli_alternatives": 6961,
+        "zero_detector_and_logical_alternatives": 675,
+        "nonzero_alternatives": 6286,
+        "unique_nonzero_signatures": 1190,
+        "hyperedge_alternatives": 1847,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 10,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": true,
+        "unsupported_hyperedge_instructions": 0,
+        "unsupported_instruction_probability_sum": 0.0,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250300,
+      "shots": 100000,
+      "failures": 676,
+      "graphlike_fallback_failures": 704,
+      "overrides": 30,
+      "uncorrected": 11139,
+      "upper95": 0.0072019872887847634,
+      "sample_sha256": "41c37399fa85d9cd7eb00bd57ca7fb5eb69781e53a58df5427a75fb4861052ff"
+    },
+    {
+      "basis": "x",
+      "distance": 3,
+      "direct_native_x": true,
+      "counts": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 297,
+        "idle_tick_locations": 346,
+        "reset_locations": 130,
+        "readout_locations": 114,
+        "ticks": 31
+      },
+      "physical_qubits": 34,
+      "detectors": 96,
+      "graphlike_distance": 3,
+      "circuit_sha256": "d78c213193e32c997f2facf46f0f67fabf0270ed9e44c6fd33e9df4031986936",
+      "dem_sha256": "62886eb16e4c63696eaece7b40d534e5821948c8208f2c7a80c5e83b0400e898",
+      "single_fault_census": {
+        "total_pauli_alternatives": 5737,
+        "zero_detector_and_logical_alternatives": 447,
+        "nonzero_alternatives": 5290,
+        "unique_nonzero_signatures": 1190,
+        "hyperedge_alternatives": 1701,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 6,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": true,
+        "unsupported_hyperedge_instructions": 0,
+        "unsupported_instruction_probability_sum": 0.0,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250301,
+      "shots": 100000,
+      "failures": 350,
+      "graphlike_fallback_failures": 376,
+      "overrides": 28,
+      "uncorrected": 8160,
+      "upper95": 0.0038231233662595577,
+      "sample_sha256": "2b8fca313d7b4f8f03c3acfa7957c0639702405f77d78d790370163fef2041dc"
+    },
+    {
+      "basis": "z",
+      "distance": 3,
+      "direct_native_x": false,
+      "counts": {
+        "gate_1q_locations": 96,
+        "gate_2q_locations": 297,
+        "idle_tick_locations": 658,
+        "reset_locations": 130,
+        "readout_locations": 114,
+        "ticks": 43
+      },
+      "physical_qubits": 34,
+      "detectors": 96,
+      "graphlike_distance": 3,
+      "circuit_sha256": "09202dfbc66bf29efaecd07519e42f854c4e34f2a1f82478cb15059724a1f5e5",
+      "dem_sha256": "e36475be3484df0caf9bbf7e3f6a3ffcebece57fef7e0f7eb3b156fb78495542",
+      "single_fault_census": {
+        "total_pauli_alternatives": 6961,
+        "zero_detector_and_logical_alternatives": 673,
+        "nonzero_alternatives": 6288,
+        "unique_nonzero_signatures": 1188,
+        "hyperedge_alternatives": 1837,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 22,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": true,
+        "unsupported_hyperedge_instructions": 0,
+        "unsupported_instruction_probability_sum": 0.0,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250310,
+      "shots": 100000,
+      "failures": 776,
+      "graphlike_fallback_failures": 832,
+      "overrides": 58,
+      "uncorrected": 11036,
+      "upper95": 0.008232157314821733,
+      "sample_sha256": "b01bfe459d6096cf5063ce4f8efc52b4b22bf7015cc12f703fa406f78032ff55"
+    },
+    {
+      "basis": "z",
+      "distance": 3,
+      "direct_native_x": true,
+      "counts": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 297,
+        "idle_tick_locations": 346,
+        "reset_locations": 130,
+        "readout_locations": 114,
+        "ticks": 31
+      },
+      "physical_qubits": 34,
+      "detectors": 96,
+      "graphlike_distance": 3,
+      "circuit_sha256": "45681eda851a4fab95852c3e51decb7c89ecb98f4cc1a3316c9753365727ddd8",
+      "dem_sha256": "aa3c9200bde0eb9ee2a970aa0f6b859dbbc52438bbcfafdf6393977a59e21c8c",
+      "single_fault_census": {
+        "total_pauli_alternatives": 5737,
+        "zero_detector_and_logical_alternatives": 445,
+        "nonzero_alternatives": 5292,
+        "unique_nonzero_signatures": 1188,
+        "hyperedge_alternatives": 1691,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 19,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": true,
+        "unsupported_hyperedge_instructions": 0,
+        "unsupported_instruction_probability_sum": 0.0,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250311,
+      "shots": 100000,
+      "failures": 407,
+      "graphlike_fallback_failures": 457,
+      "overrides": 50,
+      "uncorrected": 8078,
+      "upper95": 0.0044170624035412,
+      "sample_sha256": "ed2c72ef7be989458176ba9931a893778f855513067f6f637736a6b7a56dd792"
+    },
+    {
+      "basis": "x",
+      "distance": 5,
+      "direct_native_x": false,
+      "counts": {
+        "gate_1q_locations": 480,
+        "gate_2q_locations": 1625,
+        "idle_tick_locations": 2698,
+        "reset_locations": 578,
+        "readout_locations": 530,
+        "ticks": 71
+      },
+      "physical_qubits": 98,
+      "detectors": 480,
+      "graphlike_distance": 5,
+      "circuit_sha256": "fe62db1e8aefb02ac0c63e6f7dd29d5a609564da58ec496c3b6d62c2fd3a67a3",
+      "dem_sha256": "d5eeb987d3ec70bf5b1a81d7908767afefb5eae7098cb3c0bc25812267b7b491",
+      "single_fault_census": {
+        "total_pauli_alternatives": 35017,
+        "zero_detector_and_logical_alternatives": 2767,
+        "nonzero_alternatives": 32250,
+        "unique_nonzero_signatures": 7654,
+        "hyperedge_alternatives": 12269,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 0,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": false,
+        "unsupported_hyperedge_instructions": 156,
+        "unsupported_instruction_probability_sum": 0.0689049297607086,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250500,
+      "shots": 100000,
+      "failures": 117,
+      "graphlike_fallback_failures": 117,
+      "overrides": 0,
+      "uncorrected": 24463,
+      "upper95": 0.001364046370767201,
+      "sample_sha256": "b7f53e68c498cd7240ef099e9b4406d9c6681dabb98fba56576a58cbba7dd007"
+    },
+    {
+      "basis": "x",
+      "distance": 5,
+      "direct_native_x": true,
+      "counts": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1625,
+        "idle_tick_locations": 1218,
+        "reset_locations": 578,
+        "readout_locations": 530,
+        "ticks": 51
+      },
+      "physical_qubits": 98,
+      "detectors": 480,
+      "graphlike_distance": 5,
+      "circuit_sha256": "cec9679c9a83814977b9255c63008eba82eaed484f8402059664413186858b0a",
+      "dem_sha256": "cf016332603e92f40a9a3f19363bfdedec87247396cf1cec86c95a19e33fa631",
+      "single_fault_census": {
+        "total_pauli_alternatives": 29137,
+        "zero_detector_and_logical_alternatives": 1707,
+        "nonzero_alternatives": 27430,
+        "unique_nonzero_signatures": 7654,
+        "hyperedge_alternatives": 11379,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 0,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": false,
+        "unsupported_hyperedge_instructions": 156,
+        "unsupported_instruction_probability_sum": 0.05300495541155729,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250501,
+      "shots": 100000,
+      "failures": 52,
+      "graphlike_fallback_failures": 52,
+      "overrides": 0,
+      "uncorrected": 18989,
+      "upper95": 0.0006551130131296974,
+      "sample_sha256": "259684a5916e9f95d32d2ef6fa1aa0a94f0d3dc29fe2b4345084ca6658508038"
+    },
+    {
+      "basis": "z",
+      "distance": 5,
+      "direct_native_x": false,
+      "counts": {
+        "gate_1q_locations": 480,
+        "gate_2q_locations": 1625,
+        "idle_tick_locations": 2698,
+        "reset_locations": 578,
+        "readout_locations": 530,
+        "ticks": 71
+      },
+      "physical_qubits": 98,
+      "detectors": 480,
+      "graphlike_distance": 5,
+      "circuit_sha256": "78e73bc2e5b816e4908f0563624c91486315f4c097203c811cd2b70b53d99686",
+      "dem_sha256": "6b1abbdb485ff4d9c5b6bd6aa53fa36c6a7ff2654e6e698e1870f925b3c6bd83",
+      "single_fault_census": {
+        "total_pauli_alternatives": 35017,
+        "zero_detector_and_logical_alternatives": 2765,
+        "nonzero_alternatives": 32252,
+        "unique_nonzero_signatures": 7652,
+        "hyperedge_alternatives": 12259,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 0,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": false,
+        "unsupported_hyperedge_instructions": 156,
+        "unsupported_instruction_probability_sum": 0.0689049297607086,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250510,
+      "shots": 100000,
+      "failures": 121,
+      "graphlike_fallback_failures": 121,
+      "overrides": 0,
+      "uncorrected": 24559,
+      "upper95": 0.0014070463264875693,
+      "sample_sha256": "c496538fe19c1299a259ae089e75c70e8a09007b07a8a5426549f3fab64668b8"
+    },
+    {
+      "basis": "z",
+      "distance": 5,
+      "direct_native_x": true,
+      "counts": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1625,
+        "idle_tick_locations": 1218,
+        "reset_locations": 578,
+        "readout_locations": 530,
+        "ticks": 51
+      },
+      "physical_qubits": 98,
+      "detectors": 480,
+      "graphlike_distance": 5,
+      "circuit_sha256": "39f0a5307a1a59122812da79046328298d1fc7650d2bf2637b39163c164ccea7",
+      "dem_sha256": "d1b27603e4f3559cf505c1c66222cf835b9aca7f891713e18036d8f71d5ce4dd",
+      "single_fault_census": {
+        "total_pauli_alternatives": 29137,
+        "zero_detector_and_logical_alternatives": 1705,
+        "nonzero_alternatives": 27432,
+        "unique_nonzero_signatures": 7652,
+        "hyperedge_alternatives": 11369,
+        "maximum_detectors_per_alternative": 8,
+        "ambiguous_single_signatures": 0,
+        "matching_failed_single_alternatives": 0,
+        "lookup_hybrid_failed_single_alternatives": 0
+      },
+      "decoder": {
+        "strict_decomposition": false,
+        "unsupported_hyperedge_instructions": 156,
+        "unsupported_instruction_probability_sum": 0.053004955411557295,
+        "hybrid": "exact complete single-fault signature lookup; approximate correlated graphlike fallback, unsupported terms omitted only from fallback, not simulation"
+      },
+      "seed": 20270104250511,
+      "shots": 100000,
+      "failures": 43,
+      "graphlike_fallback_failures": 43,
+      "overrides": 0,
+      "uncorrected": 18899,
+      "upper95": 0.0005544554977987022,
+      "sample_sha256": "37df074e5424578fd60d5ff7db1e05f2e87841665ca065d18ba197c8f66a4fc2"
+    }
+  ],
+  "files": {
+    "bell.py": "ffcb1208b39adf0a615fec21e077569197a15acff45132ec2e3da3e63a8b9c5b",
+    "semantic.py": "0d01ca8163cb1dfa0594322f356af293206c21f883882466523fccde854ebfd0",
+    "independent.py": "b2eef3a349dd131e6eff0e1e40eb8f88980d3c9f9620866a9abc2f8308d1b2b7",
+    "README.md": "b6c1b9821ed849e554c7c754263cd54ae9b1ec45b34e4de1602ad22b4d063cd4",
+    "run.json": "f263a54f7e46de5469150c76fb90b724639791af846b4ab74de135c7c503e253",
+    "run.log": "0f4574d9ef8b6f0a0ba57b774583979abf3fffe9ad92db6cc119ae60440db389",
+    "run2.json": "666b4256c2db14a835c35dbe6a524948e8bcc8a4338343584a3c1b3a2f5096c0",
+    "run2.log": "c21cb5aa015477bc38cb907dd0003219a60ed43dfe12d79d69a80ae156754216",
+    "fresh.json": "13e82c0c8441fec54f3ec9e43e00ce3738056f72ce091e4a4ec839298606f833",
+    "fresh.log": "099b026ffc1a1a7717e7149f5dec672ba3cc1b7258ced7375e309b4384c8b689",
+    "semantic.json": "3501a0d825677b7b6b3f85ec1fea04e7989f6ac818fc4d17d0c4f2a0ff1875c8",
+    "independent.json": "e29ea8954a869c3995e32347c441ef8629e955540cd6d9f4a4091dcfbe878cb7"
+  }
+}

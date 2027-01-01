@@ -1,0 +1,39 @@
+CC ?= gcc
+LD ?= ld
+OBJCOPY ?= objcopy
+PYTHON ?= python3
+RUSTC ?= rustc
+BUILD ?= build
+ROOT := $(abspath ../../../..)
+CFLAGS := -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -ffreestanding -fshort-wchar -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-ident -mno-red-zone -fpie -fno-builtin
+.PHONY: all clean
+all: $(BUILD)/BOOTX64.EFI
+$(BUILD)/user.o: user.c abi.h
+	mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) -fno-pie -mcmodel=large -fno-tree-loop-distribute-patterns -fno-jump-tables -c $< -o $@
+$(BUILD)/sparse.a: ../rust/sparse.rs
+	mkdir -p $(BUILD)
+	$(RUSTC) --edition=2021 --target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes $< -o $@
+$(BUILD)/user.elf: $(BUILD)/user.o $(BUILD)/sparse.a user.ld
+	$(LD) -nostdlib --gc-sections -T user.ld -o $@ $(BUILD)/user.o $(BUILD)/sparse.a
+$(BUILD)/user.bin: $(BUILD)/user.elf
+	$(OBJCOPY) -O binary $< $@
+$(BUILD)/font.bin: font.b64
+	mkdir -p $(BUILD)
+	$(PYTHON) -c 'import gzip,base64,pathlib;pathlib.Path("$@").write_bytes(gzip.decompress(base64.b64decode(pathlib.Path("$<").read_bytes())))'
+$(BUILD)/generated_programs.h: ../tools/programs.py ../examples/entangle.nq ../examples/stream_10m.nq ../examples/phase.nq
+	mkdir -p $(BUILD)
+	PYTHONPATH="$(ROOT)" $(PYTHON) ../tools/programs.py $@
+$(BUILD)/assets.S: $(BUILD)/user.bin $(BUILD)/font.bin
+	printf '.section .rodata\n.globl nx_user_blob_start,nx_user_blob_end,nx_font_start,nx_font_end\nnx_user_blob_start:\n.incbin "%s"\nnx_user_blob_end:\n.balign 16\nnx_font_start:\n.incbin "%s"\nnx_font_end:\n.section .note.GNU-stack,"",@progbits\n' '$(abspath $(BUILD)/user.bin)' '$(abspath $(BUILD)/font.bin)' > $@
+$(BUILD)/assets.o: $(BUILD)/assets.S
+	$(CC) -c $< -o $@
+$(BUILD)/arch.o: arch.S
+	mkdir -p $(BUILD)
+	$(CC) -c $< -o $@
+$(BUILD)/kernel.o: kernel.c memory.c storage.c input.c desktop.c platform.h desktop.h journal.h abi.h ../../kernel/boot.c $(BUILD)/generated_programs.h
+	$(CC) $(CFLAGS) -I$(BUILD) -c $< -o $@
+$(BUILD)/BOOTX64.EFI: $(BUILD)/kernel.o $(BUILD)/arch.o $(BUILD)/assets.o
+	$(LD) -mi386pep --subsystem 10 --image-base 0x400000 --enable-reloc-section --no-insert-timestamp -e efi_main -o $@ $^
+clean:
+	rm -f $(BUILD)/user.o $(BUILD)/sparse.a $(BUILD)/user.elf $(BUILD)/user.bin $(BUILD)/kernel.o $(BUILD)/arch.o $(BUILD)/assets.o $(BUILD)/assets.S $(BUILD)/font.bin $(BUILD)/generated_programs.h $(BUILD)/BOOTX64.EFI

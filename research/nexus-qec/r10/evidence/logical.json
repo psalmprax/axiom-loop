@@ -1,0 +1,101 @@
+{
+  "scope": "Offline synthetic direct grid; approximate independent DEM for BP-OSD, actual categorical noise samples; parity-checked; not QPU",
+  "rows": [
+    {
+      "word": "0102010",
+      "basis": "x",
+      "shots": 1024,
+      "seed": 20270501,
+      "failures": 673,
+      "invalid_syndromes": 0,
+      "upper95": 0.6817542200646511,
+      "resources": {
+        "R": 339,
+        "layers_R": 15,
+        "idle_qubit_intervals": 2949,
+        "duration_ns": 68360,
+        "idle_qubit_ns": 1629042,
+        "thermal_qubit_intervals": 5472,
+        "H": 354,
+        "layers_H": 30,
+        "CX": 927,
+        "layers_CX": 55,
+        "M": 315,
+        "layers_M": 15
+      },
+      "dem_columns": 4226
+    },
+    {
+      "word": "0102010",
+      "basis": "z",
+      "shots": 1024,
+      "seed": 20270502,
+      "failures": 563,
+      "invalid_syndromes": 0,
+      "upper95": 0.5757356521393673,
+      "resources": {
+        "R": 339,
+        "layers_R": 15,
+        "idle_qubit_intervals": 2877,
+        "duration_ns": 68189,
+        "idle_qubit_ns": 1624938,
+        "thermal_qubit_intervals": 5346,
+        "H": 300,
+        "layers_H": 27,
+        "CX": 927,
+        "layers_CX": 55,
+        "M": 315,
+        "layers_M": 15
+      },
+      "dem_columns": 4220
+    },
+    {
+      "word": "2020",
+      "basis": "x",
+      "shots": 1024,
+      "seed": 20270501,
+      "failures": 606,
+      "invalid_syndromes": 0,
+      "upper95": 0.6173297008633714,
+      "resources": {
+        "R": 267,
+        "layers_R": 12,
+        "idle_qubit_intervals": 2274,
+        "duration_ns": 52556,
+        "idle_qubit_ns": 1265388,
+        "thermal_qubit_intervals": 4167,
+        "H": 282,
+        "layers_H": 24,
+        "CX": 684,
+        "layers_CX": 40,
+        "M": 243,
+        "layers_M": 12
+      },
+      "dem_columns": 2987
+    },
+    {
+      "word": "2020",
+      "basis": "z",
+      "shots": 1024,
+      "seed": 20270502,
+      "failures": 455,
+      "invalid_syndromes": 0,
+      "upper95": 0.4704601732575985,
+      "resources": {
+        "R": 267,
+        "layers_R": 12,
+        "idle_qubit_intervals": 2202,
+        "duration_ns": 52385,
+        "idle_qubit_ns": 1261284,
+        "thermal_qubit_intervals": 4041,
+        "H": 228,
+        "layers_H": 21,
+        "CX": 684,
+        "layers_CX": 40,
+        "M": 243,
+        "layers_M": 12
+      },
+      "dem_columns": 2981
+    }
+  ]
+}

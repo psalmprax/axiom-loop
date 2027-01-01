@@ -1,0 +1,362 @@
+{
+  "actual_logical_outcomes": 1024000,
+  "actual_two_lane_block_shots": 512000,
+  "catalogue": {
+    "actual_rejected": 99,
+    "actual_valid": 1981,
+    "all_minimizers": {
+      "10": [
+        [
+          100,
+          10,
+          10,
+          0
+        ],
+        [
+          100,
+          10,
+          10,
+          2
+        ],
+        [
+          100,
+          10,
+          10,
+          4
+        ],
+        [
+          100,
+          10,
+          10,
+          6
+        ],
+        [
+          100,
+          10,
+          10,
+          8
+        ],
+        [
+          100,
+          50,
+          2,
+          10
+        ],
+        [
+          100,
+          50,
+          2,
+          20
+        ],
+        [
+          100,
+          50,
+          2,
+          30
+        ],
+        [
+          100,
+          50,
+          2,
+          40
+        ]
+      ],
+      "2": [
+        [
+          4,
+          2,
+          2,
+          0
+        ]
+      ],
+      "3": [
+        [
+          10,
+          10,
+          1,
+          3
+        ],
+        [
+          10,
+          10,
+          1,
+          7
+        ]
+      ],
+      "4": [
+        [
+          16,
+          4,
+          4,
+          0
+        ],
+        [
+          16,
+          4,
+          4,
+          2
+        ],
+        [
+          16,
+          8,
+          2,
+          4
+        ]
+      ],
+      "5": [
+        [
+          26,
+          26,
+          1,
+          5
+        ],
+        [
+          26,
+          26,
+          1,
+          21
+        ]
+      ],
+      "6": [
+        [
+          36,
+          6,
+          6,
+          0
+        ],
+        [
+          36,
+          6,
+          6,
+          2
+        ],
+        [
+          36,
+          6,
+          6,
+          4
+        ],
+        [
+          36,
+          18,
+          2,
+          6
+        ],
+        [
+          36,
+          18,
+          2,
+          12
+        ]
+      ],
+      "7": [
+        [
+          50,
+          50,
+          1,
+          7
+        ],
+        [
+          50,
+          50,
+          1,
+          43
+        ]
+      ],
+      "8": [
+        [
+          64,
+          8,
+          8,
+          0
+        ],
+        [
+          64,
+          8,
+          8,
+          2
+        ],
+        [
+          64,
+          8,
+          8,
+          4
+        ],
+        [
+          64,
+          8,
+          8,
+          6
+        ],
+        [
+          64,
+          16,
+          4,
+          8
+        ],
+        [
+          64,
+          32,
+          2,
+          8
+        ],
+        [
+          64,
+          32,
+          2,
+          24
+        ]
+      ],
+      "9": [
+        [
+          82,
+          82,
+          1,
+          9
+        ],
+        [
+          82,
+          82,
+          1,
+          73
+        ]
+      ]
+    },
+    "minimal_area_by_distance": {
+      "10": 100,
+      "2": 4,
+      "3": 10,
+      "4": 16,
+      "5": 26,
+      "6": 36,
+      "7": 50,
+      "8": 64,
+      "9": 82
+    },
+    "scope": "Actual exact parity-preserving HNF lattice enumeration under area<=101; no universal geometry minimum claim."
+  },
+  "comparisons": [
+    {
+      "block_failures": [
+        2923,
+        1692
+      ],
+      "block_shots": 128000,
+      "distance": 5,
+      "physical": [
+        98,
+        52
+      ],
+      "strata": [
+        {
+          "x_p001": {
+            "fails": 8,
+            "shots": 32000
+          },
+          "x_p005": {
+            "fails": 1489,
+            "shots": 32000
+          },
+          "z_p001": {
+            "fails": 16,
+            "shots": 32000
+          },
+          "z_p005": {
+            "fails": 1410,
+            "shots": 32000
+          }
+        },
+        {
+          "x_p001": {
+            "fails": 7,
+            "shots": 32000
+          },
+          "x_p005": {
+            "fails": 860,
+            "shots": 32000
+          },
+          "z_p001": {
+            "fails": 8,
+            "shots": 32000
+          },
+          "z_p005": {
+            "fails": 817,
+            "shots": 32000
+          }
+        }
+      ]
+    },
+    {
+      "block_failures": [
+        1140,
+        516
+      ],
+      "block_shots": 128000,
+      "distance": 7,
+      "physical": [
+        194,
+        100
+      ],
+      "strata": [
+        {
+          "x_p001": {
+            "fails": 0,
+            "shots": 32000
+          },
+          "x_p005": {
+            "fails": 603,
+            "shots": 32000
+          },
+          "z_p001": {
+            "fails": 0,
+            "shots": 32000
+          },
+          "z_p005": {
+            "fails": 537,
+            "shots": 32000
+          }
+        },
+        {
+          "x_p001": {
+            "fails": 0,
+            "shots": 32000
+          },
+          "x_p005": {
+            "fails": 258,
+            "shots": 32000
+          },
+          "z_p001": {
+            "fails": 0,
+            "shots": 32000
+          },
+          "z_p005": {
+            "fails": 258,
+            "shots": 32000
+          }
+        }
+      ]
+    }
+  ],
+  "local_hashes": {
+    "REPORT.md": "b014386a661dd0b7353cfc0a805e1621ea7690130dc6ff25a9efed05d55e0594",
+    "adapter.py": "6999a0c892b3c17cd611bd9d89c50413423b6e91cd4d2355208ad6c7dc901f9e",
+    "catalogue.json": "d4684ccb4ce1d502513c3909f5dbfc08fa4d0752896b3fdcf776b2fcd489f405",
+    "lattice.py": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87",
+    "receipt.py": "85301e66f8434e5fe31c28549fe4e199811356bf834b0de22dae85273ac9f2dc",
+    "study-output/5-planar_pair/geometry-evidence.json": "543e44c1213ffeebd3972cb5bb5778d7e23941755d3314872e3856048e6642ac",
+    "study-output/5-twisted_periodic/geometry-evidence.json": "990d1f4c48269b1139d3f18b7fa4d448a4f3fef72e5603cbb09ce050f025ec29",
+    "study-output/7-planar_pair/geometry-evidence.json": "bef2c971fffd6a5574fe3a89197d0ddf7f70354a19da06bf1e6913eac8a69450",
+    "study-output/7-twisted_periodic/geometry-evidence.json": "cb7c4d5fba6ee6ed345bd288e82b9a7b145aafe6013fbc9f90b55df0e5f3b5f1",
+    "study.json": "9232b4c3c0f1bf663e2ca9cc146e9333bf7b668ec95ab22e8de764c4902791ba",
+    "study.py": "1d107b58b6428d45b6c757ce029bd2c64bcdca6237290302f5d02dd1ab9e8c6a",
+    "test_geometry.py": "02a33b5f11583564a72c3f52edfc65212ec3d99f5a21e15c90e1c7815350a8f2",
+    "tests.log": "3e7670fb78538065ea096434adadd4312e7edee4ec84b9f895ba6d2296e7e53d"
+  },
+  "passed": true,
+  "scope": "Frozen same-distance two-lane terminal memories with native identical R5 categorical gate/idle/reset/readout model, same 8 rounds and seed, independent samples. Two independent planar blocks compared to one shared periodic block; no false IID assumption between periodic lanes. Empirical only.",
+  "source_pins": {
+    "qos-nexus-qec-r5/core/joint.py": "be6aaa2c6355520be8fdd0644f6adab2ed7d1b5b9f44895cd8bdeefe0c633d44",
+    "qos-nexus-qec-r5/extraction/schedule.py": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a"
+  },
+  "target_1e_23_certified": false
+}

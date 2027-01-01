@@ -1,0 +1,191 @@
+{
+  "scope": "Float64 joint categorical posterior of offline historical snapshot; frozen decoder on independent noise drift holdout; not an exact risk certificate.",
+  "rows": [
+    {
+      "architecture": -1,
+      "basis": "x",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 1.0000000000000082,
+        "modeled_bayes_failure": 0.44615355808987034
+      },
+      "elapsed_seconds": 10.264806901000043,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270315,
+          "reference_failures": 15040,
+          "posterior_failures": 14604,
+          "posterior_upper95": 0.45021381638452207
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270415,
+          "reference_failures": 15667,
+          "posterior_failures": 15453,
+          "posterior_upper95": 0.476141093549939
+        }
+      ],
+      "decision_sha256": "6d074fb9b2a86515d1882c813ab2cbd71e1ca2e16edddebaaa0cda51c33061f7"
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 1.0000000000000044,
+        "modeled_bayes_failure": 0.3622280061285422
+      },
+      "elapsed_seconds": 8.766956711000034,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270316,
+          "reference_failures": 12626,
+          "posterior_failures": 11833,
+          "posterior_upper95": 0.3655032574129141
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270416,
+          "reference_failures": 14243,
+          "posterior_failures": 13556,
+          "posterior_upper95": 0.41819219238050687
+        }
+      ],
+      "decision_sha256": "8d61aa83f425847719371866702abf347114ee0571cb98d6885db09b10989481"
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 1.0000000000000036,
+        "modeled_bayes_failure": 0.4626180677676175
+      },
+      "elapsed_seconds": 9.133913591999999,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270315,
+          "reference_failures": 15880,
+          "posterior_failures": 15132,
+          "posterior_upper95": 0.466339649334935
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270415,
+          "reference_failures": 16088,
+          "posterior_failures": 15943,
+          "posterior_upper95": 0.491099421989443
+        }
+      ],
+      "decision_sha256": "6a2f83e3c0d9b979e5381c4c10b187f591d76d964d41d2a403e9cc07ab99f7cf"
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999846,
+        "modeled_bayes_failure": 0.41976352782853965
+      },
+      "elapsed_seconds": 10.390791943999943,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270316,
+          "reference_failures": 14217,
+          "posterior_failures": 13748,
+          "posterior_upper95": 0.42406018723157834
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270416,
+          "reference_failures": 15364,
+          "posterior_failures": 14907,
+          "posterior_upper95": 0.4594684298167243
+        }
+      ],
+      "decision_sha256": "dd61d1b579ead6bcf5f161ce62d05f0ff5aac6851df141d17010785557fd7364"
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999714,
+        "modeled_bayes_failure": 0.4283622648076497
+      },
+      "elapsed_seconds": 9.99622573199997,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270315,
+          "reference_failures": 14523,
+          "posterior_failures": 13971,
+          "posterior_upper95": 0.43087480443759285
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270415,
+          "reference_failures": 15456,
+          "posterior_failures": 15060,
+          "posterior_upper95": 0.46414095326654686
+        }
+      ],
+      "decision_sha256": "5ae381d327c4d949eb940a60f6bda839b76cb3766f3a6c7d5b732c5848f0dfc2"
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "distribution": {
+        "bits": 25,
+        "states": 33554432,
+        "negative_mass": -0.0,
+        "pre_normalization_mass": 0.9999999999999725,
+        "modeled_bayes_failure": 0.36474798715226386
+      },
+      "elapsed_seconds": 9.935774482999932,
+      "rows": [
+        {
+          "scale": 1.0,
+          "shots": 32768,
+          "seed": 20270316,
+          "reference_failures": 12409,
+          "posterior_failures": 11867,
+          "posterior_upper95": 0.3665435020614943
+        },
+        {
+          "scale": 1.25,
+          "shots": 32768,
+          "seed": 20270416,
+          "reference_failures": 14094,
+          "posterior_failures": 13603,
+          "posterior_upper95": 0.4196286888112646
+        }
+      ],
+      "decision_sha256": "5d6e56fe7a944c6dbe81b49412372faece6c53085a441744f5d1e07f9764546a"
+    }
+  ]
+}

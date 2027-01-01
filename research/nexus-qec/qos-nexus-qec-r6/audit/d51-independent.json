@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "basis": "x",
+      "certificate_sha256": "efe3dabdd298bc7541adbfa14afcea2ebbfe851c1f486ead40dd9c09c3e1064b",
+      "graph_sha256": "6eed3351d89bb57c0ba86f90c81f5e5e2cf75c0005fcdec86460c259191e3c45",
+      "circuit_sha256": "bc7de6bacbdef905973284a2a1e7ff98a9911015f4f0a3123380806c278ca2da",
+      "per_memory_upper": "4692832261231938717097818346527180411788223879701464548407869796581755444579591522930398442777276445267/14894344578248870055811843330545621523660000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "actual_location_counts": {
+        "reset_locations": 137801,
+        "ticks": 255,
+        "gate_2q_locations": 520200,
+        "idle_tick_locations": 150654,
+        "readout_locations": 135201,
+        "gate_1q_locations": 0
+      },
+      "categorical_locations": {
+        "1": 273002,
+        "3": 150654,
+        "15": 520200
+      }
+    },
+    {
+      "basis": "z",
+      "certificate_sha256": "dbb034cbcaf970d1878bc394bb744d128ae398df6cad045cf841038b1249e7d5",
+      "graph_sha256": "d2d8b30ed18d1bce4f169592398c265d0cfa083400b7fdc1ebff1a14ed279a90",
+      "circuit_sha256": "3a198426012763f870b747040bc6fb4abe8286367623ecb53576cd4bc3d21380",
+      "per_memory_upper": "30494235310567568804540596716909340310314642536284083172379061629934005151641772822470211672376953203377/96813239758617655362776981648546539903790000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "actual_location_counts": {
+        "reset_locations": 137801,
+        "ticks": 255,
+        "gate_2q_locations": 520200,
+        "idle_tick_locations": 150654,
+        "readout_locations": 135201,
+        "gate_1q_locations": 0
+      },
+      "categorical_locations": {
+        "1": 273002,
+        "3": 150654,
+        "15": 520200
+      }
+    }
+  ],
+  "joint_upper": "4879811600686013637254113277546881038955047820347488218962417224617233243312729417721424124034340007809/774505918068941242902215853188372319230320000000000000000000000000000000000000000000000000000000000000000000000",
+  "joint_percent": 6.300547854886301e-07,
+  "physical_wires": 52010000000,
+  "target_met": false,
+  "scope": "Actual d51 native RX/MRX independent full operation/idle/reset/readout Pauli circuit reconstructed and exact producer source arithmetic/pins verified; no independent full transfer, hardware or physical error claim."
+}

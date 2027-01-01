@@ -1,0 +1,289 @@
+{
+  "actual_completed_evaluations": 8,
+  "attempts": 8,
+  "baseline": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+  "checkpoint_sha256": "af32b8692d0187bcc05469f55eff4a1543d8609ec1e21350623756a2680071c6",
+  "finalization": [
+    {
+      "baseline": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "dev_state": "plateau",
+      "id": 1,
+      "provisional": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "selected": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "status": "complete"
+    }
+  ],
+  "fresh_panel_seeds": [
+    202701039901
+  ],
+  "identity": "744ac0bdc3eaa736fd5f66a6f59582d2d7130d84716092970063611e70f8ad4f",
+  "incumbent": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+  "incumbent_config": {
+    "architecture": -1,
+    "policy": "original"
+  },
+  "incumbent_results": [
+    {
+      "artifacts": {
+        "proof.json": "21ad48a99823108fa92b6ab3ab5d85b6eb19c1acbee9b0f5fbb440789876ceb4"
+      },
+      "config": {
+        "architecture": -1,
+        "policy": "original"
+      },
+      "empirical_error": {
+        "fails": 10483,
+        "shots": 24576
+      },
+      "resources": {
+        "duration_ns": 83044,
+        "ecr": 306,
+        "fault_locations": 1506,
+        "location_alternatives": 8124,
+        "posterior_states": 33554432,
+        "qubits": 17
+      },
+      "scope": "historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim",
+      "seed": 202701030701,
+      "strata": {
+        "x-correlated": {
+          "fails": 1913,
+          "shots": 4096
+        },
+        "x-drift": {
+          "fails": 1918,
+          "shots": 4096
+        },
+        "x-nominal": {
+          "fails": 1806,
+          "shots": 4096
+        },
+        "z-correlated": {
+          "fails": 1631,
+          "shots": 4096
+        },
+        "z-drift": {
+          "fails": 1724,
+          "shots": 4096
+        },
+        "z-nominal": {
+          "fails": 1491,
+          "shots": 4096
+        }
+      }
+    },
+    {
+      "artifacts": {
+        "proof.json": "3bff472a348dfaa69e6628d252ae533fd13d1882b007d96a065a2efedcd02241"
+      },
+      "config": {
+        "architecture": -1,
+        "policy": "original"
+      },
+      "empirical_error": {
+        "fails": 10570,
+        "shots": 24576
+      },
+      "resources": {
+        "duration_ns": 83044,
+        "ecr": 306,
+        "fault_locations": 1506,
+        "location_alternatives": 8124,
+        "posterior_states": 33554432,
+        "qubits": 17
+      },
+      "scope": "historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim",
+      "seed": 202701030711,
+      "strata": {
+        "x-correlated": {
+          "fails": 1870,
+          "shots": 4096
+        },
+        "x-drift": {
+          "fails": 1962,
+          "shots": 4096
+        },
+        "x-nominal": {
+          "fails": 1844,
+          "shots": 4096
+        },
+        "z-correlated": {
+          "fails": 1700,
+          "shots": 4096
+        },
+        "z-drift": {
+          "fails": 1688,
+          "shots": 4096
+        },
+        "z-nominal": {
+          "fails": 1506,
+          "shots": 4096
+        }
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86",
+      "output": "attempts/5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86/202701030701/1-2b67af75d8324a3393bab4ea5b27cd78",
+      "result": "{\"artifacts\":{\"proof.json\":\"9214c3d200bdcc4e0845a9db06433515b057ca621668ad68e3172181c89d9e16\"},\"config\":{\"architecture\":1,\"policy\":\"half\"},\"empirical_error\":{\"fails\":9517,\"shots\":24576},\"resources\":{\"duration_ns\":80555,\"ecr\":237,\"fault_locations\":1249,\"location_alternatives\":6525,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030701,\"strata\":{\"x-correlated\":{\"fails\":1647,\"shots\":4096},\"x-drift\":{\"fails\":1625,\"shots\":4096},\"x-nominal\":{\"fails\":1430,\"shots\":4096},\"z-correlated\":{\"fails\":1704,\"shots\":4096},\"z-drift\":{\"fails\":1681,\"shots\":4096},\"z-nominal\":{\"fails\":1430,\"shots\":4096}}}",
+      "result_sha": "829d623377ebfb9a69e4a40e8f94e2501b73e220c8eb195e492b235e9dc05972",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86",
+      "output": "attempts/5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86/202701030711/1-8d300e489d494bfc80dd2cf42c950cd9",
+      "result": "{\"artifacts\":{\"proof.json\":\"de0b167183b250b64043d437b7bcb1e3c59f6b382a915762222fa9a9c9340dbe\"},\"config\":{\"architecture\":1,\"policy\":\"half\"},\"empirical_error\":{\"fails\":9303,\"shots\":24576},\"resources\":{\"duration_ns\":80555,\"ecr\":237,\"fault_locations\":1249,\"location_alternatives\":6525,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030711,\"strata\":{\"x-correlated\":{\"fails\":1584,\"shots\":4096},\"x-drift\":{\"fails\":1608,\"shots\":4096},\"x-nominal\":{\"fails\":1381,\"shots\":4096},\"z-correlated\":{\"fails\":1639,\"shots\":4096},\"z-drift\":{\"fails\":1623,\"shots\":4096},\"z-nominal\":{\"fails\":1468,\"shots\":4096}}}",
+      "result_sha": "b7d5c51e952c629dccc361afd890a7243bc96c114806d95a2fc8a1a459c574b4",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606",
+      "output": "attempts/71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606/202701030701/1-8701065a0c264001aa6baff97404f250",
+      "result": "{\"artifacts\":{\"proof.json\":\"c20b61b82b0bd08b7174e56ce243762764681a54657d28bb323833828b53dc4b\"},\"config\":{\"architecture\":1,\"policy\":\"all\"},\"empirical_error\":{\"fails\":8699,\"shots\":24576},\"resources\":{\"duration_ns\":68175,\"ecr\":237,\"fault_locations\":1076,\"location_alternatives\":6006,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030701,\"strata\":{\"x-correlated\":{\"fails\":1401,\"shots\":4096},\"x-drift\":{\"fails\":1389,\"shots\":4096},\"x-nominal\":{\"fails\":1242,\"shots\":4096},\"z-correlated\":{\"fails\":1664,\"shots\":4096},\"z-drift\":{\"fails\":1612,\"shots\":4096},\"z-nominal\":{\"fails\":1391,\"shots\":4096}}}",
+      "result_sha": "5133d8b3bd59ad7386e4fb93fa3a918626374e9df9159e758a3357e028f991d1",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606",
+      "output": "attempts/71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606/202701030711/1-8bdd5c319f564b9c8d541f2db2ebcc90",
+      "result": "{\"artifacts\":{\"proof.json\":\"56607773e6920d03eeffbc32ab153af1bb0390c558ae76d6f0327f38fe774318\"},\"config\":{\"architecture\":1,\"policy\":\"all\"},\"empirical_error\":{\"fails\":8619,\"shots\":24576},\"resources\":{\"duration_ns\":68175,\"ecr\":237,\"fault_locations\":1076,\"location_alternatives\":6006,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030711,\"strata\":{\"x-correlated\":{\"fails\":1458,\"shots\":4096},\"x-drift\":{\"fails\":1430,\"shots\":4096},\"x-nominal\":{\"fails\":1234,\"shots\":4096},\"z-correlated\":{\"fails\":1577,\"shots\":4096},\"z-drift\":{\"fails\":1540,\"shots\":4096},\"z-nominal\":{\"fails\":1380,\"shots\":4096}}}",
+      "result_sha": "196e6f26c75967a095c82b25738b3d210e77866cbb5739666b8702adbdbd520e",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677",
+      "output": "attempts/9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677/202701030701/1-544cf560a9d648228bdcb99d7405f149",
+      "result": "{\"artifacts\":{\"proof.json\":\"c89063e9861fcc4ffa668209faadf766ad19cd8bb7ad4f47f5a0d83a8c41d969\"},\"config\":{\"architecture\":1,\"policy\":\"round\"},\"empirical_error\":{\"fails\":9510,\"shots\":24576},\"resources\":{\"duration_ns\":76957,\"ecr\":237,\"fault_locations\":1155,\"location_alternatives\":6243,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030701,\"strata\":{\"x-correlated\":{\"fails\":1646,\"shots\":4096},\"x-drift\":{\"fails\":1561,\"shots\":4096},\"x-nominal\":{\"fails\":1390,\"shots\":4096},\"z-correlated\":{\"fails\":1709,\"shots\":4096},\"z-drift\":{\"fails\":1722,\"shots\":4096},\"z-nominal\":{\"fails\":1482,\"shots\":4096}}}",
+      "result_sha": "ac74ff1490cadd369ab6a53b4c11aac2e87ca14ff169736f6488c3e883122912",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677",
+      "output": "attempts/9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677/202701030711/1-629619b9ac164277bc5d053c6a40a802",
+      "result": "{\"artifacts\":{\"proof.json\":\"c126f6679ee302af4f9c2ce7c617aff8b8cf1899fb2c238a065aa17f4c56368e\"},\"config\":{\"architecture\":1,\"policy\":\"round\"},\"empirical_error\":{\"fails\":9462,\"shots\":24576},\"resources\":{\"duration_ns\":76957,\"ecr\":237,\"fault_locations\":1155,\"location_alternatives\":6243,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030711,\"strata\":{\"x-correlated\":{\"fails\":1575,\"shots\":4096},\"x-drift\":{\"fails\":1582,\"shots\":4096},\"x-nominal\":{\"fails\":1401,\"shots\":4096},\"z-correlated\":{\"fails\":1696,\"shots\":4096},\"z-drift\":{\"fails\":1708,\"shots\":4096},\"z-nominal\":{\"fails\":1500,\"shots\":4096}}}",
+      "result_sha": "0bf0a1ac5a0f9c4869bdc203b4ee9fd9f23acebb8f19873ea3234a9ecf6be30e",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "output": "attempts/ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1/202701030701/1-c6a8c5fce3a04064b9c445fc5e0cb69e",
+      "result": "{\"artifacts\":{\"proof.json\":\"21ad48a99823108fa92b6ab3ab5d85b6eb19c1acbee9b0f5fbb440789876ceb4\"},\"config\":{\"architecture\":-1,\"policy\":\"original\"},\"empirical_error\":{\"fails\":10483,\"shots\":24576},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"fault_locations\":1506,\"location_alternatives\":8124,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030701,\"strata\":{\"x-correlated\":{\"fails\":1913,\"shots\":4096},\"x-drift\":{\"fails\":1918,\"shots\":4096},\"x-nominal\":{\"fails\":1806,\"shots\":4096},\"z-correlated\":{\"fails\":1631,\"shots\":4096},\"z-drift\":{\"fails\":1724,\"shots\":4096},\"z-nominal\":{\"fails\":1491,\"shots\":4096}}}",
+      "result_sha": "6754791767b62662646a58b96c586a9a8f5b08b4d4ea10742e0c573adc31aed4",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "output": "attempts/ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1/202701030711/1-51df7710b5bb46c89c2a0ceb903383e4",
+      "result": "{\"artifacts\":{\"proof.json\":\"3bff472a348dfaa69e6628d252ae533fd13d1882b007d96a065a2efedcd02241\"},\"config\":{\"architecture\":-1,\"policy\":\"original\"},\"empirical_error\":{\"fails\":10570,\"shots\":24576},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"fault_locations\":1506,\"location_alternatives\":8124,\"posterior_states\":33554432,\"qubits\":17},\"scope\":\"historical snapshot ASAP categorical model; nominal, common 25% drift, correlated ZZ stress; frozen equal-method posterior; exact finite stratum census; no physical claim\",\"seed\":202701030711,\"strata\":{\"x-correlated\":{\"fails\":1870,\"shots\":4096},\"x-drift\":{\"fails\":1962,\"shots\":4096},\"x-nominal\":{\"fails\":1844,\"shots\":4096},\"z-correlated\":{\"fails\":1700,\"shots\":4096},\"z-drift\":{\"fails\":1688,\"shots\":4096},\"z-nominal\":{\"fails\":1506,\"shots\":4096}}}",
+      "result_sha": "e234c7b57c77e59cc1caa3bbbf330677126c4f21b9fb8329627c5080df7407ba",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    }
+  ],
+  "max_jobs": 16,
+  "max_rounds": 3,
+  "passed": true,
+  "refused_jobs": 0,
+  "rounds": [
+    {
+      "frontier": "[\"71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606\",\"ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1\"]",
+      "incumbent": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "number": 0,
+      "proposals": "[\"5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86\",\"71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606\",\"9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677\",\"ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1\"]",
+      "selected": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "status": "complete"
+    },
+    {
+      "frontier": "[\"71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606\",\"ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1\"]",
+      "incumbent": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "number": 1,
+      "proposals": "[\"5989cf3b699235c10a30b4841653439a39c462e633b107cbe2609017653dcd86\",\"71f91994484f510918e407f2a6e78ccb9c437a54a643c52e5050be91c8b16606\",\"9763de20d1677886941490181e5b2e9c88022940027664fafd0477b8bbb7e677\",\"ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1\"]",
+      "selected": "ee3584440956a44cf6be09d90cc42fad9ebd6683a60693adb4007be34d3f61d1",
+      "status": "complete"
+    }
+  ],
+  "scope": "seed-matched conservative Pareto; exact bound or finite empirical panel according to adapter. No cross-contract substitution. Non-dominated tradeoffs retained only, not silently promoted.",
+  "source_manifest": {
+    "adapter": "axiom-loop/research/nexus-qec/r11/loop_adapter.py",
+    "fresh_admission_seeds": [
+      202701039901
+    ],
+    "seeds": [
+      202701030701,
+      202701030711
+    ],
+    "sources": {
+      "axiom-gtc/src/axiom_gtc/hardware_posterior.py": "b3b4dd6b0c9d22fd7dcde84397dd946d8488444f1b21c147e3da9f41f31fc8f6",
+      "axiom-loop/research/nexus-qec/qos-nexus-qec-r6/optimizer/engine.py": "ade9e381b43d28aa67827cff18e045bc7f983c94e01c274a898164444daae87f",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-x3-p1.qpy": "d300224a900a59630e3b4ce182ae398a13af456e293503ac08f50fab33298a64",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-z3-p1.qpy": "5b6bb13b7c73fcb6184dd0e58eb6f6d05e67f1ee2adf6756ddae3b5e2e217236",
+      "axiom-loop/research/nexus-qec/r10/campaign.py": "46df5ad4163e71e577c482f53272da71d8f749718bd7bec669abfc2e53da79bf",
+      "axiom-loop/research/nexus-qec/r10/faults.py": "70a6ccd13c65fe69c8e4bc2303778085b7efdd5b4154990e6c200831166c09aa",
+      "axiom-loop/research/nexus-qec/r10/topology.py": "36f976a3d20ed84319aae934655cfc3edaaa1cf3b46e8142d654fcd786018f09",
+      "axiom-loop/research/nexus-qec/r11/async_trial.py": "0088bc343290aa2e9db093167928047f25b21ddb2fdf0e74710471a0836100e6",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a-1-original-x.qpy": "d867ece3ada53a47fd9cff71b2d6e5afb9a6e94482644c2094630be476e6486a",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a-1-original-z.qpy": "b368d94b1205a60a7af7af60bc7131a22edf941d70f89b6a30318385ab4abd02",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-all-x.qpy": "738fe87653545c75afc5efd7ec35639f2bd77612de4fc53a44e574c822f50dde",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-all-z.qpy": "91edd4d896a1ce81f1b8762541b9c19071c761494d11687bc233f4b5db776142",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-half-x.qpy": "397b4f352c4c28d666599423d33ec21d1cfd2c5d68490edc175e81105566e503",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-half-z.qpy": "1191634c98f3fe9e4cf8ff57d207de8352ee8496a49daaaceb0db299b287b64e",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-round-x.qpy": "69bac7478fc6b66f63325e8873ab5b1502b05fccf59f7afeaeb3b3150678482d",
+      "axiom-loop/research/nexus-qec/r11/binaries/async-a1-round-z.qpy": "1f8eb03b285f918769d2966e4dd2ee1c90e6d4d70b155c3e9f4ef59bdaee0ae2",
+      "axiom-loop/research/nexus-qec/r11/loop_adapter.py": "46613a339c6412886327064e666264b72e401b279cd707d13f828cd7aaad75c8",
+      "axiom-loop/research/nexus-qec/r8/compact.py": "3ffdf852bb41ee8e95e5b4a7762b70db19e02c56fb5d95eb23d4c5a81f9ade3b",
+      "axiom-loop/research/nexus-qec/r9/binaries/sherbrooke-x3.qpy": "3ee2c8c80da45ed1ca57f04292d138c7747ce13f8d7207f2c9f0a577c5a9c883",
+      "axiom-loop/research/nexus-qec/r9/binaries/sherbrooke-z3.qpy": "fc6d70edfeb49ee3cd0c81175780ebd3958ee68b2981c1c19294cb26765b4607",
+      "axiom-loop/research/nexus-qec/r9/export.py": "4d15a5df0de6c1e5ba0bb1d07c86ad50a0647a1dbb37796105cc83c7fdfcd12c",
+      "axiom-loop/research/nexus-qec/r9/hardware.py": "94afc54e15682d96f762594209a1a0675f10bfc9c4a14e6ad9345837e41ab954",
+      "axiom-loop/research/nexus-qec/r9/profiles/sherbrooke-2025-02-26.json": "18746dd69576a7b87f53f3aaa923ca5055a69df1ed624ea4b47154a9dae1a79d",
+      "axiom-loop/research/nexus-qec/r9/routed_stim.py": "40bca359d7d030e10fdd25c4b679f7844aa1bc7d4215a97f8b737b2c54330a91",
+      "axiom-loop/research/nexus-qec/r9/snapshot.py": "eefaa2a6fc7651941750aac4f98893d81b5fb64703ead3302f8a31b7adbadb2d",
+      "science/apedp_dyn/nexus_qec_r10_hardware.py": "6ab44eae5e688e9d0e3cb3346091807ee95f1ff5bd79919c2f73c09f53fd0eeb",
+      "venv/lib/python3.12/site-packages/numpy/__init__.py": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+      "venv/lib/python3.12/site-packages/pymatching/__init__.py": "cb539eb867762d5f715e64853c0218ed20e740145ee303be9dcb6ac789f0d3be",
+      "venv/lib/python3.12/site-packages/stim/__init__.py": "b0fa233a3f66c23ca893911752dd4ff873c346552891457c7377b5230aa82a97"
+    },
+    "version": "qec-r6-loop-v1"
+  },
+  "state": "rollback_or_unchanged",
+  "unique_candidates": 4,
+  "resume": {
+    "attempts": 8,
+    "completed": 8,
+    "checkpoint_sha256": "af32b8692d0187bcc05469f55eff4a1543d8609ec1e21350623756a2680071c6",
+    "repeated_work": 0
+  },
+  "scope_note": "Source path prefixes normalized for Git publication; anchor identifies original local checkpoint. Jobs retain actual result bytes and proof digests."
+}

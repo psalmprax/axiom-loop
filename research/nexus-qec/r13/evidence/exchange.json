@@ -1,0 +1,455 @@
+{
+  "scope": "counterfactual exchange-native Brisbane calibration replay; no actual exchange calibration; ideal local control plus measured pulse error proxy; projected Pauli twirl and absorbing boundary leakage",
+  "source": "https://github.com/Qiskit/qiskit-ibm-runtime/blob/main/qiskit_ibm_runtime/fake_provider/backends/brisbane/props_brisbane.json",
+  "source_blob": "e04421d4b04179f079974abcf6d8cacf8ee2ce9b",
+  "rows": [
+    {
+      "layout": "r12",
+      "pulse": "r12",
+      "basis": "x",
+      "mapping": [
+        83,
+        84,
+        92,
+        100,
+        104,
+        102,
+        103,
+        101,
+        118,
+        110,
+        106,
+        105,
+        111,
+        122,
+        121,
+        123,
+        124
+      ],
+      "resources": {
+        "cx": 177,
+        "exchange_pulses": 354,
+        "qubits": 19,
+        "duration_ns": 32832.0,
+        "leakage_union_upper": 0.012292034390281148,
+        "no_leak_probability": 0.9877827738066972
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 11877,
+          "modeled_failure_with_leakage": 0.19123175262918757
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 14997,
+          "modeled_failure_with_leakage": 0.23825754386266063
+        }
+      ],
+      "binary": "exchange-r12-r12-x.qpy.xz",
+      "source": "exchange-r12-r12-x.stim",
+      "qpy_sha256": "5b07f7062dbff831202581322eee2f9ed5bfc34605182fd3eb885a73afd19d98",
+      "compressed_sha256": "76dec4e0f3d3b3a6b8888fd06a5e57e4f19a22710b03c5404889491ebadad8ae",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6"
+    },
+    {
+      "layout": "r12",
+      "pulse": "r12",
+      "basis": "z",
+      "mapping": [
+        83,
+        84,
+        92,
+        100,
+        104,
+        102,
+        103,
+        101,
+        118,
+        110,
+        106,
+        105,
+        111,
+        122,
+        121,
+        123,
+        124
+      ],
+      "resources": {
+        "cx": 177,
+        "exchange_pulses": 354,
+        "qubits": 19,
+        "duration_ns": 32772.0,
+        "leakage_union_upper": 0.012292034390281148,
+        "no_leak_probability": 0.9877827738066972
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 7446,
+          "modeled_failure_with_leakage": 0.12444608565626458
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 9766,
+          "modeled_failure_with_leakage": 0.15941398170166776
+        }
+      ],
+      "binary": "exchange-r12-r12-z.qpy.xz",
+      "source": "exchange-r12-r12-z.stim",
+      "qpy_sha256": "5d1562fca9ea5dfda17fddff1c639c804cecb587f186bf048ad51c0b1ecf0b3c",
+      "compressed_sha256": "e93650b2aed3719ac1d678bf1c88e0867f72caf918fea7c0386a01066bc19548",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c"
+    },
+    {
+      "layout": "r12",
+      "pulse": "r13",
+      "basis": "x",
+      "mapping": [
+        83,
+        84,
+        92,
+        100,
+        104,
+        102,
+        103,
+        101,
+        118,
+        110,
+        106,
+        105,
+        111,
+        122,
+        121,
+        123,
+        124
+      ],
+      "resources": {
+        "cx": 177,
+        "exchange_pulses": 354,
+        "qubits": 19,
+        "duration_ns": 33419.289468278264,
+        "leakage_union_upper": 0.0029434845614519922,
+        "no_leak_probability": 0.9970608182388854
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 11785,
+          "modeled_failure_with_leakage": 0.18223547300478626
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 14761,
+          "modeled_failure_with_leakage": 0.22751216055176693
+        }
+      ],
+      "binary": "exchange-r12-r13-x.qpy.xz",
+      "source": "exchange-r12-r13-x.stim",
+      "qpy_sha256": "a3b13a2ae6bad79be63eb320a0a40853631c9d43d427ad27d7b412ebafb6415c",
+      "compressed_sha256": "917fa07d1342bc2581cbef12d4e95fc2f6e6fcd41a359c3e57d1175866236d4d",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6"
+    },
+    {
+      "layout": "r12",
+      "pulse": "r13",
+      "basis": "z",
+      "mapping": [
+        83,
+        84,
+        92,
+        100,
+        104,
+        102,
+        103,
+        101,
+        118,
+        110,
+        106,
+        105,
+        111,
+        122,
+        121,
+        123,
+        124
+      ],
+      "resources": {
+        "cx": 177,
+        "exchange_pulses": 354,
+        "qubits": 19,
+        "duration_ns": 33359.289468278264,
+        "leakage_union_upper": 0.0029434845614519922,
+        "no_leak_probability": 0.9970608182388854
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 7434,
+          "modeled_failure_with_leakage": 0.1160396169843183
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 9803,
+          "modeled_failure_with_leakage": 0.15208144252154854
+        }
+      ],
+      "binary": "exchange-r12-r13-z.qpy.xz",
+      "source": "exchange-r12-r13-z.stim",
+      "qpy_sha256": "46542cfe1d11239468c84269e008fbffe72a63551e748050ce050483031de329",
+      "compressed_sha256": "45c94c8488efa402c4a1ffb29286d8e6157f9593008922766c85742ca5d1646c",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c"
+    },
+    {
+      "layout": "r13",
+      "pulse": "r12",
+      "basis": "x",
+      "mapping": [
+        82,
+        81,
+        83,
+        121,
+        100,
+        92,
+        102,
+        111,
+        122,
+        120,
+        118,
+        110,
+        101,
+        103,
+        104,
+        106,
+        105
+      ],
+      "resources": {
+        "cx": 174,
+        "exchange_pulses": 348,
+        "qubits": 17,
+        "duration_ns": 32208.0,
+        "leakage_union_upper": 0.012581836015565728,
+        "no_leak_probability": 0.9874965338347113
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 8441,
+          "modeled_failure_with_leakage": 0.1396924652207514
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 10975,
+          "modeled_failure_with_leakage": 0.1778747805396167
+        }
+      ],
+      "binary": "exchange-r13-r12-x.qpy.xz",
+      "source": "exchange-r13-r12-x.stim",
+      "qpy_sha256": "2103dade57c9b7fe524959085b43d13cf4bda31edc8ddffbd75ca33cc25f5974",
+      "compressed_sha256": "c6c2f3db8e6fd474e93d300fe1e35edfe5a0be8455ae3e69f54f0c690f75396d",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6"
+    },
+    {
+      "layout": "r13",
+      "pulse": "r12",
+      "basis": "z",
+      "mapping": [
+        82,
+        81,
+        83,
+        121,
+        100,
+        92,
+        102,
+        111,
+        122,
+        120,
+        118,
+        110,
+        101,
+        103,
+        104,
+        106,
+        105
+      ],
+      "resources": {
+        "cx": 174,
+        "exchange_pulses": 348,
+        "qubits": 17,
+        "duration_ns": 32208.0,
+        "leakage_union_upper": 0.012581836015565728,
+        "no_leak_probability": 0.9874965338347113
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 11507,
+          "modeled_failure_with_leakage": 0.18589095723639504
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 14281,
+          "modeled_failure_with_leakage": 0.22768959286959645
+        }
+      ],
+      "binary": "exchange-r13-r12-z.qpy.xz",
+      "source": "exchange-r13-r12-z.stim",
+      "qpy_sha256": "54c4be49d0878e8f6356d56d7055ce73c02837f1ceb6bb4bcce41bc81497e822",
+      "compressed_sha256": "de208d9aa31e39ad1cec705d4539a1cad2f7599ebaf3af890cff7ad47d86c9fd",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c"
+    },
+    {
+      "layout": "r13",
+      "pulse": "r13",
+      "basis": "x",
+      "mapping": [
+        82,
+        81,
+        83,
+        121,
+        100,
+        92,
+        102,
+        111,
+        122,
+        120,
+        118,
+        110,
+        101,
+        103,
+        104,
+        106,
+        105
+      ],
+      "resources": {
+        "cx": 174,
+        "exchange_pulses": 348,
+        "qubits": 17,
+        "duration_ns": 32771.4804357805,
+        "leakage_union_upper": 0.0030142183250669863,
+        "no_leak_probability": 0.9969902936574988
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 8437,
+          "modeled_failure_with_leakage": 0.13136064487381705
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 10937,
+          "modeled_failure_with_leakage": 0.16939280634451637
+        }
+      ],
+      "binary": "exchange-r13-r13-x.qpy.xz",
+      "source": "exchange-r13-r13-x.stim",
+      "qpy_sha256": "01fae2534408dd24057e6744387a22716a44a563baabbbf1470b62a579cbd9c0",
+      "compressed_sha256": "15861a4aab92ea07a2557f8ac397d4bb510e9e79281215a092f251287217568c",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6"
+    },
+    {
+      "layout": "r13",
+      "pulse": "r13",
+      "basis": "z",
+      "mapping": [
+        82,
+        81,
+        83,
+        121,
+        100,
+        92,
+        102,
+        111,
+        122,
+        120,
+        118,
+        110,
+        101,
+        103,
+        104,
+        106,
+        105
+      ],
+      "resources": {
+        "cx": 174,
+        "exchange_pulses": 348,
+        "qubits": 17,
+        "duration_ns": 32771.4804357805,
+        "leakage_union_upper": 0.0030142183250669863,
+        "no_leak_probability": 0.9969902936574988
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "conditional_failures": 11288,
+          "modeled_failure_with_leakage": 0.17473252181500254
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "conditional_failures": 14093,
+          "modeled_failure_with_leakage": 0.2174046069851271
+        }
+      ],
+      "binary": "exchange-r13-r13-z.qpy.xz",
+      "source": "exchange-r13-r13-z.stim",
+      "qpy_sha256": "2d0feaf01a6e3fc6f7e153d5a34891abbc1a946499a9751771404110ea115f7e",
+      "compressed_sha256": "b652b6760fefafbb62bb0d9a55d45eabf34ae2c1b6977f6e091b8303a49b41b3",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c"
+    }
+  ]
+}

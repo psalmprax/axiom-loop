@@ -1,0 +1,252 @@
+{
+  "actual_pair_signature_failures": 0,
+  "actual_pair_signatures": 64000,
+  "actual_single_signature_failures": 0,
+  "actual_single_signatures": 32488,
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "campaign_sha256": "225ba9e4c20f1d447d9b1be7691abe5629f3d297a11e0588e873f0a4859a6dd3",
+  "fixed_13_comparisons": [
+    {
+      "basis": "x",
+      "p": "0.001",
+      "pair": [
+        5,
+        6
+      ],
+      "periodic_lane_failures": [
+        5,
+        6
+      ],
+      "physical_per_lane": [
+        49,
+        36
+      ],
+      "planar_lane_failures": 28,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "z",
+      "p": "0.001",
+      "pair": [
+        5,
+        6
+      ],
+      "periodic_lane_failures": [
+        7,
+        5
+      ],
+      "physical_per_lane": [
+        49,
+        36
+      ],
+      "planar_lane_failures": 21,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "x",
+      "p": "0.005",
+      "pair": [
+        5,
+        6
+      ],
+      "periodic_lane_failures": [
+        1953,
+        1394
+      ],
+      "physical_per_lane": [
+        49,
+        36
+      ],
+      "planar_lane_failures": 2826,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "z",
+      "p": "0.005",
+      "pair": [
+        5,
+        6
+      ],
+      "periodic_lane_failures": [
+        1281,
+        1559
+      ],
+      "physical_per_lane": [
+        49,
+        36
+      ],
+      "planar_lane_failures": 2464,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "x",
+      "p": "0.001",
+      "pair": [
+        6,
+        8
+      ],
+      "periodic_lane_failures": [
+        1,
+        2
+      ],
+      "physical_per_lane": [
+        71,
+        64
+      ],
+      "planar_lane_failures": 5,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "z",
+      "p": "0.001",
+      "pair": [
+        6,
+        8
+      ],
+      "periodic_lane_failures": [
+        0,
+        0
+      ],
+      "physical_per_lane": [
+        71,
+        64
+      ],
+      "planar_lane_failures": 9,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "x",
+      "p": "0.005",
+      "pair": [
+        6,
+        8
+      ],
+      "periodic_lane_failures": [
+        701,
+        483
+      ],
+      "physical_per_lane": [
+        71,
+        64
+      ],
+      "planar_lane_failures": 1941,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "z",
+      "p": "0.005",
+      "pair": [
+        6,
+        8
+      ],
+      "periodic_lane_failures": [
+        414,
+        536
+      ],
+      "physical_per_lane": [
+        71,
+        64
+      ],
+      "planar_lane_failures": 1626,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "x",
+      "p": "0.001",
+      "pair": [
+        8,
+        10
+      ],
+      "periodic_lane_failures": [
+        0,
+        0
+      ],
+      "physical_per_lane": [
+        127,
+        100
+      ],
+      "planar_lane_failures": 0,
+      "strict_both_lanes_lower": false
+    },
+    {
+      "basis": "z",
+      "p": "0.001",
+      "pair": [
+        8,
+        10
+      ],
+      "periodic_lane_failures": [
+        0,
+        0
+      ],
+      "physical_per_lane": [
+        127,
+        100
+      ],
+      "planar_lane_failures": 0,
+      "strict_both_lanes_lower": false
+    },
+    {
+      "basis": "x",
+      "p": "0.005",
+      "pair": [
+        8,
+        10
+      ],
+      "periodic_lane_failures": [
+        315,
+        172
+      ],
+      "physical_per_lane": [
+        127,
+        100
+      ],
+      "planar_lane_failures": 754,
+      "strict_both_lanes_lower": true
+    },
+    {
+      "basis": "z",
+      "p": "0.005",
+      "pair": [
+        8,
+        10
+      ],
+      "periodic_lane_failures": [
+        122,
+        196
+      ],
+      "physical_per_lane": [
+        127,
+        100
+      ],
+      "planar_lane_failures": 658,
+      "strict_both_lanes_lower": true
+    }
+  ],
+  "fixed_13_rounds_lower_footprint": {
+    "actual_block_shots": 2304000,
+    "actual_logical_outcomes": 3456000,
+    "runs": 24
+  },
+  "local_source_hashes": {
+    "REPORT.md": "123efd2ca1f3ec826c69af4e98c9ff6d3fc897665d2e18c11154ceebe8c1e47b",
+    "faults.json": "58accc51066522bb8ff08e7582fcb384256bc0b7658fc374ae78d5e03658ae8e",
+    "faults.py": "de934dea8a2008cd2e6d217bd17c4ad4dcd244631c4492f858b50074be4249ce",
+    "footprint.json": "1a573b0765a52722b8d9bad96dec35ebe5228826bb121349cac84fd8fbf78739",
+    "footprint.py": "81d9e972a30a46d70ef766c6b2c31a23da138e208f76463196e856cfc5e517f2",
+    "receipt.py": "2cd12b5fe66e42c7c22eaca073ca14de54a2488ab92b9bda789c165fbb65c45f",
+    "run.py": "0f7248fb8d625ffea806a4efe17f244403e09dee3c674fb63135f34ea022495c",
+    "runs.json": "eaea7b271eca1bcb1c9f303b3224505f3ee26a9891faf49d7f1fe5e109456771",
+    "test_geometry.py": "f0c61c74ed09210f848e87829aad249f7cfeb1e6c701e821dae2954abeeb23bd",
+    "tests.log": "03f10a8371d40cc7c84c6abc5461d9bf6113ea7981dd5abe71152b1c80046c02",
+    "toric.py": "77ce900d5902ed4c3ce05cbc216abc753f6f338bbfe86eac7f82ee2e39899646"
+  },
+  "passed": true,
+  "same_distance": {
+    "actual_block_shots": 3072000,
+    "actual_logical_outcomes": 4608000,
+    "runs": 24
+  },
+  "scope": "Exact periodic rotated toric CSS and observed repeated categorical circuit-noise memory comparisons with periodic connectivity, not a physical/hardware or extreme-tail proof.",
+  "target_1e_23_certified": false
+}

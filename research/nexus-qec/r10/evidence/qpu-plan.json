@@ -1,0 +1,57 @@
+{
+  "status": "not submitted",
+  "shots_per_circuit": 2048,
+  "total_shots": 12288,
+  "requirements": [
+    "accessible calibrated ECR backend with exact historical physical indices or re-route and re-certify",
+    "current target and calibration timestamp",
+    "reset and mid-circuit measurement supported",
+    "provider job ID and unmodified raw counts",
+    "interleave and repeat baseline and candidate at same calibration"
+  ],
+  "decoder": "frozen R9 reference",
+  "rows": [
+    {
+      "architecture": -1,
+      "basis": "x",
+      "shots": 2048,
+      "path": "r9/binaries/sherbrooke-x3.qpy",
+      "sha256": "3ee2c8c80da45ed1ca57f04292d138c7747ce13f8d7207f2c9f0a577c5a9c883"
+    },
+    {
+      "architecture": -1,
+      "basis": "z",
+      "shots": 2048,
+      "path": "r9/binaries/sherbrooke-z3.qpy",
+      "sha256": "fc6d70edfeb49ee3cd0c81175780ebd3958ee68b2981c1c19294cb26765b4607"
+    },
+    {
+      "architecture": 0,
+      "basis": "x",
+      "shots": 2048,
+      "path": "r10/binaries/rotated-x3-p0.qpy",
+      "sha256": "3362db9994f9ed5445883c3f3c9f73104f7b66168c0f36000afec3f20d342272"
+    },
+    {
+      "architecture": 0,
+      "basis": "z",
+      "shots": 2048,
+      "path": "r10/binaries/rotated-z3-p0.qpy",
+      "sha256": "7bd646f3ff5bd05a5f3e5e8f92c7188fdcc77579b05b22ff7a844ab730597eba"
+    },
+    {
+      "architecture": 1,
+      "basis": "x",
+      "shots": 2048,
+      "path": "r10/binaries/rotated-x3-p1.qpy",
+      "sha256": "d300224a900a59630e3b4ce182ae398a13af456e293503ac08f50fab33298a64"
+    },
+    {
+      "architecture": 1,
+      "basis": "z",
+      "shots": 2048,
+      "path": "r10/binaries/rotated-z3-p1.qpy",
+      "sha256": "5b6bb13b7c73fcb6184dd0e58eb6f6d05e67f1ee2adf6756ddae3b5e2e217236"
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "accounting": {
+    "candidates": [
+      {
+        "analytic_pattern_coverage": {
+          "aggregate_raw_binary_masks_per_axis": "2^30755844",
+          "all_binary_masks_per_block": "2^7688961",
+          "initial": "G0=1,N0=1 per axis",
+          "not_literal_enumeration": true,
+          "recurrence": [
+            {
+              "N": 31,
+              "axis_X": "G1=sum(j=0..1, C(31,j)*(2^N0-G0)^j*G0^(31-j))",
+              "axis_Z": "G1=sum(j=0..1, C(31,j)*(2^N0-G0)^j*G0^(31-j))",
+              "layer": 1
+            },
+            {
+              "N": 961,
+              "axis_X": "G2=sum(j=0..1, C(31,j)*(2^N1-G1)^j*G1^(31-j))",
+              "axis_Z": "G2=sum(j=0..1, C(31,j)*(2^N1-G1)^j*G1^(31-j))",
+              "layer": 2
+            },
+            {
+              "N": 60543,
+              "axis_X": "G3=sum(j=0..1, C(63,j)*(2^N2-G2)^j*G2^(63-j))",
+              "axis_Z": "G3=sum(j=0..1, C(63,j)*(2^N2-G2)^j*G2^(63-j))",
+              "layer": 3
+            },
+            {
+              "N": 7688961,
+              "axis_X": "G4=sum(j=0..1, C(127,j)*(2^N3-G3)^j*G3^(127-j))",
+              "axis_Z": "G4=sum(j=0..1, C(127,j)*(2^N3-G3)^j*G3^(127-j))",
+              "layer": 4
+            }
+          ]
+        },
+        "ancilla_reuse_serial_possible": "one ideal ancilla per simultaneously processed block; greatly increased depth; no hardware claim",
+        "blocks": 4,
+        "data_qubits": 30755844,
+        "distance_lower": [
+          81,
+          81
+        ],
+        "ideal_full_round_CNOTs": 7003081728,
+        "ideal_full_round_ancilla_measurements": 20589912,
+        "ideal_full_round_ancilla_preparations": 20589912,
+        "independent_stabilizer_checks": 20589912,
+        "layers": [
+          {
+            "base": "H5",
+            "check_weight_X": 80,
+            "check_weight_Z": 80,
+            "distance_lower": [
+              3,
+              3
+            ],
+            "k": 21,
+            "layer": 1,
+            "logical_weight_X": 81,
+            "logical_weight_Z": 81,
+            "max_check_X": 16,
+            "max_check_Z": 16,
+            "max_logical_X": 6,
+            "max_logical_Z": 6,
+            "n": 31,
+            "rankX": 5,
+            "rankZ": 5
+          },
+          {
+            "base": "H5",
+            "check_weight_X": 8960,
+            "check_weight_Z": 8960,
+            "distance_lower": [
+              9,
+              9
+            ],
+            "k": 441,
+            "layer": 2,
+            "logical_weight_X": 6561,
+            "logical_weight_Z": 6561,
+            "max_check_X": 96,
+            "max_check_Z": 96,
+            "max_logical_X": 36,
+            "max_logical_Z": 36,
+            "n": 961,
+            "rankX": 260,
+            "rankZ": 260
+          },
+          {
+            "base": "H6",
+            "check_weight_X": 1824192,
+            "check_weight_Z": 1824192,
+            "distance_lower": [
+              27,
+              27
+            ],
+            "k": 22491,
+            "layer": 3,
+            "logical_weight_X": 1436859,
+            "logical_weight_Z": 1436859,
+            "max_check_X": 1152,
+            "max_check_Z": 1152,
+            "max_logical_X": 252,
+            "max_logical_Z": 252,
+            "n": 60543,
+            "rankX": 19026,
+            "rankZ": 19026
+          },
+          {
+            "base": "H7",
+            "check_weight_X": 875385216,
+            "check_weight_Z": 875385216,
+            "distance_lower": [
+              81,
+              81
+            ],
+            "k": 2541483,
+            "layer": 4,
+            "logical_weight_X": 765845847,
+            "logical_weight_Z": 765845847,
+            "max_check_X": 16128,
+            "max_check_Z": 16128,
+            "max_logical_X": 2016,
+            "max_logical_Z": 2016,
+            "n": 7688961,
+            "rankX": 2573739,
+            "rankZ": 2573739
+          }
+        ],
+        "maximum_stabilizer_weight": 16128,
+        "mode": "data_only",
+        "one_ancilla_per_check": 20589912,
+        "sequence": [
+          "H5",
+          "H5",
+          "H6",
+          "H7"
+        ],
+        "source_gate_fault_scope": "ideal check extraction only; no flag/cat ancillas or noisy high-weight check protection; serial CNOT depth upper is gate count",
+        "total_data_plus_all_check_ancillas": 51345756
+      },
+      {
+        "analytic_pattern_coverage": {
+          "aggregate_raw_binary_masks_per_axis": "2^442680000",
+          "all_binary_masks_per_block": "2^3541440",
+          "initial": "G0=1,N0=1 per axis",
+          "not_literal_enumeration": true,
+          "recurrence": [
+            {
+              "N": 7,
+              "axis_X": "G1=sum(j=0..1, C(7,j)*(2^N0-G0)^j*G0^(7-j))",
+              "axis_Z": "G1=sum(j=0..1, C(7,j)*(2^N0-G0)^j*G0^(7-j))",
+              "layer": 1
+            },
+            {
+              "N": 448,
+              "axis_X": "G2=sum(j=0..4, C(64,j)*(2^N1-G1)^j*G1^(64-j))",
+              "axis_Z": "G2=sum(j=0..3, C(64,j)*(2^N1-G1)^j*G1^(64-j))",
+              "layer": 2
+            },
+            {
+              "N": 13888,
+              "axis_X": "G3=sum(j=0..1, C(31,j)*(2^N2-G2)^j*G2^(31-j))",
+              "axis_Z": "G3=sum(j=0..1, C(31,j)*(2^N2-G2)^j*G2^(31-j))",
+              "layer": 3
+            },
+            {
+              "N": 3541440,
+              "axis_X": "G4=sum(j=0..1, C(255,j)*(2^N3-G3)^j*G3^(255-j))",
+              "axis_Z": "G4=sum(j=0..1, C(255,j)*(2^N3-G3)^j*G3^(255-j))",
+              "layer": 4
+            }
+          ]
+        },
+        "ancilla_reuse_serial_possible": "one ideal ancilla per simultaneously processed block; greatly increased depth; no hardware claim",
+        "blocks": 125,
+        "data_qubits": 442680000,
+        "distance_lower": [
+          243,
+          189
+        ],
+        "ideal_full_round_CNOTs": 19233672750,
+        "ideal_full_round_ancilla_measurements": 432642000,
+        "ideal_full_round_ancilla_preparations": 432642000,
+        "independent_stabilizer_checks": 432642000,
+        "layers": [
+          {
+            "base": "H3",
+            "check_weight_X": 12,
+            "check_weight_Z": 12,
+            "distance_lower": [
+              3,
+              3
+            ],
+            "k": 1,
+            "layer": 1,
+            "logical_weight_X": 3,
+            "logical_weight_Z": 3,
+            "max_check_X": 4,
+            "max_check_Z": 4,
+            "max_logical_X": 3,
+            "max_logical_Z": 3,
+            "n": 7,
+            "rankX": 3,
+            "rankZ": 3
+          },
+          {
+            "base": "GTC-k16",
+            "check_weight_X": 1935,
+            "check_weight_Z": 2391,
+            "distance_lower": [
+              27,
+              21
+            ],
+            "k": 16,
+            "layer": 2,
+            "logical_weight_X": 657,
+            "logical_weight_Z": 501,
+            "max_check_X": 84,
+            "max_check_Z": 72,
+            "max_logical_X": 42,
+            "max_logical_Z": 36,
+            "n": 448,
+            "rankX": 212,
+            "rankZ": 220
+          },
+          {
+            "base": "H5",
+            "check_weight_X": 112545,
+            "check_weight_Z": 114201,
+            "distance_lower": [
+              81,
+              63
+            ],
+            "k": 336,
+            "layer": 3,
+            "logical_weight_X": 53217,
+            "logical_weight_Z": 40581,
+            "max_check_X": 672,
+            "max_check_Z": 576,
+            "max_logical_X": 252,
+            "max_logical_Z": 216,
+            "n": 13888,
+            "rankX": 6652,
+            "rankZ": 6900
+          },
+          {
+            "base": "H8",
+            "check_weight_X": 83193183,
+            "check_weight_Z": 70676199,
+            "distance_lower": [
+              243,
+              189
+            ],
+            "k": 80304,
+            "layer": 4,
+            "logical_weight_X": 65510127,
+            "logical_weight_Z": 49955211,
+            "max_check_X": 32256,
+            "max_check_Z": 27648,
+            "max_logical_X": 2268,
+            "max_logical_Z": 1944,
+            "n": 3541440,
+            "rankX": 1698948,
+            "rankZ": 1762188
+          }
+        ],
+        "maximum_stabilizer_weight": 32256,
+        "mode": "14_accumulated",
+        "one_ancilla_per_check": 432642000,
+        "sequence": [
+          "H3",
+          "GTC-k16",
+          "H5",
+          "H8"
+        ],
+        "source_gate_fault_scope": "ideal check extraction only; no flag/cat ancillas or noisy high-weight check protection; serial CNOT depth upper is gate count",
+        "total_data_plus_all_check_ancillas": 875322000
+      }
+    ],
+    "passed": true,
+    "scope": "Recursive stabilizer and logical masks given by explicit base matrices and blockwise disjoint tensor placement. Rank n\u2212k and all lifted commutation follow from binary dual pairing; gate and ancilla counts are logical ideal extraction accounting, not measured hardware schedule.",
+    "shallow_alternative": {
+      "block": {
+        "check_weight_X": 323451,
+        "check_weight_Z": 308963,
+        "distance_lower": [
+          27,
+          21
+        ],
+        "k": 3824,
+        "logical_weight_X": 269589,
+        "logical_weight_Z": 205577,
+        "max_check_X": 1792,
+        "max_check_Z": 1536,
+        "max_logical_X": 126,
+        "max_logical_Z": 108,
+        "n": 16320,
+        "rankX": 5228,
+        "rankZ": 7268
+      },
+      "blocks": 2616,
+      "data_qubits": 42693120,
+      "ideal_full_round_CNOTs": 1654395024,
+      "joint_error_upper_scaled": 31076913803715480615418945373653866020930192366656268160,
+      "maximum_stabilizer_weight": 1792,
+      "one_ancilla_per_check": 32689536,
+      "scale": 1000000000000000000000000000000000000000000000000000000000000,
+      "scope": "Two-layer practical-footprint/extraction alternative, same ideal data-only noise as search.",
+      "sequence": [
+        "GTC-k16",
+        "H8"
+      ],
+      "total": 75382656
+    }
+  },
+  "actual_GTC_candidate_families": 9,
+  "actual_GTC_low_weight_syndrome_records": 2095210,
+  "actual_coset_trials": 176624,
+  "actual_search_sequences_per_contract": 5981,
+  "analytical_error_coverage": {
+    "aggregate_raw_binary_masks_per_axis": "2^30755844",
+    "all_binary_masks_per_block": "2^7688961",
+    "initial": "G0=1,N0=1 per axis",
+    "not_literal_enumeration": true,
+    "recurrence": [
+      {
+        "N": 31,
+        "axis_X": "G1=sum(j=0..1, C(31,j)*(2^N0-G0)^j*G0^(31-j))",
+        "axis_Z": "G1=sum(j=0..1, C(31,j)*(2^N0-G0)^j*G0^(31-j))",
+        "layer": 1
+      },
+      {
+        "N": 961,
+        "axis_X": "G2=sum(j=0..1, C(31,j)*(2^N1-G1)^j*G1^(31-j))",
+        "axis_Z": "G2=sum(j=0..1, C(31,j)*(2^N1-G1)^j*G1^(31-j))",
+        "layer": 2
+      },
+      {
+        "N": 60543,
+        "axis_X": "G3=sum(j=0..1, C(63,j)*(2^N2-G2)^j*G2^(63-j))",
+        "axis_Z": "G3=sum(j=0..1, C(63,j)*(2^N2-G2)^j*G2^(63-j))",
+        "layer": 3
+      },
+      {
+        "N": 7688961,
+        "axis_X": "G4=sum(j=0..1, C(127,j)*(2^N3-G3)^j*G3^(127-j))",
+        "axis_Z": "G4=sum(j=0..1, C(127,j)*(2^N3-G3)^j*G3^(127-j))",
+        "layer": 4
+      }
+    ]
+  },
+  "base_and_small_decoder_replay": {
+    "actual_GTC_cases": 7234,
+    "actual_GTC_decoder_crosscheck_cases": 6210,
+    "actual_base_correctable_cases": 8210,
+    "actual_classical_CNOT_parity_updates": 871458,
+    "actual_literal_ideal_syndrome_extraction_replays": 1490,
+    "actual_outer_lane_decodes": 7600,
+    "actual_two_layer_correlated_child_error_cases": 600,
+    "deliberate_logical_failure_controls": 6,
+    "passed": true,
+    "scope": "Actual classical syndrome-only decoder replay for small CSS base and two-layer blocks; ideal nondemolition syndrome parity circuit truth checks only, no noisy gate or full millions-qubit shots."
+  },
+  "campaign_file_sha256": "70631941b9fe6462888d66764c23fb8e843f9b10563b251afecef7ec7a392541",
+  "campaign_id": "6fa10691fe752b40795db1d7ead602083f68a7482a00b4fe6475e68b9015d116",
+  "data_only": {
+    "axis_upper_scaled": [
+      2672203177768393301222037380408484623548846748875287122,
+      2672203177768393301222037380408484623548846748875287122
+    ],
+    "block_data": 7688961,
+    "block_logical": 2541483,
+    "blocks": 4,
+    "data": 30755844,
+    "distance_lower": [
+      81,
+      81
+    ],
+    "independent_stabilizer_ancillas": 20589912,
+    "joint_error_upper_scaled": 21377625422147146409776299043267876988390773991002296976,
+    "sequence": [
+      "H5",
+      "H5",
+      "H6",
+      "H7"
+    ],
+    "total": 51345756
+  },
+  "fixed_13round_endpoint": {
+    "axis_upper_scaled": [
+      10891401016197542696533751874926478458006149152121,
+      2442089735143958839259400573476997492395433559478500277
+    ],
+    "block_data": 3541440,
+    "block_logical": 80304,
+    "blocks": 125,
+    "data": 442680000,
+    "distance_lower": [
+      243,
+      189
+    ],
+    "independent_stabilizer_ancillas": 432642000,
+    "joint_error_upper_scaled": 305262578318121879600262138403609052359236445703456549750,
+    "sequence": [
+      "H3",
+      "GTC-k16",
+      "H5",
+      "H8"
+    ],
+    "total": 875322000
+  },
+  "gauged_base_and_small_decoder_replay": {
+    "actual_GTC_cases": 7234,
+    "actual_GTC_decoder_crosscheck_cases": 6210,
+    "actual_base_correctable_cases": 8210,
+    "actual_classical_CNOT_parity_updates": 871458,
+    "actual_literal_ideal_syndrome_extraction_replays": 1490,
+    "actual_outer_lane_decodes": 7600,
+    "actual_two_layer_correlated_child_error_cases": 600,
+    "deliberate_logical_failure_controls": 6,
+    "passed": true,
+    "scope": "Actual classical syndrome-only decoder replay for small CSS base and two-layer blocks; ideal nondemolition syndrome parity circuit truth checks only, no noisy gate or full millions-qubit shots."
+  },
+  "ideal_13cycle_union_upper_scaled": 277909130487912903327091887562482400849080061883029860688,
+  "local_files": {
+    "README.md": "641b8f671fccc38779aeba2931e19449ac4b6d835dddd36e261f5117952ff1a7",
+    "accounting-gauged.json": "d863e047a3a1a27cbb48039d4d22e53edee835cef1d4a6fd93f6c2d5887678fd",
+    "accounting.json": "eddfcc4c3a0e977adec427db0785b2b968c17f322e4437d9f59713b277f0fcc1",
+    "accounting.log": "6e531541a481db76e6bd803da48d654a2788f2182a184ff91fde65db3c4a493f",
+    "accounting.py": "9226e4d2427393cdbb589218e1cf08a3d3b6f2bcea059deba749003f7201329e",
+    "gauge.py": "a635f6d7560ad1aed102a4a352df7e33c395ae6c6acbc8ac874562ddfb9b1b71",
+    "gauged-matrices.json": "c0973fb0d8ae17990c632e28a0bf427a47b9eb959d8351dd37d08f4e55296f58",
+    "gtc-probe.json": "12522aae6da4e23d0a333af14687b2b74674f1ef689195049d2496092821ecd6",
+    "matrices.json": "ff89e1e4711f544c05956bf5f844c344e3e7fb1462d22daa14fa3dfe73c214be",
+    "matrices.py": "cf7100dbac1eedcd145225eeb186af4dd0fd966fb1794253f5115f82af3e8bf9",
+    "probe.log": "bd136b228de0f45c1df17953161c7fd46f2df3fc84b006155481803d96b8d96e",
+    "probe.py": "f32173c3c6575cf22ec15994a89f6d4985963969368755fcace7def5781b8726",
+    "receipt.py": "ce8ca22f59473a332b3eeab98c82afda91ddc0267329c4f9df92a2bd0d3e62ff",
+    "replay-gauged.json": "3ceef16ea11cf41a66bce30e91e72771b7a4c2d76f23e8ba7540ae0273d53aed",
+    "replay.json": "3ceef16ea11cf41a66bce30e91e72771b7a4c2d76f23e8ba7540ae0273d53aed",
+    "replay.py": "81a43cfb501ce8c0e91d4c809c23d0be477b944e07e68a9d7bcc9c04ab8f6253",
+    "search-14.json": "5656c8ac5677edcdea3c1531eaaa0411bf6f309afd89ca5e1cabbe2b763f168b",
+    "search.json": "38f77b403a0da4b74a0d19261c265e1396f7786f0bda94610129a034d8f7e6a0",
+    "search.log": "de6c22d963673e8dacc50548471289d37354e57fd0379e732848e216f06b0eb6",
+    "search.py": "e307cf5cae5386e0930e53e9d772cf4e7e8e835ff143570eb83ecb9ceae9d83d"
+  },
+  "no_full_width_quantum_shots": true,
+  "passed": true,
+  "scale": 1000000000000000000000000000000000000000000000000000000000000,
+  "scope": "Separate ideal-syndrome/data-only and fixed 13-round destructive final-readout memory contracts; no incumbent distance-round MWPM promotion/noisy gate claim.",
+  "sources": [
+    {
+      "path": "src/axiom_gtc/sparse_geometry_qec.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "4dfbad68dbe3bf9087a82cbfd6348d27852f252c00cdb6c3e1378fab67b27fc4"
+    },
+    {
+      "path": "src/axiom_gtc/multi_css_sector.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "290839e4d4eca465d34890f7c56a362f4cff5d8a1b9a1c713243b5c612a755ad"
+    },
+    {
+      "path": "src/axiom_gtc/css_code_sector.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "2f104c16cd194c77df856a6bd0ca5cdfaf58816b2d3a23f405a93092ff073f79"
+    },
+    {
+      "path": "src/axiom_gtc/parity_k16_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "434a89158c97f82a2bd8208b730daecb467ffe4d5fc6d7ff0fc76c4a67a6240d"
+    },
+    {
+      "path": "src/axiom_gtc/highrate_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "13941d444bdfd13777cf42820f8ec493e7f8a4bb4ad60a07ffd66e2cdf6fa3b2"
+    },
+    {
+      "path": "src/axiom_gtc/parity_highrate_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "a489a1a525b877659e7a940163c5990679801638db2b1ac2765c6cb6f197619d"
+    },
+    {
+      "path": "src/axiom_gtc/parity_ten_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "2093622054aa0b7919fac7effba32570e616751b38891d19dd86a933f272a009"
+    },
+    {
+      "path": "src/axiom_gtc/parity_twelve_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "37329af00365d9946cbabbc70a669d9e3f813e9a8a9bc2a0bc75e1c15cef8678"
+    },
+    {
+      "path": "src/axiom_gtc/parity_wide_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "c43c000eab9aad806a1de400161cd4df87b40c1306c405ea1367037d809c1df6"
+    },
+    {
+      "path": "src/axiom_gtc/rank_exchange_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "23c2827319caaf5f4f08e34e90cc73dfbab0dc0bb018c841fa9a5e4cc9fde792"
+    },
+    {
+      "path": "src/axiom_gtc/parity_adaptive_css64.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "a6fc64f6cc78dc1dcec7bc49fc8ee497f6a0e415b2d1a140223dd60191ca46a2"
+    },
+    {
+      "path": "src/axiom_gtc/external_bicycle_qec.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "2dcf95e5d918ebcd3ae656d4aa36c3a560f8b8ceaef14dd77679ff1ef5f52d5a"
+    },
+    {
+      "path": "src/axiom_gtc/binomial_bicycle_bound.py",
+      "repository": "psalmprax/axiom-gtc",
+      "revision": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+      "sha256": "8fb2591da3a797837b9413f59f3f5e2b0e62921fcf91a2b77c6d6cd5a7abafa4"
+    }
+  ]
+}

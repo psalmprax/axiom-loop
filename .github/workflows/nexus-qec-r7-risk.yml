@@ -1,0 +1,66 @@
+name: NEXUS-QOS R7 high-distance certificate
+on:
+  workflow_dispatch:
+    inputs:
+      distance:
+        description: "Odd distance 3–121"
+        type: number
+        default: 101
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r7/walk.py'
+      - 'research/nexus-qec/r7/walk.cpp'
+      - '.github/workflows/nexus-qec-r7-risk.yml'
+permissions:
+  contents: read
+jobs:
+  axis:
+    strategy:
+      fail-fast: false
+      matrix:
+        basis: [x,z]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      DISTANCE: ${{ inputs.distance || 101 }}
+      BASIS: ${{ matrix.basis }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run actual high-distance physical graph and exact recurrence
+        working-directory: research/nexus-qec/r7
+        run: |
+          python -m pip install -r ../requirements.txt
+          python walk.py --distance "$DISTANCE" --basis "$BASIS" --steps 384 > "$RUNNER_TEMP/axis.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-qec-axis-${{ matrix.basis }}
+          path: ${{ runner.temp }}/axis.json
+  union:
+    needs: axis
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-qec-axis-x
+          path: x
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-qec-axis-z
+          path: z
+      - name: Exact union and target comparison
+        run: python3 research/nexus-qec/r7/risk_union.py x/axis.json z/axis.json | tee "$RUNNER_TEMP/union.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-qec-high-distance-union
+          path: ${{ runner.temp }}/union.json

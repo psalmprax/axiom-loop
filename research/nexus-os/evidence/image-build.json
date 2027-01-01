@@ -1,0 +1,40 @@
+{
+  "revision": "0.1",
+  "scope": "native kernel bootstrap; no installed runtime",
+  "format_verification": {
+    "protective_mbr": true,
+    "primary_backup_gpt_crc": true,
+    "fat32_mirrors": true,
+    "efi_path": "EFI/BOOT/BOOTX64.EFI",
+    "efi_payload_sha256": "ec56a79e3de2ad9c0ab84057b32de9c8d2595b9ac999bf7ff5b6375f4908a0ce",
+    "disk_bytes": 73400320,
+    "status": "passed format checks only"
+  },
+  "pe": {
+    "machine": "x86_64",
+    "subsystem": "EFI application",
+    "entry_rva": 5472,
+    "image_bytes": 303104,
+    "relocation_bytes": 12,
+    "sha256": "ec56a79e3de2ad9c0ab84057b32de9c8d2595b9ac999bf7ff5b6375f4908a0ce"
+  },
+  "actual_vmware_boot": "not tested",
+  "files": {
+    "NEXUS-KERNEL-flat.vmdk": {
+      "sha256": "b4c12c81e45d206688970a14df81b659c8622a1628bf5ba54ed124b74ba4cbfb",
+      "bytes": 73400320
+    },
+    "NEXUS-KERNEL.vmdk": {
+      "sha256": "b7e46a6a6b82bbc47604d066916eb7685984aed9dae67be2af25a1f11be6a359",
+      "bytes": 336
+    },
+    "NEXUS-KERNEL.vmx": {
+      "sha256": "bb5bf73afbbcf830ac7f6a18def12778abf07bc0097381abcebbf29afcba6c63",
+      "bytes": 484
+    },
+    "BOOTX64.EFI": {
+      "sha256": "ec56a79e3de2ad9c0ab84057b32de9c8d2595b9ac999bf7ff5b6375f4908a0ce",
+      "bytes": 10303
+    }
+  }
+}

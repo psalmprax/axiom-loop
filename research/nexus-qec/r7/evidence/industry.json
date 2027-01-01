@@ -1,0 +1,45 @@
+{
+  "microsoft": {
+    "paulimer": "0.2.9",
+    "maps": 168,
+    "signed_generator_comparisons": 1008
+  },
+  "decoder": {
+    "nvidia_commit": "3e2180bc13a0ccb4db1ccb06d345a554a2aa5c38",
+    "nvidia_source_sha256": "8ad99fc77fe7e776547c55bef4bec710ac303e28668c0a32e4138c0ac30c6843",
+    "dem_arrays_match": true,
+    "ldpc": "3.0.0",
+    "cpu_baseline": "ldpc BP-OSD, not NVIDIA TCBP-JOBS",
+    "gpu_execution": false,
+    "rows": [
+      {
+        "basis": "x",
+        "detectors": 216,
+        "columns": 2987,
+        "shots": 2048,
+        "bp_osd_fails": 29,
+        "hybrid_fails": 67,
+        "bp_osd_init_cpu_ns": 4833442,
+        "bp_osd_decode_cpu_ns": 85763870,
+        "hybrid_init_cpu_ns": 578453396,
+        "hybrid_decode_cpu_ns": 15898111,
+        "matrix_sha256": "7636ae4dbf60377a5987738023393fa25a85f891dc9f536f2ef818b50d5ac705",
+        "sample_sha256": "0b487123bcde0ce9bb7cc64c028a9fab316d1311c156abc3e9e1261952b67cca"
+      },
+      {
+        "basis": "z",
+        "detectors": 216,
+        "columns": 2981,
+        "shots": 2048,
+        "bp_osd_fails": 29,
+        "hybrid_fails": 58,
+        "bp_osd_init_cpu_ns": 5215519,
+        "bp_osd_decode_cpu_ns": 103456123,
+        "hybrid_init_cpu_ns": 469058991,
+        "hybrid_decode_cpu_ns": 17464745,
+        "matrix_sha256": "11f9615a2170cbcbf90675d0b0fc0ad8e0a867e47aafbe919dd76ef7a2534278",
+        "sample_sha256": "53bf17804af11b083f32f94779a6306f7ed6d3a968a497f7ee708b9498b07233"
+      }
+    ]
+  }
+}

@@ -1,0 +1,414 @@
+{
+  "actual_completed_evaluations": 18,
+  "attempts": 18,
+  "baseline": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+  "checkpoint_sha256": "e06cf732d5b403f0862cf3b3b89d1b67a0531667f0f4f9a2c3dddebddf93292c",
+  "finalization": [
+    {
+      "baseline": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "dev_state": "plateau",
+      "id": 1,
+      "provisional": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "selected": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "status": "complete"
+    }
+  ],
+  "fresh_panel_seeds": [
+    202701039901
+  ],
+  "identity": "6f8adefa7eb67c9559fca8c512ed0152c35f797f24e8f031063fb2bfab6e41d8",
+  "incumbent": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+  "incumbent_config": {
+    "architecture": -1,
+    "decoder": "reference"
+  },
+  "incumbent_results": [
+    {
+      "artifacts": {
+        "proof.json": "cb948dd58fe50e1c26add80711381002ea3fba7237ea06c893ed50ee4e32b021"
+      },
+      "config": {
+        "architecture": -1,
+        "decoder": "reference"
+      },
+      "empirical_error": {
+        "fails": 7197,
+        "shots": 16384
+      },
+      "resources": {
+        "duration_ns": 83044,
+        "ecr": 306,
+        "qubits": 17
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "certificate_signature_sha256": "2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667",
+          "resources": {
+            "duration_ns": 83044,
+            "ecr": 306,
+            "qubits": 17
+          }
+        },
+        {
+          "basis": "z",
+          "certificate_signature_sha256": "5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170",
+          "resources": {
+            "duration_ns": 82987,
+            "ecr": 306,
+            "qubits": 17
+          }
+        }
+      ],
+      "scope": "d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics",
+      "seed": 202701030701,
+      "strata": {
+        "x-0": {
+          "fails": 1854,
+          "shots": 4096
+        },
+        "x-1": {
+          "fails": 1956,
+          "shots": 4096
+        },
+        "z-0": {
+          "fails": 1580,
+          "shots": 4096
+        },
+        "z-1": {
+          "fails": 1807,
+          "shots": 4096
+        }
+      }
+    },
+    {
+      "artifacts": {
+        "proof.json": "5f0fbd7ce66d53bf48f11dbf644eef04ad38fd6d04c921b6dfbf59597ef912e3"
+      },
+      "config": {
+        "architecture": -1,
+        "decoder": "reference"
+      },
+      "empirical_error": {
+        "fails": 7110,
+        "shots": 16384
+      },
+      "resources": {
+        "duration_ns": 83044,
+        "ecr": 306,
+        "qubits": 17
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "certificate_signature_sha256": "2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667",
+          "resources": {
+            "duration_ns": 83044,
+            "ecr": 306,
+            "qubits": 17
+          }
+        },
+        {
+          "basis": "z",
+          "certificate_signature_sha256": "5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170",
+          "resources": {
+            "duration_ns": 82987,
+            "ecr": 306,
+            "qubits": 17
+          }
+        }
+      ],
+      "scope": "d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics",
+      "seed": 202701030711,
+      "strata": {
+        "x-0": {
+          "fails": 1866,
+          "shots": 4096
+        },
+        "x-1": {
+          "fails": 1957,
+          "shots": 4096
+        },
+        "z-0": {
+          "fails": 1560,
+          "shots": 4096
+        },
+        "z-1": {
+          "fails": 1727,
+          "shots": 4096
+        }
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032",
+      "output": "attempts/461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032/202701030701/1-ce4a773005d24be0b6fe72f62f0bf625",
+      "result": "{\"artifacts\":{\"proof.json\":\"e046f5d1037c0311bd5ac7ae66741f376c846b4fad0aa8ff67bfeec305fcf9e9\"},\"config\":{\"architecture\":0,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":7416,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1895,\"shots\":4096},\"x-1\":{\"fails\":1951,\"shots\":4096},\"z-0\":{\"fails\":1690,\"shots\":4096},\"z-1\":{\"fails\":1880,\"shots\":4096}}}",
+      "result_sha": "d571c10a54df1de69e80e507f90f3995286252f8be368f0b257c39d92918db2b",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032",
+      "output": "attempts/461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032/202701030711/1-25235ff997eb4f1e8cf0bc1a721df878",
+      "result": "{\"artifacts\":{\"proof.json\":\"1a8f3eb3a72f0de49b236ab18ab55893623104b774ed48d8db0fb03118ad88e5\"},\"config\":{\"architecture\":0,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":7438,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1877,\"shots\":4096},\"x-1\":{\"fails\":1999,\"shots\":4096},\"z-0\":{\"fails\":1715,\"shots\":4096},\"z-1\":{\"fails\":1847,\"shots\":4096}}}",
+      "result_sha": "a0a0f8477a7f929a8bb3d7abe342fe3ef53fdfbaa2024546fcb9becc604b4435",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12",
+      "output": "attempts/597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12/202701030701/1-c787f2747fa44bfb9240b2ff7fca57e0",
+      "result": "{\"artifacts\":{\"proof.json\":\"d259b3b5e8158ed437b75f6b87245ec9bf628f3dda85c4de1566da6f88a84f2f\"},\"config\":{\"architecture\":0,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7654,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1932,\"shots\":4096},\"x-1\":{\"fails\":2030,\"shots\":4096},\"z-0\":{\"fails\":1736,\"shots\":4096},\"z-1\":{\"fails\":1956,\"shots\":4096}}}",
+      "result_sha": "75c2bb6e1b2b11959f762bd8afa6e4a93bfe1e8748fe9af069cb26a804f71ddd",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12",
+      "output": "attempts/597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12/202701030711/1-ed047edce83245d8898a8501e483d57e",
+      "result": "{\"artifacts\":{\"proof.json\":\"76232758aacad1ac1029902c4aa8c377cb1326b4b9a08dd36484b1330e74ec91\"},\"config\":{\"architecture\":0,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7669,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1942,\"shots\":4096},\"x-1\":{\"fails\":1999,\"shots\":4096},\"z-0\":{\"fails\":1807,\"shots\":4096},\"z-1\":{\"fails\":1921,\"shots\":4096}}}",
+      "result_sha": "5cab07a32a59d506e2ed9ca5fa99a9b41bc5954a41196f802212b4d2e61a5416",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780",
+      "output": "attempts/71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780/202701030701/1-9a61a439d82049a8b5a2dd7579f3939d",
+      "result": "{\"artifacts\":{\"proof.json\":\"cac229ec9fbf29c46ded5c4c959eb779805f2357a6ed8d01778ec3142f2539a9\"},\"config\":{\"architecture\":-1,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7196,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1875,\"shots\":4096},\"x-1\":{\"fails\":1962,\"shots\":4096},\"z-0\":{\"fails\":1581,\"shots\":4096},\"z-1\":{\"fails\":1778,\"shots\":4096}}}",
+      "result_sha": "09da39177aeb90ea038f7ba75b29a87849f80581569f45949abe245ed79ca282",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780",
+      "output": "attempts/71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780/202701030711/1-0ae95f64245d4092a9da6cacde683757",
+      "result": "{\"artifacts\":{\"proof.json\":\"f412ea83ca56eb2341806eca48435696ae2c8701d178f81e46681b8c8daf002a\"},\"config\":{\"architecture\":-1,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7277,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1937,\"shots\":4096},\"x-1\":{\"fails\":1970,\"shots\":4096},\"z-0\":{\"fails\":1587,\"shots\":4096},\"z-1\":{\"fails\":1783,\"shots\":4096}}}",
+      "result_sha": "43a732ea8842972bd750cd2ce604117fd5e26f19452f99d2596bde16fd74f1e9",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f",
+      "output": "attempts/868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f/202701030701/1-927a729acc594aa390658f4679c0dd7e",
+      "result": "{\"artifacts\":{\"proof.json\":\"75317a67e6ec7750e83e558766b49674e602a47dad9d7b3545c96b2b8e5c7cfd\"},\"config\":{\"architecture\":0,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7651,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1931,\"shots\":4096},\"x-1\":{\"fails\":2030,\"shots\":4096},\"z-0\":{\"fails\":1734,\"shots\":4096},\"z-1\":{\"fails\":1956,\"shots\":4096}}}",
+      "result_sha": "d284006042a0013895a29d6896b0964989bf09d5c86071cf55243ae4405ca746",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f",
+      "output": "attempts/868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f/202701030711/1-23efee1f9db44165a8c0efcf0ae438fc",
+      "result": "{\"artifacts\":{\"proof.json\":\"afaf8191d26d9140cf391f4e313706170e07082f01497ba7352c0f59e11af2d9\"},\"config\":{\"architecture\":0,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7670,\"shots\":16384},\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"c1215ad459eca02c40f75fc04b4fb62d3075568271790ea63767ea8579c5562a\",\"resources\":{\"duration_ns\":80036,\"ecr\":228,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"496dab818a20e5f02e2b352d9db90a6aaa78f22d9692f25428e08c088290174f\",\"resources\":{\"duration_ns\":79979,\"ecr\":228,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1943,\"shots\":4096},\"x-1\":{\"fails\":1999,\"shots\":4096},\"z-0\":{\"fails\":1807,\"shots\":4096},\"z-1\":{\"fails\":1921,\"shots\":4096}}}",
+      "result_sha": "6904109c475e1f7c3610120b11e9227f46a95600353d32efe8ab0c893acfe435",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2",
+      "output": "attempts/8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2/202701030701/1-7678c07127724235be9dd3a419055941",
+      "result": "{\"artifacts\":{\"proof.json\":\"b9ba73a0709333214f4db23ba644b19c7210a188b1ae673672ecfebd47a7fdc3\"},\"config\":{\"architecture\":1,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7164,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1819,\"shots\":4096},\"x-1\":{\"fails\":1954,\"shots\":4096},\"z-0\":{\"fails\":1599,\"shots\":4096},\"z-1\":{\"fails\":1792,\"shots\":4096}}}",
+      "result_sha": "ee828812b73ba1135b5eef7f1a31b9ae072792e47af032942f7e1a6c6b1bda38",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2",
+      "output": "attempts/8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2/202701030711/1-7749ed0c3c624432b3c16b1b69935c57",
+      "result": "{\"artifacts\":{\"proof.json\":\"6236038157a643ba0f777edc82376e0a19acf3f90fdefaf3f6c39926b3d71dc4\"},\"config\":{\"architecture\":1,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7122,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1820,\"shots\":4096},\"x-1\":{\"fails\":1958,\"shots\":4096},\"z-0\":{\"fails\":1554,\"shots\":4096},\"z-1\":{\"fails\":1790,\"shots\":4096}}}",
+      "result_sha": "5931fe70605b3d1b14f5f0626efd7212cb44384996119ed2c289a18e714e84c0",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7",
+      "output": "attempts/b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7/202701030701/1-5fa44b2b906f4ce28a8d0e548f1a95e7",
+      "result": "{\"artifacts\":{\"proof.json\":\"5188d07be42de85bfb199dc5f8aca0abd70c44c224f9dbbf923c3f9e714ae22e\"},\"config\":{\"architecture\":1,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":6873,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1725,\"shots\":4096},\"x-1\":{\"fails\":1918,\"shots\":4096},\"z-0\":{\"fails\":1515,\"shots\":4096},\"z-1\":{\"fails\":1715,\"shots\":4096}}}",
+      "result_sha": "6714e64fa328e4c5b9f5d83771c380cbca2dd0b8386c10ee53a381c1569124b8",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7",
+      "output": "attempts/b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7/202701030711/1-78ae8fff460c4ca1a547ef7095da977e",
+      "result": "{\"artifacts\":{\"proof.json\":\"79f2c486ea4bf0bf047436a491fe68e2762e0482bd08352095f881b5b7c61ef5\"},\"config\":{\"architecture\":1,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":6856,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1754,\"shots\":4096},\"x-1\":{\"fails\":1895,\"shots\":4096},\"z-0\":{\"fails\":1445,\"shots\":4096},\"z-1\":{\"fails\":1762,\"shots\":4096}}}",
+      "result_sha": "2bb4836387770b2cbb0e838c8b214580bd60ba81fd2743778d9ab5e132640b43",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef",
+      "output": "attempts/b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef/202701030701/1-25dc952318714dd29f89b0d3f421fd1e",
+      "result": "{\"artifacts\":{\"proof.json\":\"f1d226b749a73c27f7ea35c256721408e69861683de4b03ba69cbeb109c55e6e\"},\"config\":{\"architecture\":-1,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":6939,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1806,\"shots\":4096},\"x-1\":{\"fails\":1918,\"shots\":4096},\"z-0\":{\"fails\":1491,\"shots\":4096},\"z-1\":{\"fails\":1724,\"shots\":4096}}}",
+      "result_sha": "b5659155b6f84dcf94acbf5f374adf16c7b994d0ad5df6050b1518e86c08676c",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef",
+      "output": "attempts/b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef/202701030711/1-035c23158eca4a6bb4e25d7ce6f802a2",
+      "result": "{\"artifacts\":{\"proof.json\":\"3aabf9f79965d461c83f625b2e27e66340dc6ebe75ca5a27f6cef6478cb50e9a\"},\"config\":{\"architecture\":-1,\"decoder\":\"posterior\"},\"empirical_error\":{\"fails\":7000,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1844,\"shots\":4096},\"x-1\":{\"fails\":1962,\"shots\":4096},\"z-0\":{\"fails\":1506,\"shots\":4096},\"z-1\":{\"fails\":1688,\"shots\":4096}}}",
+      "result_sha": "4b084fb33dd7152b6b07051e685df2ca68c2c28ed4c740143d9db76af6abbd88",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "output": "attempts/c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3/202701030701/1-b25174b465d84293a0f77bb888419cff",
+      "result": "{\"artifacts\":{\"proof.json\":\"cb948dd58fe50e1c26add80711381002ea3fba7237ea06c893ed50ee4e32b021\"},\"config\":{\"architecture\":-1,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7197,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1854,\"shots\":4096},\"x-1\":{\"fails\":1956,\"shots\":4096},\"z-0\":{\"fails\":1580,\"shots\":4096},\"z-1\":{\"fails\":1807,\"shots\":4096}}}",
+      "result_sha": "035f3dfdc6b092dad5634d3df833c7ff1c0fe63ec6aa29d621218dd14f3ed4ec",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "output": "attempts/c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3/202701030711/1-38feddfd77794fc5882d0eeeb65f5314",
+      "result": "{\"artifacts\":{\"proof.json\":\"5f0fbd7ce66d53bf48f11dbf644eef04ad38fd6d04c921b6dfbf59597ef912e3\"},\"config\":{\"architecture\":-1,\"decoder\":\"reference\"},\"empirical_error\":{\"fails\":7110,\"shots\":16384},\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"2db2c0d7b95f2728e631a801d65fc98b108974b46d1a9a8c051411a737d21667\",\"resources\":{\"duration_ns\":83044,\"ecr\":306,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"5906dd9e24677fb14d2fb1545899cbd81339347692c833bcbbbeee4eed347170\",\"resources\":{\"duration_ns\":82987,\"ecr\":306,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1866,\"shots\":4096},\"x-1\":{\"fails\":1957,\"shots\":4096},\"z-0\":{\"fails\":1560,\"shots\":4096},\"z-1\":{\"fails\":1727,\"shots\":4096}}}",
+      "result_sha": "5d95d238977c4b3ee1a25a91f6f883c2ceeea93a9acdb9c71a7a61c32fb7d119",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d",
+      "output": "attempts/e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d/202701030701/1-9717f32fe9164b3dbf7a704f8aed1805",
+      "result": "{\"artifacts\":{\"proof.json\":\"01bb183551fbb0cc2b96796e7d70b42462a72ceb0b0876a45a8fa369e1b0dfac\"},\"config\":{\"architecture\":1,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7176,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030701,\"strata\":{\"x-0\":{\"fails\":1819,\"shots\":4096},\"x-1\":{\"fails\":1953,\"shots\":4096},\"z-0\":{\"fails\":1630,\"shots\":4096},\"z-1\":{\"fails\":1774,\"shots\":4096}}}",
+      "result_sha": "a1f691a5a95642b428de6fdab9df7df7db2624d18641478b56078b77b39e6564",
+      "seed": 202701030701,
+      "state": "complete",
+      "token": null
+    },
+    {
+      "attempt": 1,
+      "error": null,
+      "id": "e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d",
+      "output": "attempts/e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d/202701030711/1-d56677498fb14e42ad477bfefed5b0d0",
+      "result": "{\"artifacts\":{\"proof.json\":\"490bb2f99ec977097b29ad03ee31cdf9fbc60c465adc15e420fef014c05cc5c6\"},\"config\":{\"architecture\":1,\"decoder\":\"lookup\"},\"empirical_error\":{\"fails\":7112,\"shots\":16384},\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17},\"rows\":[{\"basis\":\"x\",\"certificate_signature_sha256\":\"7128d82607d99568077b9a9b0eff937ec73f85e2c8d4e45ebe9b28e1e3480851\",\"resources\":{\"duration_ns\":85867,\"ecr\":237,\"qubits\":17}},{\"basis\":\"z\",\"certificate_signature_sha256\":\"610d6bfc95c8b93bf550065d42db332b6aa32072010c3f7c30a0a5e02e2a8085\",\"resources\":{\"duration_ns\":85810,\"ecr\":237,\"qubits\":17}}],\"scope\":\"d3 historical Sherbrooke terminal X/Z, nominal + synthetic 25% Pauli drift, fixed per-axis paired-seed shot budget and resource metrics\",\"seed\":202701030711,\"strata\":{\"x-0\":{\"fails\":1819,\"shots\":4096},\"x-1\":{\"fails\":1959,\"shots\":4096},\"z-0\":{\"fails\":1581,\"shots\":4096},\"z-1\":{\"fails\":1753,\"shots\":4096}}}",
+      "result_sha": "3391fe91ed5d3cb438d6d37d9e9a10ab578f0a84b135f1a0cf881af386d71332",
+      "seed": 202701030711,
+      "state": "complete",
+      "token": null
+    }
+  ],
+  "max_jobs": 25,
+  "max_rounds": 3,
+  "passed": true,
+  "refused_jobs": 0,
+  "rounds": [
+    {
+      "frontier": "[\"461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032\",\"b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7\",\"b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef\",\"c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3\",\"e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d\"]",
+      "incumbent": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "number": 0,
+      "proposals": "[\"461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032\",\"597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12\",\"71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780\",\"868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f\",\"8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2\",\"b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7\",\"b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef\",\"c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3\",\"e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d\"]",
+      "selected": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "status": "complete"
+    },
+    {
+      "frontier": "[\"461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032\",\"b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7\",\"b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef\",\"c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3\",\"e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d\"]",
+      "incumbent": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "number": 1,
+      "proposals": "[\"461795aea299e231677097d01ac1bd25a0edb7d2365942d0785356749bd97032\",\"597facbe097f97f71acbb7c1255741bff8e591229b8281d9f0240429a58f6f12\",\"71231c71314831732a74b4569a3d9aa2bf440f4afdd71ead5b1b5eb2dcad4780\",\"868df24841c84abeebc6130ec97539e8e67b7a2af6a2f11291708eb4e481e43f\",\"8d2a5a554f6456429e7987c73cdb34854f0cd3c26546001ca640e640acf3aca2\",\"b8c1ab2d127a7737a1220a7bd48031a909077b361dd523ae37daa18624fe40b7\",\"b9aeed37b479b54d33ed75a604e3c2957eb6cd8e52d44299af089e7e2b8163ef\",\"c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3\",\"e7ec967db62c48bd9ae882111115df4a8e6e68667c9c5b74e190ac2a95b2ec5d\"]",
+      "selected": "c3c802df312973bdc1395b4e10d9d040bc0bfd68565b649588c6518906f5bcb3",
+      "status": "complete"
+    }
+  ],
+  "scope": "seed-matched conservative Pareto; exact bound or finite empirical panel according to adapter. No cross-contract substitution. Non-dominated tradeoffs retained only, not silently promoted.",
+  "source_manifest": {
+    "adapter": "axiom-loop/research/nexus-qec/r10/loop_adapter.py",
+    "fresh_admission_seeds": [
+      202701039901
+    ],
+    "seeds": [
+      202701030701,
+      202701030711
+    ],
+    "sources": {
+      "axiom-gtc/src/axiom_gtc/hardware_css_geometry.py": "75509961843de2d1466b88d922daa7bebd03b5dc55b0484f7f945c4206cac173",
+      "axiom-gtc/src/axiom_gtc/hardware_posterior.py": "b3b4dd6b0c9d22fd7dcde84397dd946d8488444f1b21c147e3da9f41f31fc8f6",
+      "axiom-gtc/src/axiom_gtc/sparse_geometry_qec.py": "4dfbad68dbe3bf9087a82cbfd6348d27852f252c00cdb6c3e1378fab67b27fc4",
+      "axiom-loop/research/nexus-qec/qos-nexus-qec-r6/optimizer/engine.py": "ade9e381b43d28aa67827cff18e045bc7f983c94e01c274a898164444daae87f",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-x3-p0.qpy": "3362db9994f9ed5445883c3f3c9f73104f7b66168c0f36000afec3f20d342272",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-x3-p1.qpy": "d300224a900a59630e3b4ce182ae398a13af456e293503ac08f50fab33298a64",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-z3-p0.qpy": "7bd646f3ff5bd05a5f3e5e8f92c7188fdcc77579b05b22ff7a844ab730597eba",
+      "axiom-loop/research/nexus-qec/r10/binaries/rotated-z3-p1.qpy": "5b6bb13b7c73fcb6184dd0e58eb6f6d05e67f1ee2adf6756ddae3b5e2e217236",
+      "axiom-loop/research/nexus-qec/r10/campaign.py": "46df5ad4163e71e577c482f53272da71d8f749718bd7bec669abfc2e53da79bf",
+      "axiom-loop/research/nexus-qec/r10/faults.py": "70a6ccd13c65fe69c8e4bc2303778085b7efdd5b4154990e6c200831166c09aa",
+      "axiom-loop/research/nexus-qec/r10/loop_adapter.py": "addbcff8ce0e4b1508719ce0958890d9c68d4e1164b09952cb19d2d3e7a9c04d",
+      "axiom-loop/research/nexus-qec/r10/topology.py": "36f976a3d20ed84319aae934655cfc3edaaa1cf3b46e8142d654fcd786018f09",
+      "axiom-loop/research/nexus-qec/r8/compact.py": "3ffdf852bb41ee8e95e5b4a7762b70db19e02c56fb5d95eb23d4c5a81f9ade3b",
+      "axiom-loop/research/nexus-qec/r9/binaries/sherbrooke-x3.qpy": "3ee2c8c80da45ed1ca57f04292d138c7747ce13f8d7207f2c9f0a577c5a9c883",
+      "axiom-loop/research/nexus-qec/r9/binaries/sherbrooke-z3.qpy": "fc6d70edfeb49ee3cd0c81175780ebd3958ee68b2981c1c19294cb26765b4607",
+      "axiom-loop/research/nexus-qec/r9/export.py": "4d15a5df0de6c1e5ba0bb1d07c86ad50a0647a1dbb37796105cc83c7fdfcd12c",
+      "axiom-loop/research/nexus-qec/r9/hardware.py": "94afc54e15682d96f762594209a1a0675f10bfc9c4a14e6ad9345837e41ab954",
+      "axiom-loop/research/nexus-qec/r9/profiles/sherbrooke-2025-02-26.json": "18746dd69576a7b87f53f3aaa923ca5055a69df1ed624ea4b47154a9dae1a79d",
+      "axiom-loop/research/nexus-qec/r9/routed_stim.py": "40bca359d7d030e10fdd25c4b679f7844aa1bc7d4215a97f8b737b2c54330a91",
+      "axiom-loop/research/nexus-qec/r9/snapshot.py": "eefaa2a6fc7651941750aac4f98893d81b5fb64703ead3302f8a31b7adbadb2d",
+      "mag-grav/omega/nexus_hardware_physics.py": "74852a8f866abcaf0d7d7ec53d1075be0c924184f411903078bdb61866422777",
+      "non-neural-program-search/src/scientia_x/hardware_layout_search.py": "01bcf5dd4664b6be12b6fc81078fc8c579b02885a25392abba40d37388b586bd",
+      "science/apedp_dyn/nexus_qec_r10_hardware.py": "6ab44eae5e688e9d0e3cb3346091807ee95f1ff5bd79919c2f73c09f53fd0eeb",
+      "venv/lib/python3.12/site-packages/numpy/__init__.py": "93924ac4b793328947dfd9eb9355e54eccdfd26a92c8dd52188aed2e52c7eb38",
+      "venv/lib/python3.12/site-packages/pymatching/__init__.py": "cb539eb867762d5f715e64853c0218ed20e740145ee303be9dcb6ac789f0d3be",
+      "venv/lib/python3.12/site-packages/stim/__init__.py": "b0fa233a3f66c23ca893911752dd4ff873c346552891457c7377b5230aa82a97"
+    },
+    "version": "qec-r6-loop-v1"
+  },
+  "state": "rollback_or_unchanged",
+  "unique_candidates": 9,
+  "resume": {
+    "attempts": 18,
+    "completed": 18,
+    "checkpoint_sha256": "e06cf732d5b403f0862cf3b3b89d1b67a0531667f0f4f9a2c3dddebddf93292c",
+    "repeated_work": 0
+  },
+  "scope_note": "Source path prefixes normalized for Git publication; anchor identifies original local checkpoint. Jobs retain actual result bytes and proof digests."
+}

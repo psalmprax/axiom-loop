@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "producer_receipt_sha256": "78b71db0ef4fac06b35203a6fd0aeb8f802ff3ea3c85c5c4a2791a56162d15b7",
+  "tracks": [
+    {
+      "track": "geometry",
+      "checkpoint_sha256": "8ff5daf3ec3bc53aa002abf8949a30d2e121cc7001549815166ffffeb3a230c5",
+      "completed_calls": 8,
+      "candidate_ids": 3,
+      "state": "admitted",
+      "new_completed_calls": 0,
+      "receipt_sha256": "9546a685f4df3fd4af255c2c5ef25951ee2a61a9611df8142320d7adb62bb962"
+    },
+    {
+      "track": "decoder",
+      "checkpoint_sha256": "2ac7c11b7ac170f58987ffb99603a7078d471ff1f11d29680413d9e9df330b8a",
+      "completed_calls": 6,
+      "candidate_ids": 2,
+      "state": "admitted",
+      "new_completed_calls": 0,
+      "receipt_sha256": "07d6393299aefe222098dbc7e42ff62476cf976a16628a82276c723316840cc9"
+    },
+    {
+      "track": "extraction",
+      "checkpoint_sha256": "29de2d1467e3067c3ef182e9062bc328d2c346f7e40809ac8ca16906f159c54a",
+      "completed_calls": 10,
+      "candidate_ids": 5,
+      "state": "rollback_or_unchanged",
+      "new_completed_calls": 0,
+      "receipt_sha256": "3bfab300e506f2e2c084352394c2a277b26280606cbe73b706a2a786ad9368e3"
+    },
+    {
+      "track": "certificate",
+      "checkpoint_sha256": "4298e335099ff29349ae6a2e0a5099ab242161e9f65d19fe3c7d3732fedbff85",
+      "completed_calls": 6,
+      "candidate_ids": 2,
+      "state": "admitted",
+      "new_completed_calls": 0,
+      "receipt_sha256": "46541fea74e6103e40a922fd778c1125bca9b81acbab55d5934d6b61c24b7dce"
+    },
+    {
+      "track": "certificate-frontier",
+      "checkpoint_sha256": "81f3531636875bbfdf462faf428b56e384be44d3bd2b49011fb006d9218f91dd",
+      "completed_calls": 8,
+      "candidate_ids": 3,
+      "state": "admitted",
+      "new_completed_calls": 0,
+      "receipt_sha256": "9e28042f9e4e38345a55ea2e9d12d3debdb866b2e0c4206616a7844425931b26"
+    },
+    {
+      "track": "composition",
+      "checkpoint_sha256": "dea0661d2e867e67156126ac0a301469b73cfa7d85f18d072bd31ffa69f64178",
+      "completed_calls": 4,
+      "candidate_ids": 2,
+      "state": "rollback_or_unchanged",
+      "new_completed_calls": 0,
+      "receipt_sha256": "b9a50fffd43da8a6fbcea3d449854a7ada1b55ff2369dd61d4735b2ce9f2b8f4"
+    },
+    {
+      "track": "joint",
+      "checkpoint_sha256": "095bdf87157cdbd80e38b71c7e13d602032fd57af9120f3ecd311433644c0349",
+      "completed_calls": 10,
+      "candidate_ids": 4,
+      "state": "admitted",
+      "new_completed_calls": 0,
+      "receipt_sha256": "3b387f9d1f05a946b837ba17e9d027aa7edb7491e647898ca64368afb8cff27e"
+    }
+  ],
+  "total_completed_adapter_calls": 52,
+  "total_candidate_ids": 21,
+  "new_completed_adapter_calls": 0,
+  "unique_semantic_completed_configs": 19,
+  "unique_semantic_seed_pairs": 46,
+  "empirical_evaluation_calls": 34,
+  "deterministic_revalidation_calls": 18,
+  "unique_deterministic_exact_profiles": 5,
+  "scope": "Actual completed calls from seven independent contract checkpoints, semantic dedup across overlapping direct certificate portfolios. All anchor same-run resumption snapshots exact, new calls0. Deterministic proof receipt revalidation is not new native proof run, empirical same-seed calls not independent hardware shots; no global risk guarantee or autonomous source migration."
+}

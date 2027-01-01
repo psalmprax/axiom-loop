@@ -1,0 +1,72 @@
+name: NEXUS-QOS R9 hardware model and binary replay
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r9/**'
+      - '.github/workflows/nexus-qec-r9-hardware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: research/nexus-qec/r9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pinned binary identities and mathematical hardware checks
+        run: |
+          python -m pip install -r requirements.txt
+          python verify_manifest.py
+          python -m unittest -v test_r9
+      - name: Fresh hardware model smoke experiments (not frozen shot replay)
+        run: |
+          python hardware.py --shots 512 --distances 3 5 --out "$RUNNER_TEMP/grid.json"
+          python routed_stim.py --shots 1024 --distances 3 --out "$RUNNER_TEMP/routed.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r9-fresh-hardware-smoke
+          path: |
+            ${{ runner.temp }}/grid.json
+            ${{ runner.temp }}/routed.json
+  large-binary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        basis: [x,z]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      BASIS: ${{ matrix.basis }}
+    defaults:
+      run:
+        working-directory: research/nexus-qec/r9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Stream full distance-251 binary circuit identity
+        run: |
+          python -m pip install -r requirements.txt
+          python export.py --large "$BASIS" --out "$RUNNER_TEMP/receipt.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open("evidence/"+sys.argv[2]+"-large.json"))' "$RUNNER_TEMP/receipt.json" "$BASIS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r9-distance251-${{ matrix.basis }}
+          path: ${{ runner.temp }}/receipt.json

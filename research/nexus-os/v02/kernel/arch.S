@@ -1,0 +1,83 @@
+.text
+.globl nx_load_gdt
+nx_load_gdt:
+    lgdt (%rdi)
+    pushq $0x08
+    leaq 1f(%rip), %rax
+    pushq %rax
+    lretq
+1:  movw $0x10,%ax
+    movw %ax,%ds
+    movw %ax,%es
+    movw %ax,%ss
+    xorw %ax,%ax
+    movw %ax,%fs
+    movw %ax,%gs
+    movw $0x28,%ax
+    ltr %ax
+    ret
+.globl nx_enter
+nx_enter:
+    cli
+    pushq %rbp
+    pushq %rbx
+    pushq %r12
+    pushq %r13
+    pushq %r14
+    pushq %r15
+    movq %rsp,nx_return_rsp(%rip)
+    pushq $0x1b
+    pushq %rsi
+    pushq $0x202
+    pushq $0x23
+    pushq %rdi
+    iretq
+.globl nx_syscall
+nx_syscall:
+    cli
+    testb $3,8(%rsp)
+    jz nx_dead
+    jmp nx_return
+.globl nx_pagefault
+nx_pagefault:
+    cli
+    testb $3,16(%rsp)
+    jz nx_dead
+    movl $-14,%eax
+    jmp nx_return
+.globl nx_gp
+nx_gp:
+    cli
+    testb $3,16(%rsp)
+    jz nx_dead
+    movl $-13,%eax
+    jmp nx_return
+.globl nx_ud
+nx_ud:
+    cli
+    testb $3,8(%rsp)
+    jz nx_dead
+    movl $-6,%eax
+nx_return:
+    movq nx_return_rsp(%rip),%rsp
+    popq %r15
+    popq %r14
+    popq %r13
+    popq %r12
+    popq %rbx
+    popq %rbp
+    ret
+.globl nx_timer
+nx_timer:
+    pushq %rax
+    incq nx_ticks(%rip)
+    movb $0x20,%al
+    outb %al,$0x20
+    popq %rax
+    iretq
+.globl nx_dead
+nx_dead:
+    cli
+1:  hlt
+    jmp 1b
+.section .note.GNU-stack,"",@progbits

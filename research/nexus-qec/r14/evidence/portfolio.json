@@ -1,0 +1,355 @@
+{
+  "scope": "historical device replay, synthetic regional drift, common layout both bases",
+  "plan_sha256": "0225fd3854aec4e8d5fcfb2fc9aabfbef70bad16f920023c8f5d52b2d64c733c",
+  "layouts": [
+    {
+      "layout": 0,
+      "name": "rot-13-0-0",
+      "basis": "x",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 355,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "layout-0-x.qpy.xz",
+      "source": "layout-0-x.stim",
+      "compressed_sha256": "037e24e21fb1406a633202e6b3960a895f58e0e8b452bfae67c1c3af84cac0c1",
+      "qpy_sha256": "d9c3d5a467ad65b0019854a2cd2f1d22f3cc5ed21dc79828be012edd8e750c63",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+      "risk": [
+        0.25031097127175844,
+        0.33867828561664703,
+        0.2503109712717586,
+        0.29959459895696217
+      ]
+    },
+    {
+      "layout": 0,
+      "name": "rot-13-0-0",
+      "basis": "z",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 360,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "layout-0-z.qpy.xz",
+      "source": "layout-0-z.stim",
+      "compressed_sha256": "fba32e4f5b2236924de3c0138da1873cb69090eca2d7ed87908bb1a5a0b76789",
+      "qpy_sha256": "4317a7b81e5c2a611c4d78e17e02a70047d30e45e253808e62670822c80d3a82",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+      "risk": [
+        0.23041535201373398,
+        0.3239741670302716,
+        0.2304153520137342,
+        0.288518328546972
+      ]
+    },
+    {
+      "layout": 1,
+      "name": "rot-7-0-0",
+      "basis": "x",
+      "resources": {
+        "ecr": 177,
+        "qubits": 18,
+        "duration_ns": 55616.00000000013,
+        "pulses": 360,
+        "overlap_ecr_fraction_sum": 56.853333333333325
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "layout-1-x.qpy.xz",
+      "source": "layout-1-x.stim",
+      "compressed_sha256": "eb50b9f388a771eaa60dfbb98db764cc8f4b614eba6b0bd09dadaef107aa5b51",
+      "qpy_sha256": "f36b8cb4fc79b82411223c24b6ef2d05e5bbcbf17808aa01702a5e2d6fcc33f8",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+      "risk": [
+        0.26768138008826686,
+        0.26768138008826686,
+        0.3596187198695412,
+        0.32823556034485196
+      ]
+    },
+    {
+      "layout": 1,
+      "name": "rot-7-0-0",
+      "basis": "z",
+      "resources": {
+        "ecr": 177,
+        "qubits": 18,
+        "duration_ns": 55616.00000000013,
+        "pulses": 363,
+        "overlap_ecr_fraction_sum": 56.853333333333325
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "layout-1-z.qpy.xz",
+      "source": "layout-1-z.stim",
+      "compressed_sha256": "e2026fd2799e1c1c727e03fd4a078b7ced15061c06c39ef054b9352893a365e8",
+      "qpy_sha256": "6320c6db0962eb6bce139fda76f38347acfad7cdc708585ba17bec822eea8b36",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+      "risk": [
+        0.30694661706062376,
+        0.30694661706062376,
+        0.3786185684747427,
+        0.35790933093028815
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "panel": "matched",
+      "shots_per_basis": 589824,
+      "pilot_shots": 147456,
+      "model_selected_fixed": 0,
+      "baselines": {
+        "fixed_reference": [
+          164330,
+          153614
+        ],
+        "fixed_alternate": [
+          179717,
+          197484
+        ],
+        "adaptive": [
+          155364,
+          151506
+        ]
+      },
+      "comparisons": [
+        {
+          "basis": "x",
+          "gains": [
+            239,
+            0,
+            0,
+            557,
+            3545,
+            704,
+            1185,
+            273,
+            1581,
+            0,
+            0,
+            882
+          ],
+          "wins": 8,
+          "losses": 0,
+          "p": 0.00390625
+        },
+        {
+          "basis": "z",
+          "gains": [
+            44,
+            0,
+            0,
+            114,
+            1034,
+            198,
+            292,
+            -19,
+            371,
+            0,
+            0,
+            74
+          ],
+          "wins": 7,
+          "losses": 1,
+          "p": 0.03515625
+        }
+      ],
+      "switches": 10,
+      "selected_layout_counts": [
+        114,
+        30
+      ],
+      "episodes": [
+        {
+          "file": "portfolio-0-00.json",
+          "sha256": "889667916833590841bfbf0c74566c50be31948109c7beadd6e9b36fad782953"
+        },
+        {
+          "file": "portfolio-0-01.json",
+          "sha256": "f337b237114be55ccac2e23c9d02814cdad94d1f3deeda5c167066982597fa1c"
+        },
+        {
+          "file": "portfolio-0-02.json",
+          "sha256": "ac1bacf54be74d1b006b6e58b55a2b91533f84058da20b4c3dea9742d2643347"
+        },
+        {
+          "file": "portfolio-0-03.json",
+          "sha256": "6e02a012f6a0ab20fa0b17d8cb132b884ae02756a6e77a38d7d9a9ab3a27ac70"
+        },
+        {
+          "file": "portfolio-0-04.json",
+          "sha256": "aa54b4975415d30f9253a2647bcec506bedcfa82a9cfbcdeba756cf03a41bbb8"
+        },
+        {
+          "file": "portfolio-0-05.json",
+          "sha256": "0cb9f83ab2eb9eb5f8fa628457f8c624a81f119faab9a294090250831c6901ed"
+        },
+        {
+          "file": "portfolio-0-06.json",
+          "sha256": "acfea3b2eae2c764e347ee15dbc66bdbad2d73ffe84e5b373c1d03838a4f3391"
+        },
+        {
+          "file": "portfolio-0-07.json",
+          "sha256": "1d09595e9815741bb67d629007cb7a653d4b4c582a015bb90018cf99b1eabffe"
+        },
+        {
+          "file": "portfolio-0-08.json",
+          "sha256": "8b0c6bb5b5e31e0e925bbf203da5312e5aa36b4b3c2edf83eaa54789be63fb57"
+        },
+        {
+          "file": "portfolio-0-09.json",
+          "sha256": "ed02476d76ec2ac813f00db6ca9985eac69361603a7814895a89ef47f7638e54"
+        },
+        {
+          "file": "portfolio-0-10.json",
+          "sha256": "b934318a451922a0bff993928176a6eb28523c3416d2c6322c2a636cf825f3fc"
+        },
+        {
+          "file": "portfolio-0-11.json",
+          "sha256": "144bfba16549933a1e383f1b0f18b2d9e28462295ad1e86fa64ae6024033c4b9"
+        }
+      ]
+    },
+    {
+      "panel": "transfer",
+      "shots_per_basis": 589824,
+      "pilot_shots": 147456,
+      "model_selected_fixed": 0,
+      "baselines": {
+        "fixed_reference": [
+          175773,
+          166060
+        ],
+        "fixed_alternate": [
+          185336,
+          201776
+        ],
+        "adaptive": [
+          170123,
+          168686
+        ]
+      },
+      "comparisons": [
+        {
+          "basis": "x",
+          "gains": [
+            525,
+            698,
+            980,
+            0,
+            0,
+            81,
+            689,
+            1331,
+            5,
+            255,
+            0,
+            1086
+          ],
+          "wins": 9,
+          "losses": 0,
+          "p": 0.001953125
+        },
+        {
+          "basis": "z",
+          "gains": [
+            -208,
+            -294,
+            -374,
+            0,
+            0,
+            -114,
+            -235,
+            -659,
+            -112,
+            -55,
+            0,
+            -575
+          ],
+          "wins": 0,
+          "losses": 9,
+          "p": 1.0
+        }
+      ],
+      "switches": 17,
+      "selected_layout_counts": [
+        100,
+        44
+      ],
+      "episodes": [
+        {
+          "file": "portfolio-1-00.json",
+          "sha256": "8e342db81b2808a9855c29da40def7311f9d1c7da3d7d68569686453c8041e51"
+        },
+        {
+          "file": "portfolio-1-01.json",
+          "sha256": "c768c8157ba005de42bb93bfee19c39acc32a28c93463851f449d88747c81ac3"
+        },
+        {
+          "file": "portfolio-1-02.json",
+          "sha256": "0971114f0f9820f4d05d9d2866bbf572d40af44592b4dc19ebdcbd80ad45160c"
+        },
+        {
+          "file": "portfolio-1-03.json",
+          "sha256": "8c04a9b626f0d65beec925fd4baa93bf7acbe68de7ab5f901e7a801acffa77e7"
+        },
+        {
+          "file": "portfolio-1-04.json",
+          "sha256": "f6e3081ee548dc0af3c98aaf8238810451a5f964bbbd4df39150743e3ca2fe02"
+        },
+        {
+          "file": "portfolio-1-05.json",
+          "sha256": "e7ba8cf0fe91e5d08a5298b210c129ab22c30b9ce48a61bfa989606375d809f7"
+        },
+        {
+          "file": "portfolio-1-06.json",
+          "sha256": "1c02ab6fcdff013b3ea9bdee5f0ea6438106b8995ce9a560d3b4916d9be6d626"
+        },
+        {
+          "file": "portfolio-1-07.json",
+          "sha256": "ec2905e375fce7619f697d06d1cf4f231be45358626bf323992b18a914474164"
+        },
+        {
+          "file": "portfolio-1-08.json",
+          "sha256": "e01b9108cce09d4387cf94c0feefac643ee3eea9d60e84d3425e67623708a152"
+        },
+        {
+          "file": "portfolio-1-09.json",
+          "sha256": "a607874c8bd2900c248a5350e481fcef2e27b4170ce818158925d90bad0bef7c"
+        },
+        {
+          "file": "portfolio-1-10.json",
+          "sha256": "bab30302207bb6d2144bc57fe0a7366c2d90820b05b579382feadbf55682cc73"
+        },
+        {
+          "file": "portfolio-1-11.json",
+          "sha256": "3b8fdc09556fdd19034e852136dc338322ae7f8922892966f197c9e45b3668d1"
+        }
+      ]
+    }
+  ],
+  "strict_admission": false
+}

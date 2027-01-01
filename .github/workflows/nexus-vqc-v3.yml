@@ -1,0 +1,41 @@
+name: NEXUS-QOS VQC factorized Clifford execution
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'axiom_loop/vqc/**'
+      - 'research/nexus-vqc/v3/**'
+      - '.github/workflows/nexus-vqc-v3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independent oracles, exact receipt replay and fresh benchmark
+        run: |
+          python -m pip install numpy==2.3.5 stim==1.16.0 qiskit==2.6.3 pytest
+          export PYTHONPATH="$PWD"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/factor_native.c -o "$RUNNER_TEMP/vqc_factor_native.so"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared research/nexus-vqc/v3/reference.c -o "$RUNNER_TEMP/vqc_factor_reference.so"
+          python -m pytest -q research/nexus-vqc/v3/test_factorized.py
+          python research/nexus-vqc/v3/verify_evidence.py
+          export VQC_FACTOR_NATIVE="$RUNNER_TEMP/vqc_factor_native.so"
+          python -m pytest -q research/nexus-vqc/v3/test_factorized.py
+          python research/nexus-vqc/v3/verify_evidence.py
+          python research/nexus-vqc/v3/benchmark.py --reference "$RUNNER_TEMP/vqc_factor_reference.so" --output "$RUNNER_TEMP/vqc-v3-fresh.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vqc-v3-fresh-cpu
+          path: ${{ runner.temp }}/vqc-v3-fresh.json

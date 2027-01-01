@@ -1,0 +1,72 @@
+[
+  {
+    "alphabet": 2,
+    "words": 250000,
+    "ms": {
+      "native_binary": 0.504933,
+      "native_prefix": 1.551567,
+      "native_default": 0.411843,
+      "numpy_reference": 1.268078,
+      "numpy_compare": 1.132172
+    },
+    "prefix_vs_binary": 0.3254342223055788,
+    "default_vs_best_numpy": 2.749037861515189,
+    "same_tape_sha256": "055e6d3cbe03f5455c41d278f59751c25b6679011f8909f8e3074195e5b21284"
+  },
+  {
+    "alphabet": 8,
+    "words": 250000,
+    "ms": {
+      "native_binary": 4.683122,
+      "native_prefix": 1.118491,
+      "native_default": 0.988976,
+      "numpy_reference": 4.428457,
+      "numpy_compare": 2.259719
+    },
+    "prefix_vs_binary": 4.187000163613297,
+    "default_vs_best_numpy": 2.2849078238501237,
+    "same_tape_sha256": "95537bc24f384f55da40fbeb2b1d9331f8a9a5665836374da7fa9eba0638e869"
+  },
+  {
+    "alphabet": 32,
+    "words": 250000,
+    "ms": {
+      "native_binary": 7.81916,
+      "native_prefix": 1.053444,
+      "native_default": 0.903827,
+      "numpy_reference": 8.788767,
+      "numpy_compare": 6.725516
+    },
+    "prefix_vs_binary": 7.422473335079985,
+    "default_vs_best_numpy": 7.441154114670174,
+    "same_tape_sha256": "884daa82602155aed17a824b65d051475bd2da6c20a96afcab1039b44a65c647"
+  },
+  {
+    "alphabet": 128,
+    "words": 250000,
+    "ms": {
+      "native_binary": 9.780928,
+      "native_prefix": 0.934934,
+      "native_default": 0.838919,
+      "numpy_reference": 11.069387,
+      "numpy_compare": 21.495983
+    },
+    "prefix_vs_binary": 10.461624029075848,
+    "default_vs_best_numpy": 13.194822146118995,
+    "same_tape_sha256": "4ea6007159e73c48cc7e0789358dce9fdb8bf2b953f6ea6ddfaebb2d670ce05c"
+  },
+  {
+    "alphabet": 256,
+    "words": 250000,
+    "ms": {
+      "native_binary": 12.202963,
+      "native_prefix": 1.427791,
+      "native_default": 1.236411,
+      "numpy_reference": 12.913838,
+      "numpy_compare": 45.860385
+    },
+    "prefix_vs_binary": 8.546743185802404,
+    "default_vs_best_numpy": 10.444615908464096,
+    "same_tape_sha256": "7494b6a5fadae83288586b0fed653fa94e741111e87691a341f850ee44bae94c"
+  }
+]

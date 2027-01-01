@@ -1,0 +1,49 @@
+{
+  "qiskit": "2.6.3",
+  "pytket": "2.18.6",
+  "remote": {
+    "NEXUS": 4,
+    "Qiskit_L3": 7,
+    "Qiskit_KMS": 13,
+    "TKET_CliffordSimp": 7
+  },
+  "maps": 168,
+  "local_unitary_verified": {
+    "NEXUS": {
+      "valid": 168,
+      "nonlocal_excluded": 0,
+      "cx": 752,
+      "matched_nexus_cx": 752,
+      "nexus_wins": 0,
+      "ties": 168,
+      "nexus_losses": 0
+    },
+    "Qiskit_L3": {
+      "valid": 168,
+      "nonlocal_excluded": 0,
+      "cx": 1139,
+      "matched_nexus_cx": 752,
+      "nexus_wins": 108,
+      "ties": 60,
+      "nexus_losses": 0
+    },
+    "Qiskit_KMS": {
+      "valid": 168,
+      "nonlocal_excluded": 0,
+      "cx": 1788,
+      "matched_nexus_cx": 752,
+      "nexus_wins": 167,
+      "ties": 1,
+      "nexus_losses": 0
+    },
+    "TKET_CliffordSimp": {
+      "valid": 168,
+      "nonlocal_excluded": 0,
+      "cx": 1231,
+      "matched_nexus_cx": 752,
+      "nexus_wins": 120,
+      "ties": 48,
+      "nexus_losses": 0
+    }
+  }
+}

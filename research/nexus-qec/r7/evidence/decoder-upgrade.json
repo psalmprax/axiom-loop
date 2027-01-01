@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "panel": "development",
+      "basis": "x",
+      "seed": 11937211,
+      "shots": 32768,
+      "independent_fault_alternatives": 13515,
+      "fallback_calls": 18618,
+      "unique_fallback_solved": 18487,
+      "fallback_invalid": 0,
+      "omitted_old_terms": 56,
+      "full_dem_columns": 2987,
+      "shared_census_cpu_ns": 587738970,
+      "old_total_cpu_ns": 982682697,
+      "new_total_cpu_ns": 2486892823,
+      "old_interval95": [
+        0.02501370051471247,
+        0.028537661971036854
+      ],
+      "new_interval95": [
+        0.011075269687369967,
+        0.01348744459919761
+      ],
+      "old_fails": 876,
+      "new_fails": 401,
+      "sample_sha256": "3d4bdf2c51355685343cfae51ea0bcedb1e52201cbda6baa0082fb6f8f7839b2",
+      "old_sha256": "c144a1922f7e8fc232a344268525b849a521c9d49e5344e0314d142d006bb6e7",
+      "new_sha256": "cdccd7a1e3d50b8a663ad95408a87c40ba30bb939688c1263eb5f07d17adc04b"
+    },
+    {
+      "panel": "development",
+      "basis": "z",
+      "seed": 11937212,
+      "shots": 32768,
+      "independent_fault_alternatives": 13515,
+      "fallback_calls": 18745,
+      "unique_fallback_solved": 18609,
+      "fallback_invalid": 0,
+      "omitted_old_terms": 56,
+      "full_dem_columns": 2981,
+      "shared_census_cpu_ns": 314075054,
+      "old_total_cpu_ns": 509633302,
+      "new_total_cpu_ns": 1871236563,
+      "old_interval95": [
+        0.024334318419791317,
+        0.02781337341074893
+      ],
+      "new_interval95": [
+        0.009220379567324495,
+        0.011436565545204676
+      ],
+      "old_fails": 853,
+      "new_fails": 337,
+      "sample_sha256": "d6548d0333a51ae59f1a655c001f7aaad103fa57d0575f5aa5ac1b38988fcf36",
+      "old_sha256": "06eea3202cfddf9df72ad1f1734dded7a9c639609f5f5a7aa99c36a8a765841b",
+      "new_sha256": "ac1afe96250594a515a9605d5fd1b0f72a637f178ad279f4207afb39d10200ca"
+    },
+    {
+      "panel": "confirmation",
+      "basis": "x",
+      "seed": 17310341,
+      "shots": 32768,
+      "independent_fault_alternatives": 13515,
+      "fallback_calls": 18640,
+      "unique_fallback_solved": 18525,
+      "fallback_invalid": 0,
+      "omitted_old_terms": 56,
+      "full_dem_columns": 2987,
+      "shared_census_cpu_ns": 316024301,
+      "old_total_cpu_ns": 509895627,
+      "new_total_cpu_ns": 1856626967,
+      "old_interval95": [
+        0.024216198380962384,
+        0.027687376869797657
+      ],
+      "new_interval95": [
+        0.011336784183912601,
+        0.013775181446119238
+      ],
+      "old_fails": 849,
+      "new_fails": 410,
+      "sample_sha256": "9fe95e0af3ed8b8a7e0abe29ee9c27e083db051d605a8afac2962a5fb8f31ba2",
+      "old_sha256": "e7baf310ec3bba461bc5053bcc27beb843af10d61ac062a3707117973b7a2279",
+      "new_sha256": "7a4bc1c457ce59d7c188f11259251f40b57a5b0148c0a8ba954598fb9df5ea3e"
+    },
+    {
+      "panel": "confirmation",
+      "basis": "z",
+      "seed": 17310342,
+      "shots": 32768,
+      "independent_fault_alternatives": 13515,
+      "fallback_calls": 18598,
+      "unique_fallback_solved": 18500,
+      "fallback_invalid": 0,
+      "omitted_old_terms": 56,
+      "full_dem_columns": 2981,
+      "shared_census_cpu_ns": 410463644,
+      "old_total_cpu_ns": 602937124,
+      "new_total_cpu_ns": 2634658235,
+      "old_interval95": [
+        0.02457058841042697,
+        0.02806533663008606
+      ],
+      "new_interval95": [
+        0.009220379567324495,
+        0.011436565545204676
+      ],
+      "old_fails": 861,
+      "new_fails": 337,
+      "sample_sha256": "954c776729643ca3f25e9920c5273be23dd868d0f1c97b93b01bd2c1450a91b3",
+      "old_sha256": "e3d907a5dd874c998f334f80e251b8a8591d6495670855730533f76d537e3021",
+      "new_sha256": "b79371bc06497424fccda683728b7db3382f021fe28654b3ce758ebaa7e7028f"
+    }
+  ],
+  "accuracy_candidate": true,
+  "pareto_admitted": false,
+  "scope": "matched DEM samples and exact independent single-fault lookup, CPU only"
+}

@@ -1,0 +1,96 @@
+{
+  "campaign_id": "f98df877d33d4c09769c70c07ba445105d7e71d52ca947d010db630be5d1b588",
+  "registry": {
+    "x13": {
+      "id": "r4-x13",
+      "mode": "fresh_basis_memory",
+      "noise": "independent_categorical_pauli_p001_gate_idle_reset_readout",
+      "distance": 13,
+      "basis": "x",
+      "rounds": 13,
+      "physical_qubits": 337,
+      "logical_capacity": 1,
+      "risk_upper": "547235837770383479201268195330401827252872109234980587910833407833909860674051/73850119142431045651105466307924522103700000000000000000000000000000000000000000",
+      "evidence_kind": "exact_model_bound",
+      "evidence_sha256": "bac92f4f9487eb465a39a1a6a93e9d11e3407fcd1c01b89c8b7ee070c33f4d73",
+      "source": "qos-nexus-qec-r4/circuit/block-x13.json"
+    },
+    "z13": {
+      "id": "r4-z13",
+      "mode": "fresh_basis_memory",
+      "noise": "independent_categorical_pauli_p001_gate_idle_reset_readout",
+      "distance": 13,
+      "basis": "z",
+      "rounds": 13,
+      "physical_qubits": 337,
+      "logical_capacity": 1,
+      "risk_upper": "136234199567574075869406379052643620225377906842493753490590954012741957027239/18462948924109074320442326671042275112450000000000000000000000000000000000000000",
+      "evidence_kind": "exact_model_bound",
+      "evidence_sha256": "3fcea9fdfc8b10e3dfb7fe84a549cad70db98a674b9031717c2957661710527e",
+      "source": "qos-nexus-qec-r4/circuit/block-z13.json"
+    },
+    "x31": {
+      "id": "r4-x31",
+      "mode": "fresh_basis_memory",
+      "noise": "independent_categorical_pauli_p001_gate_idle_reset_readout",
+      "distance": 31,
+      "basis": "x",
+      "rounds": 31,
+      "physical_qubits": 1921,
+      "logical_capacity": 1,
+      "risk_upper": "110188036426171578408316068480903771485096821695416546627787896620849809929/5210643843432860360261804075665198249730000000000000000000000000000000000000000",
+      "evidence_kind": "exact_model_bound",
+      "evidence_sha256": "a882f1229532c08782585e3956c20852a6d5c5720548569f8bb7732bf22ea8f8",
+      "source": "qos-nexus-qec-r4/circuit/two-triangle-x31.json"
+    }
+  },
+  "prior_both_basis_d13": {
+    "verified_model_union_upper": "1",
+    "uncapped_union_upper": "80657996766142812542538272947431286506799558093114268080253411251855245923060196541140065874179987166599325349218877/545396391106429691443327230155217406157854635072697811528149093312298571224426000000000000000000000000000000000",
+    "target": "1/100000000000000000000000",
+    "target_met": false,
+    "per_execution_equal_budget": "1/2000000000000000000000000000000",
+    "peak_modeled_physical_qubits": 3370000000,
+    "modeled_qubit_rounds": 87620000000,
+    "logical_basis_rounds": 260000000,
+    "components": [
+      {
+        "job": "X",
+        "certificate": "r4-x13",
+        "executions": 10000000,
+        "component_upper": "547235837770383479201268195330401827252872109234980587910833407833909860674051/7385011914243104565110546630792452210370000000000000000000000000000000000",
+        "evidence_sha256": "bac92f4f9487eb465a39a1a6a93e9d11e3407fcd1c01b89c8b7ee070c33f4d73"
+      },
+      {
+        "job": "Z",
+        "certificate": "r4-z13",
+        "executions": 10000000,
+        "component_upper": "136234199567574075869406379052643620225377906842493753490590954012741957027239/1846294892410907432044232667104227511245000000000000000000000000000000000",
+        "evidence_sha256": "3fcea9fdfc8b10e3dfb7fe84a549cad70db98a674b9031717c2957661710527e"
+      }
+    ],
+    "scope": "union of modeled fresh-basis terminal executions; no hardware claim; no live arbitrary-state gates"
+  },
+  "prior_d31_X_only": {
+    "verified_model_union_upper": "1",
+    "uncapped_union_upper": "110188036426171578408316068480903771485096821695416546627787896620849809929/521064384343286036026180407566519824973000000000000000000000000000000000",
+    "target": "1/100000000000000000000000",
+    "target_met": false,
+    "per_execution_equal_budget": "1/1000000000000000000000000000000",
+    "peak_modeled_physical_qubits": 19210000000,
+    "modeled_qubit_rounds": 595510000000,
+    "logical_basis_rounds": 310000000,
+    "components": [
+      {
+        "job": "X",
+        "certificate": "r4-x31",
+        "executions": 10000000,
+        "component_upper": "110188036426171578408316068480903771485096821695416546627787896620849809929/521064384343286036026180407566519824973000000000000000000000000000000000",
+        "evidence_sha256": "a882f1229532c08782585e3956c20852a6d5c5720548569f8bb7732bf22ea8f8"
+      }
+    ],
+    "scope": "union of modeled fresh-basis terminal executions; no hardware claim; no live arbitrary-state gates"
+  },
+  "target_equal_share_10M_2basis": "1/2000000000000000000000000000000",
+  "target_equal_share_10M_2basis_1000_executions": "1/2000000000000000000000000000000000"
+}

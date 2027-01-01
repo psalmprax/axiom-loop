@@ -1,0 +1,441 @@
+{
+  "scope": "historical device; synthetic regimes; guarded common layout",
+  "plan_sha256": "dfbaca276f03d063b3488845c6ccf20cece6b35521f60edf951fedd83503affb",
+  "screen": {
+    "ref_hot": [
+      0.3384871993865939,
+      0.323522869035869
+    ],
+    "screen": [
+      {
+        "name": "rot-1-0-0",
+        "projected": [
+          0.2743863854011769,
+          0.34955777106329244
+        ],
+        "full": [
+          0.22919009881193936,
+          0.24349366231712927
+        ]
+      },
+      {
+        "name": "rot-1-0-1",
+        "projected": [
+          0.35125888465101385,
+          0.3338306326329804
+        ],
+        "full": [
+          0.28701266729071473,
+          0.23983943674086605
+        ]
+      },
+      {
+        "name": "rot-3-0-0",
+        "projected": [
+          0.41131118027660185,
+          0.33197700379896267
+        ]
+      },
+      {
+        "name": "rot-3-0-1",
+        "projected": [
+          0.41171866779428756,
+          0.3561462020756337
+        ]
+      },
+      {
+        "name": "rot-5-0-0",
+        "projected": [
+          0.4079228288392316,
+          0.4075243710304821
+        ]
+      },
+      {
+        "name": "rot-5-0-1",
+        "projected": [
+          0.422606855887776,
+          0.44310011793832704
+        ]
+      },
+      {
+        "name": "rot-7-0-0",
+        "projected": [
+          0.3361470399806855,
+          0.3239393582090886
+        ],
+        "full": [
+          0.26754058354897825,
+          0.30681737111892393
+        ]
+      },
+      {
+        "name": "rot-7-0-1",
+        "projected": [
+          0.4062256590054342,
+          0.33610507964408876
+        ]
+      },
+      {
+        "name": "rot-9-0-0",
+        "projected": [
+          0.42654411021227906,
+          0.4278180941343534
+        ]
+      }
+    ],
+    "selected": "rot-1-0-0"
+  },
+  "layouts": [
+    {
+      "layout": 0,
+      "name": "rot-13-0-0",
+      "basis": "x",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 355,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "robust-0-x.qpy.xz",
+      "source": "robust-0-x.stim",
+      "compressed_sha256": "244e8cd798e75447f59b7adb3121d83a756f086572af45e14a358a89780aeba6",
+      "qpy_sha256": "ab645203a2e2d13c07370c7a5dc051f8fa33396b4bfb7877e5e276eb46335495",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+      "risk": [
+        0.25031097127175844,
+        0.33867828561664703,
+        0.2503109712717586,
+        0.29959459895696217
+      ]
+    },
+    {
+      "layout": 0,
+      "name": "rot-13-0-0",
+      "basis": "z",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 360,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "robust-0-z.qpy.xz",
+      "source": "robust-0-z.stim",
+      "compressed_sha256": "ba6c291cbe8125ca2f5dfecea30719b8cfafe07983be7bc8aa075eaa356964db",
+      "qpy_sha256": "af3da8085950bcf4590cb3e047ea1e394b547b0b904f77ddfa0a62654dc5068b",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+      "risk": [
+        0.23041535201373398,
+        0.3239741670302716,
+        0.2304153520137342,
+        0.288518328546972
+      ]
+    },
+    {
+      "layout": 1,
+      "name": "rot-1-0-0",
+      "basis": "x",
+      "resources": {
+        "ecr": 174,
+        "qubits": 17,
+        "duration_ns": 53710.22222222234,
+        "pulses": 366,
+        "overlap_ecr_fraction_sum": 65.30666666666666
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "robust-1-x.qpy.xz",
+      "source": "robust-1-x.stim",
+      "compressed_sha256": "c0db5af2d607f81fdace2cb83627347bdd724d129a697daab2de9a290f2abccd",
+      "qpy_sha256": "2df14621d9aac41510f729ecb036c00d8389d76fdc088363af5c2e00a5f85a3d",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+      "risk": [
+        0.2293416109802845,
+        0.2293416109802845,
+        0.3115117488224415,
+        0.284022743393903
+      ]
+    },
+    {
+      "layout": 1,
+      "name": "rot-1-0-0",
+      "basis": "z",
+      "resources": {
+        "ecr": 174,
+        "qubits": 17,
+        "duration_ns": 53710.22222222234,
+        "pulses": 371,
+        "overlap_ecr_fraction_sum": 65.30666666666666
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "binary": "robust-1-z.qpy.xz",
+      "source": "robust-1-z.stim",
+      "compressed_sha256": "ad4495cf7da7e0144d92b8c3833cf9698293640e9576495fba92fa0777322c60",
+      "qpy_sha256": "feb468205aa3742eeb51a4220f5fd4d48cb975422826e536b61d2b7f159c3811",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+      "risk": [
+        0.24360127477909388,
+        0.24360127477909388,
+        0.3331887660577908,
+        0.29533991308735685
+      ]
+    }
+  ],
+  "deviance_thresholds": [
+    2586.777235285327,
+    2834.4323690928445,
+    2871.7774060702895,
+    2944.9609302470217
+  ],
+  "panels": [
+    {
+      "panel": "matched",
+      "shots_per_basis": 589824,
+      "pilot_shots": 589824,
+      "counts": {
+        "fixed": [
+          160265,
+          150089
+        ],
+        "adaptive": [
+          145186,
+          149210
+        ],
+        "robust": [
+          153267,
+          144610
+        ]
+      },
+      "comparisons": [
+        {
+          "basis": "x",
+          "gains": [
+            0,
+            901,
+            871,
+            0,
+            0,
+            0,
+            2518,
+            924,
+            0,
+            440,
+            0,
+            1344
+          ],
+          "wins": 6,
+          "losses": 0,
+          "p": 0.015625
+        },
+        {
+          "basis": "z",
+          "gains": [
+            0,
+            634,
+            744,
+            0,
+            0,
+            0,
+            2078,
+            649,
+            0,
+            358,
+            0,
+            1016
+          ],
+          "wins": 6,
+          "losses": 0,
+          "p": 0.015625
+        }
+      ],
+      "switch_counts": {
+        "unguarded": 116,
+        "guarded": 16
+      },
+      "episodes": [
+        {
+          "file": "robust-0-00.json",
+          "sha256": "6928c04565cd5a089add5ce68b23d8b1279c2cc317b301aa775cc15b327be583"
+        },
+        {
+          "file": "robust-0-01.json",
+          "sha256": "bbb14ffb1d42b969ef76f6bb984cf3bec84cee1a11086ef99cf269f6558a06ca"
+        },
+        {
+          "file": "robust-0-02.json",
+          "sha256": "e002d748e7410e6a0f7d0783d140e26a8719ee57c627a60e3b22e31abae160b8"
+        },
+        {
+          "file": "robust-0-03.json",
+          "sha256": "5ce71987a47f86b86bb5db05afd7ad047ca04b5b7ac40e6da571faa9a73d3632"
+        },
+        {
+          "file": "robust-0-04.json",
+          "sha256": "53f834d862b66edcded2ccb1bcab8375443d8c13003336afead40195cc698c32"
+        },
+        {
+          "file": "robust-0-05.json",
+          "sha256": "ddeac57603808dd69cfd12959ec19068a3524dc5cc52260f627cd83d32ae9afe"
+        },
+        {
+          "file": "robust-0-06.json",
+          "sha256": "1a6f93b258ce84b173bd9c8f9196ddda44e70bd78f88058a175599cd4e4621f9"
+        },
+        {
+          "file": "robust-0-07.json",
+          "sha256": "3c6d218554e71257f6f5012174fead80842e01c325edaf41e8d195ec39173799"
+        },
+        {
+          "file": "robust-0-08.json",
+          "sha256": "6eb49d5a1b8a36234726f46472f79a3db162d8d1f949191576d215e418e281dd"
+        },
+        {
+          "file": "robust-0-09.json",
+          "sha256": "e01635d5686c25c566e7400da87759b95cb5fe0dc14c878ed258fabc3621ca50"
+        },
+        {
+          "file": "robust-0-10.json",
+          "sha256": "ec99a53204cb0cd703413d348e0ca895f093c51c62bbe061c795e9da9e99faff"
+        },
+        {
+          "file": "robust-0-11.json",
+          "sha256": "0af0a19d168e2e275aad1c485c7c8b39d9fed5a19bad7c5a243a9517b2c6619e"
+        }
+      ]
+    },
+    {
+      "panel": "transfer",
+      "shots_per_basis": 589824,
+      "pilot_shots": 589824,
+      "counts": {
+        "fixed": [
+          170712,
+          163089
+        ],
+        "adaptive": [
+          151826,
+          156270
+        ],
+        "robust": [
+          153722,
+          151677
+        ]
+      },
+      "comparisons": [
+        {
+          "basis": "x",
+          "gains": [
+            350,
+            2952,
+            0,
+            1860,
+            0,
+            1311,
+            670,
+            3845,
+            1966,
+            0,
+            2224,
+            1812
+          ],
+          "wins": 9,
+          "losses": 0,
+          "p": 0.001953125
+        },
+        {
+          "basis": "z",
+          "gains": [
+            199,
+            2063,
+            0,
+            1414,
+            0,
+            688,
+            586,
+            2538,
+            1211,
+            0,
+            1377,
+            1336
+          ],
+          "wins": 9,
+          "losses": 0,
+          "p": 0.001953125
+        }
+      ],
+      "switch_counts": {
+        "unguarded": 115,
+        "guarded": 45
+      },
+      "episodes": [
+        {
+          "file": "robust-1-00.json",
+          "sha256": "e32c743714b8184e96718170f1cb58d49178dbc6e6aa7d9d95db527714cd94db"
+        },
+        {
+          "file": "robust-1-01.json",
+          "sha256": "504b4d79016eadcd9760e886d66dc360f6a9330c9f5202e2a1060182f41d0080"
+        },
+        {
+          "file": "robust-1-02.json",
+          "sha256": "29b6699013a4862e8875131f1e4f6188877d1c45e514aab2bfa68c054944ec9a"
+        },
+        {
+          "file": "robust-1-03.json",
+          "sha256": "4611f8963f85f161b5c12d8a7e2387d530060485c54c6b28af8bbf7f2a94bd2d"
+        },
+        {
+          "file": "robust-1-04.json",
+          "sha256": "333f7c7467b81df6f0d5775e4d71eb66cd0c615448f9731bee0e2c838d936113"
+        },
+        {
+          "file": "robust-1-05.json",
+          "sha256": "641049498d1d67ecac4b399f07f40fc24b4df6fc27208986f4ac9a8a9da6cd4e"
+        },
+        {
+          "file": "robust-1-06.json",
+          "sha256": "962586eadc31c41ce4e73c190a07c8532207ebc9857f597d7e359fbb72b9b2fe"
+        },
+        {
+          "file": "robust-1-07.json",
+          "sha256": "1d23b3730744dab560b83362f33c0c21baaee652cf51c706ca999d9c20a943ca"
+        },
+        {
+          "file": "robust-1-08.json",
+          "sha256": "b18207f6ff3a1079f27bcd0f58d27429124c6f9baf072cd6fd5ebb06c239c4df"
+        },
+        {
+          "file": "robust-1-09.json",
+          "sha256": "36c7fcaea5d5df3efacd9b8cf3b12c7356ba170a59f2a0c96fb936a4c0b42083"
+        },
+        {
+          "file": "robust-1-10.json",
+          "sha256": "37a3b7eecdc077e953322aebd5b5cff370026d57e18a69e4410613047c69f4d6"
+        },
+        {
+          "file": "robust-1-11.json",
+          "sha256": "f9253774bee033ea662985e889e4ebd1ff9c57f8de24d1dfd90a90fef3712702"
+        }
+      ]
+    }
+  ],
+  "strict_admission": false
+}

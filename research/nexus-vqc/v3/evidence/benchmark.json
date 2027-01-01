@@ -1,0 +1,332 @@
+{
+  "schema": "nexus-vqc-v3-benchmark-1",
+  "scope": "independent repeated Clifford preparations, terminal measurement; not arbitrary entanglement or quantum advantage",
+  "seed": 20270101,
+  "repeats": 11,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "stim": "1.16.0",
+  "native_enabled": true,
+  "workloads": [
+    {
+      "workload": "ghz40",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 1,
+      "component_sizes": [
+        40
+      ],
+      "mode": "rank1",
+      "preparation_gates_per_copy": 40,
+      "compile_ms": 5.344356,
+      "stim_compile_ms": 0.038919,
+      "tape_only_ms": {
+        "adaptive_native": 0.111809,
+        "adaptive_numpy": 0.122385,
+        "direct_c": 1.219565,
+        "chunk_c": 0.173082
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 1.039112,
+        "adaptive_numpy": 0.945039,
+        "direct_c": 1.942669,
+        "chunk_c": 0.838038,
+        "compact_native": 0.245782,
+        "compact_reference": 0.153472,
+        "stim": 46.637869,
+        "calibrated": 0.320715
+      },
+      "speedup_vs_best_classical": 0.6244232694013394,
+      "compact_prepared_reference_compile_ms": 0.011478,
+      "calibration_method": "compact_native",
+      "calibration_ms": 16.724654,
+      "calibration_training_ms": {
+        "compact_numpy": 0.347356,
+        "full_numpy": 0.720801,
+        "compact_native": 0.159551,
+        "full_native": 0.714091
+      },
+      "calibrated_speedup_vs_best_classical": 0.478530782782221,
+      "compact_same_tape_sha256": "285489ca11c884a1233369f9cda7f993f994819de625309662c3e6bbe1ad44e3",
+      "compact_rng_bytes": 31250,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 16,
+      "lookup_bytes": 0,
+      "same_tape_sha256": "004b33d9d18c45fa236c6576e77a4ab5db8191093e8dca86075fc85d5e29ef09",
+      "stim_sha256": "c0c64219fdab0a3ed32add3b3e6b343d2aae2f88db4ab2eea736a6115ea4b68c",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 39,
+      "max_marginal_absolute_deviation": 0.0009799999999999809
+    },
+    {
+      "workload": "graph40_z",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 40,
+      "component_sizes": [
+        40
+      ],
+      "mode": "identity",
+      "preparation_gates_per_copy": 79,
+      "compile_ms": 6.918572,
+      "stim_compile_ms": 0.040832,
+      "tape_only_ms": {
+        "adaptive_native": 0.067462,
+        "adaptive_numpy": 0.078018,
+        "direct_c": 4.183509,
+        "chunk_c": 0.686889
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 0.900913,
+        "adaptive_numpy": 0.956998,
+        "direct_c": 5.420101,
+        "chunk_c": 1.634453,
+        "compact_native": 0.941764,
+        "compact_reference": 1.312726,
+        "stim": 42.117681,
+        "calibrated": 1.030079
+      },
+      "speedup_vs_best_classical": 1.3939012321558266,
+      "compact_prepared_reference_compile_ms": 0.020531,
+      "calibration_method": "compact_native",
+      "calibration_ms": 24.681782,
+      "calibration_training_ms": {
+        "compact_numpy": 0.956337,
+        "full_numpy": 1.031841,
+        "compact_native": 0.843055,
+        "full_native": 0.940473
+      },
+      "calibrated_speedup_vs_best_classical": 1.274393517390414,
+      "compact_same_tape_sha256": "ae0dabf73a7f680605cf2a450227dc04add3f7ade3aab4c8c1fab37e1588fe59",
+      "compact_rng_bytes": 2000000,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 328,
+      "lookup_bytes": 0,
+      "same_tape_sha256": "ae0dabf73a7f680605cf2a450227dc04add3f7ade3aab4c8c1fab37e1588fe59",
+      "stim_sha256": "431ecca769d2c79177bbcee3ad97b64773aa0467c5c54ee16956127d6217660e",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 0,
+      "max_marginal_absolute_deviation": 0.0029559999999999587
+    },
+    {
+      "workload": "graph40_x",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 40,
+      "component_sizes": [
+        40
+      ],
+      "mode": "identity",
+      "preparation_gates_per_copy": 79,
+      "compile_ms": 6.806208,
+      "stim_compile_ms": 0.043996,
+      "tape_only_ms": {
+        "adaptive_native": 0.076586,
+        "adaptive_numpy": 0.099511,
+        "direct_c": 5.063621,
+        "chunk_c": 1.649736
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 0.748362,
+        "adaptive_numpy": 0.836025,
+        "direct_c": 6.118067,
+        "chunk_c": 1.295159,
+        "compact_native": 0.945331,
+        "compact_reference": 1.079744,
+        "stim": 44.865729,
+        "calibrated": 0.805259
+      },
+      "speedup_vs_best_classical": 1.1421861760589678,
+      "compact_prepared_reference_compile_ms": 0.013891,
+      "calibration_method": "compact_native",
+      "calibration_ms": 19.058895,
+      "calibration_training_ms": {
+        "compact_numpy": 0.684145,
+        "full_numpy": 0.668302,
+        "compact_native": 0.638547,
+        "full_native": 0.717555
+      },
+      "calibrated_speedup_vs_best_classical": 1.3408654855145985,
+      "compact_same_tape_sha256": "ae0dabf73a7f680605cf2a450227dc04add3f7ade3aab4c8c1fab37e1588fe59",
+      "compact_rng_bytes": 2000000,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 328,
+      "lookup_bytes": 0,
+      "same_tape_sha256": "ae0dabf73a7f680605cf2a450227dc04add3f7ade3aab4c8c1fab37e1588fe59",
+      "stim_sha256": "8b6eec92babcfc8bbea7aa928dbdf642420d519dd13bee256b9c43a34f84e8ba",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 0,
+      "max_marginal_absolute_deviation": 0.0025720000000000187
+    },
+    {
+      "workload": "rank8_entangled",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 8,
+      "component_sizes": [
+        40
+      ],
+      "mode": "lookup",
+      "preparation_gates_per_copy": 102,
+      "compile_ms": 3.814882,
+      "stim_compile_ms": 0.039419,
+      "tape_only_ms": {
+        "adaptive_native": 0.132951,
+        "adaptive_numpy": 0.530182,
+        "direct_c": 1.948427,
+        "chunk_c": 0.149706
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 1.221478,
+        "adaptive_numpy": 1.8173,
+        "direct_c": 3.36478,
+        "chunk_c": 1.074976,
+        "compact_native": 0.543362,
+        "compact_reference": 0.473757,
+        "stim": 43.468485,
+        "calibrated": 0.649783
+      },
+      "speedup_vs_best_classical": 0.8718993967189461,
+      "compact_prepared_reference_compile_ms": 0.236478,
+      "calibration_method": "compact_native",
+      "calibration_ms": 54.480275,
+      "calibration_training_ms": {
+        "compact_numpy": 2.495776,
+        "full_numpy": 2.583418,
+        "compact_native": 1.087856,
+        "full_native": 1.858802
+      },
+      "calibrated_speedup_vs_best_classical": 0.729100330418001,
+      "compact_same_tape_sha256": "fb56571b35bd5b2c70423cd25575652c4a6562c55e728b4abdff50ae2b139b22",
+      "compact_rng_bytes": 250000,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 72,
+      "lookup_bytes": 2048,
+      "same_tape_sha256": "7e1fd1205994cdb7d2ee1b6f30200f2c0b1d3c6884aa826e4077c42ff53469fa",
+      "stim_sha256": "8b8bd6e4bbaafdc56ac8f2c132cb087c449308358d868ed8a5cbdcefb1be8b45",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 32,
+      "max_marginal_absolute_deviation": 0.0031440000000000357
+    },
+    {
+      "workload": "rank24_entangled",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 24,
+      "component_sizes": [
+        40
+      ],
+      "mode": "chunk",
+      "preparation_gates_per_copy": 164,
+      "compile_ms": 4.929338,
+      "stim_compile_ms": 0.044267,
+      "tape_only_ms": {
+        "adaptive_native": 0.549151,
+        "adaptive_numpy": 2.961761,
+        "direct_c": 3.581159,
+        "chunk_c": 0.310159
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 2.549797,
+        "adaptive_numpy": 6.071186,
+        "direct_c": 5.698862,
+        "chunk_c": 1.185724,
+        "compact_native": 1.116359,
+        "compact_reference": 1.939755,
+        "stim": 53.055539,
+        "calibrated": 1.376833
+      },
+      "speedup_vs_best_classical": 1.0621350300396197,
+      "compact_prepared_reference_compile_ms": 1.372116,
+      "calibration_method": "compact_native",
+      "calibration_ms": 78.144349,
+      "calibration_training_ms": {
+        "compact_numpy": 5.082861,
+        "full_numpy": 4.139182,
+        "compact_native": 1.722957,
+        "full_native": 1.844551
+      },
+      "calibrated_speedup_vs_best_classical": 0.8611966738159239,
+      "compact_same_tape_sha256": "b0b5fd41768fe17a06fc1d1242ec776ff4f53834cb63e030787b276f019fb793",
+      "compact_rng_bytes": 1000000,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 200,
+      "lookup_bytes": 6144,
+      "same_tape_sha256": "34e4fc0577f25b2fe1c600fde463885f346e872f3cfa39554d1acb17b0eba6e2",
+      "stim_sha256": "e5c23f74c0f78b27601b32d70d0f1b6e5e7b539a420ec802504e72cb45861934",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 16,
+      "max_marginal_absolute_deviation": 0.0029559999999999587
+    },
+    {
+      "workload": "eight_ghz5",
+      "slots": 10000000,
+      "width": 40,
+      "copies": 250000,
+      "rank": 8,
+      "component_sizes": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "mode": "lookup",
+      "preparation_gates_per_copy": 40,
+      "compile_ms": 1.993186,
+      "stim_compile_ms": 0.064077,
+      "tape_only_ms": {
+        "adaptive_native": 0.151198,
+        "adaptive_numpy": 1.551437,
+        "direct_c": 2.616979,
+        "chunk_c": 0.163578
+      },
+      "rng_inclusive_ms": {
+        "adaptive_native": 0.852199,
+        "adaptive_numpy": 1.636967,
+        "direct_c": 3.022153,
+        "chunk_c": 0.977179,
+        "compact_native": 0.46878,
+        "compact_reference": 0.486176,
+        "stim": 40.045888,
+        "calibrated": 0.545275
+      },
+      "speedup_vs_best_classical": 1.037109091684799,
+      "compact_prepared_reference_compile_ms": 0.227014,
+      "calibration_method": "compact_native",
+      "calibration_ms": 24.195716,
+      "calibration_training_ms": {
+        "compact_numpy": 1.051481,
+        "full_numpy": 1.313237,
+        "compact_native": 0.429921,
+        "full_native": 0.853902
+      },
+      "calibrated_speedup_vs_best_classical": 0.8916161569850076,
+      "compact_same_tape_sha256": "44de1ac114b676b32d4a92563ec9ea20e52cae0a4f5ff7b55430e93abb36bacf",
+      "compact_rng_bytes": 250000,
+      "materialized_output_bytes": 2000000,
+      "canonical_generator_payload_bytes": 680,
+      "affine_payload_bytes": 72,
+      "lookup_bytes": 2048,
+      "same_tape_sha256": "cde9523d8459c85ed06add8aedabea551e119244d7cc9d685ecc7a0c7dff6189",
+      "stim_sha256": "494445aa13a6f672c16f4a1fabffea715c1d18591221bf8707f2a3471b6d8f46",
+      "verified_stabilizer_generators": 40,
+      "verified_constraints": 32,
+      "max_marginal_absolute_deviation": 0.0031440000000000357
+    }
+  ]
+}

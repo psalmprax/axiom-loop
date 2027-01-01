@@ -1,0 +1,168 @@
+{
+  "passed": true,
+  "actual_checkpoint_receipt_sha256": "9546a685f4df3fd4af255c2c5ef25951ee2a61a9611df8142320d7adb62bb962",
+  "retained_anchor": "8ff5daf3ec3bc53aa002abf8949a30d2e121cc7001549815166ffffeb3a230c5",
+  "fresh_replay": [
+    {
+      "config": {
+        "d": 5,
+        "kind": "planar_pair",
+        "rounds": 8,
+        "shots": 16000
+      },
+      "geometry": {
+        "distance": [
+          5,
+          5
+        ],
+        "logical": 2,
+        "physical_per_lane": 49
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1280,
+        "idle_tick_locations": 926,
+        "logical_lanes": 2,
+        "physical_per_logical": 49,
+        "physical_qubits": 98,
+        "readout_locations": 434,
+        "reset_locations": 482,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 128000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 9,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 726,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 7,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 764,
+          "actual_samples_replayed": 32000,
+          "raw_hashes_match": true
+        }
+      ],
+      "candidate_id": "7953b5857f38ab14be50685192cbd46e552bf7fe13b8d39481a408871b9c3a80",
+      "seed": 202701039901,
+      "artifact_sha256": "32c8bad51f81779542cec7575459978a0b3fa2c18fb018e52df5127dde094916",
+      "admitted": false
+    },
+    {
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 5,
+        "shots": 16000,
+        "w": 26
+      },
+      "geometry": {
+        "w": 26,
+        "h": 1,
+        "s": 5,
+        "data": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "logical": 2,
+        "distance": [
+          5,
+          5
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "actual_samples_replayed": 64000,
+      "rows": [
+        {
+          "basis": "x",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 2,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "x",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 433,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.001",
+          "shots": 16000,
+          "fails": 2,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        },
+        {
+          "basis": "z",
+          "p": "0.005",
+          "shots": 16000,
+          "fails": 405,
+          "actual_samples_replayed": 16000,
+          "raw_hashes_match": true
+        }
+      ],
+      "candidate_id": "89b898693893d4d2786e826745d8160b32443136251ffd60822fe45d395b6d30",
+      "seed": 202701039901,
+      "artifact_sha256": "f383aba50fff79a135cd6c6c2f534ed659d1b0836e42590e88e317739073b964",
+      "admitted": true
+    }
+  ],
+  "actual_fresh_physical_block_samples": 192000,
+  "isolated_cli_resume_exit_code": 0,
+  "prior_completed_evaluations": 8,
+  "resumed_completed_evaluations": 8,
+  "prior_attempts": 8,
+  "resumed_attempts": 8,
+  "checkpoint_unchanged": true,
+  "scope": "Actual fresh holdout baseline and admitted twisted periodic candidate independently reconstructed and same-seed software replayed, raw hashes verified. Isolated copy of frozen checkpoint resumed with retained digest; no duplicate evaluation. No new hardware or ultra-rare target claim."
+}

@@ -1,0 +1,804 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "artifacts": {
+        "geometry-evidence.json": "543e44c1213ffeebd3972cb5bb5778d7e23941755d3314872e3856048e6642ac"
+      },
+      "config": {
+        "d": 5,
+        "kind": "planar_pair",
+        "rounds": 8,
+        "shots": 32000
+      },
+      "distance": 5,
+      "empirical_error": {
+        "fails": 2923,
+        "shots": 128000
+      },
+      "geometry_certificate": {
+        "distance": [
+          5,
+          5
+        ],
+        "logical_lanes": 2,
+        "physical_per_lane": 49
+      },
+      "local_hashes": {
+        "adapter.py": "6999a0c892b3c17cd611bd9d89c50413423b6e91cd4d2355208ad6c7dc901f9e",
+        "lattice.py": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87"
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1280,
+        "idle_tick_locations": 926,
+        "logical_lanes": 2,
+        "physical_per_logical": 49,
+        "physical_qubits": 98,
+        "readout_locations": 434,
+        "reset_locations": 482,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "b827e4f21c8b9b6c62480612998416548e97ab61d364489560a40b1e6818e4b7",
+          "dem_sha256": "0715f5a6c31a7f9682fcffff2803f9c97fa204720abdf2effcd6ed4c1fc0e1a1",
+          "fails": 8,
+          "lane_fails": [
+            2,
+            6
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "98bf1a3a12a44ba67945a498024f54bd26fb7ce1cf86459649899d961af644f3",
+              "prediction_sha256": "a97ba2339f4933f28441326ec2e691bc7141bce7223a1458df2dad97ed956ff0",
+              "seed": 777606,
+              "syndrome_sha256": "fe3b90a4af41df9fde7f23df4baf7ca94a7a4df192136090ed509b40dc03389d"
+            },
+            {
+              "observation_sha256": "ead041c10335b55c5879a3544574b9010c211be10979071e3c2196d4c7dc8346",
+              "prediction_sha256": "86d00bc7f8a3b5520d9f38c482d1e1280c25bdcf7bf7c4518aa1dd2e6c27d25c",
+              "seed": 781607,
+              "syndrome_sha256": "aced6a5c0a2239fd3d5129c4b90376e52f72233ee2c1284f16fc30cc17533aba"
+            }
+          ]
+        },
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "175d04e993635f6053103cc229ec9f372ae1f60d3f1de3650a94e85a4877ef0e",
+          "dem_sha256": "8ef01a0074a7e98a5e74f7f3649d0ffae193e5293e2719a3b9c9803edda50bde",
+          "fails": 1489,
+          "lane_fails": [
+            746,
+            754
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "94f4f4f0506f002eb26c992a6aa9c98d6cbe6282d1fc6825efc5961a458a74f4",
+              "prediction_sha256": "97fe6eac24795b6706666856c75918736da964731e27cf38adec2dec2f1e4edf",
+              "seed": 779609,
+              "syndrome_sha256": "a28e9f68004b7cd5169bed6170dda6a965c8f0ce51a90c5059d7baba08e1c845"
+            },
+            {
+              "observation_sha256": "c5ae2bfe26ac580126b53082a69acfa07f33f4c1210e734a0470802b5cf4b947",
+              "prediction_sha256": "942126ef8d7dda30dc77c0495a539d667f9d5640cd78cd82ca6c9612b608cbd1",
+              "seed": 783610,
+              "syndrome_sha256": "6fddf052e316dfbb5d62912e6c61f9de3ce92236aaf0c5f31ef796171f0d5386"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "6f900aab374efc17bef9da271b03d3ac1ecafe14ceffd34ae325d80fe8f2ea4d",
+          "dem_sha256": "a9b8905cfd5497e4868447f37c8c2ecb8879ce250c48a0ce80db3e4c45a5bfc2",
+          "fails": 16,
+          "lane_fails": [
+            9,
+            7
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "647ae289679ce1baeb3f4dec855f1b5f4f24a5115401927934a71544441e9c63",
+              "prediction_sha256": "8aaaf850bbceb0541a3e94f406fefc0416d291a0d9188c2b6a4f76d7b8747d72",
+              "seed": 778615,
+              "syndrome_sha256": "59a00c831943816b33a3923bfaa9d3cfa99d082412c6bdfc3f0e9902c9994acd"
+            },
+            {
+              "observation_sha256": "f370c00f9b03b2b9fd31b1f716f74b0e8bbfee6d466b6725c27a2f9bfc63d3cc",
+              "prediction_sha256": "6226b25f7a83bce48c1b9108d24eba2f7ffc6296bc574bda06b6c4b45411ad17",
+              "seed": 782616,
+              "syndrome_sha256": "6a74cc7624606de466ca3f759e15a47cf33c6f9af001ed06c956162af525b735"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "cd2c7e47a26ffda804c2e1f201e02cd6c481ae54c45e30cab308f0a8e3376b4b",
+          "dem_sha256": "3996d9605b891983a8c3c568f84a4fdca06467179d607896b0d89c9a0564d177",
+          "fails": 1410,
+          "lane_fails": [
+            711,
+            713
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "eb9750560cbbddeac7e2e136dcf6d62b9dd229074835280a7c19cb54f08130e1",
+              "prediction_sha256": "bbb2c8231df0f7c8b95dc1498b22cc0491ab49552af68068f4a2b28ba23ffdae",
+              "seed": 780618,
+              "syndrome_sha256": "2feff3223efe7b5bacdf778789641528a6f4d50d7cce6e6e5f4a08b1204b5b17"
+            },
+            {
+              "observation_sha256": "fae2667007b99f5ded795219147d190ff185e19ea6279d3e529129a000458676",
+              "prediction_sha256": "9ce69ccd12e94f6d844ed866c213cc11bda805a4c308798f85e69d413d3d2e4a",
+              "seed": 784619,
+              "syndrome_sha256": "0ab38cb41bf6a1a33653ef21a969ab01e5c6ef80b62d2f20eca4ede02d84eab4"
+            }
+          ]
+        }
+      ],
+      "scope": "two logical lanes, 8 repeated categorical Pauli-noisy circuit rounds, native X reset/readout, separate X/Z terminal bases and p=.001/.005, ordinary periodic connectivity or two independent planar blocks; correlated PyMatching; empirical only",
+      "seed": 777606,
+      "source_pins": {
+        "qos-nexus-qec-r5/core/joint.py": "be6aaa2c6355520be8fdd0644f6adab2ed7d1b5b9f44895cd8bdeefe0c633d44",
+        "qos-nexus-qec-r5/extraction/schedule.py": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a"
+      },
+      "strata": {
+        "x_p001": {
+          "fails": 8,
+          "shots": 32000
+        },
+        "x_p005": {
+          "fails": 1489,
+          "shots": 32000
+        },
+        "z_p001": {
+          "fails": 16,
+          "shots": 32000
+        },
+        "z_p005": {
+          "fails": 1410,
+          "shots": 32000
+        }
+      }
+    },
+    {
+      "artifacts": {
+        "geometry-evidence.json": "990d1f4c48269b1139d3f18b7fa4d448a4f3fef72e5603cbb09ce050f025ec29"
+      },
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 5,
+        "shots": 32000,
+        "w": 26
+      },
+      "distance": 5,
+      "empirical_error": {
+        "fails": 1692,
+        "shots": 128000
+      },
+      "geometry_certificate": {
+        "checks": [
+          [
+            6291459,
+            25165836,
+            33554481,
+            198,
+            792,
+            3168,
+            12672,
+            50688,
+            202752,
+            811008,
+            3244032,
+            12976128,
+            51904512
+          ],
+          [
+            12582918,
+            50331672,
+            99,
+            396,
+            1584,
+            6336,
+            25344,
+            101376,
+            405504,
+            1622016,
+            6488064,
+            25952256,
+            36700161
+          ]
+        ],
+        "data": 26,
+        "distance": [
+          5,
+          5
+        ],
+        "h": 1,
+        "k": 2,
+        "logical_masks": [
+          [
+            65011712,
+            67108863
+          ],
+          [
+            62914561,
+            67108863
+          ]
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "physical": 52,
+        "physical_per_lane": 26,
+        "rank": [
+          12,
+          12
+        ],
+        "s": 5,
+        "w": 26
+      },
+      "local_hashes": {
+        "adapter.py": "6999a0c892b3c17cd611bd9d89c50413423b6e91cd4d2355208ad6c7dc901f9e",
+        "lattice.py": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87"
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 832,
+        "idle_tick_locations": 182,
+        "logical_lanes": 2,
+        "physical_per_logical": 26,
+        "physical_qubits": 52,
+        "readout_locations": 234,
+        "reset_locations": 260,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "158000047b94c77d62975d15967073b4ebeed25b9146b92d8c5b013fd059fffa",
+          "dem_sha256": "494e9b21593633baaa15291b2205bdedcd58f16e0f16126ca32f8c2c46acd8b7",
+          "fails": 7,
+          "lane_fails": [
+            6,
+            7
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "4136943e55c5bfd81c1634de5dffae4a5a7117b60ca0711d46814c4a4bd5516a",
+              "prediction_sha256": "64d909d526cda66c588500f7f0ab3ef52eabf37351a3149977f9eb1952e15c8d",
+              "seed": 777606,
+              "syndrome_sha256": "3f65e09bb9e695088cbd01b63e8e7311ccdd8c122c6fc15a3476c86fd4643506"
+            }
+          ]
+        },
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "57d8af14a4ce517f04b79415238420c625e60ef20152d06f86ec5b9c4faf49b6",
+          "dem_sha256": "96250e22d595715f36221736260fb648ed1c749e18ecc5e94bb3713a33fa620c",
+          "fails": 860,
+          "lane_fails": [
+            588,
+            783
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "fab7dc145a579d20a126531cb12bb6d85492508b73185c286e37158f52dc1ff3",
+              "prediction_sha256": "77e728a389abc15bb72a528b6afbb37e8df85d58c87d2f700bac4aa0421183db",
+              "seed": 779609,
+              "syndrome_sha256": "8398f87988adb0cab57f7997de43575ae2686f8e85893597ec189b24c0c50e73"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "3fc864184946037c7b6a8f6c0bb7a29dcdfa7c5b12d76f6b6c885e7284337c4e",
+          "dem_sha256": "889f3913d2b19e2d2e2402ad8dfb0e4734e352a9816c2358bb2b5a380882c2c4",
+          "fails": 8,
+          "lane_fails": [
+            6,
+            7
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "c8000e13af1ab9de5895a967a76ee4969a8449dafac9fcb8c549c0a96d09cec0",
+              "prediction_sha256": "1ce013f73da88b9519bc6d8ed1cd4dce5e299f74110ce32f6909d91fa46a2c44",
+              "seed": 778615,
+              "syndrome_sha256": "fe7d1601f4d80da087b62f2de85f84b771ff76c8a872d52b544f43ac8537b483"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 5,
+          "circuit_sha256": "47e56366d914816b265715a5242d65dfd8ce2c5a68eeb093922add8d00aa7dcb",
+          "dem_sha256": "a5be52071a56be3813a17c06ca2c1629cec8355d1a2b679fe50ea5faa9286704",
+          "fails": 817,
+          "lane_fails": [
+            487,
+            701
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "ccd838637175a9525d82551dfaedb52f2d5066bb2cc20ff1018f4335d1340354",
+              "prediction_sha256": "45d22fbdf9ee9c0bf41e1a846e69800b78f49da09d75335d4a8fca6dc0cfbfd3",
+              "seed": 780618,
+              "syndrome_sha256": "9aae62516b3836709d3a448af6ea4f0998704a18a9b6e92950e3455834db8948"
+            }
+          ]
+        }
+      ],
+      "scope": "two logical lanes, 8 repeated categorical Pauli-noisy circuit rounds, native X reset/readout, separate X/Z terminal bases and p=.001/.005, ordinary periodic connectivity or two independent planar blocks; correlated PyMatching; empirical only",
+      "seed": 777606,
+      "source_pins": {
+        "qos-nexus-qec-r5/core/joint.py": "be6aaa2c6355520be8fdd0644f6adab2ed7d1b5b9f44895cd8bdeefe0c633d44",
+        "qos-nexus-qec-r5/extraction/schedule.py": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a"
+      },
+      "strata": {
+        "x_p001": {
+          "fails": 7,
+          "shots": 32000
+        },
+        "x_p005": {
+          "fails": 860,
+          "shots": 32000
+        },
+        "z_p001": {
+          "fails": 8,
+          "shots": 32000
+        },
+        "z_p005": {
+          "fails": 817,
+          "shots": 32000
+        }
+      }
+    },
+    {
+      "artifacts": {
+        "geometry-evidence.json": "bef2c971fffd6a5574fe3a89197d0ddf7f70354a19da06bf1e6913eac8a69450"
+      },
+      "config": {
+        "d": 7,
+        "kind": "planar_pair",
+        "rounds": 8,
+        "shots": 32000
+      },
+      "distance": 7,
+      "empirical_error": {
+        "fails": 1140,
+        "shots": 128000
+      },
+      "geometry_certificate": {
+        "distance": [
+          7,
+          7
+        ],
+        "logical_lanes": 2,
+        "physical_per_lane": 97
+      },
+      "local_hashes": {
+        "adapter.py": "6999a0c892b3c17cd611bd9d89c50413423b6e91cd4d2355208ad6c7dc901f9e",
+        "lattice.py": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87"
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 2688,
+        "idle_tick_locations": 1518,
+        "logical_lanes": 2,
+        "physical_per_logical": 97,
+        "physical_qubits": 194,
+        "readout_locations": 866,
+        "reset_locations": 962,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "b14b416d0f25c91de0085409f61db56337059a8f97e28caece45ba9b126eba3a",
+          "dem_sha256": "5d7deca704787261d577f22ee875e6095c81ffc0e4587a2ac62ace3b4575cd84",
+          "fails": 0,
+          "lane_fails": [
+            0,
+            0
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "788f4805e29e276cb9f6a817acdc815f271cf27adeaf38d8b63fab817fe162e9",
+              "prediction_sha256": "788f4805e29e276cb9f6a817acdc815f271cf27adeaf38d8b63fab817fe162e9",
+              "seed": 777606,
+              "syndrome_sha256": "57830e434b5fd1e8742e5817458306dd6591afd613a215aa60a6c34b54d02903"
+            },
+            {
+              "observation_sha256": "25f929e3330c066141c6cfeb2c7599886bcc2b6d3c63d5bf093d04df04e7d25f",
+              "prediction_sha256": "25f929e3330c066141c6cfeb2c7599886bcc2b6d3c63d5bf093d04df04e7d25f",
+              "seed": 781607,
+              "syndrome_sha256": "559ef5197b7b59b9941d6243ba09aa308cd67ab718760453e6b39ed7781626fd"
+            }
+          ]
+        },
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "d284ae64393cb43ccd6d834c34e21385fc622a600fb2b9f6bd4ccff839c860ae",
+          "dem_sha256": "1d51f91c9b95e6a9fb91c65cd7ad566ebdf57fcd1a1c02e5f449213395e4b3d8",
+          "fails": 603,
+          "lane_fails": [
+            314,
+            294
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "83193849f62557ef01faac884fbecc528be24319fb6af7df38a7afcd71f54091",
+              "prediction_sha256": "a10898ce2b2c0e962c4514b788e16b8f1ae606e938cf58e75757943ceebf78f9",
+              "seed": 779609,
+              "syndrome_sha256": "dd23c4e8f7b62da0f21224db65c78f5f8caca530d19290913f409f975f508220"
+            },
+            {
+              "observation_sha256": "452337e4bab2b3be770bf6852df1e1e6352912929cb6490e44bdf2a09cee8b1d",
+              "prediction_sha256": "acc6ad1f42fd5f54a24cec859f33105a802f02057b56709fe65d65307e1eca88",
+              "seed": 783610,
+              "syndrome_sha256": "eb5d117b52389697f764be40816dad9d11dc0a121db737923a158a03d932a666"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "d9cd702f1b6c13765bfd4539c1b7f445abb0bdf5b32e5a163d18a8020923dd75",
+          "dem_sha256": "edbf51e17fd01c78c22a813dfbbfdf394330484e480acc7bba83211962733a0c",
+          "fails": 0,
+          "lane_fails": [
+            0,
+            0
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "a46828d417ff899b208514f219e99292ca58fd2d1db3bb52e7d77fb130ac4a75",
+              "prediction_sha256": "a46828d417ff899b208514f219e99292ca58fd2d1db3bb52e7d77fb130ac4a75",
+              "seed": 778615,
+              "syndrome_sha256": "99ce5673eda64c1f7d747365266e2897d73974b32069f0c5ee19825f8c237d8c"
+            },
+            {
+              "observation_sha256": "4439dca9727354fe229f125402471878d2e0b0d9df4f62b76f8183dba49b2ae8",
+              "prediction_sha256": "4439dca9727354fe229f125402471878d2e0b0d9df4f62b76f8183dba49b2ae8",
+              "seed": 782616,
+              "syndrome_sha256": "925c2326df92caf3ce7b2779da878a1437dab0da7dab1cd51192e9b9db5aee51"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "7daac64f8d132969451ba107b4b8ca9dfe65f4983f006a38dfc1f2d4b91583f4",
+          "dem_sha256": "acd8f039843d8eaee978bdfd31bd0c7d198583965c757a3a616b77292c0692f4",
+          "fails": 537,
+          "lane_fails": [
+            265,
+            272
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "5796218d58fa0c1ac90d93d2f3470385c169d73ad28891c2466626c672bfc445",
+              "prediction_sha256": "29aabda13c93338f772ece0ccda9e88432ba8f6b671d33d023c2809b074fc9b4",
+              "seed": 780618,
+              "syndrome_sha256": "aa3177376505b392244cae580fef1c3c02031207b0649d2b836309481f63011b"
+            },
+            {
+              "observation_sha256": "b83bf35535f440d5378c0908425a608c9ee16438342e2228382f7f363668ba51",
+              "prediction_sha256": "b47565c3749c3ae01d14c14d7e59136a70635294ba26a5ef1485841baf5fafa6",
+              "seed": 784619,
+              "syndrome_sha256": "e3115a79f304e926cbaf963169e3c7e81ff396f46ccd50e32eb5b72527f01cc0"
+            }
+          ]
+        }
+      ],
+      "scope": "two logical lanes, 8 repeated categorical Pauli-noisy circuit rounds, native X reset/readout, separate X/Z terminal bases and p=.001/.005, ordinary periodic connectivity or two independent planar blocks; correlated PyMatching; empirical only",
+      "seed": 777606,
+      "source_pins": {
+        "qos-nexus-qec-r5/core/joint.py": "be6aaa2c6355520be8fdd0644f6adab2ed7d1b5b9f44895cd8bdeefe0c633d44",
+        "qos-nexus-qec-r5/extraction/schedule.py": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a"
+      },
+      "strata": {
+        "x_p001": {
+          "fails": 0,
+          "shots": 32000
+        },
+        "x_p005": {
+          "fails": 603,
+          "shots": 32000
+        },
+        "z_p001": {
+          "fails": 0,
+          "shots": 32000
+        },
+        "z_p005": {
+          "fails": 537,
+          "shots": 32000
+        }
+      }
+    },
+    {
+      "artifacts": {
+        "geometry-evidence.json": "cb7c4d5fba6ee6ed345bd288e82b9a7b145aafe6013fbc9f90b55df0e5f3b5f1"
+      },
+      "config": {
+        "h": 1,
+        "kind": "twisted_periodic",
+        "rounds": 8,
+        "s": 7,
+        "shots": 32000,
+        "w": 50
+      },
+      "distance": 7,
+      "empirical_error": {
+        "fails": 516,
+        "shots": 128000
+      },
+      "geometry_certificate": {
+        "checks": [
+          [
+            26388279066627,
+            105553116266508,
+            422212465066032,
+            562949953421505,
+            774,
+            3096,
+            12384,
+            49536,
+            198144,
+            792576,
+            3170304,
+            12681216,
+            50724864,
+            202899456,
+            811597824,
+            3246391296,
+            12985565184,
+            51942260736,
+            207769042944,
+            831076171776,
+            3324304687104,
+            13297218748416,
+            53188874993664,
+            212755499974656,
+            851021999898624
+          ],
+          [
+            52776558133254,
+            211106232533016,
+            844424930132064,
+            387,
+            1548,
+            6192,
+            24768,
+            99072,
+            396288,
+            1585152,
+            6340608,
+            25362432,
+            101449728,
+            405798912,
+            1623195648,
+            6492782592,
+            25971130368,
+            103884521472,
+            415538085888,
+            1662152343552,
+            6648609374208,
+            26594437496832,
+            106377749987328,
+            425510999949312,
+            576144092954625
+          ]
+        ],
+        "data": 50,
+        "distance": [
+          7,
+          7
+        ],
+        "h": 1,
+        "k": 2,
+        "logical_masks": [
+          [
+            1117103813820416,
+            1125899906842623
+          ],
+          [
+            1108307720798209,
+            1125899906842623
+          ]
+        ],
+        "pairing": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "physical": 100,
+        "physical_per_lane": 50,
+        "rank": [
+          24,
+          24
+        ],
+        "s": 7,
+        "w": 50
+      },
+      "local_hashes": {
+        "adapter.py": "6999a0c892b3c17cd611bd9d89c50413423b6e91cd4d2355208ad6c7dc901f9e",
+        "lattice.py": "9d240e9897c6d8452ae8d6a282189d01d301bada80ba3b189a57090293613c87"
+      },
+      "resources": {
+        "gate_1q_locations": 0,
+        "gate_2q_locations": 1600,
+        "idle_tick_locations": 350,
+        "logical_lanes": 2,
+        "physical_per_logical": 50,
+        "physical_qubits": 100,
+        "readout_locations": 450,
+        "reset_locations": 500,
+        "rounds": 8,
+        "ticks": 40
+      },
+      "rows": [
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "8db212ea8a79ed8861cfceea4db2bc0731deb7b757f556a7b401f34d2091cc3f",
+          "dem_sha256": "c6dc717c06d084fe3c6a6cd640b885da2087b8cffdef07629708ffbfdf99adf0",
+          "fails": 0,
+          "lane_fails": [
+            0,
+            0
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "d935536e13d703a90f9d69766331bd263b24f0d855b7c22c17fcea314d6e3cc7",
+              "prediction_sha256": "d935536e13d703a90f9d69766331bd263b24f0d855b7c22c17fcea314d6e3cc7",
+              "seed": 777606,
+              "syndrome_sha256": "cc64f8b3b3b6849e9f7dd8ca59bfaf3a20d6c51c228e6dc8883f933d357ab9f0"
+            }
+          ]
+        },
+        {
+          "basis": "x",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "ec826e595f0be520e2f71667d57d84aed92895f19518aaf8cf3076d0a9f5be65",
+          "dem_sha256": "df2a3005b9deb7834d0be22239413bc5980a9f943feafce4addf733037343db4",
+          "fails": 258,
+          "lane_fails": [
+            175,
+            235
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "a300a1914f8aa70904bf2f0738c9d61e9d565e3e3d3dddc87bfd6f3422d57eb9",
+              "prediction_sha256": "f777dcc96509bb85e4e92ee5be49d4f0783f42462fcbe7c725754b30076607b3",
+              "seed": 779609,
+              "syndrome_sha256": "e0addf919f86a2714ba5c380fe236be201f811613a3854f63559b7cd951cea98"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "79e3dff828515143de5d10bd712567baffdab42b6aa8a30b724e51d8968101d9",
+          "dem_sha256": "5c5bd93ab4e0fa839338699398540987d8e5171338225885a62f82b4ae62485e",
+          "fails": 0,
+          "lane_fails": [
+            0,
+            0
+          ],
+          "p": "0.001",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "6544f5b2ec8046cf0f404727436c3b72d73de2783bafb9d240b19c38f78630e4",
+              "prediction_sha256": "6544f5b2ec8046cf0f404727436c3b72d73de2783bafb9d240b19c38f78630e4",
+              "seed": 778615,
+              "syndrome_sha256": "71e651ada4c98595e8062ebc1593edbb03191ab886b9ab148bac0acbefc4a02e"
+            }
+          ]
+        },
+        {
+          "basis": "z",
+          "circuit_graphlike_distance": 7,
+          "circuit_sha256": "88bfd2b7695dab19e1a5ee5e6f9ee374ea9a2cabbdc3f89e34be124310ad718b",
+          "dem_sha256": "56a1a77c469c93f0e2abe432fc7ef090204f6cafd1a396a9c02051d4fa453d60",
+          "fails": 258,
+          "lane_fails": [
+            146,
+            230
+          ],
+          "p": "0.005",
+          "shots": 32000,
+          "transcripts": [
+            {
+              "observation_sha256": "701b8f5b9390313dc5baa49ddd51ce205dae40bc48ad4a406f86bdb9af8ff64c",
+              "prediction_sha256": "a995a31d965fb6c422b18fc2b3c15d1bf8c278113aa251fea5368b9a86761128",
+              "seed": 780618,
+              "syndrome_sha256": "0c46ae032b9cc61887e6a175ec6f77c1f5fd63d4d5aa2b2f68a8b7ae6cab679c"
+            }
+          ]
+        }
+      ],
+      "scope": "two logical lanes, 8 repeated categorical Pauli-noisy circuit rounds, native X reset/readout, separate X/Z terminal bases and p=.001/.005, ordinary periodic connectivity or two independent planar blocks; correlated PyMatching; empirical only",
+      "seed": 777606,
+      "source_pins": {
+        "qos-nexus-qec-r5/core/joint.py": "be6aaa2c6355520be8fdd0644f6adab2ed7d1b5b9f44895cd8bdeefe0c633d44",
+        "qos-nexus-qec-r5/extraction/schedule.py": "e7f76b04c153f55a9f182eb9442577f2924bf56c7686ba6e362999e7c023355a"
+      },
+      "strata": {
+        "x_p001": {
+          "fails": 0,
+          "shots": 32000
+        },
+        "x_p005": {
+          "fails": 258,
+          "shots": 32000
+        },
+        "z_p001": {
+          "fails": 0,
+          "shots": 32000
+        },
+        "z_p005": {
+          "fails": 258,
+          "shots": 32000
+        }
+      }
+    }
+  ],
+  "scope": "Frozen same-distance two-lane terminal memories with native identical R5 categorical gate/idle/reset/readout model, same 8 rounds and seed, independent samples. Two independent planar blocks compared to one shared periodic block; no false IID assumption between periodic lanes. Empirical only."
+}

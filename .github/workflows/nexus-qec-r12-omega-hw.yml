@@ -1,0 +1,67 @@
+name: NEXUS-QOS OMEGA-HW R12 verification
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r12/**'
+      - '.github/workflows/nexus-qec-r12-omega-hw.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 8bf3a89a3598619a571ef9350478ce93f4424c65
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/non-neural-program-search
+          ref: 4657cd711829ef97d45e8578f3cd8f146dcd8ee6
+          path: companions/non-neural-program-search
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 16b18030be755b3b1d37b4a9ecfb6093b1498547
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/mag-grav
+          ref: e89ec5be68dfbc093daa991df3b492a26aa7b437
+          path: companions/mag-grav
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simulator and decoder dependencies
+        run: python -m pip install -r research/nexus-qec/r9/requirements.txt pytest ldpc==3.0.0
+      - name: Native small-domain replay and independent circuit/physical checks
+        run: |
+          export PYTHONPATH="$PWD/research/nexus-qec/r12:$PWD/research/nexus-qec/r11:$PWD/companions/science:$PWD/companions/axiom-gtc/src:$PWD/companions/non-neural-program-search/src:$PWD/companions/mag-grav/omega"
+          export R12_ORBITS="$RUNNER_TEMP/r12-orbits"
+          g++ -std=c++20 -O3 research/nexus-qec/r12/css_orbits.cpp -o "$RUNNER_TEMP/css_orbits"
+          python - <<'PYTHON'
+          from run_orbits import tasks,run
+          from pathlib import Path
+          import os,hashlib
+          root=Path(os.environ["R12_ORBITS"]);root.mkdir()
+          source=Path("research/nexus-qec/r12/css_orbits.cpp")
+          sha=hashlib.sha256(source.read_bytes()).hexdigest()
+          for t in tasks():
+              if t[0]==3:run(root,Path(os.environ["RUNNER_TEMP"])/"css_orbits",t,sha)
+          PYTHON
+          python -m unittest -v test_r12
+          python -m pytest -q companions/mag-grav/omega/test_nexus_hardware_r12_control.py

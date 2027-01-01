@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "source_coverage_sha256": "ccf822312a1ce2217846b539d1f455938d8b763f9231a0d633a4e7ee704cd229",
+  "prior_circuit_sha256": "28030e09dc23ddf762e1d63283de71c88e644063cc5fa919d480f10c4a2d95e2",
+  "actual_ordered_location_stream_sha256": "6576d9dadca7c788e8de10fb6b9d4a7a2682f51b573b59466022b13298849124",
+  "locations": 333218,
+  "categories": {
+    "1": 62402,
+    "3": 155496,
+    "15": 115320
+  },
+  "distinct_triple_fault_patterns": "1920488173550367328",
+  "virtual_shards": 10000000000000,
+  "min_shard_patterns": 192048,
+  "max_shard_patterns": 192049,
+  "shards_of_max_size": 8173550367328,
+  "shards_of_min_size": 1826449632672,
+  "checked_shard_intervals": 1005,
+  "actual_rank_inverse_controls": 5015,
+  "actual_full_fault_pattern_simulations": 0,
+  "proof": "N=e3(a_i)=(p1^3\u22123p1*p2+2p3)/6. Ordered triple rank/unrank bijective by nested disjoint prefix blocks. I_i=[floor(iN/S),floor((i+1)N/S)); adjacent exactly, first0 lastN, all widths floor/ceil(N/S), owner floor(((r+1)S\u22121)/N). Every triple selects exactly three distinct physical categorical locations, one Pauli alternative each. No enumeration all patterns/shards and no virtual shard claimed executed.",
+  "scope": "Actual prior X d31 independent categorical Pauli fault domain; partition rank space only. Distinct from six actual agents or simulated patterns; no additional reliability proof."
+}

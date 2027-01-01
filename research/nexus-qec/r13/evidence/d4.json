@@ -1,0 +1,194 @@
+{
+  "scope": "resource-selected distance-4 core, independent BP-OSD sample comparison; no circuit-level distance assertion",
+  "code": {
+    "n": 12,
+    "sx": [
+      120,
+      180,
+      813,
+      1794,
+      2097
+    ],
+    "sz": [
+      120,
+      180,
+      287,
+      768,
+      1026,
+      2097
+    ],
+    "factors": [
+      {
+        "kind": "single",
+        "axis": 0,
+        "mask": 1,
+        "n": 13
+      }
+    ],
+    "dx": 4,
+    "dz": 4,
+    "k": 1,
+    "rank": 34041297244032,
+    "original_n": 13,
+    "edges": 44
+  },
+  "winner": "css-13-34041297244032-0-0",
+  "rows": [
+    {
+      "name": "r12-d4",
+      "basis": "x",
+      "resources": {
+        "ecr": 699,
+        "qubits": 25,
+        "duration_ns": 211626.6666666662,
+        "pulses": 1368,
+        "overlap_ecr_fraction_sum": 173.61751004016085
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 20270113199,
+          "failures": 527,
+          "invalid_syndromes": 0,
+          "upper95": 0.5407710186652105
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 20270113300,
+          "failures": 552,
+          "invalid_syndromes": 0,
+          "upper95": 0.5650655726742768
+        }
+      ],
+      "binary": "r12-d4-x.qpy.xz",
+      "source": "r12-d4-x.stim",
+      "qpy_sha256": "3eb48d7f1a8cba1631d555a268aada51ad6384cb127650781c00e2d515636e8a",
+      "compressed_sha256": "0e86f3468506d3e7c7c92d4896a9defa13749acb6321f1269895f2508d341150",
+      "source_sha256": "77edfc42954906c13399311b1cca5ee8d02505a954eb905ee2a46b3b53e06f23"
+    },
+    {
+      "name": "r13-d4-core",
+      "basis": "x",
+      "resources": {
+        "ecr": 363,
+        "qubits": 23,
+        "duration_ns": 121393.77777777768,
+        "pulses": 718,
+        "overlap_ecr_fraction_sum": 89.1599999999999
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 20270113199,
+          "failures": 505,
+          "invalid_syndromes": 0,
+          "upper95": 0.5193411158377585
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 20270113300,
+          "failures": 504,
+          "invalid_syndromes": 0,
+          "upper95": 0.5183659038617858
+        }
+      ],
+      "binary": "r13-d4-core-x.qpy.xz",
+      "source": "r13-d4-core-x.stim",
+      "qpy_sha256": "6dd16127e354248c6d17919de5e8d71868cea68688c54611e67be4a458ccc64a",
+      "compressed_sha256": "03fd300b2473d49092fe02567fe201fcdf1d21ce88261839a21866d3b6ab46a9",
+      "source_sha256": "2bbae408d37066d15c8d44f680b40f65064fdbb8a67a8e699a52669a00c49689"
+    },
+    {
+      "name": "r12-d4",
+      "basis": "z",
+      "resources": {
+        "ecr": 699,
+        "qubits": 25,
+        "duration_ns": 211626.6666666662,
+        "pulses": 1374,
+        "overlap_ecr_fraction_sum": 173.61751004016085
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 20270113300,
+          "failures": 483,
+          "invalid_syndromes": 0,
+          "upper95": 0.49786381917469885
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 20270113401,
+          "failures": 501,
+          "invalid_syndromes": 0,
+          "upper95": 0.5154396805937193
+        }
+      ],
+      "binary": "r12-d4-z.qpy.xz",
+      "source": "r12-d4-z.stim",
+      "qpy_sha256": "4ebf672567ff5a7cd3b505a84f15edac38ecffd001be0b420acdcbab6f2e211e",
+      "compressed_sha256": "e11c2b18ea02d14ba79839b1b2ba2c22f594cf51354bb39f0cc502722305b734",
+      "source_sha256": "9c51935ac7bd4fa4c99ad10cb242dc73d7c08ce4f5b1fa8feee26a9277740d95"
+    },
+    {
+      "name": "r13-d4-core",
+      "basis": "z",
+      "resources": {
+        "ecr": 363,
+        "qubits": 23,
+        "duration_ns": 121393.77777777768,
+        "pulses": 718,
+        "overlap_ecr_fraction_sum": 89.1599999999999
+      },
+      "ideal": {
+        "shots": 128,
+        "raw_syndrome_shots": 0,
+        "raw_observable_flips": 0
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 1024,
+          "seed": 20270113300,
+          "failures": 506,
+          "invalid_syndromes": 0,
+          "upper95": 0.520316229937691
+        },
+        {
+          "profile": "correlated",
+          "shots": 1024,
+          "seed": 20270113401,
+          "failures": 517,
+          "invalid_syndromes": 0,
+          "upper95": 0.531036026341078
+        }
+      ],
+      "binary": "r13-d4-core-z.qpy.xz",
+      "source": "r13-d4-core-z.stim",
+      "qpy_sha256": "bcb3e483a060d42c41b50bd789dd6542a8219494037ef39087a9a8587f445026",
+      "compressed_sha256": "db19f091e4338527aa6d0ccefd0e4e73f1bde2c2bef3cdf6b62ca7938c436005",
+      "source_sha256": "592be99fca95b214b11658ae61d564892e935660cd66d2446d2ef9aff412967b"
+    }
+  ]
+}

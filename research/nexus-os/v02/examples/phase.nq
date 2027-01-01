@@ -1,0 +1,6 @@
+quantum fn phase_probe() -> bits[3] {
+    q = qubits[3]();
+    H(q[0]); T(q[0]); H(q[0]);
+    H(q[1]); CX(q[1], q[2]); CCX(q[0],q[1],q[2]);
+    return measure(q);
+}

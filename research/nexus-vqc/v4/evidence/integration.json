@@ -1,0 +1,619 @@
+{
+  "compiler": {
+    "replay": {
+      "cases": 32,
+      "superposition_outcomes": 8,
+      "selected": "quadratic-rank-0",
+      "resources": {
+        "width": 5,
+        "gates": 5,
+        "toffoli_like": 2,
+        "depth": 4,
+        "toffoli_depth": 2,
+        "two_wire": 3,
+        "swap": 0,
+        "counts": {
+          "CCX": 2,
+          "CX": 3
+        }
+      },
+      "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+    },
+    "receipt": {
+      "schema": "axiom.qdc.receipt/v1",
+      "problem_sha256": "2c19292c937c35eed748a19f6129ad261f8659511a98b41cb99079cf5bbe109c",
+      "problem": {
+        "schema": "axiom.qdc.problem/v1",
+        "mode": "xor",
+        "inputs": 3,
+        "tables": [
+          120,
+          96
+        ]
+      },
+      "objective": [
+        "toffoli_like",
+        "width",
+        "gates",
+        "depth"
+      ],
+      "bounds": {
+        "width": 8,
+        "toffoli_like": 200000,
+        "depth": 200000
+      },
+      "topology": null,
+      "status": "CERTIFIED",
+      "ledger": [
+        {
+          "label": "direct-anf",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f",
+          "routing": null
+        },
+        {
+          "label": "shared-anf",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f"
+        },
+        {
+          "label": "borrowed-bit-anf",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f"
+        },
+        {
+          "label": "quadratic-rank-0",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f",
+          "routing": null
+        },
+        {
+          "label": "quadratic-joint-0",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+        },
+        {
+          "label": "quadratic-rank-1",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+        },
+        {
+          "label": "quadratic-joint-1",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+        },
+        {
+          "label": "xag-0-group-1",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 7,
+            "gates": 10,
+            "toffoli_like": 6,
+            "depth": 8,
+            "toffoli_depth": 6,
+            "two_wire": 4,
+            "swap": 0,
+            "counts": {
+              "CCX": 6,
+              "CX": 4
+            }
+          },
+          "circuit_sha256": "0bc34c4093d5324f616ebb7ac05c9bd6101b31aff37848e59ec7148b90a9e391",
+          "routing": null
+        },
+        {
+          "label": "xag-0-group-2",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 8,
+            "gates": 10,
+            "toffoli_like": 6,
+            "depth": 7,
+            "toffoli_depth": 6,
+            "two_wire": 4,
+            "swap": 0,
+            "counts": {
+              "CCX": 6,
+              "CX": 4
+            }
+          },
+          "circuit_sha256": "70bd22b33cdf3e880c9ae2dd79a7de094cb9fa8eb7fe88ce191e802e70b62731",
+          "routing": null
+        },
+        {
+          "label": "xag-1-group-1",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 7,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 13,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "12db3ae1deb9a9210f8cf7b04e613999d7bfaa3e98b511662537d6230162e0c5",
+          "routing": null
+        },
+        {
+          "label": "xag-1-group-2",
+          "status": "CERTIFIED",
+          "resources": {
+            "width": 8,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 12,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "f20c1b9108a8df878f7b2c11f91c4a1b267bf628485f3627744dee152da5ec16",
+          "routing": null
+        },
+        {
+          "label": "xag-frequency-group-1",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 7,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 13,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "12db3ae1deb9a9210f8cf7b04e613999d7bfaa3e98b511662537d6230162e0c5"
+        },
+        {
+          "label": "xag-frequency-group-2",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 8,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 12,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "f20c1b9108a8df878f7b2c11f91c4a1b267bf628485f3627744dee152da5ec16"
+        },
+        {
+          "label": "xag-balanced-group-1",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 7,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 13,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "12db3ae1deb9a9210f8cf7b04e613999d7bfaa3e98b511662537d6230162e0c5"
+        },
+        {
+          "label": "xag-balanced-group-2",
+          "status": "EXACT_DUPLICATE",
+          "resources": {
+            "width": 8,
+            "gates": 15,
+            "toffoli_like": 4,
+            "depth": 12,
+            "toffoli_depth": 4,
+            "two_wire": 11,
+            "swap": 0,
+            "counts": {
+              "CCX": 4,
+              "CX": 11
+            }
+          },
+          "circuit_sha256": "f20c1b9108a8df878f7b2c11f91c4a1b267bf628485f3627744dee152da5ec16"
+        }
+      ],
+      "baseline": {
+        "label": "direct-anf",
+        "width": 5,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            3
+          ],
+          [
+            "CX",
+            2,
+            3
+          ],
+          [
+            "CCX",
+            0,
+            2,
+            4
+          ],
+          [
+            "CCX",
+            1,
+            2,
+            4
+          ]
+        ],
+        "layout": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "certificate": {
+          "status": "EXACT_BOOLEAN_SIGNED_UNITARY_ON_DECLARED_SUBSPACE",
+          "input_assignments": 8,
+          "arbitrary_target_assignments": 4,
+          "clean_scratch": 0,
+          "method": "exhaustive-input-affine-arbitrary-target",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "e0ecbc12227ac4faa96606b2c50614fbc717b5f5255e7aed51edd859ef9367ad"
+        },
+        "resources": {
+          "width": 5,
+          "gates": 4,
+          "toffoli_like": 3,
+          "depth": 4,
+          "toffoli_depth": 3,
+          "two_wire": 1,
+          "swap": 0,
+          "counts": {
+            "CCX": 3,
+            "CX": 1
+          }
+        },
+        "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f"
+      },
+      "feasible_baseline": {
+        "label": "direct-anf",
+        "width": 5,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            3
+          ],
+          [
+            "CX",
+            2,
+            3
+          ],
+          [
+            "CCX",
+            0,
+            2,
+            4
+          ],
+          [
+            "CCX",
+            1,
+            2,
+            4
+          ]
+        ],
+        "layout": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "certificate": {
+          "status": "EXACT_BOOLEAN_SIGNED_UNITARY_ON_DECLARED_SUBSPACE",
+          "input_assignments": 8,
+          "arbitrary_target_assignments": 4,
+          "clean_scratch": 0,
+          "method": "exhaustive-input-affine-arbitrary-target",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "e0ecbc12227ac4faa96606b2c50614fbc717b5f5255e7aed51edd859ef9367ad"
+        },
+        "resources": {
+          "width": 5,
+          "gates": 4,
+          "toffoli_like": 3,
+          "depth": 4,
+          "toffoli_depth": 3,
+          "two_wire": 1,
+          "swap": 0,
+          "counts": {
+            "CCX": 3,
+            "CX": 1
+          }
+        },
+        "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f"
+      },
+      "selected": {
+        "label": "quadratic-rank-0",
+        "width": 5,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            3
+          ],
+          [
+            "CX",
+            1,
+            0
+          ],
+          [
+            "CCX",
+            0,
+            2,
+            4
+          ],
+          [
+            "CX",
+            1,
+            0
+          ],
+          [
+            "CX",
+            2,
+            3
+          ]
+        ],
+        "layout": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "certificate": {
+          "status": "EXACT_BOOLEAN_SIGNED_UNITARY_ON_DECLARED_SUBSPACE",
+          "input_assignments": 8,
+          "arbitrary_target_assignments": 4,
+          "clean_scratch": 0,
+          "method": "exhaustive-input-affine-arbitrary-target",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "209d0a2dac8a35c67f964a9de5bfd30358b3f9031cf81897082d804b3bb7e7a3"
+        },
+        "resources": {
+          "width": 5,
+          "gates": 5,
+          "toffoli_like": 2,
+          "depth": 4,
+          "toffoli_depth": 2,
+          "two_wire": 3,
+          "swap": 0,
+          "counts": {
+            "CCX": 2,
+            "CX": 3
+          }
+        },
+        "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+      },
+      "pareto": [
+        {
+          "label": "direct-anf",
+          "resources": {
+            "width": 5,
+            "gates": 4,
+            "toffoli_like": 3,
+            "depth": 4,
+            "toffoli_depth": 3,
+            "two_wire": 1,
+            "swap": 0,
+            "counts": {
+              "CCX": 3,
+              "CX": 1
+            }
+          },
+          "circuit_sha256": "c0a3c9c85c8b4d0767de63c7f9df98dacf3020284cf7b932017a11f2c1454d1f"
+        },
+        {
+          "label": "quadratic-rank-0",
+          "resources": {
+            "width": 5,
+            "gates": 5,
+            "toffoli_like": 2,
+            "depth": 4,
+            "toffoli_depth": 2,
+            "two_wire": 3,
+            "swap": 0,
+            "counts": {
+              "CCX": 2,
+              "CX": 3
+            }
+          },
+          "circuit_sha256": "f7ba1a4ffe130676c0944bd15b162449163c4a8800e768974de5426560f75d5f"
+        }
+      ]
+    }
+  },
+  "virtual_repetition": {
+    "scope": "terminal independent X-error repetition memory",
+    "qubits": 7,
+    "shots": 100000,
+    "raw_errors": 6322,
+    "decoded_errors": 53,
+    "exact_model_risk": "30739/67108864",
+    "exact_model_risk_float": 0.0004580467939376831,
+    "verified_syndrome_states": 64,
+    "exact_signed_mass_error": 1.3877787807814457e-17
+  },
+  "r14_projected": [
+    {
+      "basis": "x",
+      "shots": 65536,
+      "physical_circuit_sha256": "244e8cd798e75447f59b7adb3121d83a756f086572af45e14a358a89780aeba6",
+      "actual_detectors": 24,
+      "projected_detectors": 10,
+      "locations": 703,
+      "raw_errors": 18201,
+      "decoded_errors": 17937,
+      "model_mass_enclosure": 0.00010204920545220375,
+      "max_signed_discrepancy": 1.0910392297946991e-08,
+      "modeled_projected_bayes_risk": 0.2722190000384639
+    },
+    {
+      "basis": "z",
+      "shots": 65536,
+      "physical_circuit_sha256": "ba6c291cbe8125ca2f5dfecea30719b8cfafe07983be7bc8aa075eaa356964db",
+      "actual_detectors": 24,
+      "projected_detectors": 10,
+      "locations": 708,
+      "raw_errors": 26105,
+      "decoded_errors": 24315,
+      "model_mass_enclosure": 9.923195466399193e-05,
+      "max_signed_discrepancy": 6.417080806384441e-09,
+      "modeled_projected_bayes_risk": 0.37238300558545867
+    }
+  ]
+}
