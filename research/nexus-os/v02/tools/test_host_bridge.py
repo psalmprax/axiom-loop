@@ -197,7 +197,7 @@ def main(lib,binary,out):
         else:raise AssertionError("worker deadline not enforced")
         def living(child):
             try:return Path(f"/proc/{child}/stat").read_text().rsplit(")",1)[1].split()[0]!="Z"
-            except FileNotFoundError:return False
+            except (FileNotFoundError, ProcessLookupError):return False
         for _ in range(40):
             if not living(pid):break
             time.sleep(.025)
