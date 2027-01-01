@@ -19,7 +19,7 @@ static void bridge_result_reply(void){
 }
 static void bridge_poll(void){
     if(nx_bridge.status!=NX_BRIDGE_BUSY)return;
-    unsigned s=nx_bridge_step(&nx_bridge,nx_ticks,nx_bridge_uart_send,nx_bridge_uart_recv,0);
+    unsigned s=nx_bridge_uart_step(&nx_bridge,nx_ticks);
     if(s==NX_BRIDGE_BUSY)return;
     if(s==NX_BRIDGE_VERIFIED){
         serial("NX02:BRIDGE_VERIFIED:");serial_num(nx_bridge.seq);serial(":");serial_num(nx_bridge.op);serial(":");serial_num(nx_bridge.n);serial(":");serial_num(nx_bridge.arg);serial(":");serial_num(nx_bridge.count);serial(":");serial_num(nx_bridge.hash);serial("\r\n");

@@ -25,6 +25,7 @@ uint32_t nx_bridge_crc(const uint8_t*p,uint32_t len);
 int nx_bridge_begin(NxHostBridge*b,uint32_t op,uint64_t n,uint64_t arg,uint64_t tick);
 uint32_t nx_bridge_step(NxHostBridge*b,uint64_t tick,NxBridgeSend send,NxBridgeRecv recv,void*ctx);
 int nx_bridge_uart_init(void);
-int nx_bridge_uart_send(uint8_t v,void*ctx);
-int nx_bridge_uart_recv(uint8_t*v,void*ctx);
+/* Direct kernel entry: avoid ELF GOTPCREL function-address fixups across
+ * translation units when linking the freestanding PE EFI image. */
+uint32_t nx_bridge_uart_step(NxHostBridge*b,uint64_t tick);
 #endif

@@ -77,10 +77,12 @@ int nx_bridge_uart_init(void){
     wr(3,3);wr(1,0);wr(3,0x80);wr(0,1);wr(1,0);wr(3,3);wr(2,7);wr(4,3);
     return rd(5)!=255;
 }
-int nx_bridge_uart_send(uint8_t v,void*ctx){(void)ctx;uint8_t s=rd(5);if(s==255)return -1;if(s&0x20){wr(0,v);return 1;}return 0;}
-int nx_bridge_uart_recv(uint8_t*v,void*ctx){(void)ctx;uint8_t s=rd(5);if(s==255||(s&0x1e))return -1;if(s&1){*v=rd(0);return 1;}return 0;}
+static int nx_bridge_uart_send(uint8_t v,void*ctx){(void)ctx;uint8_t s=rd(5);if(s==255)return -1;if(s&0x20){wr(0,v);return 1;}return 0;}
+static int nx_bridge_uart_recv(uint8_t*v,void*ctx){(void)ctx;uint8_t s=rd(5);if(s==255||(s&0x1e))return -1;if(s&1){*v=rd(0);return 1;}return 0;}
 #else
 int nx_bridge_uart_init(void){return 0;}
-int nx_bridge_uart_send(uint8_t v,void*ctx){(void)v;(void)ctx;return -1;}
-int nx_bridge_uart_recv(uint8_t*v,void*ctx){(void)v;(void)ctx;return -1;}
+static int nx_bridge_uart_send(uint8_t v,void*ctx){(void)v;(void)ctx;return -1;}
+static int nx_bridge_uart_recv(uint8_t*v,void*ctx){(void)v;(void)ctx;return -1;}
 #endif
+
+uint32_t nx_bridge_uart_step(NxHostBridge*b,uint64_t tick){return nx_bridge_step(b,tick,nx_bridge_uart_send,nx_bridge_uart_recv,0);}
