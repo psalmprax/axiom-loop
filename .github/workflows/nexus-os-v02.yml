@@ -217,13 +217,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net, dynamic-nql, algorithms, algorithm-challengers]
+        route: [stream-volume, persist-jobs, native-net, dynamic-nql, algorithms, algorithm-challengers, math-discovery]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.route == 'math-discovery'
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf
+          path: companions/r14-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: matrix.route == 'math-discovery'
+        with:
+          repository: psalmprax/non-neural-program-search
+          ref: 9812a6f0ec44c12a8a3bb8caa28e866651c7d531
+          path: companions/r14-scientia
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -234,7 +248,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
           rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
-      - name: Build exact R13 firmware and state image
+      - name: Build exact R14 firmware and state image
         run: |
           set -euo pipefail
           root=research/nexus-os/v02
@@ -323,6 +337,25 @@ jobs:
       - name: Actual R13 native challenger terminal and saved-source execution
         if: matrix.route == 'algorithm-challengers'
         run: python research/nexus-os/v02/tools/boot_challengers.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence" research/nexus-os/v02/r13_algorithms/evidence/native-cases.json
+      - name: R14 independent finite-data mathematical oracle and freestanding target replay
+        if: matrix.route == 'math-discovery'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          rustc +1.85.1 --edition=2021 --test "$root/rust/math_discovery_harness.rs" -C overflow-checks=yes -O -o "$b/math-tests"
+          "$b/math-tests" | tee "$e/math-rust-tests.log"
+          rustc +1.85.1 --edition=2021 --test "$root/r14_discovery/tests/test_math_polynomial.rs" -C overflow-checks=yes -O -o "$b/math-polynomial-tests"
+          "$b/math-polynomial-tests" | tee "$e/math-polynomial-tests.log"
+          rustc +1.85.1 --edition=2021 --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/math_discovery_harness.rs" -o "$b/libmath_discovery.so"
+          python "$root/tools/independent_math_oracle.py" --library "$b/libmath_discovery.so" --output "$e/math-oracle.json"
+          gcc -O2 -Wall -Wextra -Werror -no-pie -Wl,--gc-sections "$root/tools/math_discovery_driver.c" "$b/services.a" -o "$b/math-driver"
+          python "$root/tools/math_discovery_target_replay.py" "$e/math-oracle.json" "$b/math-driver" "$e/math-target-replay.json"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -no-pie -Wl,--gc-sections "$root/tests/math_shell_probe.c" "$b/services.a" -o "$b/math-shell-probe"
+          "$b/math-shell-probe" | tee "$e/math-shell-probe.json"
+          PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python "$root/tools/crossrepo_math.py" --loop "$PWD" --loop-commit "$(git rev-parse HEAD)" --scientia "$PWD/companions/r14-scientia" --gtc "$PWD/companions/r14-gtc" --native "$b/libmath_discovery.so" --out "$e/crossrepo"
+      - name: Actual R14 native mathematical hypotheses, ambiguous scan, persisted receipt and cold replay
+        if: matrix.route == 'math-discovery'
+        run: python research/nexus-os/v02/tools/boot_math_discovery.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

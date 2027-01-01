@@ -107,3 +107,6 @@ mod tests{use super::*;
 
 #[cfg(feature="algorithms")]
 #[path="algorithms.rs"] mod algorithms;
+
+#[cfg(feature="math_discovery")]
+#[path="math_discovery.rs"] mod math_discovery;

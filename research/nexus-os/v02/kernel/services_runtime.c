@@ -65,10 +65,17 @@ static void qeccircuit_file(const char*path,unsigned volume);
 static void dynamic_quantum_file(const char*path,unsigned volume);
 #ifndef NX_TEST_EDITOR_PROBE
 static void algorithm_run(const uint8_t*,unsigned);
+static void math_run(const uint8_t*,unsigned);
+static void math_invalidate(void);
 #endif
 static int science_prefix(const uint8_t*src,unsigned n,const char*tag){unsigned i=0,k=strn(tag);while(i<n&&(src[i]==' '||src[i]=='\t'||src[i]=='\r'||src[i]=='\n'))i++;if(n-i<=k)return 0;for(unsigned x=0;x<k;x++)if(src[i+x]!=(uint8_t)tag[x])return 0;return src[i+k]==' '||src[i+k]=='\t'||src[i+k]=='\r'||src[i+k]=='\n';}
-static void run_file_on(const char*path,unsigned volume){state.structured_state=0;if(reserved(path)){reply("Reserved optimizer checkpoint is not executable.");return;}int n=volume_read(volume,path,file_buffer,NX_FILE_CAP);if(n==-4||n==-9){volume_offline(volume);}
+static void run_file_on(const char*path,unsigned volume){state.structured_state=0;
 #ifndef NX_TEST_EDITOR_PROBE
+math_invalidate();
+#endif
+if(reserved(path)){reply("Reserved optimizer checkpoint is not executable.");return;}int n=volume_read(volume,path,file_buffer,NX_FILE_CAP);if(n==-4||n==-9){volume_offline(volume);}
+#ifndef NX_TEST_EDITOR_PROBE
+if(n>0&&science_prefix(file_buffer,(unsigned)n,"math-discover")){math_run(file_buffer,(unsigned)n);return;}
 if(n>0&&science_prefix(file_buffer,(unsigned)n,"algorithm")){algorithm_run(file_buffer,(unsigned)n);return;}
 #endif
 if(n>0&&science_prefix(file_buffer,(unsigned)n,"dynamic")){dynamic_quantum_file(path,volume);return;}if(n>0&&science_prefix(file_buffer,(unsigned)n,"qeccircuit")){qeccircuit_file(path,volume);return;}if(n>0&&starts_geo(file_buffer,(unsigned)n)){geometry_run(file_buffer,(unsigned)n);return;}if(n>0&&starts_classical(file_buffer,(unsigned)n)){classical_run(file_buffer,(unsigned)n);return;}NxCompiled a,b;uint64_t shots_a,shots_b;state.app_state=1;dirty=1;if(n<=0||nx_compile_nq(file_buffer,(uint32_t)n,&a,0)||nx_compile_nq(file_buffer,(uint32_t)n,&b,1)||!validate_compiled(&a,&shots_a)||!validate_compiled(&b,&shots_b)||shots_a!=shots_b||a.width!=b.width||a.copies!=b.copies){state.app_state=3;reply("Source rejected: grammar or guest execution budget.");serial("NX02:SOURCE_REFUSED\r\n");return;}
@@ -122,6 +129,7 @@ static void nx_dynamic_submit_file(const char*path,unsigned volume);
 #include "services_r11.c"
 #ifndef NX_TEST_EDITOR_PROBE
 #include "services_r12.c"
+#include "services_r14.c"
 #endif
 #include "bridge_runtime.c"
 #ifndef NX_TEST_EDITOR_PROBE
@@ -129,19 +137,24 @@ static void nx_dynamic_submit_file(const char*path,unsigned volume);
 #include "native_net_runtime.c"
 #include "task_runtime.c"
 #endif
-static void execute_command(void){if(input_overflow){reply("Command too long; refused without executing truncated input.");serial("NX02:COMMAND_REFUSED:OVERFLOW\r\n");state.command_mode=0;input_len=0;input_overflow=0;state.term_input[0]=0;return;}char*p=state.term_input;char*cmd=word(&p);char*path=word(&p);while(*p==' ')p++;state.command_mode=0;
+static void execute_command(void){if(input_overflow){
+#ifndef NX_TEST_EDITOR_PROBE
+math_invalidate();
+#endif
+reply("Command too long; refused without executing truncated input.");serial("NX02:COMMAND_REFUSED:OVERFLOW\r\n");state.command_mode=0;input_len=0;input_overflow=0;state.term_input[0]=0;return;}char*p=state.term_input;char*cmd=word(&p);char*path=word(&p);while(*p==' ')p++;state.command_mode=0;
     if(nx_dynamic_command(cmd,path,p))goto finished;
 #ifndef NX_TEST_EDITOR_PROBE
     if(net_command(cmd,path,p))goto finished;
     if(r12_command(cmd,path,p))goto finished;
+    if(r14_command(cmd,path,p))goto finished;
 #endif
     if(r11_command(cmd,path,p))goto finished;
     if(r10_command(cmd,path,p))goto finished;
     int no_arg=same(cmd,"help")||same(cmd,"qec")||same(cmd,"ls")||same(cmd,"mount")||same(cmd,"science")||same(cmd,"hardware")||same(cmd,"snapshot");
     int one_arg=same(cmd,"create")||same(cmd,"read")||same(cmd,"stat")||same(cmd,"admit")||same(cmd,"delete")||same(cmd,"example")||same(cmd,"example-zero")||same(cmd,"example-one")||same(cmd,"classical")||same(cmd,"parameter")||same(cmd,"geometry")||same(cmd,"policy")||same(cmd,"field")||same(cmd,"planfield")||same(cmd,"run");
     if((no_arg&&(*path||*p))||(one_arg&&(!*path||*p))||(same(cmd,"write")&&!*path)){reply("Invalid command argument count.");serial("NX02:COMMAND_REFUSED:ARITY\r\n");goto finished;}
-    if(same(cmd,"help")){reply("Files: ls/create/read/write/copy/rename/delete/stat/snapshot. Science: geometry/parameter/example PATH, run PATH, call PATH INTS, simulate, hardware.");}
-    else if(same(cmd,"science")){reply("Native: exact matrix, parameterized NQL, structured terminal, QEC. Host: tensor/AI, discovery, compiler, optimization, recursive.");serial("NX02:SCIENCE_CAPABILITIES:NATIVE_STRUCTURED_TERMINAL:HOST_VERIFIED_TOOLS\r\n");}
+    if(same(cmd,"help")){reply("Files: ls/create/read/write/copy/rename/delete/stat/snapshot. Science: math-discoveries, geometry, parameter, example, run, call, simulate, hardware.");}
+    else if(same(cmd,"science")){reply("Native: bounded math-discoveries, exact matrix, parameterized NQL, circuits, QEC. Host: tensor/AI, broader discovery, optimization.");serial("NX02:SCIENCE_CAPABILITIES:NATIVE_STRUCTURED_TERMINAL:HOST_VERIFIED_TOOLS\r\n");}
     else if(same(cmd,"hardware"))hardware_report();
     else if(same(cmd,"offload-status")){if(*path||*p){reply("Usage: offload-status");serial("NX02:BRIDGE_INPUT_REFUSED\r\n");}else bridge_status();}
     else if(same(cmd,"offload-ghz")){if(!*path||*p){reply("Usage: offload-ghz PREPARATIONS");serial("NX02:BRIDGE_INPUT_REFUSED\r\n");}else bridge_start(NX_BRIDGE_GHZ40,path,"");}

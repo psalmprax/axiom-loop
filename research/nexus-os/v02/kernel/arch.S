@@ -101,3 +101,17 @@ nx_algorithm_stack_call:
     pop %r12
     ret
 .section .note.GNU-stack,"",@progbits
+
+/* The math service shares the dedicated algorithm stack; kernel entry is
+ * synchronous and nonrecursive. All five SysV arguments remain in registers. */
+.section .text
+.globl nx_math_stack_call
+nx_math_stack_call:
+    push %r12
+    mov %rsp,%r12
+    lea nx_algorithm_stack_top(%rip),%rsp
+    call nx_math_discover
+    mov %r12,%rsp
+    pop %r12
+    ret
+.section .note.GNU-stack,"",@progbits
