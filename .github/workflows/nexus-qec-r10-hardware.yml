@@ -1,0 +1,60 @@
+name: NEXUS-QOS R10 hardware discovery verification
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r10/**'
+      - '.github/workflows/nexus-qec-r10-hardware.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: b03badeafc4dcfe53756a87bc3ff04ef22b20eb7
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/non-neural-program-search
+          ref: 0065c7e9cee3e97015f515198887f1df5493e35b
+          path: companions/non-neural-program-search
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: b686655f4a2fafaeea6ed9df5c63677cb73e1175
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/mag-grav
+          ref: 3e7141f818d0ba5ff91629c4044842755ddd78d2
+          path: companions/mag-grav
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned simulator dependencies
+        run: python -m pip install -r research/nexus-qec/r9/requirements.txt pytest ldpc==3.0.0
+      - name: Cross-repository tests, all binary identities, fresh ideal replay and exact certificates
+        run: |
+          export PYTHONPATH="$PWD/research/nexus-qec/r10:$PWD/companions/science:$PWD/companions/axiom-gtc/src:$PWD/companions/non-neural-program-search/src:$PWD/companions/mag-grav/omega"
+          python -m pytest -q companions/axiom-gtc/tests/test_hardware_css_geometry.py companions/axiom-gtc/tests/test_hardware_posterior.py companions/non-neural-program-search/tests/test_hardware_layout_search.py companions/science/tests/test_nexus_qec_r10_hardware.py companions/mag-grav/omega/test_nexus_hardware_physics.py
+          python -m unittest -v test_r10
+          python research/nexus-qec/r10/logical_panel.py --shots 128 --out "$RUNNER_TEMP/logical.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r10-fresh-logical-smoke
+          path: ${{ runner.temp }}/logical.json
