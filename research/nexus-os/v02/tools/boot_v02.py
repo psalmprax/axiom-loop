@@ -106,6 +106,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             text=vm.wait('NX02:FRAMEBUFFER_DONE');positions=[text.index(m) for m in MARKERS];assert positions==sorted(positions)
             result=jobs(text,reference);graphics=ppm(vm.shot('desktop-overview'));pages=[graphics]
             assert f"NX02:GOP:{graphics['width']}:{graphics['height']}" in text
+            assert 'NX02:CHECKPOINT_SAVED:1:250000' in text and 'NX02:CHECKPOINT_FAILED' not in text, text
             def capture(key,marker,page):
                 after=len(vm.text());vm.key(key);vm.wait(marker,after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-'+page),page))
             capture('2','NX02:VIEW:1','circuit');capture('b','NX02:JOB_VIEW:1','bell');capture('c','NX02:JOB_VIEW:2','phase')
