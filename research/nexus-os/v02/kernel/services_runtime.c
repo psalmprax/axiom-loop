@@ -63,8 +63,15 @@ static void classical_run(const uint8_t*src,unsigned n){NxClassical result;state
 static int starts_geo(const uint8_t*src,unsigned n){unsigned i=0;while(i<n&&(src[i]==' '||src[i]=='\t'||src[i]=='\r'||src[i]=='\n'))i++;return i+3<n&&src[i]=='g'&&src[i+1]=='e'&&src[i+2]=='o'&&(src[i+3]==' '||src[i+3]=='\t'||src[i+3]=='\r'||src[i+3]=='\n');}
 static void qeccircuit_file(const char*path,unsigned volume);
 static void dynamic_quantum_file(const char*path,unsigned volume);
+#ifndef NX_TEST_EDITOR_PROBE
+static void algorithm_run(const uint8_t*,unsigned);
+#endif
 static int science_prefix(const uint8_t*src,unsigned n,const char*tag){unsigned i=0,k=strn(tag);while(i<n&&(src[i]==' '||src[i]=='\t'||src[i]=='\r'||src[i]=='\n'))i++;if(n-i<=k)return 0;for(unsigned x=0;x<k;x++)if(src[i+x]!=(uint8_t)tag[x])return 0;return src[i+k]==' '||src[i+k]=='\t'||src[i+k]=='\r'||src[i+k]=='\n';}
-static void run_file_on(const char*path,unsigned volume){state.structured_state=0;if(reserved(path)){reply("Reserved optimizer checkpoint is not executable.");return;}int n=volume_read(volume,path,file_buffer,NX_FILE_CAP);if(n==-4||n==-9){volume_offline(volume);}if(n>0&&science_prefix(file_buffer,(unsigned)n,"dynamic")){dynamic_quantum_file(path,volume);return;}if(n>0&&science_prefix(file_buffer,(unsigned)n,"qeccircuit")){qeccircuit_file(path,volume);return;}if(n>0&&starts_geo(file_buffer,(unsigned)n)){geometry_run(file_buffer,(unsigned)n);return;}if(n>0&&starts_classical(file_buffer,(unsigned)n)){classical_run(file_buffer,(unsigned)n);return;}NxCompiled a,b;uint64_t shots_a,shots_b;state.app_state=1;dirty=1;if(n<=0||nx_compile_nq(file_buffer,(uint32_t)n,&a,0)||nx_compile_nq(file_buffer,(uint32_t)n,&b,1)||!validate_compiled(&a,&shots_a)||!validate_compiled(&b,&shots_b)||shots_a!=shots_b||a.width!=b.width||a.copies!=b.copies){state.app_state=3;reply("Source rejected: grammar or guest execution budget.");serial("NX02:SOURCE_REFUSED\r\n");return;}
+static void run_file_on(const char*path,unsigned volume){state.structured_state=0;if(reserved(path)){reply("Reserved optimizer checkpoint is not executable.");return;}int n=volume_read(volume,path,file_buffer,NX_FILE_CAP);if(n==-4||n==-9){volume_offline(volume);}
+#ifndef NX_TEST_EDITOR_PROBE
+if(n>0&&science_prefix(file_buffer,(unsigned)n,"algorithm")){algorithm_run(file_buffer,(unsigned)n);return;}
+#endif
+if(n>0&&science_prefix(file_buffer,(unsigned)n,"dynamic")){dynamic_quantum_file(path,volume);return;}if(n>0&&science_prefix(file_buffer,(unsigned)n,"qeccircuit")){qeccircuit_file(path,volume);return;}if(n>0&&starts_geo(file_buffer,(unsigned)n)){geometry_run(file_buffer,(unsigned)n);return;}if(n>0&&starts_classical(file_buffer,(unsigned)n)){classical_run(file_buffer,(unsigned)n);return;}NxCompiled a,b;uint64_t shots_a,shots_b;state.app_state=1;dirty=1;if(n<=0||nx_compile_nq(file_buffer,(uint32_t)n,&a,0)||nx_compile_nq(file_buffer,(uint32_t)n,&b,1)||!validate_compiled(&a,&shots_a)||!validate_compiled(&b,&shots_b)||shots_a!=shots_b||a.width!=b.width||a.copies!=b.copies){state.app_state=3;reply("Source rejected: grammar or guest execution budget.");serial("NX02:SOURCE_REFUSED\r\n");return;}
     uint64_t hash=nx_source_hash(file_buffer,(uint32_t)n);OptRecord rec;NxJob selected,base,candidate;int cached=!volume&&opt_cached(&rec,hash,(unsigned)n,shots_a,&a,&b);unsigned chosen=a.ngates;
     if(cached){const NxCompiled*c=rec.decision==1?&b:&a;state.opt_reused++;state.opt_trials=rec.tests;chosen=c->ngates;if(!execute_compiled(c,shots_a,&selected)||selected.hash!=rec.result_hash){state.app_state=3;reply("Cached outcome failed independent execution; refused.");serial("NX02:APP_REJECTED\r\n");return;}serial("NX02:OPT_REUSED:");serial_num(rec.tests);serial("\r\n");}
     else{if(!execute_compiled(&a,shots_a,&base)){state.app_state=3;reply("Native executor refused source support or arithmetic bound.");serial("NX02:APP_REJECTED\r\n");return;}selected=base;zero_bytes(&rec,sizeof(rec));rec.magic=NX_OPT_MAGIC;rec.version=1;rec.source_hash=hash;rec.source_len=(unsigned)n;rec.shots=shots_a;rec.baseline=a;rec.candidate=b;rec.decision=2;rec.tests=1;copy_bytes(rec.identity,nx_opt_identity,32);
@@ -113,6 +120,9 @@ static void nx_dynamic_submit_file(const char*path,unsigned volume);
 #endif
 #include "services_r10.c"
 #include "services_r11.c"
+#ifndef NX_TEST_EDITOR_PROBE
+#include "services_r12.c"
+#endif
 #include "bridge_runtime.c"
 #ifndef NX_TEST_EDITOR_PROBE
 #include "job_persist_runtime.c"
@@ -123,6 +133,7 @@ static void execute_command(void){if(input_overflow){reply("Command too long; re
     if(nx_dynamic_command(cmd,path,p))goto finished;
 #ifndef NX_TEST_EDITOR_PROBE
     if(net_command(cmd,path,p))goto finished;
+    if(r12_command(cmd,path,p))goto finished;
 #endif
     if(r11_command(cmd,path,p))goto finished;
     if(r10_command(cmd,path,p))goto finished;

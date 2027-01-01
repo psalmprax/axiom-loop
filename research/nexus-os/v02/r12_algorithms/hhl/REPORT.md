@@ -1,0 +1,9 @@
+# R12 bounded HHL
+
+Public exact source `algorithm.rs`, function `hhl(&[u32]) -> Result<([i64;16],usize),u32>`.
+
+Arguments `[basis,lambda0,lambda1,input]`. `basis=0` computational diagonal, `1` Hadamard-rotated real eigenbasis, `2` complex S·H eigenbasis. Eigenvalues are integers 1..3, including degeneracy; therefore A is 2×2 Hermitian positive definite and phase λ/4 is exactly representable. Input 0/1 computational, 2/3 |±>, 4/5 |±i>. The native algorithm explicitly evolves a 16-amplitude, four-wire state through two-bit QPE, controlled phase powers, inverse QFT, phase-conditioned reciprocal ancilla rotation sinθ=1/λ, inverse QPE, and success-ancilla projection. It separately solves the 2×2 matrix by determinant inverse and rejects a mismatch, uncomputation leakage or nonunit norm. This is floating-point simulation with exact modeled phases, integer fixed-point receipt, not exact arbitrary real amplitude arithmetic. No dynamic allocation, external math library or physical execution. The conditional state retains its phase. Error 1 arity, 2 bounds, 3 singular (defensive), 4 numeric/verification failure.
+
+Output indices 0..3 metadata basis,lambda0,lambda1,input. Indices 4..15 signed fixed point ×1e9: success probability, conditional system a0 real/imag, a1 real/imag, classical normalized a0 real/imag, a1 real/imag, clock leak probability, maximum amplitude residual, normalization residual. `len=16`. For `[0,1,2,2]`, p=0.625, normalized state [0.894427191,0.447213595].
+
+Independent Python reference uses complete dense joint QPE/uncompute matrices, eigensystem exponentiation, NumPy direct solve, and all 162 finite supported argument combinations, 12 hostile canaries. Rust three unit tests and actual no_std staticlib compile. No hardware, asymptotic speedup, arbitrary matrix loading, finite-precision QPE scaling, general HHL result or fault-tolerant logical execution claimed.
