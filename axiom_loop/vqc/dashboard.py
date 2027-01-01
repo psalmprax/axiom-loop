@@ -8,8 +8,13 @@ from .memory import VirtualMemory
 from .execution import exact_job
 HTML=(Path(__file__).parent/"dashboard.html").read_text()
 class App:
-    def __init__(self,capacity=10_000_000):
-        self.memory=VirtualMemory(capacity);self.lease=None;self.lock=threading.RLock();self.token=secrets.token_urlsafe(32);self.rng=np.random.default_rng()
+    def __init__(self,capacity=10_000_000,backend="paged"):
+        if backend=="adaptive":
+            from .adaptive import AdaptiveMemory
+            self.memory=AdaptiveMemory(capacity)
+        elif backend=="paged":self.memory=VirtualMemory(capacity)
+        else:raise ValueError("backend")
+        self.lease=None;self.lock=threading.RLock();self.token=secrets.token_urlsafe(32);self.rng=np.random.default_rng()
     def status(self):
         return dict(**self.memory.stats(),counts=self.memory.state_counts(self.lease) if self.lease else [0]*11,execution="local ideal CPU simulation",lease=self.lease is not None)
     def action(self,body):
@@ -64,8 +69,8 @@ def create_server(app,port=0):
             except (ValueError,TypeError,KeyError,MemoryError,ArithmeticError,ImportError) as e:self.send_value(400,{"error":str(e)})
     return ThreadingHTTPServer(("127.0.0.1",port),Handler)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8750);p.add_argument("--capacity",type=int,default=10_000_000);p.add_argument("--allocate",action="store_true");a=p.parse_args()
-    app=App(a.capacity)
+    p=argparse.ArgumentParser();p.add_argument("--port",type=int,default=8750);p.add_argument("--capacity",type=int,default=10_000_000);p.add_argument("--allocate",action="store_true");p.add_argument("--backend",choices=("adaptive","paged"),default="paged");a=p.parse_args()
+    app=App(a.capacity,a.backend)
     if a.allocate:app.action({"action":"allocate"})
     server=create_server(app,a.port);print(f"NEXUS-QOS local dashboard: http://127.0.0.1:{server.server_port}",flush=True)
     try:server.serve_forever()

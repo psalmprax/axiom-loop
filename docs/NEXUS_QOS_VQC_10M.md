@@ -142,7 +142,11 @@ Publish raw timing, memory, confidence/error receipts, pinned source and environ
 
 Do not claim 10M general logical-qubit computation, a 10M physical QPU, an operating system release, near-zero physical errors, or general RSI based on the architecture or screenshots. The original design revision created no executable. Revision 1.1 includes a tested CPU runtime and local graphical control center, not a boot-tested VM, ISO or OVA. Desktop/UI choices, 8 vCPU/32 GB/100 GB and release gates are design decisions subject to profiling and user approval.
 
-## 8. Technical reference sources
+## 8. V2 computational efficiency milestone
+
+See [VQC-10M V2 adaptive runtime and benchmarks](../research/nexus-vqc/v2/README.md). Workloads remain bounded exact product Clifford and disjoint Bell components; V2 implements run/packed compression, batch interval compilation, native full materialization and adaptive fallback. Six final panels outperform the prior flat native CPU comparator, while independent optimized classical interval/packed references remain competitive or faster. No generic quantum advantage, VM deployment or 1B active-state claim.
+
+## 9. Technical reference sources
 
 - [VMware Workstation and Fusion overview](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion)
 - [KDE Plasma Handbook](https://docs.kde.org/stable_kf6/en/plasma-desktop/plasma-desktop/plasma-desktop.pdf)
