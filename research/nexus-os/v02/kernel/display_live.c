@@ -8,6 +8,7 @@
 static unsigned nx_live_io,nx_live_maxw,nx_live_maxh,nx_live_active,nx_live_vmware;
 static uint64_t nx_live_vram,nx_live_room,nx_live_fifo_bytes;
 static volatile uint32_t *nx_live_fifo;
+static uint32_t nx_live_fifo_min;
 static unsigned nx_live_mode, nx_live_rpc_ready;
 static unsigned nx_live_cpuid(void){
     uint32_t a,b,c,d;__asm__ volatile("cpuid":"=a"(a),"=b"(b),"=c"(c),"=d"(d):"a"(1u),"c"(0));
@@ -71,7 +72,7 @@ static void nx_live_flush(void){
     if(!nx_live_active||!screen.base)return;
     volatile uint32_t*f=nx_live_fifo;
     uint32_t lo=f[0],hi=f[1],next=f[2],stopidx=f[3];
-    if(lo<16||hi>nx_live_fifo_bytes||lo>=hi||hi-lo<10240||(lo|hi|next|stopidx)&3||
+    if(lo!=nx_live_fifo_min||hi!=nx_live_fifo_bytes||lo>=hi||hi-lo<10240||(lo|hi|next|stopidx)&3||
        next<lo||next>=hi||stopidx<lo||stopidx>=hi)return;
     uint32_t freebytes=stopidx>next?stopidx-next:hi-next+stopidx-lo;
     if(freebytes<24&&!nx_live_sync())return;
@@ -125,7 +126,7 @@ static void nx_live_init(void){
     nx_live_wr(20,0);
     uint32_t saved[4];for(unsigned i=0;i<4;i++)saved[i]=nx_live_fifo[i];
     Display orig=screen;
-    nx_live_fifo[0]=regs*4;nx_live_fifo[1]=fbytes;nx_live_fifo[2]=regs*4;nx_live_fifo[3]=regs*4;
+    nx_live_fifo_min=regs*4;nx_live_fifo[0]=nx_live_fifo_min;nx_live_fifo[1]=fbytes;nx_live_fifo[2]=regs*4;nx_live_fifo[3]=regs*4;
     __asm__ volatile("sfence":::"memory");nx_live_wr(20,1);
     if(!nx_live_apply(w,h)||nx_live_rd(20)!=1){
         nx_live_wr(20,0);nx_live_wr(1,0);nx_live_wr(2,oldw);nx_live_wr(3,oldh);nx_live_wr(7,oldbpp);

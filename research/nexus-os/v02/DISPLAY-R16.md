@@ -23,10 +23,16 @@ NX16:RESIZED markers. No reboot is needed for an admitted change.
 
 ## Scope of verification
 Local codec tests exercise 21,323 cases across physical mode bounds and
-mocked high-/low-bandwidth message transactions. Actual QEMU SVGA-II tests
-are a separate hosted acceptance gate, not evidence that VMware Workstation's
-proprietary host actually delivers TCLO messages. No actual VMware host is
-available on the build runner.
+mocked high-/low-bandwidth message transactions; the final mock also checks
+actual dispatch, reset, capability refusal and malicious/invalid requests.
+The initial exact build 0097747 passed hosted QEMU SVGA-II mode changes
+1920x1080 -> 1280x720 -> 1024x768 -> 1920x1080 -> 1600x900
+without reboot, with actual PPM dimensions, color checks, invalid-mode refusal,
+standard VGA fallback and successful post-resize quantum execution.
+[R16 initial actual job](https://github.com/psalmprax/axiom-loop/actions/runs/53165318458/job/164634911619).
+This is not evidence that VMware Workstation's proprietary host actually
+delivers TCLO messages; no actual VMware host is available on the build runner.
+The final hardened build repeats the hosted acceptance gate.
 
 Protocol references (independently implemented driver, no dependency on
 Linux/X11 or binary VMware Tools):

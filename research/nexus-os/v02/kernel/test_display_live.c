@@ -34,6 +34,14 @@ static int nx_bd_high(void*ch,unsigned direction,uint8_t*p,unsigned n){
     NxRpc*c=ch;assert(c->open&&c->id==7&&c->hi==0xabcd&&c->lo==0xbeef);
     if(direction){assert(n==length);memcpy(sent,p,n);ix=n;}else{assert(n==rxlen);memcpy(p,incoming,n);rxpos=n;}return !(mode&2);
 }
+typedef struct{unsigned w,h,called,caps,allow;} MockScreen;
+static int expect_mode(void*raw,unsigned w,unsigned h){
+    MockScreen*m=raw;m->called++;
+    if(!nx_live_dims(w,h,3840,2160,64ull<<20))return 0;
+    m->w=w;m->h=h;return 1;
+}
+static int expect_caps(void*raw){MockScreen*m=raw;m->caps++;return m->allow;}
+static NxDisplayReply invoke_display(MockScreen*m,const char*s){return nx_display_dispatch(s,(unsigned)strlen(s),expect_mode,expect_caps,m);}
 int main(void){
     unsigned w,h,f=99;
     assert(nx_live_request("Resolution_Set 1920 1080",&w,&h)&&w==1920&&h==1080);
@@ -59,6 +67,16 @@ int main(void){
     reset_fixture(3);assert(nx_rpc_open(&c,0x4f4c4354));assert(!nx_rpc_send(&c,"abc",3));rxlen=3;assert(nx_rpc_recv(&c,out,sizeof out)==-1&&ack==2);
     reset_fixture(0);assert(nx_rpc_open(&c,0x4f4c4354));failat=steps+1;assert(!nx_rpc_send(&c,"x",1));
     assert(nx_rpc_text_valid("reset",5)&&nx_rpc_text_valid("ping",5)&&!nx_rpc_text_valid("reset\000suffix",12));
+    MockScreen ui={1920,1080,0,0,1};
+    NxDisplayReply reply=invoke_display(&ui,"reset ");assert(reply.reset&&!strcmp(reply.reply,"OK ATR toolbox"));
+    reply=invoke_display(&ui,"Capabilities_Register ");assert(reply.capability==1&&ui.caps==1);
+    reply=invoke_display(&ui,"Resolution_Set 1280 720");assert(reply.resized&&ui.w==1280&&ui.h==720&&ui.called==1);
+    reply=invoke_display(&ui,"DisplayTopology_Set 1 , 0 0 1920 1080");assert(reply.resized&&ui.w==1920&&ui.h==1080&&ui.called==2);
+    for(unsigned i=0;i<sizeof bad/sizeof *bad;i++){reply=invoke_display(&ui,bad[i]);assert(!reply.resized&&!reply.capability&&ui.called==2);}
+    reply=invoke_display(&ui,"Resolution_Set 99999 99999");assert(!reply.resized&&ui.w==1920&&ui.h==1080&&ui.called==3);
+    reply=invoke_display(&ui,"ping ");assert(!strcmp(reply.reply,"OK ")&&ui.called==3);
+    ui.allow=0;reply=invoke_display(&ui,"Capabilities_Register");assert(reply.capability==2&&ui.caps==2);
+    reply=nx_display_dispatch("ping\0bad",8,expect_mode,expect_caps,&ui);assert(!strcmp(reply.reply,"ERROR invalid message")&&ui.called==3);
     printf("R16 display policy and actual codec: %u bounded cases passed (LP/HB mocked transport); malformed and range controls passed\n",checked);
     return 0;
 }

@@ -26,6 +26,13 @@ static int nx_live_readback(unsigned w,unsigned h,unsigned rw,unsigned rh,unsign
     return 1;
 }
 static int nx_live_eq(const char*s,const char*t){while(*s&&*s==*t){s++;t++;}return *s==*t;}
+/* Control RPC token with optional ASCII spaces only. */
+static int nx_live_control(const char*s,const char*t){
+    while(*t&&*t==*s){s++;t++;}
+    if(*t)return 0;
+    while(*s==' ')s++;
+    return !*s;
+}
 static const char*nx_live_prefix(const char*s,const char*t){while(*t&&*t==*s){s++;t++;}return *t?0:s;}
 static int nx_live_number(const char**p,unsigned*v){
     const char*s=*p;unsigned n=0,c=0;while(*s==' ')s++;

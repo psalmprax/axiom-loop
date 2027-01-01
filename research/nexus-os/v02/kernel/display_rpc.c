@@ -20,7 +20,7 @@ static int nx_bd_high(NxRpc*ch,unsigned direction,uint8_t*p,unsigned n){
     else{s=ch->hi;t=(uintptr_t)p;cookie=ch->lo;
         __asm__ volatile("push %%rbp; mov %k[cookie],%%ebp; cld; rep insb; pop %%rbp"
           :"+a"(a),"+b"(b),"+c"(c),"+d"(d),"+S"(s),"+D"(t):[cookie]"r"(cookie):"memory","cc");}
-    return !!(b&0x10000u);
+    return !!(b&0x10000u)&&!(b&0x7c0000u);
 }
 #endif
 static NxBd nx_rpc_call(NxRpc*ch,unsigned op,uint32_t val){
@@ -83,6 +83,24 @@ static int nx_rpc_caps(void){
     (void)nx_rpc_out("tools.set.version 2147483647",1);
     return a&&b&&c;
 }
+typedef struct {const char*reply;unsigned resized,capability,reset;} NxDisplayReply;
+typedef int (*NxDisplayModeRequest)(void*,unsigned,unsigned);
+typedef int (*NxDisplayCapability)(void*);
+static NxDisplayReply nx_display_dispatch(const char*s,unsigned n,NxDisplayModeRequest change,
+                                           NxDisplayCapability caps,void*ctx){
+    if(n>=NX_RPC_CAPACITY||!nx_rpc_text_valid(s,n))return (NxDisplayReply){"ERROR invalid message",0,0,0};
+    if(nx_live_control(s,"reset"))return (NxDisplayReply){"OK ATR toolbox",0,0,1};
+    if(nx_live_control(s,"ping"))return (NxDisplayReply){"OK ",0,0,0};
+    if(nx_live_control(s,"Capabilities_Register")){
+        int okay=caps&&caps(ctx);return (NxDisplayReply){okay?"OK ":"ERROR display capability refused",0,okay?1u:2u,0};
+    }
+    unsigned w,h;
+    if(nx_live_request(s,&w,&h)){
+        int okay=change&&change(ctx,w,h);
+        return (NxDisplayReply){okay?"OK ":"ERROR unsupported display mode",okay?1u:0u,0,0};
+    }
+    return (NxDisplayReply){"ERROR unsupported command",0,0,0};
+}
 #ifndef NX_RPC_HOST_TEST
 static NxRpc nx_tclo;
 static const char*nx_tclo_reply="";
@@ -92,6 +110,8 @@ static void nx_rpc_down(void){
     nx_live_mode=nx_live_active?1:0;state.display_live=nx_live_mode;dirty=1;
     nx_tclo_next=nx_ticks+200;serial("NX16:TCLO_RETRY\r\n");
 }
+static int nx_rpc_mode_request(void*ctx,unsigned w,unsigned h){(void)ctx;nx_live_report("NX16:HOST_REQUEST:",w,h);return nx_live_resize(w,h);}
+static int nx_rpc_cap_handler(void*ctx){(void)ctx;return nx_rpc_caps();}
 static int nx_live_poll(void){
     if(!nx_live_active||!nx_live_vmware||nx_ticks<nx_tclo_next)return 0;
     nx_tclo_next=nx_ticks+10;
@@ -108,25 +128,16 @@ static int nx_live_poll(void){
     int n=nx_rpc_recv(&nx_tclo,buf,sizeof buf);
     if(n<0){nx_rpc_down();return 0;}
     if(!n)return 0;
-    if(!nx_rpc_text_valid(buf,(unsigned)n)){nx_tclo_reply="ERROR invalid message";return 0;}
-    if(nx_live_eq(buf,"reset")){nx_tclo_reply="OK ATR toolbox";return 0;}
-    if(nx_live_eq(buf,"ping")){nx_tclo_reply="OK ";return 0;}
-    if(nx_live_eq(buf,"Capabilities_Register")){
-        nx_live_rpc_ready=nx_rpc_caps();
-        nx_live_mode=nx_live_rpc_ready?2:1;state.display_live=nx_live_mode;dirty=1;
+    NxDisplayReply d=nx_display_dispatch(buf,(unsigned)n,nx_rpc_mode_request,nx_rpc_cap_handler,0);
+    nx_tclo_reply=d.reply;
+    if(d.reset){nx_live_rpc_ready=0;nx_live_mode=1;state.display_live=1;dirty=1;}
+    if(d.capability){
+        nx_live_rpc_ready=d.capability==1;nx_live_mode=nx_live_rpc_ready?2:1;
+        state.display_live=nx_live_mode;dirty=1;
         serial(nx_live_rpc_ready?"NX16:TCLO_DISPLAY_REGISTERED\r\n":"NX16:TCLO_DISPLAY_REFUSED\r\n");
-        nx_tclo_reply=nx_live_rpc_ready?"OK ":"ERROR display capability refused";return 0;
     }
-    unsigned w,h;
-    if(nx_live_request(buf,&w,&h)){
-        nx_live_report("NX16:HOST_REQUEST:",w,h);
-        if(nx_live_resize(w,h)){
-            nx_tclo_reply="OK ";nx_live_mode=3;state.display_live=3;dirty=1;
-            return 1;
-        }
-        nx_tclo_reply="ERROR unsupported display mode";return 0;
-    }
-    nx_tclo_reply="ERROR unsupported command";return 0;
+    if(d.resized){nx_live_mode=3;state.display_live=3;dirty=1;return 1;}
+    return 0;
 }
 static int display_command(const char*cmd,const char*path,const char*extra){
     if(!nx_live_eq(cmd,"display"))return 0;
