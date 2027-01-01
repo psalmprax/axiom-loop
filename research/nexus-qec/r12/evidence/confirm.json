@@ -1,0 +1,187 @@
+{
+  "scope": "Z-terminal-memory only; not a new joint logical architecture or live QPU result",
+  "results": [
+    {
+      "name": "r11",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245,
+        "pulses": 556,
+        "overlap_ecr_fraction_sum": 66.37333333333318
+      },
+      "chosen": [
+        0,
+        1,
+        4,
+        5,
+        13,
+        3,
+        7,
+        2,
+        21,
+        12,
+        9,
+        10
+      ],
+      "decision_sha256": "51c112df3b84f517c4e6f674e2bf53cce1108f7c1f7917456bf5a088de50a80d",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "seed": 202701127113,
+          "failures": 22182,
+          "claim": {
+            "retained_mass": "1073054849/1073741824",
+            "success_lower": "680926535/1073741824",
+            "failure_upper": "392815289/1073741824"
+          },
+          "failure_upper": 0.36583774629980326
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "seed": 202701127384,
+          "failures": 25574,
+          "claim": {
+            "retained_mass": "536525205/536870912",
+            "success_lower": "1268551385/2147483648",
+            "failure_upper": "878932263/2147483648"
+          },
+          "failure_upper": 0.40928472904488444
+        },
+        {
+          "profile": "correlated",
+          "shots": 65536,
+          "seed": 202701127655,
+          "failures": 26003,
+          "claim": {
+            "retained_mass": "536479139/536870912",
+            "success_lower": "1257469959/2147483648",
+            "failure_upper": "890013689/2147483648"
+          },
+          "failure_upper": 0.4144449201412499
+        },
+        {
+          "profile": "overlap",
+          "shots": 65536,
+          "seed": 202701127926,
+          "failures": 26338,
+          "claim": {
+            "retained_mass": "2146030775/2147483648",
+            "success_lower": "311672507/536870912",
+            "failure_upper": "225198405/536870912"
+          },
+          "failure_upper": 0.4194647166877985
+        }
+      ]
+    },
+    {
+      "name": "p2-count",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 58147.55555555571,
+        "pulses": 454,
+        "overlap_ecr_fraction_sum": 80.98666666666657
+      },
+      "chosen": [
+        0,
+        1,
+        5,
+        12,
+        13,
+        4,
+        8,
+        21,
+        6,
+        16,
+        20,
+        9
+      ],
+      "decision_sha256": "930ddacf7e9c7738db9274f782053e21035297aff2e4fbbe9f918d9c7d7dd35f",
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 65536,
+          "seed": 202701127113,
+          "failures": 18752,
+          "claim": {
+            "retained_mass": "2146193921/2147483648",
+            "success_lower": "1378771211/2147483648",
+            "failure_upper": "768712437/2147483648"
+          },
+          "failure_upper": 0.3579596229828894
+        },
+        {
+          "profile": "drift",
+          "shots": 65536,
+          "seed": 202701127384,
+          "failures": 22474,
+          "claim": {
+            "retained_mass": "1073096389/1073741824",
+            "success_lower": "642963953/1073741824",
+            "failure_upper": "430777871/1073741824"
+          },
+          "failure_upper": 0.4011931559070945
+        },
+        {
+          "profile": "correlated",
+          "shots": 65536,
+          "seed": 202701127655,
+          "failures": 23223,
+          "claim": {
+            "retained_mass": "2145938525/2147483648",
+            "success_lower": "1273908899/2147483648",
+            "failure_upper": "873574749/2147483648"
+          },
+          "failure_upper": 0.4067899421788752
+        },
+        {
+          "profile": "overlap",
+          "shots": 65536,
+          "seed": 202701127926,
+          "failures": 23573,
+          "claim": {
+            "retained_mass": "1073052115/1073741824",
+            "success_lower": "630663701/1073741824",
+            "failure_upper": "443078123/1073741824"
+          },
+          "failure_upper": 0.41264865826815367
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "profile": "nominal",
+      "baseline_lower": 0.33385729855763174,
+      "candidate_upper": 0.2905645734670159,
+      "separated": true,
+      "projected_bound_improves": true
+    },
+    {
+      "profile": "drift",
+      "baseline_lower": 0.38546899875421586,
+      "candidate_upper": 0.34757568559920093,
+      "separated": true,
+      "projected_bound_improves": true
+    },
+    {
+      "profile": "correlated",
+      "baseline_lower": 0.3920006469038451,
+      "candidate_upper": 0.3590391511938704,
+      "separated": true,
+      "projected_bound_improves": true
+    },
+    {
+      "profile": "overlap",
+      "baseline_lower": 0.3971017391133941,
+      "candidate_upper": 0.3643949087767751,
+      "separated": true,
+      "projected_bound_improves": true
+    }
+  ],
+  "admission": true,
+  "confidence": 0.95
+}
