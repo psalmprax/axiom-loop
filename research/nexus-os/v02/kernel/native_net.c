@@ -226,13 +226,15 @@ int nx_net_inventory(NxNetInventory*out){
 static int rtl_reset(void){
     out8(io+0x37,0x10);for(uint32_t i=0;i<100000u;i++)if(!(in8(io+0x37)&0x10))return 1;return 0;
 }
-static void rtl_stop(void){
-    if(!active)return;
-    /* Remove DMA capability before stopping/resetting, even if an old
-     * device context was active. Never restore busmaster on reset failure. */
+static int rtl_stop(void){
+    if(active!=1u)return 0;
+    /* Remove DMA capability before stopping/resetting. The fixture has
+     * overwritten the previous context, so NEVER restore busmaster. */
     cfg_command(slot,(uint16_t)((old_command|1u)&~4u));
+    int initially_disabled=!(cfg_read(slot,4)&4u);
     out16(io+0x3c,0);out8(io+0x37,0);
-    int ok=rtl_reset();cfg_command(slot,(uint16_t)(ok?old_command:old_command&~4u));active=0;
+    int ok=rtl_reset();cfg_command(slot,(uint16_t)(old_command&~4u));
+    int disabled=!(cfg_read(slot,4)&4u);active=0;return initially_disabled&&ok&&disabled;
 }
 static int rtl_init(NxNet*s){
     if(!tcg()){s->diagnostic=1;return 0;}
@@ -240,16 +242,21 @@ static int rtl_init(NxNet*s){
     if(r>UINT32_MAX-(sizeof(rxring)-1)||t>UINT32_MAX-(sizeof(txbuf)-1)){s->diagnostic=2;return 0;}
     unsigned match=0;uint8_t selected=0;uint16_t base=0;
     for(uint8_t d=0;d<32;d++){
-        if(cfg_read(d,0)!=UINT32_C(0x813910ec)||(cfg_read(d,8)>>16)!=0x0200u)continue;
+        if(cfg_read(d,0)!=UINT32_C(0x813910ec)||(cfg_read(d,8)>>16)!=0x0200u||((cfg_read(d,0x0cu)>>16)&127u)!=0u)continue;
         uint32_t bar=cfg_read(d,0x10);if(!(bar&1u))continue;
         uint32_t port=bar&~3u;if(port<0x1000||port>0xff00||(port&255u))continue;
         selected=d;base=(uint16_t)port;match++;
     }
     if(match!=1){s->diagnostic=3;return 0;}
     slot=selected;io=base;old_command=(uint16_t)cfg_read(slot,4);
-    /* Probe already-enabled I/O without changing nonmatching NIC config.
-     * If needed enable port decode only, explicitly disable busmaster. */
-    if(!(old_command&1u))cfg_command(slot,(uint16_t)((old_command|1u)&~4u));
+    /* Read the MAC before taking ownership. If decode is disabled, only
+     * temporarily enable it when no preexisting busmaster is active. No
+     * ring/device state is changed before identity is established. */
+    if(!(old_command&1u)){
+        if(old_command&4u){s->diagnostic=4;return 0;}
+        cfg_command(slot,(uint16_t)(old_command|1u));
+        if(!(cfg_read(slot,4)&1u)){cfg_command(slot,old_command);s->diagnostic=5;return 0;}
+    }
     uint8_t mac[6];for(unsigned i=0;i<6;i++)mac[i]=in8(io+i);
     if(!eq(mac,guestmac,6)){if(!(old_command&1u))cfg_command(slot,old_command);s->diagnostic=4;return 0;}
     cfg_command(slot,(uint16_t)((old_command|1u)&~4u));active=1;
@@ -305,9 +312,10 @@ static int e_reset(void){
     for(unsigned i=0;i<100000u;i++){ctrl=e1000_read(mmio,0);if(ctrl!=UINT32_MAX&&!(ctrl&(1u<<26)))return 1;}
     return 0;
 }
-static void e_stop(void){
-    if(active!=2u)return;
+static int e_stop(void){
+    if(active!=2u)return 0;
     cfg_command(slot,(uint16_t)((old_command|2u)&~4u));
+    int initially_disabled=!(cfg_read(slot,4)&4u);
     e1000_write(mmio,0x0d8u,UINT32_MAX);
     e1000_write(mmio,0x100u,0);e1000_write(mmio,0x400u,0);
     /* QEMU models CTRL.RST as self-clearing, so explicitly remove every
@@ -316,7 +324,10 @@ static void e_stop(void){
     e1000_write(mmio,0x2800u,0);e1000_write(mmio,0x2804u,0);
     e1000_write(mmio,0x3810u,0);e1000_write(mmio,0x3818u,0);e1000_write(mmio,0x3808u,0);
     e1000_write(mmio,0x3800u,0);e1000_write(mmio,0x3804u,0);
-    int ok=e_reset();cfg_command(slot,(uint16_t)(ok?old_command:old_command&~4u));active=0;
+    /* Our fixture has overwritten the old device context; busmaster must
+     * remain disabled regardless of reset outcome. */
+    int ok=e_reset();cfg_command(slot,(uint16_t)(old_command&~4u));
+    int disabled=!(cfg_read(slot,4)&4u);active=0;return initially_disabled&&ok&&disabled;
 }
 static int e_read_eeprom_mac(uint8_t mac[6]){
     /* Only the emulated 82540EM EERD read command; no EEPROM writes. */
@@ -336,7 +347,14 @@ static int e_init(NxNet*s,uint8_t selected){
     NxNetInventory q={0};q.bus=0;q.slot=selected;q.function=0;q.device=0x100e;q.adapter=NX_NET_ADAPTER_E1000;
     uint32_t base=inventory_mmio(cfg_read_bdf,0,&q);if(!base||!nx_net_mmio_allow(base,0x20000u)){s->diagnostic=3;return 0;}
     slot=selected;mmio=base;old_command=(uint16_t)cfg_read(slot,4);
-    if(!(old_command&2u))cfg_command(slot,(uint16_t)((old_command|2u)&~4u));
+    /* Observe MAC with decode already enabled whenever possible. A temporary
+     * memory-decode-only change is allowed only if no prior DMA is active;
+     * on generic-MAC refusal this restores the untouched, non-DMA state. */
+    if(!(old_command&2u)){
+        if(old_command&4u){s->diagnostic=4;return 0;}
+        cfg_command(slot,(uint16_t)(old_command|2u));
+        if(!(cfg_read(slot,4)&2u)){cfg_command(slot,old_command);s->diagnostic=5;return 0;}
+    }
     uint8_t mac[6];if((!e1000_mac(mmio,mac)&&!e_read_eeprom_mac(mac))||!eq(mac,guestmac,6)){
         if(!(old_command&2u))cfg_command(slot,old_command);s->diagnostic=4;return 0;
     }
@@ -392,21 +410,24 @@ static int init_nic(NxNet*s){
     unsigned matches=0;uint32_t chosen=0;uint8_t device=0;
     for(uint8_t d=0;d<32;d++){
         uint32_t id=cfg_read(d,0);
-        if((id==UINT32_C(0x813910ec)||id==UINT32_C(0x100e8086))&&(cfg_read(d,8)>>16)==0x0200u){
+        if((id==UINT32_C(0x813910ec)||id==UINT32_C(0x100e8086))&&(cfg_read(d,8)>>16)==0x0200u&&((cfg_read(d,0x0cu)>>16)&127u)==0u){
             matches++;chosen=id;device=d;
         }
     }
     if(matches!=1u){s->diagnostic=3;return 0;}
     return chosen==UINT32_C(0x100e8086)?e_init(s,device):rtl_init(s);
 }
-static void stop_nic(void){if(active==2u)e_stop();else if(active==1u)rtl_stop();}
+static int stop_nic(void){return active==2u?e_stop():active==1u?rtl_stop():0;}
 static int send_frame(const uint8_t*p,uint32_t n){return active==2u?e_send(p,n):rtl_send(p,n);}
 static int receive_frame(uint8_t*out,uint32_t*len){return active==2u?e_receive(out,len):rtl_receive(out,len);}
 int nx_net_native_begin(NxNet*s,uint64_t n,uint64_t mask,uint64_t tick){
     if(!nx_net_protocol_begin(s,n,mask,tick))return 0;
     if(!init_nic(s)){s->status=NX_NET_DEVICE;return 0;}return 1;
 }
-static uint32_t finish(NxNet*s,uint32_t status){stop_nic();return s->status=status;}
+static uint32_t finish(NxNet*s,uint32_t status){
+    if(!stop_nic()){s->diagnostic=7;s->count=0;status=NX_NET_DEVICE;}
+    return s->status=status;
+}
 uint32_t nx_net_native_step(NxNet*s,uint64_t tick){
     if(!s)return NX_NET_DEVICE;
     if(s->status!=NX_NET_ARP&&s->status!=NX_NET_REPLY)return s->status;

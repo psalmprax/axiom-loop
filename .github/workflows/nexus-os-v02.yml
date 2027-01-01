@@ -297,6 +297,8 @@ jobs:
           python "$root/tools/test_native_net_inventory.py" "$b/libnative_net.so" "$e/net-inventory-reference.json"
           gcc -std=c17 -O2 -Wall -Wextra -Werror "$root/kernel/test_net_mmio_policy.c" -o "$b/net-mmio-policy"
           "$b/net-mmio-policy" | tee "$e/net-mmio-policy.log"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -fPIC -shared -I"$root/kernel" "$root/tests/net_mmio_property.c" -o "$b/libnet-mmio-policy.so"
+          python "$root/tools/test_net_mmio_property.py" "$b/libnet-mmio-policy.so" "$e/net-mmio-property.json"
       - name: Actual native RTL8139 DMA ARP IPv4 UDP exact parity, hostile and absent NIC controls
         if: matrix.route == 'native-net'
         run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"

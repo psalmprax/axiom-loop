@@ -90,7 +90,9 @@ static void welcome_dispatch(unsigned action){
     if(action==NX_WELCOME_SCIENCE){shell_raise(6);science_action(NX_SCI_SELECT_0+4);}
     else if(action==NX_WELCOME_QUANTUM){
         static const char program[]="algorithm opt-grover 2 1 1 3";
-        shell_raise(4);algorithm_run((const uint8_t*)program,(unsigned)(sizeof program-1));if(last_algorithm_valid)algorithm_page(3);
+        shell_raise(4);
+        if(state.edit_mode||state.command_mode){reply("Finish or cancel the pending Terminal input before running a new demo.");serial("NX15:WELCOME_DEMO_DEFERRED\r\n");}
+        else {algorithm_run((const uint8_t*)program,(unsigned)(sizeof program-1));if(last_algorithm_valid)algorithm_page(3);}
     }else if(action==NX_WELCOME_FILES){shell_raise(5);}
     else if(action==NX_WELCOME_NETWORK){network_inventory_refresh(1);shell_raise(3);}
     dirty=1;

@@ -7,7 +7,7 @@
 static uint64_t nx_pool,nx_pool_next,nx_pool_end;
 static uint64_t nx_kernel_root,nx_identity_pd[4];
 static unsigned nx_nx;
-static uint64_t nx_boot_map_size,nx_boot_map_stride;
+static uint64_t nx_boot_map_size,nx_boot_map_stride,nx_original_fb_base,nx_original_fb_size;
 #include "net_mmio_policy.h"
 volatile uint64_t nx_ticks;
 uint64_t nx_return_rsp;
@@ -36,6 +36,9 @@ static void paging_init(void){
     if(nx_nx)msr_write(0xc0000080u,msr_read(0xc0000080u)|(UINT64_C(1)<<11));
     for(unsigned i=0;i<4;i++){nx_identity_pd[i]=new_page();uint64_t *pd=(void*)(uintptr_t)nx_identity_pd[i];for(unsigned j=0;j<512;j++)pd[j]=((uint64_t)i<<30)|((uint64_t)j<<21)|PTE_P|PTE_W|PTE_PS;}
     nx_kernel_root=mk_root();
+    /* Retain firmware framebuffer range for MMIO overlap checks even if
+     * its mapping cannot be used by this low-4GiB guest. */
+    nx_original_fb_base=screen.base;nx_original_fb_size=screen.size;
     /* This prototype only maps low 4 GiB. Never touch an unmapped framebuffer. */
     if(!screen.base||screen.base>=UINT64_C(0x100000000)||screen.size>UINT64_C(0x100000000)-screen.base)screen.base=0;
     uint64_t sp;__asm__ volatile("mov %%rsp,%0":"=r"(sp));
@@ -48,7 +51,7 @@ static void paging_init(void){
 int nx_net_mmio_allow(uint32_t base32,uint32_t length){
     uint64_t base=base32,span=length;
     if(!nx_kernel_root||read_cpl()!=0||nx_boot_map_size>sizeof(memory_map)||
-       !nx_mmio_policy(base,span,memory_map,nx_boot_map_size,nx_boot_map_stride,screen.base,screen.size))return 0;
+       !nx_mmio_policy(base,span,memory_map,nx_boot_map_size,nx_boot_map_stride,nx_original_fb_base,nx_original_fb_size))return 0;
     uint32_t a,b,c,d;__asm__ volatile("cpuid":"=a"(a),"=b"(b),"=c"(c),"=d"(d):"a"(1u),"c"(0));
     if(!(d&(1u<<16)))return 0;
     uint64_t patbits;if(!nx_mmio_pat_bits(msr_read(0x277u),&patbits))return 0;
@@ -75,6 +78,9 @@ int nx_net_mmio_allow(uint32_t base32,uint32_t length){
     }
     for(unsigned j=first;j<first+n;j++)pt[j]=(huge+((uint64_t)j<<12))|PTE_P|PTE_W|patbits|(nx_nx?PTE_NX:0);
     set_cr3(nx_kernel_root);
+    /* Also invalidate any global firmware translation that a CR3 reload
+     * alone would not discard. */
+    for(unsigned j=0;j<n;j++){uintptr_t addr=(uintptr_t)(base+((uint64_t)j<<12));__asm__ volatile("invlpg (%0)"::"r"(addr):"memory");}
     return 1;
 }
 static NxProcess make_process(void){
