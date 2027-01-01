@@ -217,7 +217,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net, dynamic-nql, algorithms]
+        route: [stream-volume, persist-jobs, native-net, dynamic-nql, algorithms, algorithm-challengers]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -234,7 +234,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
           rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
-      - name: Build exact R12 firmware and state image
+      - name: Build exact R13 firmware and state image
         run: |
           set -euo pipefail
           root=research/nexus-os/v02
@@ -310,6 +310,19 @@ jobs:
       - name: Actual native R12 seven algorithm terminal and saved-source execution
         if: matrix.route == 'algorithms'
         run: python research/nexus-os/v02/tools/boot_algorithms.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence" research/nexus-os/v02/r12_algorithms/evidence/native-cases.json
+      - name: R13 exact challenger portfolio, checkpoint continuation and rollback controls
+        if: matrix.route == 'algorithm-challengers'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          rustc +1.85.1 --edition=2021 --test "$root/rust/algorithms.rs" -O -o "$b/challenger-tests"
+          "$b/challenger-tests" | tee "$e/challenger-rust-tests.log"
+          rustc +1.85.1 --edition=2021 --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/algorithms.rs" -o "$b/libalgorithms.so"
+          PYTHONPATH="$PWD" python "$root/r13_algorithms/test_portfolio.py" "$b/libalgorithms.so" "$e/algorithm-portfolio-acceptance.json"
+          python "$root/r13_algorithms/freeze_cases.py" "$b/libalgorithms.so" "$root/r12_algorithms/evidence/native-cases.json" "$root/r13_algorithms/evidence/native-cases.json" --check
+      - name: Actual R13 native challenger terminal and saved-source execution
+        if: matrix.route == 'algorithm-challengers'
+        run: python research/nexus-os/v02/tools/boot_challengers.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence" research/nexus-os/v02/r13_algorithms/evidence/native-cases.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

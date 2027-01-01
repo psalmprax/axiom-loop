@@ -1,0 +1,4041 @@
+{
+  "scope": "separate offline exact known-mark-count iteration policy; classical selection cost not included in query count; no production ABI change",
+  "cases": 504,
+  "success_improved": 317,
+  "success_tied": 187,
+  "queries_reduced": 380,
+  "rows": [
+    {
+      "q": 1,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 1,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 1,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 1,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 1,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 1,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 1,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 1,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 2,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 2,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 2,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 2,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 2,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 2,
+      "k": 3,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 2,
+      "k": 3,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 2,
+      "k": 3,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 2,
+      "k": 3,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 2,
+      "k": 4,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 4,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 4,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 2,
+      "k": 4,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 781250000
+    },
+    {
+      "q": 3,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 945312500,
+      "fixed_budget_probability_ppb": 330078125
+    },
+    {
+      "q": 3,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 999786377
+    },
+    {
+      "q": 3,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 3,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 3,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 3,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 3,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 843750000
+    },
+    {
+      "q": 3,
+      "k": 3,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 990234375
+    },
+    {
+      "q": 3,
+      "k": 3,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 571380615
+    },
+    {
+      "q": 3,
+      "k": 3,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 3,
+      "k": 4,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 3,
+      "k": 4,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 3,
+      "k": 4,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 3,
+      "k": 4,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 3,
+      "k": 5,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 625000000,
+      "fixed_budget_probability_ppb": 156250000
+    },
+    {
+      "q": 3,
+      "k": 5,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 9765625
+    },
+    {
+      "q": 3,
+      "k": 5,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 428619385
+    },
+    {
+      "q": 3,
+      "k": 5,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 998041630,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 3,
+      "k": 6,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 3,
+      "k": 6,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 3,
+      "k": 6,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 3,
+      "k": 6,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 3,
+      "k": 7,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 218750000
+    },
+    {
+      "q": 3,
+      "k": 7,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 669921875
+    },
+    {
+      "q": 3,
+      "k": 7,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 213623
+    },
+    {
+      "q": 3,
+      "k": 7,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 3,
+      "k": 8,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 8,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 8,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 3,
+      "k": 8,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 472656250,
+      "fixed_budget_probability_ppb": 472656250
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 961318970
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 20380769
+    },
+    {
+      "q": 4,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 992181860,
+      "fixed_budget_probability_ppb": 686854051
+    },
+    {
+      "q": 4,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 781250000
+    },
+    {
+      "q": 4,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 945312500,
+      "fixed_budget_probability_ppb": 330078125
+    },
+    {
+      "q": 4,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 999786377
+    },
+    {
+      "q": 4,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 4,
+      "k": 3,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 949218750
+    },
+    {
+      "q": 4,
+      "k": 3,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 45776
+    },
+    {
+      "q": 4,
+      "k": 3,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 198176365
+    },
+    {
+      "q": 4,
+      "k": 3,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 411937
+    },
+    {
+      "q": 4,
+      "k": 4,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 4,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 4,
+      "k": 4,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 4,
+      "k": 4,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 5,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 957031250
+    },
+    {
+      "q": 4,
+      "k": 5,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 717849731
+    },
+    {
+      "q": 4,
+      "k": 5,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 979863275
+    },
+    {
+      "q": 4,
+      "k": 5,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 11871968
+    },
+    {
+      "q": 4,
+      "k": 6,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 843750000
+    },
+    {
+      "q": 4,
+      "k": 6,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 990234375
+    },
+    {
+      "q": 4,
+      "k": 6,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 571380615
+    },
+    {
+      "q": 4,
+      "k": 6,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 4,
+      "k": 7,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 683593750,
+      "fixed_budget_probability_ppb": 683593750
+    },
+    {
+      "q": 4,
+      "k": 7,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 884506226,
+      "fixed_budget_probability_ppb": 884506226
+    },
+    {
+      "q": 4,
+      "k": 7,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 854310
+    },
+    {
+      "q": 4,
+      "k": 7,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 256038721
+    },
+    {
+      "q": 4,
+      "k": 8,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 4,
+      "k": 8,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 4,
+      "k": 8,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 4,
+      "k": 8,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 4,
+      "k": 9,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 562500000,
+      "fixed_budget_probability_ppb": 316406250
+    },
+    {
+      "q": 4,
+      "k": 9,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 793212891,
+      "fixed_budget_probability_ppb": 115493774
+    },
+    {
+      "q": 4,
+      "k": 9,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 999145690
+    },
+    {
+      "q": 4,
+      "k": 9,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 743961279
+    },
+    {
+      "q": 4,
+      "k": 10,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 625000000,
+      "fixed_budget_probability_ppb": 156250000
+    },
+    {
+      "q": 4,
+      "k": 10,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 9765625
+    },
+    {
+      "q": 4,
+      "k": 10,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 428619385
+    },
+    {
+      "q": 4,
+      "k": 10,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 998041630,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 4,
+      "k": 11,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 687500000,
+      "fixed_budget_probability_ppb": 42968750
+    },
+    {
+      "q": 4,
+      "k": 11,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 282150269
+    },
+    {
+      "q": 4,
+      "k": 11,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 20136725
+    },
+    {
+      "q": 4,
+      "k": 11,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 988128032,
+      "fixed_budget_probability_ppb": 988128032
+    },
+    {
+      "q": 4,
+      "k": 12,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 4,
+      "k": 12,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 4,
+      "k": 12,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 4,
+      "k": 12,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 4,
+      "k": 13,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 812500000,
+      "fixed_budget_probability_ppb": 50781250
+    },
+    {
+      "q": 4,
+      "k": 13,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999954224
+    },
+    {
+      "q": 4,
+      "k": 13,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 801823635
+    },
+    {
+      "q": 4,
+      "k": 13,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999588063
+    },
+    {
+      "q": 4,
+      "k": 14,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 218750000
+    },
+    {
+      "q": 4,
+      "k": 14,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 669921875
+    },
+    {
+      "q": 4,
+      "k": 14,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 213623
+    },
+    {
+      "q": 4,
+      "k": 14,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 4,
+      "k": 15,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 527343750
+    },
+    {
+      "q": 4,
+      "k": 15,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 38681030
+    },
+    {
+      "q": 4,
+      "k": 15,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 979619231
+    },
+    {
+      "q": 4,
+      "k": 15,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 313145949
+    },
+    {
+      "q": 4,
+      "k": 16,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 16,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 16,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 4,
+      "k": 16,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 258300781,
+      "fixed_budget_probability_ppb": 258300781
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 896936536,
+      "fixed_budget_probability_ppb": 896936536
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 999182316,
+      "fixed_budget_probability_ppb": 545891999
+    },
+    {
+      "q": 5,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 999182316,
+      "fixed_budget_probability_ppb": 309842716
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 472656250,
+      "fixed_budget_probability_ppb": 472656250
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 961318970
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 20380769
+    },
+    {
+      "q": 5,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 992181860,
+      "fixed_budget_probability_ppb": 686854051
+    },
+    {
+      "q": 5,
+      "k": 3,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 645996094,
+      "fixed_budget_probability_ppb": 645996094
+    },
+    {
+      "q": 5,
+      "k": 3,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 674174666
+    },
+    {
+      "q": 5,
+      "k": 3,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 617300804
+    },
+    {
+      "q": 5,
+      "k": 3,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 62018473
+    },
+    {
+      "q": 5,
+      "k": 4,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 781250000
+    },
+    {
+      "q": 5,
+      "k": 4,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 945312500,
+      "fixed_budget_probability_ppb": 330078125
+    },
+    {
+      "q": 5,
+      "k": 4,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 999786377
+    },
+    {
+      "q": 5,
+      "k": 4,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 5,
+      "k": 5,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 881347656,
+      "fixed_budget_probability_ppb": 881347656
+    },
+    {
+      "q": 5,
+      "k": 5,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 881347656,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 5,
+      "k": 5,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 942461706,
+      "fixed_budget_probability_ppb": 708322678
+    },
+    {
+      "q": 5,
+      "k": 5,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 982466593,
+      "fixed_budget_probability_ppb": 604666504
+    },
+    {
+      "q": 5,
+      "k": 6,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 949218750
+    },
+    {
+      "q": 5,
+      "k": 6,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 45776
+    },
+    {
+      "q": 5,
+      "k": 6,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 198176365
+    },
+    {
+      "q": 5,
+      "k": 6,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 411937
+    },
+    {
+      "q": 5,
+      "k": 7,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 987792969
+    },
+    {
+      "q": 5,
+      "k": 7,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 5,
+      "k": 7,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 1921512
+    },
+    {
+      "q": 5,
+      "k": 7,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 510417179
+    },
+    {
+      "q": 5,
+      "k": 8,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 8,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 5,
+      "k": 8,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 5,
+      "k": 8,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 9,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 988769531
+    },
+    {
+      "q": 5,
+      "k": 9,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 485940099
+    },
+    {
+      "q": 5,
+      "k": 9,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 693128214
+    },
+    {
+      "q": 5,
+      "k": 9,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 542135234
+    },
+    {
+      "q": 5,
+      "k": 10,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 957031250
+    },
+    {
+      "q": 5,
+      "k": 10,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 717849731
+    },
+    {
+      "q": 5,
+      "k": 10,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 979863275
+    },
+    {
+      "q": 5,
+      "k": 10,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 11871968
+    },
+    {
+      "q": 5,
+      "k": 11,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 907714844,
+      "fixed_budget_probability_ppb": 907714844
+    },
+    {
+      "q": 5,
+      "k": 11,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 907714844,
+      "fixed_budget_probability_ppb": 896837592
+    },
+    {
+      "q": 5,
+      "k": 11,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 918044673,
+      "fixed_budget_probability_ppb": 918044673
+    },
+    {
+      "q": 5,
+      "k": 11,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 918044673,
+      "fixed_budget_probability_ppb": 309391441
+    },
+    {
+      "q": 5,
+      "k": 12,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 843750000
+    },
+    {
+      "q": 5,
+      "k": 12,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 990234375
+    },
+    {
+      "q": 5,
+      "k": 12,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 571380615
+    },
+    {
+      "q": 5,
+      "k": 12,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 5,
+      "k": 13,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 768066406,
+      "fixed_budget_probability_ppb": 768066406
+    },
+    {
+      "q": 5,
+      "k": 13,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 984396577
+    },
+    {
+      "q": 5,
+      "k": 13,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 181893540
+    },
+    {
+      "q": 5,
+      "k": 13,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 865351613
+    },
+    {
+      "q": 5,
+      "k": 14,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 683593750,
+      "fixed_budget_probability_ppb": 683593750
+    },
+    {
+      "q": 5,
+      "k": 14,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 884506226,
+      "fixed_budget_probability_ppb": 884506226
+    },
+    {
+      "q": 5,
+      "k": 14,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 854310
+    },
+    {
+      "q": 5,
+      "k": 14,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 256038721
+    },
+    {
+      "q": 5,
+      "k": 15,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 593261719,
+      "fixed_budget_probability_ppb": 593261719
+    },
+    {
+      "q": 5,
+      "k": 15,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 711967349,
+      "fixed_budget_probability_ppb": 711967349
+    },
+    {
+      "q": 5,
+      "k": 15,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 817476770,
+      "fixed_budget_probability_ppb": 136813520
+    },
+    {
+      "q": 5,
+      "k": 15,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 963863138,
+      "fixed_budget_probability_ppb": 16477573
+    },
+    {
+      "q": 5,
+      "k": 16,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 5,
+      "k": 16,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 5,
+      "k": 16,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 5,
+      "k": 16,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 5,
+      "k": 17,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 531250000,
+      "fixed_budget_probability_ppb": 406738281
+    },
+    {
+      "q": 5,
+      "k": 17,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 653816223,
+      "fixed_budget_probability_ppb": 288032651
+    },
+    {
+      "q": 5,
+      "k": 17,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 863186480,
+      "fixed_budget_probability_ppb": 863186480
+    },
+    {
+      "q": 5,
+      "k": 17,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 983522427,
+      "fixed_budget_probability_ppb": 983522427
+    },
+    {
+      "q": 5,
+      "k": 18,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 562500000,
+      "fixed_budget_probability_ppb": 316406250
+    },
+    {
+      "q": 5,
+      "k": 18,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 793212891,
+      "fixed_budget_probability_ppb": 115493774
+    },
+    {
+      "q": 5,
+      "k": 18,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 999145690
+    },
+    {
+      "q": 5,
+      "k": 18,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 743961279
+    },
+    {
+      "q": 5,
+      "k": 19,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 593750000,
+      "fixed_budget_probability_ppb": 231933594
+    },
+    {
+      "q": 5,
+      "k": 19,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 904685974,
+      "fixed_budget_probability_ppb": 15603423
+    },
+    {
+      "q": 5,
+      "k": 19,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 995988911,
+      "fixed_budget_probability_ppb": 818106460
+    },
+    {
+      "q": 5,
+      "k": 19,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 995988911,
+      "fixed_budget_probability_ppb": 134648387
+    },
+    {
+      "q": 5,
+      "k": 20,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 625000000,
+      "fixed_budget_probability_ppb": 156250000
+    },
+    {
+      "q": 5,
+      "k": 20,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 9765625
+    },
+    {
+      "q": 5,
+      "k": 20,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 428619385
+    },
+    {
+      "q": 5,
+      "k": 20,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 998041630,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 5,
+      "k": 21,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 656250000,
+      "fixed_budget_probability_ppb": 92285156
+    },
+    {
+      "q": 5,
+      "k": 21,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 103162408
+    },
+    {
+      "q": 5,
+      "k": 21,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 81955327
+    },
+    {
+      "q": 5,
+      "k": 21,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 690608559
+    },
+    {
+      "q": 5,
+      "k": 22,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 687500000,
+      "fixed_budget_probability_ppb": 42968750
+    },
+    {
+      "q": 5,
+      "k": 22,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 282150269
+    },
+    {
+      "q": 5,
+      "k": 22,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 20136725
+    },
+    {
+      "q": 5,
+      "k": 22,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 988128032,
+      "fixed_budget_probability_ppb": 988128032
+    },
+    {
+      "q": 5,
+      "k": 23,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 718750000,
+      "fixed_budget_probability_ppb": 11230469
+    },
+    {
+      "q": 5,
+      "k": 23,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 884574890,
+      "fixed_budget_probability_ppb": 514059901
+    },
+    {
+      "q": 5,
+      "k": 23,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 982072542,
+      "fixed_budget_probability_ppb": 306871786
+    },
+    {
+      "q": 5,
+      "k": 23,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 993920595,
+      "fixed_budget_probability_ppb": 457864766
+    },
+    {
+      "q": 5,
+      "k": 24,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 5,
+      "k": 24,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 5,
+      "k": 24,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 5,
+      "k": 24,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 5,
+      "k": 25,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 12207031
+    },
+    {
+      "q": 5,
+      "k": 25,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 931265950,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 5,
+      "k": 25,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 998078488,
+      "fixed_budget_probability_ppb": 998078488
+    },
+    {
+      "q": 5,
+      "k": 25,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 998078488,
+      "fixed_budget_probability_ppb": 489582821
+    },
+    {
+      "q": 5,
+      "k": 26,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 812500000,
+      "fixed_budget_probability_ppb": 50781250
+    },
+    {
+      "q": 5,
+      "k": 26,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999954224
+    },
+    {
+      "q": 5,
+      "k": 26,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 801823635
+    },
+    {
+      "q": 5,
+      "k": 26,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999588063
+    },
+    {
+      "q": 5,
+      "k": 27,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 118652344
+    },
+    {
+      "q": 5,
+      "k": 27,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 914383292,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 5,
+      "k": 27,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 914383292,
+      "fixed_budget_probability_ppb": 291677322
+    },
+    {
+      "q": 5,
+      "k": 27,
+      "budget": 10,
+      "selected_iterations": 7,
+      "selected_probability_ppb": 965246999,
+      "fixed_budget_probability_ppb": 395333496
+    },
+    {
+      "q": 5,
+      "k": 28,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 218750000
+    },
+    {
+      "q": 5,
+      "k": 28,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 669921875
+    },
+    {
+      "q": 5,
+      "k": 28,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 213623
+    },
+    {
+      "q": 5,
+      "k": 28,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 5,
+      "k": 29,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 906250000,
+      "fixed_budget_probability_ppb": 354003906
+    },
+    {
+      "q": 5,
+      "k": 29,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 906250000,
+      "fixed_budget_probability_ppb": 325825334
+    },
+    {
+      "q": 5,
+      "k": 29,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 922864075,
+      "fixed_budget_probability_ppb": 382699196
+    },
+    {
+      "q": 5,
+      "k": 29,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 937981527,
+      "fixed_budget_probability_ppb": 937981527
+    },
+    {
+      "q": 5,
+      "k": 30,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 527343750
+    },
+    {
+      "q": 5,
+      "k": 30,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 38681030
+    },
+    {
+      "q": 5,
+      "k": 30,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 979619231
+    },
+    {
+      "q": 5,
+      "k": 30,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 313145949
+    },
+    {
+      "q": 5,
+      "k": 31,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 741699219
+    },
+    {
+      "q": 5,
+      "k": 31,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 103063464
+    },
+    {
+      "q": 5,
+      "k": 31,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 454108001
+    },
+    {
+      "q": 5,
+      "k": 31,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 985546924,
+      "fixed_budget_probability_ppb": 690157284
+    },
+    {
+      "q": 5,
+      "k": 32,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 32,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 32,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 5,
+      "k": 32,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 134826660,
+      "fixed_budget_probability_ppb": 134826660
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 591380150,
+      "fixed_budget_probability_ppb": 591380150
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 996585681,
+      "fixed_budget_probability_ppb": 996585681
+    },
+    {
+      "q": 6,
+      "k": 1,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 996585681,
+      "fixed_budget_probability_ppb": 238068423
+    },
+    {
+      "q": 6,
+      "k": 2,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 258300781,
+      "fixed_budget_probability_ppb": 258300781
+    },
+    {
+      "q": 6,
+      "k": 2,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 896936536,
+      "fixed_budget_probability_ppb": 896936536
+    },
+    {
+      "q": 6,
+      "k": 2,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 999182316,
+      "fixed_budget_probability_ppb": 545891999
+    },
+    {
+      "q": 6,
+      "k": 2,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 999182316,
+      "fixed_budget_probability_ppb": 309842716
+    },
+    {
+      "q": 6,
+      "k": 3,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 370788574,
+      "fixed_budget_probability_ppb": 370788574
+    },
+    {
+      "q": 6,
+      "k": 3,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 998138825,
+      "fixed_budget_probability_ppb": 998138825
+    },
+    {
+      "q": 6,
+      "k": 3,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 998138825,
+      "fixed_budget_probability_ppb": 89914915
+    },
+    {
+      "q": 6,
+      "k": 3,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 998138825,
+      "fixed_budget_probability_ppb": 983332461
+    },
+    {
+      "q": 6,
+      "k": 4,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 472656250,
+      "fixed_budget_probability_ppb": 472656250
+    },
+    {
+      "q": 6,
+      "k": 4,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 961318970
+    },
+    {
+      "q": 6,
+      "k": 4,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 961318970,
+      "fixed_budget_probability_ppb": 20380769
+    },
+    {
+      "q": 6,
+      "k": 4,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 992181860,
+      "fixed_budget_probability_ppb": 686854051
+    },
+    {
+      "q": 6,
+      "k": 5,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 564270020,
+      "fixed_budget_probability_ppb": 564270020
+    },
+    {
+      "q": 6,
+      "k": 5,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976353884,
+      "fixed_budget_probability_ppb": 839514327
+    },
+    {
+      "q": 6,
+      "k": 5,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976353884,
+      "fixed_budget_probability_ppb": 265284904
+    },
+    {
+      "q": 6,
+      "k": 5,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 989344881,
+      "fixed_budget_probability_ppb": 107629965
+    },
+    {
+      "q": 6,
+      "k": 6,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 645996094,
+      "fixed_budget_probability_ppb": 645996094
+    },
+    {
+      "q": 6,
+      "k": 6,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 674174666
+    },
+    {
+      "q": 6,
+      "k": 6,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 617300804
+    },
+    {
+      "q": 6,
+      "k": 6,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999778748,
+      "fixed_budget_probability_ppb": 62018473
+    },
+    {
+      "q": 6,
+      "k": 7,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 718200684,
+      "fixed_budget_probability_ppb": 718200684
+    },
+    {
+      "q": 6,
+      "k": 7,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 986940145,
+      "fixed_budget_probability_ppb": 496737740
+    },
+    {
+      "q": 6,
+      "k": 7,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 986940145,
+      "fixed_budget_probability_ppb": 894664381
+    },
+    {
+      "q": 6,
+      "k": 7,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 986940145,
+      "fixed_budget_probability_ppb": 509786225
+    },
+    {
+      "q": 6,
+      "k": 8,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 781250000
+    },
+    {
+      "q": 6,
+      "k": 8,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 945312500,
+      "fixed_budget_probability_ppb": 330078125
+    },
+    {
+      "q": 6,
+      "k": 8,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 999786377
+    },
+    {
+      "q": 6,
+      "k": 8,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999786377,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 6,
+      "k": 9,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 835510254,
+      "fixed_budget_probability_ppb": 835510254
+    },
+    {
+      "q": 6,
+      "k": 9,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 881654978,
+      "fixed_budget_probability_ppb": 189834022
+    },
+    {
+      "q": 6,
+      "k": 9,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 921075050,
+      "fixed_budget_probability_ppb": 921075050
+    },
+    {
+      "q": 6,
+      "k": 9,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 953075901,
+      "fixed_budget_probability_ppb": 953075901
+    },
+    {
+      "q": 6,
+      "k": 10,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 881347656,
+      "fixed_budget_probability_ppb": 881347656
+    },
+    {
+      "q": 6,
+      "k": 10,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 881347656,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 6,
+      "k": 10,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 942461706,
+      "fixed_budget_probability_ppb": 708322678
+    },
+    {
+      "q": 6,
+      "k": 10,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 982466593,
+      "fixed_budget_probability_ppb": 604666504
+    },
+    {
+      "q": 6,
+      "k": 11,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 919128418,
+      "fixed_budget_probability_ppb": 919128418
+    },
+    {
+      "q": 6,
+      "k": 11,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 919128418,
+      "fixed_budget_probability_ppb": 22107336
+    },
+    {
+      "q": 6,
+      "k": 11,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 999897619,
+      "fixed_budget_probability_ppb": 440698329
+    },
+    {
+      "q": 6,
+      "k": 11,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 999897619,
+      "fixed_budget_probability_ppb": 187409272
+    },
+    {
+      "q": 6,
+      "k": 12,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 949218750
+    },
+    {
+      "q": 6,
+      "k": 12,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 949218750,
+      "fixed_budget_probability_ppb": 45776
+    },
+    {
+      "q": 6,
+      "k": 12,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 198176365
+    },
+    {
+      "q": 6,
+      "k": 12,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 954995334,
+      "fixed_budget_probability_ppb": 411937
+    },
+    {
+      "q": 6,
+      "k": 13,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 971984863,
+      "fixed_budget_probability_ppb": 971984863
+    },
+    {
+      "q": 6,
+      "k": 13,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 971984863,
+      "fixed_budget_probability_ppb": 17116194
+    },
+    {
+      "q": 6,
+      "k": 13,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 971984863,
+      "fixed_budget_probability_ppb": 41492436
+    },
+    {
+      "q": 6,
+      "k": 13,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 991144855,
+      "fixed_budget_probability_ppb": 147094836
+    },
+    {
+      "q": 6,
+      "k": 14,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 987792969
+    },
+    {
+      "q": 6,
+      "k": 14,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 6,
+      "k": 14,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 1921512
+    },
+    {
+      "q": 6,
+      "k": 14,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 510417179
+    },
+    {
+      "q": 6,
+      "k": 15,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997009277,
+      "fixed_budget_probability_ppb": 997009277
+    },
+    {
+      "q": 6,
+      "k": 15,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997009277,
+      "fixed_budget_probability_ppb": 148739233
+    },
+    {
+      "q": 6,
+      "k": 15,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997009277,
+      "fixed_budget_probability_ppb": 79861573
+    },
+    {
+      "q": 6,
+      "k": 15,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997009277,
+      "fixed_budget_probability_ppb": 860342254
+    },
+    {
+      "q": 6,
+      "k": 16,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 16,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 6,
+      "k": 16,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 250000000
+    },
+    {
+      "q": 6,
+      "k": 16,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 17,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997131348,
+      "fixed_budget_probability_ppb": 997131348
+    },
+    {
+      "q": 6,
+      "k": 17,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997131348,
+      "fixed_budget_probability_ppb": 364932434
+    },
+    {
+      "q": 6,
+      "k": 17,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997131348,
+      "fixed_budget_probability_ppb": 470421474
+    },
+    {
+      "q": 6,
+      "k": 17,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 997131348,
+      "fixed_budget_probability_ppb": 865777562
+    },
+    {
+      "q": 6,
+      "k": 18,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 988769531
+    },
+    {
+      "q": 6,
+      "k": 18,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 485940099
+    },
+    {
+      "q": 6,
+      "k": 18,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 693128214
+    },
+    {
+      "q": 6,
+      "k": 18,
+      "budget": 10,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 988769531,
+      "fixed_budget_probability_ppb": 542135234
+    },
+    {
+      "q": 6,
+      "k": 19,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 975280762,
+      "fixed_budget_probability_ppb": 975280762
+    },
+    {
+      "q": 6,
+      "k": 19,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 975280762,
+      "fixed_budget_probability_ppb": 605778600
+    },
+    {
+      "q": 6,
+      "k": 19,
+      "budget": 6,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 975280762,
+      "fixed_budget_probability_ppb": 873880098
+    },
+    {
+      "q": 6,
+      "k": 19,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 997764392,
+      "fixed_budget_probability_ppb": 201601298
+    },
+    {
+      "q": 6,
+      "k": 20,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 957031250
+    },
+    {
+      "q": 6,
+      "k": 20,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 957031250,
+      "fixed_budget_probability_ppb": 717849731
+    },
+    {
+      "q": 6,
+      "k": 20,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 979863275
+    },
+    {
+      "q": 6,
+      "k": 20,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979863275,
+      "fixed_budget_probability_ppb": 11871968
+    },
+    {
+      "q": 6,
+      "k": 21,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 934387207,
+      "fixed_budget_probability_ppb": 934387207
+    },
+    {
+      "q": 6,
+      "k": 21,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 934387207,
+      "fixed_budget_probability_ppb": 816429910
+    },
+    {
+      "q": 6,
+      "k": 21,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 994341105,
+      "fixed_budget_probability_ppb": 994341105
+    },
+    {
+      "q": 6,
+      "k": 21,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 994341105,
+      "fixed_budget_probability_ppb": 57645608
+    },
+    {
+      "q": 6,
+      "k": 22,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 907714844,
+      "fixed_budget_probability_ppb": 907714844
+    },
+    {
+      "q": 6,
+      "k": 22,
+      "budget": 3,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 907714844,
+      "fixed_budget_probability_ppb": 896837592
+    },
+    {
+      "q": 6,
+      "k": 22,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 918044673,
+      "fixed_budget_probability_ppb": 918044673
+    },
+    {
+      "q": 6,
+      "k": 22,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 918044673,
+      "fixed_budget_probability_ppb": 309391441
+    },
+    {
+      "q": 6,
+      "k": 23,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 877380371,
+      "fixed_budget_probability_ppb": 877380371
+    },
+    {
+      "q": 6,
+      "k": 23,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 955544359,
+      "fixed_budget_probability_ppb": 955544359
+    },
+    {
+      "q": 6,
+      "k": 23,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 955544359,
+      "fixed_budget_probability_ppb": 767564764
+    },
+    {
+      "q": 6,
+      "k": 23,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 995500964,
+      "fixed_budget_probability_ppb": 645924802
+    },
+    {
+      "q": 6,
+      "k": 24,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 843750000
+    },
+    {
+      "q": 6,
+      "k": 24,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 990234375
+    },
+    {
+      "q": 6,
+      "k": 24,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 571380615
+    },
+    {
+      "q": 6,
+      "k": 24,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 990234375,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 6,
+      "k": 25,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 807189941,
+      "fixed_budget_probability_ppb": 807189941
+    },
+    {
+      "q": 6,
+      "k": 25,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999816903,
+      "fixed_budget_probability_ppb": 999816903
+    },
+    {
+      "q": 6,
+      "k": 25,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999816903,
+      "fixed_budget_probability_ppb": 364390026
+    },
+    {
+      "q": 6,
+      "k": 25,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999816903,
+      "fixed_budget_probability_ppb": 998352931
+    },
+    {
+      "q": 6,
+      "k": 26,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 768066406,
+      "fixed_budget_probability_ppb": 768066406
+    },
+    {
+      "q": 6,
+      "k": 26,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 984396577
+    },
+    {
+      "q": 6,
+      "k": 26,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 181893540
+    },
+    {
+      "q": 6,
+      "k": 26,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 984396577,
+      "fixed_budget_probability_ppb": 865351613
+    },
+    {
+      "q": 6,
+      "k": 27,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 726745605,
+      "fixed_budget_probability_ppb": 726745605
+    },
+    {
+      "q": 6,
+      "k": 27,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 945206123,
+      "fixed_budget_probability_ppb": 945206123
+    },
+    {
+      "q": 6,
+      "k": 27,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 994003816,
+      "fixed_budget_probability_ppb": 53946929
+    },
+    {
+      "q": 6,
+      "k": 27,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 994003816,
+      "fixed_budget_probability_ppb": 576279782
+    },
+    {
+      "q": 6,
+      "k": 28,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 683593750,
+      "fixed_budget_probability_ppb": 683593750
+    },
+    {
+      "q": 6,
+      "k": 28,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 884506226,
+      "fixed_budget_probability_ppb": 884506226
+    },
+    {
+      "q": 6,
+      "k": 28,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 854310
+    },
+    {
+      "q": 6,
+      "k": 28,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 990794122,
+      "fixed_budget_probability_ppb": 256038721
+    },
+    {
+      "q": 6,
+      "k": 29,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 638977051,
+      "fixed_budget_probability_ppb": 638977051
+    },
+    {
+      "q": 6,
+      "k": 29,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 805457224,
+      "fixed_budget_probability_ppb": 805457224
+    },
+    {
+      "q": 6,
+      "k": 29,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 929360009,
+      "fixed_budget_probability_ppb": 30357198
+    },
+    {
+      "q": 6,
+      "k": 29,
+      "budget": 10,
+      "selected_iterations": 7,
+      "selected_probability_ppb": 993414715,
+      "fixed_budget_probability_ppb": 39634987
+    },
+    {
+      "q": 6,
+      "k": 30,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 593261719,
+      "fixed_budget_probability_ppb": 593261719
+    },
+    {
+      "q": 6,
+      "k": 30,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 711967349,
+      "fixed_budget_probability_ppb": 711967349
+    },
+    {
+      "q": 6,
+      "k": 30,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 817476770,
+      "fixed_budget_probability_ppb": 136813520
+    },
+    {
+      "q": 6,
+      "k": 30,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 963863138,
+      "fixed_budget_probability_ppb": 16477573
+    },
+    {
+      "q": 6,
+      "k": 31,
+      "budget": 1,
+      "selected_iterations": 1,
+      "selected_probability_ppb": 546813965,
+      "fixed_budget_probability_ppb": 546813965
+    },
+    {
+      "q": 6,
+      "k": 31,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 608522176,
+      "fixed_budget_probability_ppb": 608522176
+    },
+    {
+      "q": 6,
+      "k": 31,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 668536384,
+      "fixed_budget_probability_ppb": 302385952
+    },
+    {
+      "q": 6,
+      "k": 31,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 779776631,
+      "fixed_budget_probability_ppb": 194882632
+    },
+    {
+      "q": 6,
+      "k": 32,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 6,
+      "k": 32,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 6,
+      "k": 32,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 6,
+      "k": 32,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 500000000,
+      "fixed_budget_probability_ppb": 500000000
+    },
+    {
+      "q": 6,
+      "k": 33,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 515625000,
+      "fixed_budget_probability_ppb": 453186035
+    },
+    {
+      "q": 6,
+      "k": 33,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 577820063,
+      "fixed_budget_probability_ppb": 391477824
+    },
+    {
+      "q": 6,
+      "k": 33,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 697614048,
+      "fixed_budget_probability_ppb": 697614048
+    },
+    {
+      "q": 6,
+      "k": 33,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 805117368,
+      "fixed_budget_probability_ppb": 805117368
+    },
+    {
+      "q": 6,
+      "k": 34,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 531250000,
+      "fixed_budget_probability_ppb": 406738281
+    },
+    {
+      "q": 6,
+      "k": 34,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 653816223,
+      "fixed_budget_probability_ppb": 288032651
+    },
+    {
+      "q": 6,
+      "k": 34,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 863186480,
+      "fixed_budget_probability_ppb": 863186480
+    },
+    {
+      "q": 6,
+      "k": 34,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 983522427,
+      "fixed_budget_probability_ppb": 983522427
+    },
+    {
+      "q": 6,
+      "k": 35,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 546875000,
+      "fixed_budget_probability_ppb": 361022949
+    },
+    {
+      "q": 6,
+      "k": 35,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 726193190,
+      "fixed_budget_probability_ppb": 194542776
+    },
+    {
+      "q": 6,
+      "k": 35,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 969642802,
+      "fixed_budget_probability_ppb": 969642802
+    },
+    {
+      "q": 6,
+      "k": 35,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 999840017,
+      "fixed_budget_probability_ppb": 960365013
+    },
+    {
+      "q": 6,
+      "k": 36,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 562500000,
+      "fixed_budget_probability_ppb": 316406250
+    },
+    {
+      "q": 6,
+      "k": 36,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 793212891,
+      "fixed_budget_probability_ppb": 115493774
+    },
+    {
+      "q": 6,
+      "k": 36,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 999145690
+    },
+    {
+      "q": 6,
+      "k": 36,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 999145690,
+      "fixed_budget_probability_ppb": 743961279
+    },
+    {
+      "q": 6,
+      "k": 37,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 578125000,
+      "fixed_budget_probability_ppb": 273254395
+    },
+    {
+      "q": 6,
+      "k": 37,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 853223085,
+      "fixed_budget_probability_ppb": 54793877
+    },
+    {
+      "q": 6,
+      "k": 37,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 993712001,
+      "fixed_budget_probability_ppb": 946053071
+    },
+    {
+      "q": 6,
+      "k": 37,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 993712001,
+      "fixed_budget_probability_ppb": 423720218
+    },
+    {
+      "q": 6,
+      "k": 38,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 593750000,
+      "fixed_budget_probability_ppb": 231933594
+    },
+    {
+      "q": 6,
+      "k": 38,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 904685974,
+      "fixed_budget_probability_ppb": 15603423
+    },
+    {
+      "q": 6,
+      "k": 38,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 995988911,
+      "fixed_budget_probability_ppb": 818106460
+    },
+    {
+      "q": 6,
+      "k": 38,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 995988911,
+      "fixed_budget_probability_ppb": 134648387
+    },
+    {
+      "q": 6,
+      "k": 39,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 609375000,
+      "fixed_budget_probability_ppb": 192810059
+    },
+    {
+      "q": 6,
+      "k": 39,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 946206808,
+      "fixed_budget_probability_ppb": 183097
+    },
+    {
+      "q": 6,
+      "k": 39,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 957758919,
+      "fixed_budget_probability_ppb": 635609974
+    },
+    {
+      "q": 6,
+      "k": 39,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 957758919,
+      "fixed_budget_probability_ppb": 1647069
+    },
+    {
+      "q": 6,
+      "k": 40,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 625000000,
+      "fixed_budget_probability_ppb": 156250000
+    },
+    {
+      "q": 6,
+      "k": 40,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 9765625
+    },
+    {
+      "q": 6,
+      "k": 40,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 976562500,
+      "fixed_budget_probability_ppb": 428619385
+    },
+    {
+      "q": 6,
+      "k": 40,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 998041630,
+      "fixed_budget_probability_ppb": 85616708
+    },
+    {
+      "q": 6,
+      "k": 41,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 640625000,
+      "fixed_budget_probability_ppb": 122619629
+    },
+    {
+      "q": 6,
+      "k": 41,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 994730234,
+      "fixed_budget_probability_ppb": 44455641
+    },
+    {
+      "q": 6,
+      "k": 41,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 994730234,
+      "fixed_budget_probability_ppb": 232435236
+    },
+    {
+      "q": 6,
+      "k": 41,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 994730234,
+      "fixed_budget_probability_ppb": 354075198
+    },
+    {
+      "q": 6,
+      "k": 42,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 656250000,
+      "fixed_budget_probability_ppb": 92285156
+    },
+    {
+      "q": 6,
+      "k": 42,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 103162408
+    },
+    {
+      "q": 6,
+      "k": 42,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 81955327
+    },
+    {
+      "q": 6,
+      "k": 42,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 999916077,
+      "fixed_budget_probability_ppb": 690608559
+    },
+    {
+      "q": 6,
+      "k": 43,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 671875000,
+      "fixed_budget_probability_ppb": 65612793
+    },
+    {
+      "q": 6,
+      "k": 43,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 991583586,
+      "fixed_budget_probability_ppb": 183570090
+    },
+    {
+      "q": 6,
+      "k": 43,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 991583586,
+      "fixed_budget_probability_ppb": 5658895
+    },
+    {
+      "q": 6,
+      "k": 43,
+      "budget": 10,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 991583586,
+      "fixed_budget_probability_ppb": 942354392
+    },
+    {
+      "q": 6,
+      "k": 44,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 687500000,
+      "fixed_budget_probability_ppb": 42968750
+    },
+    {
+      "q": 6,
+      "k": 44,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 282150269
+    },
+    {
+      "q": 6,
+      "k": 44,
+      "budget": 6,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 969482422,
+      "fixed_budget_probability_ppb": 20136725
+    },
+    {
+      "q": 6,
+      "k": 44,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 988128032,
+      "fixed_budget_probability_ppb": 988128032
+    },
+    {
+      "q": 6,
+      "k": 45,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 703125000,
+      "fixed_budget_probability_ppb": 24719238
+    },
+    {
+      "q": 6,
+      "k": 45,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 933676958,
+      "fixed_budget_probability_ppb": 394221400
+    },
+    {
+      "q": 6,
+      "k": 45,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 996946200,
+      "fixed_budget_probability_ppb": 126119902
+    },
+    {
+      "q": 6,
+      "k": 45,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 996946200,
+      "fixed_budget_probability_ppb": 798398702
+    },
+    {
+      "q": 6,
+      "k": 46,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 718750000,
+      "fixed_budget_probability_ppb": 11230469
+    },
+    {
+      "q": 6,
+      "k": 46,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 884574890,
+      "fixed_budget_probability_ppb": 514059901
+    },
+    {
+      "q": 6,
+      "k": 46,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 982072542,
+      "fixed_budget_probability_ppb": 306871786
+    },
+    {
+      "q": 6,
+      "k": 46,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 993920595,
+      "fixed_budget_probability_ppb": 457864766
+    },
+    {
+      "q": 6,
+      "k": 47,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 734375000,
+      "fixed_budget_probability_ppb": 2868652
+    },
+    {
+      "q": 6,
+      "k": 47,
+      "budget": 3,
+      "selected_iterations": 2,
+      "selected_probability_ppb": 822955847,
+      "fixed_budget_probability_ppb": 635067566
+    },
+    {
+      "q": 6,
+      "k": 47,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 896756047,
+      "fixed_budget_probability_ppb": 529578526
+    },
+    {
+      "q": 6,
+      "k": 47,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 952398005,
+      "fixed_budget_probability_ppb": 134222438
+    },
+    {
+      "q": 6,
+      "k": 48,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 6,
+      "k": 48,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 6,
+      "k": 48,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 750000000
+    },
+    {
+      "q": 6,
+      "k": 48,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 750000000,
+      "fixed_budget_probability_ppb": 0
+    },
+    {
+      "q": 6,
+      "k": 49,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 765625000,
+      "fixed_budget_probability_ppb": 2990723
+    },
+    {
+      "q": 6,
+      "k": 49,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 851260767,
+      "fixed_budget_probability_ppb": 851260767
+    },
+    {
+      "q": 6,
+      "k": 49,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 920138427,
+      "fixed_budget_probability_ppb": 920138427
+    },
+    {
+      "q": 6,
+      "k": 49,
+      "budget": 10,
+      "selected_iterations": 9,
+      "selected_probability_ppb": 968971933,
+      "fixed_budget_probability_ppb": 139657746
+    },
+    {
+      "q": 6,
+      "k": 50,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 781250000,
+      "fixed_budget_probability_ppb": 12207031
+    },
+    {
+      "q": 6,
+      "k": 50,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 931265950,
+      "fixed_budget_probability_ppb": 931265950
+    },
+    {
+      "q": 6,
+      "k": 50,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 998078488,
+      "fixed_budget_probability_ppb": 998078488
+    },
+    {
+      "q": 6,
+      "k": 50,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 998078488,
+      "fixed_budget_probability_ppb": 489582821
+    },
+    {
+      "q": 6,
+      "k": 51,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 796875000,
+      "fixed_budget_probability_ppb": 28015137
+    },
+    {
+      "q": 6,
+      "k": 51,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 982883806,
+      "fixed_budget_probability_ppb": 982883806
+    },
+    {
+      "q": 6,
+      "k": 51,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 982883806,
+      "fixed_budget_probability_ppb": 958507564
+    },
+    {
+      "q": 6,
+      "k": 51,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 982883806,
+      "fixed_budget_probability_ppb": 852905164
+    },
+    {
+      "q": 6,
+      "k": 52,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 812500000,
+      "fixed_budget_probability_ppb": 50781250
+    },
+    {
+      "q": 6,
+      "k": 52,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999954224
+    },
+    {
+      "q": 6,
+      "k": 52,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 801823635
+    },
+    {
+      "q": 6,
+      "k": 52,
+      "budget": 10,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 999954224,
+      "fixed_budget_probability_ppb": 999588063
+    },
+    {
+      "q": 6,
+      "k": 53,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 828125000,
+      "fixed_budget_probability_ppb": 80871582
+    },
+    {
+      "q": 6,
+      "k": 53,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 977892664,
+      "fixed_budget_probability_ppb": 977892664
+    },
+    {
+      "q": 6,
+      "k": 53,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 977892664,
+      "fixed_budget_probability_ppb": 559301671
+    },
+    {
+      "q": 6,
+      "k": 53,
+      "budget": 10,
+      "selected_iterations": 7,
+      "selected_probability_ppb": 983450671,
+      "fixed_budget_probability_ppb": 812590728
+    },
+    {
+      "q": 6,
+      "k": 54,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 843750000,
+      "fixed_budget_probability_ppb": 118652344
+    },
+    {
+      "q": 6,
+      "k": 54,
+      "budget": 3,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 914383292,
+      "fixed_budget_probability_ppb": 914383292
+    },
+    {
+      "q": 6,
+      "k": 54,
+      "budget": 6,
+      "selected_iterations": 3,
+      "selected_probability_ppb": 914383292,
+      "fixed_budget_probability_ppb": 291677322
+    },
+    {
+      "q": 6,
+      "k": 54,
+      "budget": 10,
+      "selected_iterations": 7,
+      "selected_probability_ppb": 965246999,
+      "fixed_budget_probability_ppb": 395333496
+    },
+    {
+      "q": 6,
+      "k": 55,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 859375000,
+      "fixed_budget_probability_ppb": 164489746
+    },
+    {
+      "q": 6,
+      "k": 55,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 859375000,
+      "fixed_budget_probability_ppb": 810165978
+    },
+    {
+      "q": 6,
+      "k": 55,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 902251937,
+      "fixed_budget_probability_ppb": 78924950
+    },
+    {
+      "q": 6,
+      "k": 55,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 938041311,
+      "fixed_budget_probability_ppb": 46924099
+    },
+    {
+      "q": 6,
+      "k": 56,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 218750000
+    },
+    {
+      "q": 6,
+      "k": 56,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 875000000,
+      "fixed_budget_probability_ppb": 669921875
+    },
+    {
+      "q": 6,
+      "k": 56,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 213623
+    },
+    {
+      "q": 6,
+      "k": 56,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 987792969,
+      "fixed_budget_probability_ppb": 68734050
+    },
+    {
+      "q": 6,
+      "k": 57,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 890625000,
+      "fixed_budget_probability_ppb": 281799316
+    },
+    {
+      "q": 6,
+      "k": 57,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 890625000,
+      "fixed_budget_probability_ppb": 503262260
+    },
+    {
+      "q": 6,
+      "k": 57,
+      "budget": 6,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 988380127,
+      "fixed_budget_probability_ppb": 105335619
+    },
+    {
+      "q": 6,
+      "k": 57,
+      "budget": 10,
+      "selected_iterations": 4,
+      "selected_probability_ppb": 988380127,
+      "fixed_budget_probability_ppb": 490213775
+    },
+    {
+      "q": 6,
+      "k": 58,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 906250000,
+      "fixed_budget_probability_ppb": 354003906
+    },
+    {
+      "q": 6,
+      "k": 58,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 906250000,
+      "fixed_budget_probability_ppb": 325825334
+    },
+    {
+      "q": 6,
+      "k": 58,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 922864075,
+      "fixed_budget_probability_ppb": 382699196
+    },
+    {
+      "q": 6,
+      "k": 58,
+      "budget": 10,
+      "selected_iterations": 10,
+      "selected_probability_ppb": 937981527,
+      "fixed_budget_probability_ppb": 937981527
+    },
+    {
+      "q": 6,
+      "k": 59,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 921875000,
+      "fixed_budget_probability_ppb": 435729980
+    },
+    {
+      "q": 6,
+      "k": 59,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 921875000,
+      "fixed_budget_probability_ppb": 160485673
+    },
+    {
+      "q": 6,
+      "k": 59,
+      "budget": 6,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 999350460,
+      "fixed_budget_probability_ppb": 734715096
+    },
+    {
+      "q": 6,
+      "k": 59,
+      "budget": 10,
+      "selected_iterations": 5,
+      "selected_probability_ppb": 999350460,
+      "fixed_budget_probability_ppb": 892370035
+    },
+    {
+      "q": 6,
+      "k": 60,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 527343750
+    },
+    {
+      "q": 6,
+      "k": 60,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 937500000,
+      "fixed_budget_probability_ppb": 38681030
+    },
+    {
+      "q": 6,
+      "k": 60,
+      "budget": 6,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 979619231
+    },
+    {
+      "q": 6,
+      "k": 60,
+      "budget": 10,
+      "selected_iterations": 6,
+      "selected_probability_ppb": 979619231,
+      "fixed_budget_probability_ppb": 313145949
+    },
+    {
+      "q": 6,
+      "k": 61,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 953125000,
+      "fixed_budget_probability_ppb": 629211426
+    },
+    {
+      "q": 6,
+      "k": 61,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 953125000,
+      "fixed_budget_probability_ppb": 1861175
+    },
+    {
+      "q": 6,
+      "k": 61,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 953125000,
+      "fixed_budget_probability_ppb": 910085085
+    },
+    {
+      "q": 6,
+      "k": 61,
+      "budget": 10,
+      "selected_iterations": 7,
+      "selected_probability_ppb": 982696513,
+      "fixed_budget_probability_ppb": 16667539
+    },
+    {
+      "q": 6,
+      "k": 62,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 741699219
+    },
+    {
+      "q": 6,
+      "k": 62,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 103063464
+    },
+    {
+      "q": 6,
+      "k": 62,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 968750000,
+      "fixed_budget_probability_ppb": 454108001
+    },
+    {
+      "q": 6,
+      "k": 62,
+      "budget": 10,
+      "selected_iterations": 8,
+      "selected_probability_ppb": 985546924,
+      "fixed_budget_probability_ppb": 690157284
+    },
+    {
+      "q": 6,
+      "k": 63,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 984375000,
+      "fixed_budget_probability_ppb": 865173340
+    },
+    {
+      "q": 6,
+      "k": 63,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 984375000,
+      "fixed_budget_probability_ppb": 408619850
+    },
+    {
+      "q": 6,
+      "k": 63,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 984375000,
+      "fixed_budget_probability_ppb": 3414319
+    },
+    {
+      "q": 6,
+      "k": 63,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 984375000,
+      "fixed_budget_probability_ppb": 761931577
+    },
+    {
+      "q": 6,
+      "k": 64,
+      "budget": 1,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 64,
+      "budget": 3,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 64,
+      "budget": 6,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    },
+    {
+      "q": 6,
+      "k": 64,
+      "budget": 10,
+      "selected_iterations": 0,
+      "selected_probability_ppb": 1000000000,
+      "fixed_budget_probability_ppb": 1000000000
+    }
+  ]
+}
