@@ -144,9 +144,6 @@ jobs:
       - name: Actual R10 hierarchical Explorer, control, queue and QEC two-cold-boot proof
         run: |
           python research/nexus-os/v02/tools/boot_filesystem2.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence"
-      - name: Actual R10 guest COM2 verified host worker transport
-        run: |
-          python research/nexus-os/v02/tools/boot_host_bridge.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nexus-r10/nx-bridge-worker" "$RUNNER_TEMP/nx02-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -154,6 +151,61 @@ jobs:
           path: |
             ${{ runner.temp }}/nx02-vm/
             ${{ runner.temp }}/nx02-evidence/
+  native-host-bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned runtime and QEMU
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+      - name: Reproduce identical R10 firmware and independently validate host bridge
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nx10-bridge-build"; evidence="$RUNNER_TEMP/nx10-bridge-evidence"
+          mkdir -p "$evidence"
+          make -C "$root/kernel" BUILD="$b" PYTHON=python RUSTC="rustc +1.85.1"
+          make -C "$root/kernel" BUILD="$RUNNER_TEMP/nx10-bridge-rebuild" PYTHON=python RUSTC="rustc +1.85.1"
+          cmp "$b/BOOTX64.EFI" "$RUNNER_TEMP/nx10-bridge-rebuild/BOOTX64.EFI"
+          sha256sum "$b/BOOTX64.EFI" > "$evidence/firmware-sha256.log"
+          python "$root/tools/image_v02.py" "$b/BOOTX64.EFI" "$RUNNER_TEMP/nx10-bridge-vm"
+          gcc -DNX_BRIDGE_HOST -std=c17 -O2 -Wall -Wextra -Werror -fPIC -shared -fsanitize=undefined "$root/kernel/host_bridge.c" -o "$b/nx-bridge.so"
+          rustc +1.85.1 --edition=2021 -O -D warnings "$root/rust/nexus_distributed.rs" -o "$b/nx-bridge-worker"
+          python "$root/tools/test_host_bridge.py" "$b/nx-bridge.so" "$b/nx-bridge-worker" "$evidence/host-bridge-proof.json"
+      - name: Actual R10 guest COM2 verified host worker transport
+        run: |
+          python research/nexus-os/v02/tools/boot_host_bridge.py "$RUNNER_TEMP/nx10-bridge-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx10-bridge-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx10-bridge-build/nx-bridge-worker" "$RUNNER_TEMP/nx10-bridge-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-qos-native-host-bridge-and-evidence
+          path: |
+            ${{ runner.temp }}/nx10-bridge-vm/manifest.json
+            ${{ runner.temp }}/nx10-bridge-evidence/
   regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

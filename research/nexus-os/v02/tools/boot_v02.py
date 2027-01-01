@@ -51,6 +51,7 @@ def shell_ppm(path,page):
 class VM:
     def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None):
         self.out=out;self.tag=tag;self.serial=out/f'{tag}-serial.log';self.serial.unlink(missing_ok=True);self.stderr=(out/f'{tag}-stderr.log').open('wb');self.qmp=root/f'{tag}.sock';self.vars=root/f'{tag}-vars.fd';shutil.copyfile(vars_template,self.vars)
+        if bridge is not None and Path(bridge).resolve()==self.qmp.resolve():raise ValueError('QMP and COM2 socket paths must be distinct')
         qemu=shutil.which('qemu-system-x86_64');assert qemu
         self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown','-net','none','-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr)
         self.sock=None

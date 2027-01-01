@@ -17,13 +17,16 @@ def run(disk,state_path,worker,out,firmware,vars_template):
     records=[];errors=[]
     with tempfile.TemporaryDirectory(prefix="nxbridge-") as td:
         root=Path(td);state=root/"state.raw";shutil.copyfile(state_path,state)
-        bridge=root/"bridge.sock"
+        bridge=root/"com2.sock"
         vm=VM(root,disk,state,firmware,vars_template,"bridge",out,bridge=bridge)
         thread=None
         link=None
         try:
             vm.wait("NX02:FRAMEBUFFER_DONE")
+            off=len(vm.text());vm.key("5");vm.wait("NX02:VIEW:4",after=off)
+            assert vm.command("query-status")["return"]["running"]
             link=connect(bridge);link.settimeout(45)
+            assert vm.command("query-status")["return"]["running"]
             # Known command sequence; positive modes use exact original Rust workers.
             plan=[("normal",1,10003,91),("normal",2,250000,42),("normal",2,250000,42),
                   ("wrong",1,12345,13),("stale+valid",1,9123,11),
@@ -44,13 +47,12 @@ def run(disk,state_path,worker,out,firmware,vars_template):
                             old[60:]=zlib.crc32(old[:60]).to_bytes(4,"little")
                             data=bytes(old)+(bytes(data) if mode=="stale+valid" else b"")
                         # Explicit fragment boundary on actual guest UART.
-                        for j in range(0,len(data),8):
-                            link.sendall(data[j:j+8]);time.sleep(.006)
+                        for j in range(0,len(data),4):
+                            link.sendall(data[j:j+4]);time.sleep(.012)
                         records.append({"mode":mode,"seq":idx,"receipt":receipt})
                 except Exception as e:
                     errors.append(repr(e))
             thread=threading.Thread(target=respond,daemon=True);thread.start()
-            off=len(vm.text());vm.key("5");vm.wait("NX02:VIEW:4",after=off)
             vm.terminal("offload 1 3","NX02:BRIDGE_INPUT_REFUSED")
             vm.terminal("offload-ghz 250001","NX02:BRIDGE_INPUT_REFUSED")
             for idx,(mode,op,n,arg) in enumerate(plan,1):
@@ -69,7 +71,7 @@ def run(disk,state_path,worker,out,firmware,vars_template):
             assert len(records)==8 and records[1]["receipt"]["fresh"]==4 and records[2]["receipt"]["reused"]==4
             vm.terminal("offload-status","NX02:BRIDGE_STATUS:8:2")
             vm.terminal("hardware","NX02:HARDWARE_INVENTORY:")
-            assert "NEXUS:PANIC" not in vm.text()
+            assert "NEXUS:PANIC" not in vm.text() and "NX02:PANIC" not in vm.text()
             vm.shot("desktop-host-bridge")
         finally:
             if link:link.close()
