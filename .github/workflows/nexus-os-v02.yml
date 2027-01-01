@@ -91,6 +91,8 @@ jobs:
           root=research/nexus-os/v02
           rustc +1.85.1 --edition=2021 -O --test --cfg 'feature="compiler"' --cfg 'feature="classical"' --cfg 'feature="discovery"' "$root/rust/services.rs" -o "$RUNNER_TEMP/nexus-service-tests"
           "$RUNNER_TEMP/nexus-service-tests"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function "$root/tests/input_probe.c" -o "$RUNNER_TEMP/nexus-input-tests"
+          "$RUNNER_TEMP/nexus-input-tests"
           rustc +1.85.1 --edition=2021 -O --test "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-tests"
           "$RUNNER_TEMP/nexus-fs-tests" --nocapture
           rustc +1.85.1 --edition=2021 --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-host.a"
@@ -223,6 +225,8 @@ jobs:
           python "$root/tools/classical_reference.py" "$b/classical-driver" "$RUNNER_TEMP/nx02-evidence/classical-reference.json"
           "${rust[@]}" --test -O "$root/rust/discover_harness.rs" -o "$b/objective-tests"; "$b/objective-tests"
           "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/discover_harness.rs" -o "$b/libnexus_discover.so"
+          gcc -std=c17 -g -O1 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fsanitize=address,undefined -no-pie "$root/tests/editor_plan_probe.c" -L"$b" -Wl,-rpath,"$b" -lnexus_discover -o "$b/editor-plan-probe"
+          ASAN_OPTIONS=detect_leaks=0 "$b/editor-plan-probe" | tee "$RUNNER_TEMP/nx02-evidence/editor-plan-probe.log"
           "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$root/rust/objective_field.rs" -o "$b/objective-field"
           "${rust[@]}" --test -O "$root/rust/objective_field.rs" -o "$b/objective-field-tests"; "$b/objective-field-tests"
           export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"

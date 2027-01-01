@@ -52,6 +52,6 @@ static void render_shell(const DesktopState*d){wallpaper();fill(0,0,CW,SHELL_TOP
     /* Desktop shortcuts are real app launch targets, not decorative tiles. */
     const unsigned shortcuts[]={0,1,5,4};for(unsigned k=0;k<4;k++){unsigned app=shortcuts[k];int yy=92+(int)k*140;shell_icon(54,yy,app,64);centered(9,yy+87,154,0,shell_names[app],INK);}
     /* Preserve complete per-app views; paint all non-minimized windows back to front. */
-    unsigned done=0;for(unsigned pass=0;pass<SHELL_LIMIT;pass++){unsigned best=SHELL_LIMIT,bz=UINT32_MAX;for(unsigned i=0;i<SHELL_LIMIT;i++){const NxWindow*w=&d->windows[i];if(!(done&(1u<<i))&&w->opened&&!w->minimized&&w->z<bz){best=i;bz=w->z;}}if(best==SHELL_LIMIT)break;done|=1u<<best;shell_window_draw(d,best);}
+    unsigned done=0;for(unsigned pass=0;pass<SHELL_LIMIT;pass++){unsigned best=SHELL_LIMIT,bz=UINT32_MAX;for(unsigned i=0;i<SHELL_LIMIT;i++){const NxWindow*w=&d->windows[i];if(!(done&(1u<<i))&&w->opened&&!w->minimized&&(best==SHELL_LIMIT||w->z<bz)){best=i;bz=w->z;}}if(best==SHELL_LIMIT)break;done|=1u<<best;shell_window_draw(d,best);}
     shell_dock(d);if(d->shell_launcher)launcher(d);
 }

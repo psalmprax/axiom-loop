@@ -19,7 +19,7 @@ static void input_events(void(*key)(unsigned),void(*pointer)(unsigned,unsigned,u
         if(st&0x20){
             if(!mouse_enabled)continue;
             if(!mouse_byte&&!(v&8))continue;
-            mouse_packet[mouse_byte++]=v;if(mouse_byte==3){mouse_byte=0;uint8_t flags=mouse_packet[0];if(flags&0xc0)continue;int x=(int)mouse_x+(int)(int8_t)mouse_packet[1],y=(int)mouse_y-(int)(int8_t)mouse_packet[2];if(x<0)x=0;if(y<0)y=0;if(x>=(int)screen.width)x=(int)screen.width-1;if(y>=(int)screen.height)y=(int)screen.height-1;mouse_x=(unsigned)x;mouse_y=(unsigned)y;if(pointer)pointer(mouse_x,mouse_y,flags&1,mouse_button);mouse_button=flags&1;}
+            mouse_packet[mouse_byte++]=v;if(mouse_byte==3){mouse_byte=0;uint8_t flags=mouse_packet[0];if(!(flags&0xc0)){int dx=(int)mouse_packet[1]-((flags&0x10)?256:0),dy=(int)mouse_packet[2]-((flags&0x20)?256:0);int x=(int)mouse_x+dx,y=(int)mouse_y-dy;if(x<0)x=0;if(y<0)y=0;if(x>=(int)screen.width)x=(int)screen.width-1;if(y>=(int)screen.height)y=(int)screen.height-1;mouse_x=(unsigned)x;mouse_y=(unsigned)y;}/* Even overflow packets carry button state; never strand a held drag. */if(pointer)pointer(mouse_x,mouse_y,flags&1,mouse_button);mouse_button=flags&1;}
         }else key(v);
     }
 }

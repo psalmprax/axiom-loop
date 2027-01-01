@@ -44,6 +44,8 @@ def shell_ppm(path,page):
     assert px(3,10)==(17,29,47), (page,px(3,10))
     hist=Counter(px(x,y) for y in range(60,980,7) for x in range(10,1910,7));dock=Counter(px(x,y) for y in range(1000,1066,2) for x in range(696,1224,3))
     assert len(hist)>300 and len(dock)>30, (page,len(hist),len(dock))
+    if page=='shell-launcher':assert hist[(25,40,61)]>200, (page,hist[(25,40,61)])
+    if page not in ('shell-home','shell-launcher'):assert hist[(42,61,84)]>100, (page,hist[(42,61,84)])
     return {'width':w,'height':h,'page':page,'distinct_main_colors':len(hist),'distinct_dock_colors':len(dock),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
 class VM:
@@ -61,6 +63,14 @@ class VM:
             if self.proc.poll() is not None:raise RuntimeError(f'VM exited: {text[-1200:]}')
             time.sleep(.15)
         raise RuntimeError(f'missing marker {marker}: {self.text()[-1500:]}')
+    def wait_line(self,pattern,after=0,timeout=100):
+        end=time.monotonic()+timeout
+        while time.monotonic()<end:
+            text=self.text()[after:];m=re.search(pattern+r'\r?\n',text)
+            if m:return m
+            if self.proc.poll() is not None:raise RuntimeError('VM exited while waiting for complete serial line')
+            time.sleep(.15)
+        raise RuntimeError(f'missing complete marker {pattern}: {self.text()[-1500:]}')
     def command(self,name,arguments=None):
         if self.sock is None:
             self.sock=socket.socket(socket.AF_UNIX);self.sock.settimeout(10);self.sock.connect(str(self.qmp));self.stream=self.sock.makefile('rwb');json.loads(self.stream.readline());self.command('qmp_capabilities')
@@ -176,8 +186,8 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
                 after=len(vm.text());vm.mouse(width,height,x,y);seen=vm.wait(marker,after=after);time.sleep(.4);return seen[after:]
             shell_click(730,1030,'NX02:SHELL_LAUNCHER_OPEN');shell_pages.append(shell_ppm(vm.shot('desktop-shell-launcher'),'shell-launcher'))
             shell_click(1167,772,'NX02:SHELL_OPEN:5');shell_click(1082,1030,'NX02:SHELL_OPEN:4');shell_pages.append(shell_ppm(vm.shot('desktop-shell-overlap'),'shell-overlap'))
-            after=len(vm.text());vm.drag(width,height,800,159,50,-50);seen=vm.wait('NX02:SHELL_MOVED:4:',after=after)[after:];m=re.search(r'SHELL_MOVED:4:(\d+):(\d+)',seen);assert m;x,y=map(int,m.groups());assert x>570 and y<138 and 0<=x<=630 and 50<=y<=176,(x,y)
-            after=len(vm.text());vm.drag(width,height,x+1282,y+802,-90,-50);seen=vm.wait('NX02:SHELL_RESIZED:4:',after=after)[after:];m=re.search(r'SHELL_RESIZED:4:(\d+):(\d+)',seen);assert m;ww,hh=map(int,m.groups());assert 860<=ww<1290 and 620<=hh<810,(ww,hh)
+            after=len(vm.text());vm.drag(width,height,800,159,50,-50);m=vm.wait_line(r'NX02:SHELL_MOVED:4:(\d+):(\d+)',after=after);x,y=map(int,m.groups());assert x>570 and y<138 and 0<=x<=630 and 50<=y<=176,(x,y)
+            after=len(vm.text());vm.drag(width,height,x+1282,y+802,-90,-50);m=vm.wait_line(r'NX02:SHELL_RESIZED:4:(\d+):(\d+)',after=after);ww,hh=map(int,m.groups());assert 860<=ww<1290 and 620<=hh<810,(ww,hh)
             shell_pages.append(shell_ppm(vm.shot('desktop-shell-resized'),'shell-resized'))
             shell_click(x+ww-153+20,y+26,'NX02:SHELL_MINIMIZED:4');shell_click(1082,1030,'NX02:SHELL_OPEN:4')
             shell_click(x+ww-153+47+20,y+26,'NX02:SHELL_MAXIMIZED:4');shell_pages.append(shell_ppm(vm.shot('desktop-shell-maximized'),'shell-maximized'))
@@ -221,7 +231,17 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             for _ in range(3):vm.key('backspace');time.sleep(.15)
             after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
 
-            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_DESKTOP',after=after);after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);after=len(vm.text());vm.key('5');vm.wait('NX02:SHELL_OPEN:4',after=after);time.sleep(.5);shell_pages.append(shell_ppm(vm.shot('desktop-shell-files-terminal'),'shell-files-terminal'))
+            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_DESKTOP',after=after);after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after)
+            # Independently map native Files window client into original app coordinates;
+            # exercise actual windowed file selection/editor/Run rather than only legacy.
+            def file_window_click(ox,oy,marker):
+                x,y,w,h=230,75,1320,865;aw,ah=w-16,h-62;cw,ch=aw,aw*1080//1640
+                if ch>ah:ch=ah;cw=ah*1640//1080
+                cx,cy=x+8+(aw-cw)//2,y+54+(ah-ch)//2
+                return shell_click(cx+(ox-280)*cw//1640,cy+oy*ch//1080,marker)
+            file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');vm.key('end');time.sleep(.2);vm.key('z');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:12:{fnv(NOTE+b"z")}')
+            after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-shell-editor'),'shell-editor'));vm.key('end');time.sleep(.2);vm.key('backspace');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
+            after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,457,'NX02:FILE_SELECTED:2');seen=file_window_click(1750,550,app_counts);assert app_marker in seen and 'NX02:OPT_REUSED:2' in seen;time.sleep(.5);shell_pages.append(shell_ppm(vm.shot('desktop-shell-files-terminal'),'shell-files-terminal'))
 
         finally:vm.close()
         # Corrupt the latest slot and prove that the older CRC-valid checkpoint recovers.
@@ -257,9 +277,10 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             vm.terminal('ls','NX02:FILE_LIST:1');vm.terminal('read /sample.nq',f'NX02:FILE_READ:{len(EXAMPLE)}:{fnv(EXAMPLE)}')
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
         finally:vm.close()
+        assert len({s['sha256'] for s in shell_pages})==len(shell_pages)
         final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:]==virgin[37*512:]
-        (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'classical_matrix_exact':[5,11,11,25],'classical_shape':[2,2],'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':4,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
-        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
+        (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'classical_matrix_exact':[5,11,11,25],'classical_shape':[2,2],'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':5,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
+        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'windowed_editor_and_run':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
         (out/'native-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('disk',type=Path);p.add_argument('state',type=Path);p.add_argument('reference',type=Path);p.add_argument('out',type=Path);p.add_argument('--firmware',type=Path,default=Path('/usr/share/OVMF/OVMF_CODE_4M.fd'));p.add_argument('--vars',type=Path,default=Path('/usr/share/OVMF/OVMF_VARS_4M.fd'));a=p.parse_args();run(a.disk,a.state,a.reference,a.out,a.firmware,a.vars)
