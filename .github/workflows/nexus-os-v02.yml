@@ -215,7 +215,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net]
+        route: [stream-volume, persist-jobs, native-net, dynamic-nql]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -281,6 +281,18 @@ jobs:
       - name: Actual native RTL8139 DMA ARP IPv4 UDP exact parity, hostile and absent NIC controls
         if: matrix.route == 'native-net'
         run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: Independent exact dynamic quantum density-matrix oracle
+        if: matrix.route == 'dynamic-nql'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          rustc +1.85.1 --edition=2021 --test "$root/rust/dynamic_quantum.rs" -o "$b/dynamic-tests"; "$b/dynamic-tests"
+          rustc +1.85.1 --edition=2021 --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/dynamic_quantum.rs" -o "$b/libnxd.so"
+          python "$root/tools/dynamic_quantum_reference.py" "$b/libnxd.so" "$e/dynamic-nql-reference.json"
+          python -c 'import json,sys,hashlib; from pathlib import Path; a,b,lib=map(Path,sys.argv[1:]); x=json.loads(a.read_bytes());y=json.loads(b.read_bytes());x.pop("binary_sha256");assert y.pop("binary_sha256")==hashlib.sha256(lib.read_bytes()).hexdigest() and x==y' "$root/evidence/dynamic-quantum-host.json" "$e/dynamic-nql-reference.json" "$b/libnxd.so"
+      - name: Actual native mid-circuit measurement conditional feed-forward and teleportation
+        if: matrix.route == 'dynamic-nql'
+        run: python research/nexus-os/v02/tools/boot_dynamic_nql.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

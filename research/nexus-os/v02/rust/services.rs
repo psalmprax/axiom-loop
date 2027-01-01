@@ -94,6 +94,8 @@ unsafe extern "C" fn memcmp(a:*const u8,b:*const u8,n:usize)->i32{for i in 0..n{
 #[path="qecmodel.rs"] mod qecmodel;
 #[cfg(feature="qec")]
 #[path="qeccircuit.rs"] mod qeccircuit;
+#[cfg(feature="qec")]
+#[path="dynamic_quantum.rs"] mod dynamic_quantum;
 
 #[cfg(test)]
 mod tests{use super::*;

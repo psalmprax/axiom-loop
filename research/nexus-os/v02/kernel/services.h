@@ -58,4 +58,5 @@ _Static_assert(sizeof(NxQecModelReceipt)==120,"QEC model ABI");
 int nx_qecmodel_eval(const uint8_t*,uint32_t,void*,uint32_t,NxQecModelReceipt*,uint8_t*,uint32_t);
 #include "../rust/filesystem3.h"
 #include "../rust/qeccircuit_abi.h"
+#include "../rust/dynamic_quantum.h"
 #endif

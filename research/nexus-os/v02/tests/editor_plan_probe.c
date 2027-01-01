@@ -80,6 +80,7 @@ int nxfs3_write_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z,uint6
 int nxfs3_stage_begin(const uint8_t*p,uint32_t n,uint32_t z,uint32_t rep,uint64_t gen,uint64_t*t){(void)p;(void)n;(void)z;(void)rep;(void)gen;(void)t;return -1;}
 int nxfs3_stage_write(uint64_t t,uint32_t o,const uint8_t*d,uint32_t n){(void)t;(void)o;(void)d;(void)n;return -1;}int nxfs3_stage_commit(uint64_t t){(void)t;return -1;}int nxfs3_stage_abort(uint64_t t){(void)t;return -1;}
 int32_t nx_qeccircuit_eval(const uint8_t*s,uint32_t n,NxQecCircuitWorkspace*w,uint32_t z,NxQecCircuitReceipt*r,uint8_t*d,uint32_t c){(void)s;(void)n;(void)w;(void)z;(void)r;(void)d;(void)c;return -1;}
+uint32_t nx_eval_dynamic_quantum(const uint8_t*s,size_t n,NxDynamicQuantumResult*r){(void)s;(void)n;(void)r;return 1;}
 #define NX_TEST_EDITOR_PROBE 1
 static int nx_dynamic_command(const char*a,const char*b,const char*c){(void)a;(void)b;(void)c;return 0;}
 int nx_qecmodel_eval(const uint8_t*a,uint32_t b,void*c,uint32_t d,NxQecModelReceipt*e,uint8_t*f,uint32_t g){(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;return 1;}

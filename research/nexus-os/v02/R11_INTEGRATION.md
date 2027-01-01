@@ -10,6 +10,8 @@ R10 immutable baseline is PR15 commit `173ac78f1590acbb66bc2d7b82ee119932e777f4`
 * `circuit-example PATH` / `v3circuit-example PATH`, `qeccircuit FILE`, `v2qeccircuit FILE`, `v3qeccircuit FILE` derive bounded Clifford categorical fault signatures from source circuits including explicit idle, reset, readout, one/two-qubit gate faults; compare complete selected/dense exact masses and MAP. Pure modeled noise, not hardware reliability, no general repeated QEC architecture guarantee. See `r11_qec/REPORT.md`.
 * `netcalc N MASK`, `netstatus` optional fixed local-only QEMU socketpair RTL8139 fixture; normal VM has networking disabled. No physical NIC or external routable network, no unrestricted host access. QEMU-only signature/MAC policy and bounded ARP/UDP mathematical parity verification, see NETWORK_R11.md.
 
+* Native dynamic NQL exact bounded joint measurement-record distribution (4 qubits / 4 mid-circuit measurements / 128 operations), `dynamic-example`, `dynamiceval`, `v3dynamiceval`, and `run FILE` dispatch. Real logical conditional X/Z/CX feedback, no physical feed-forward latency or arbitrary runtime execution; see DYNAMIC_QUANTUM.md.
+
 ## Verification
 
 Separate host exact-model tests, unchanged historical/native R10 regressions, and actual QEMU focused boot jobs are required before promotion; generated screenshots must originate from the native guest. Hosted acceptance is not equivalent to actual VMware hypervisor execution, device or hardware fault validation. New host receipts retain original baselines and source pins. Preserved original physical QEC benchmark and decoder evidence; native circuit model does not replace them.
