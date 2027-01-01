@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: psalmprax/mag-grav
-          ref: b3bb6332ec262267a9c4d4d37edae5bace30f073
+          ref: e89ec5be68dfbc093daa991df3b492a26aa7b437
           path: companions/mag-grav
           persist-credentials: false
       - uses: actions/setup-python@v5
