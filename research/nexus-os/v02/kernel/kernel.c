@@ -6,7 +6,9 @@
 #include "platform.h"
 #include "desktop.h"
 #include "journal.h"
+#include "services.h"
 #include "generated_programs.h"
+#include "services_identity.h"
 #include "memory.c"
 #include "storage.c"
 #include "input.c"
@@ -23,8 +25,10 @@ static void preset(unsigned i){const NxJob *p=i==0?&preset_stream_10m:i==1?&pres
 static void reset_jobs(void){for(unsigned i=0;i<NX_JOBS;i++)preset(i);state.completed=0;state.paused=0;state.restored=0;state.active=0;checkpoint_final=0;dirty=1;serial("NX02:RERUN\r\n");}
 static int checkpoint(void){if(!state.storage_ok)return 0;if(save_job(job(0),&state.checkpoint_seq)){serial("NX02:CHECKPOINT_SAVED:");serial_num(state.checkpoint_seq);serial(":");serial_num(job(0)->done);serial("\r\n");dirty=1;return 1;}state.storage_ok=0;dirty=1;serial("NX02:CHECKPOINT_FAILED\r\n");return 0;}
 static void recover(void){if(!state.storage_ok)return;uint64_t seq=recover_job(job(0));if(seq){state.checkpoint_seq=seq;state.restored=1;state.paused=0;checkpoint_final=0;dirty=1;serial("NX02:RECOVERED:");serial_num(seq);serial(":");serial_num(job(0)->done);serial("\r\n");}}
+static int service_keyboard(unsigned sc);static void file_select(unsigned i);
 static void keyboard(unsigned sc){
-    if(sc>=2&&sc<=6){state.view=sc-2;state.overlay=0;serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
+    if(service_keyboard(sc))return;
+    if(sc>=2&&sc<=7){state.view=sc-2;state.overlay=0;serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
     else if(sc==0x1e||sc==0x30||sc==0x2e){state.selected_job=sc==0x1e?0:sc==0x30?1:2;state.view=1;state.overlay=0;serial("NX02:JOB_VIEW:");serial_num(state.selected_job);serial("\r\n");}
     else if(sc==0x13)reset_jobs();else if(sc==0x19){state.paused=!state.paused;serial(state.paused?"NX02:PAUSED\r\n":"NX02:RESUMED\r\n");}else if(sc==0x1f)checkpoint();else if(sc==0x26)recover();else if(sc==0x14){state.overlay=!state.overlay;serial(state.overlay?"NX02:WINDOW_OPEN\r\n":"NX02:WINDOW_CLOSED\r\n");}else if(sc==1){state.overlay=0;serial("NX02:WINDOW_CLOSED\r\n");}else return;
     dirty=1;
@@ -32,20 +36,25 @@ static void keyboard(unsigned sc){
 static void click_at(unsigned sx,unsigned sy){
     unsigned x,y;if(!nx_pointer(sx,sy,&x,&y))return;serial("NX02:MOUSE_CLICK\r\n");
     if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)keyboard(1);return;}
-    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+5*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<5&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+6*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<6&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    else if(state.view==5&&x>=MAIN+24&&x<MAIN+590&&y>=298&&y<298+8*66){file_select((y-298)/66);}
     else if(state.view==1&&y>=190&&y<242&&x>=MAIN&&x<MAIN+930){unsigned i=(x-MAIN)/310;if(i<3&&(x-MAIN)%310<294)keyboard(i==0?0x1e:i==1?0x30:0x2e);}
     else if(y>=88&&y<=136&&x>=1578&&x<1720)keyboard(0x19);else if(y>=88&&y<=136&&x>=1734&&x<1880)keyboard(0x13);
     else if(y>=1025&&y<=1073&&x>=1400&&x<=1545)keyboard(0x1f);else if(y>=1025&&y<=1073&&x>=1558&&x<=1703)keyboard(0x26);else if(y>=1025&&y<=1073&&x>=1716&&x<=1880)keyboard(0x14);
 }
+/* Actual dedicated process data mapping. Rust checks the capability window
+ * before any physical copy. This never grants access to code/kernel/stack. */
+static int user_copy(NxProcess*p,uint64_t address,void*buf,uint32_t len,int into){int off=nx_user_offset(address,len);if(off<0||!p||!p->data||!buf)return 0;uint8_t*q=(uint8_t*)(uintptr_t)p->data+off;if(into)copy_bytes(q,buf,len);else copy_bytes(buf,q,len);return 1;}
+static int checked_invoke(NxProcess*p){NxJob before,after;if(!user_copy(p,NX_USER_DATA,&before,sizeof(before),0))return 0;int r=invoke(p);if(!user_copy(p,NX_USER_DATA,&after,sizeof(after),0)||!nx_job_transition(&before,&after,r,p->canary)){before.status=3;user_copy(p,NX_USER_DATA,&before,sizeof(before),1);return 0;}return 1;}
+static void kernel_policy_probe(void){NxProcess*p=&processes[0];uint8_t b=0;if(!user_copy(p,NX_USER_DATA,&b,1,0)||user_copy(p,NX_USER_BASE,&b,1,0)||user_copy(p,NX_USER_DATA+4095,&b,2,0)||user_copy(p,NX_USER_STACK-8,&b,1,0)||user_copy(p,UINT64_MAX,&b,2,0)||user_copy(p,NX_USER_DATA,&b,0,0))nx_panic("user copy capability");NxJob a=*job(0),f=a;f.width=1;if(nx_job_transition(&a,&f,1,p->canary)||nx_job_transition(&a,&a,-14,p->canary))nx_panic("immutable job policy");serial("NX02:RUST_KERNEL_POLICY_PASS\r\n");}
+#include "services_runtime.c"
 static void scheduler_step(void){
     if(state.paused)return;
     for(unsigned n=0;n<NX_JOBS;n++){
         unsigned i=(state.active+n)%NX_JOBS;NxJob *j=job(i);
         if(j->status==2||j->status==3)continue;
-        uint64_t previous=j->done,expected_cookie=processes[i].canary;int r=invoke(&processes[i]);state.switches++;state.active=(i+1)%NX_JOBS;
-        uint64_t total=0;int valid=j->outcomes&&j->outcomes<=NX_OUTCOMES;for(unsigned k=0;valid&&k<j->outcomes;k++){if(j->counts[k]>j->done-total){valid=0;break;}total+=j->counts[k];}
-        if(r!=1||j->abi!=NX_ABI||j->cookie!=expected_cookie||!valid||total!=j->done||j->done<previous||j->done-previous>NX_BATCH||j->done>j->target||(j->status!=1&&j->status!=2)||(j->status==2)!=(j->done==j->target)){j->status=3;serial("NX02:JOB_REJECTED\r\n");}
-        else if(j->status==2){report_job(i);dirty=1;}
+        int valid=checked_invoke(&processes[i]);state.switches++;state.active=(i+1)%NX_JOBS;
+        if(!valid){serial("NX02:JOB_REJECTED\r\n");dirty=1;}else if(j->status==2){report_job(i);dirty=1;}
         break;
     }
     state.completed=0;for(unsigned i=0;i<NX_JOBS;i++)if(job(i)->status==2)state.completed++;
@@ -85,9 +94,9 @@ static void run_desktop(void){
     NxProcess probe=make_process();NxJob *p=(NxJob*)(uintptr_t)probe.data;p->kind=3;
     if(invoke(&probe)!=-14)nx_panic("kernel read not isolated");state.faults++;serial("NX02:RING3_KERNEL_READ_BLOCKED\r\n");
     if(nx_nx){p->kind=4;if(invoke(&probe)!=-14)nx_panic("NX fault not isolated");state.faults++;serial("NX02:RING3_NX_BLOCKED\r\n");}
-    rust_sparse_probe();state.sparse_verified=1;
+    rust_sparse_probe();state.sparse_verified=1;kernel_policy_probe();
     serial("NX02:ISOLATED_USER_JOBS\r\n");
-    input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");
+    input_init();state.storage_ok=journal_ready();if(state.storage_ok){serial("NX02:JOURNAL_READY\r\n");recover();}else serial("NX02:JOURNAL_UNAVAILABLE\r\n");service_boot();
     state.nx_enabled=nx_nx;state.mouse_present=mouse_enabled;dirty=1;
     uint64_t tick=nx_ticks;__asm__ volatile("sti":::"memory");
     for(unsigned spin=0;spin<20&&nx_ticks==tick;spin++)__asm__ volatile("hlt");

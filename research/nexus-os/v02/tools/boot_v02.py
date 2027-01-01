@@ -13,7 +13,7 @@ import tempfile
 import time
 import zlib
 
-MARKERS=('NEXUS:EFI_ENTRY','NEXUS:EXIT_BOOT_SERVICES_OK','NEXUS:ALLOCATOR_PASS','NX02:OWN_CR3','NX02:IDT_PIT_READY','NX02:RING3_KERNEL_READ_BLOCKED','NX02:RING3_NX_BLOCKED','NX02:RUST_SPARSE_RING3_PASS','NX02:ISOLATED_USER_JOBS','NX02:PS2_MOUSE_READY','NX02:JOURNAL_READY','NX02:TIMER_TICK','NX02:DESKTOP_READY','NX02:ALL_JOBS_DONE','NX02:FRAMEBUFFER_DONE')
+MARKERS=('NEXUS:EFI_ENTRY','NEXUS:EXIT_BOOT_SERVICES_OK','NEXUS:ALLOCATOR_PASS','NX02:OWN_CR3','NX02:IDT_PIT_READY','NX02:RING3_KERNEL_READ_BLOCKED','NX02:RING3_NX_BLOCKED','NX02:RUST_SPARSE_RING3_PASS','NX02:RUST_KERNEL_POLICY_PASS','NX02:ISOLATED_USER_JOBS','NX02:PS2_MOUSE_READY','NX02:JOURNAL_READY','NX02:INVALID_EXEC_REFUSED','NX02:RUST_QEC_TERMINAL_PASS','NX02:RUST_FS_MOUNT_PASS','NX02:FS_NEGATIVE_PASS','NX02:TIMER_TICK','NX02:DESKTOP_READY','NX02:ALL_JOBS_DONE','NX02:FRAMEBUFFER_DONE')
 
 def ppm(path, page="overview", *, require_hd=True):
     with path.open('rb') as f:
@@ -66,14 +66,20 @@ class VM:
     def shot(self,name):
         path=self.out/f'{name}.ppm';self.command('screendump',{'filename':str(path.resolve())});return path
     def key(self,key):self.command('send-key',{'keys':[{'type':'qcode','data':key}],'hold-time':80})
-    def mouse(self,width,height):
+    def terminal(self,line,marker):
+        after=len(self.text());self.key('ret');self.wait('NX02:COMMAND_READY',after=after)
+        mapping={' ':'spc','/':'slash','.':'dot','-':'minus'}
+        for c in line:
+            self.key(mapping.get(c,c));time.sleep(.12)
+        after=len(self.text());self.key('ret');return self.wait(marker,after=after)
+    def mouse(self,width,height,logical_x=100,logical_y=215):
         # Move to the origin by saturation, then enter the overview button.
         def move(dx,dy):
             self.command('input-send-event',{'events':[{'type':'rel','data':{'axis':'x','value':dx}},{'type':'rel','data':{'axis':'y','value':dy}}]})
             time.sleep(.06)
         for _ in range(25):move(-100,-100)
         vw=min(width,height*1920//1080);vh=min(height,width*1080//1920)
-        dx=(width-vw)//2+100*vw//1920;dy=(height-vh)//2+215*vh//1080
+        dx=(width-vw)//2+logical_x*vw//1920;dy=(height-vh)//2+logical_y*vh//1080
         while dx or dy:
             x=min(100,dx);y=min(100,dy);move(x,y);dx-=x;dy-=y
         self.command('input-send-event',{'events':[{'type':'btn','data':{'down':True,'button':'left'}}]})
@@ -97,16 +103,60 @@ def jobs(text,reference):
         if found.get(i)!=expected:raise RuntimeError(f'job {i} native/reference mismatch: {found} != {expected}')
     return found
 
+EXAMPLE=b'quantum fn sample()->bits[3]{ q=qubits[3](); H(q[0]); Z(q[2]); H(q[0]); X(q[1]); X(q[1]); H(q[0]); CX(q[0],q[2]); return measure(q);}'
+NOTE=b'hello-world'
+def fnv(data):
+    h=14695981039346656037
+    for b in data:h=((h^b)*1099511628211)&((1<<64)-1)
+    return h
+
+def expected_file_job():
+    # Independent exact 3-wire |000> + |101> distribution, same finite grid.
+    mask=(1<<64)-1;x=42;h=14695981039346656037;counts=[0]*8
+    for _ in range(4096):
+        x^=x>>12;x^=(x<<25)&mask;x^=x>>27
+        label=5 if (((x*2685821657736338717)&mask)>>32)>=1<<31 else 0
+        counts[label]+=1;h=((h^label)*1099511628211)&mask
+    return f'NX02:APP_DONE:3:3:4096:{h}', 'NX02:APP_COUNTS:8:'+':'.join(map(str,counts)),h,counts
+
+def disk_files(data):
+    # Independent exact on-disk read-only oracle; not the Rust filesystem reader.
+    banks=[]
+    for bank,sector in enumerate((3,20)):
+        h=bytearray(data[sector*512:(sector+1)*512]);payload=data[(sector+1)*512:(sector+17)*512]
+        if h[:8]!=b'NXFSv001':continue
+        version,idx,seq,length,pc,hc=struct.unpack_from('<IIQIII',h,8)
+        struct.pack_into('<I',h,32,0)
+        if version!=1 or idx!=bank or not seq or (seq-1)&1!=bank or length!=8192 or zlib.crc32(payload)!=pc or zlib.crc32(h)!=hc or any(h[36:]):continue
+        files={};empty=False;prev=''
+        for at in range(0,8192,1024):
+            rec=payload[at:at+1024];n=rec[0];sz=struct.unpack_from('<H',rec,2)[0]
+            if n==0:assert not any(rec);empty=True;continue
+            assert not empty and n<=31 and sz<=960 and not rec[1] and not any(rec[4+n:64]) and not any(rec[64+sz:])
+            name=rec[4:4+n].decode('ascii');assert re.fullmatch(r'[A-Za-z0-9._-]+',name) and name not in ('.','..') and name>prev;prev=name
+            files['/'+name]=bytes(rec[64:64+sz])
+        banks.append((seq,files))
+    assert banks,'no valid Rust FS bank';return max(banks,key=lambda x:x[0])
+
+def check_opt(raw,h):
+    assert len(raw)==648
+    magic,source,shots,result,version,source_len,decision,tests=struct.unpack_from('<QQQQIIII',raw)
+    assert (magic,source,shots,result,version,source_len,decision,tests)==(0x4e584f5054303031,fnv(EXAMPLE),4096,h,1,len(EXAMPLE),1,2)
+    assert struct.unpack_from('<Q',raw,640)[0]==fnv(raw[:640]) and any(raw[48:80])
+    assert struct.unpack_from('<IIIIQ',raw,80)[:4]==(3,7,7,0)
+    assert struct.unpack_from('<IIIIQ',raw,360)[:4]==(3,3,7,2)
+
 def run(disk,state_path,reference_path,out,firmware,vars_template):
     out.mkdir(parents=True,exist_ok=True);reference=json.loads(reference_path.read_text())
     with tempfile.TemporaryDirectory(prefix='nx02-') as td:
-        root=Path(td);state=root/'journal.raw';shutil.copyfile(state_path,state)
+        root=Path(td);state=root/'journal.raw';shutil.copyfile(state_path,state);virgin=state.read_bytes();assert not any(virgin[3*512:37*512]);app_marker,app_counts,app_hash,counts=expected_file_job()
         vm=VM(root,disk,state,firmware,vars_template,'boot1',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');positions=[text.index(m) for m in MARKERS];assert positions==sorted(positions)
             result=jobs(text,reference);graphics=ppm(vm.shot('desktop-overview'));pages=[graphics]
             assert f"NX02:GOP:{graphics['width']}:{graphics['height']}" in text
             assert 'NX02:CHECKPOINT_SAVED:1:250000' in text and 'NX02:CHECKPOINT_FAILED' not in text, text
+            assert 'NX02:RUST_QEC_TERMINAL_PASS:122956:268435456:1021:2432:2432' in text, text
             def capture(key,marker,page):
                 after=len(vm.text());vm.key(key);vm.wait(marker,after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-'+page),page))
             capture('2','NX02:VIEW:1','circuit');capture('b','NX02:JOB_VIEW:1','bell');capture('c','NX02:JOB_VIEW:2','phase')
@@ -117,28 +167,59 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             after=len(vm.text());vm.key('p');vm.wait('NX02:RESUMED',after=after)
             after=len(vm.text());vm.mouse(graphics['width'],graphics['height']);vm.wait('NX02:MOUSE_CLICK',after=after);vm.wait('NX02:VIEW:0',after=after)
             after=len(vm.text());vm.key('s');vm.wait('NX02:CHECKPOINT_SAVED:2:250000',after=after)
+            after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
+            vm.terminal('create /note.txt','NX02:FILE_OK:CREATE')
+            vm.terminal('write /note.txt hello-world','NX02:FILE_OK:WRITE')
+            vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
+            vm.terminal('ls','NX02:FILE_LIST:1')
+            vm.terminal('create /bad/name','NX02:FILE_REFUSED:CREATE');vm.terminal('create /extra unwanted','NX02:COMMAND_REFUSED:ARITY')
+            vm.terminal('example /sample.nq','NX02:FILE_OK:EXAMPLE')
+            after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts)
+            assert app_marker in text[after:] and 'NX02:OPT_PROMOTED:7:3:2' in text[after:] and 'NX02:OPT_CHECKPOINT_SAVED' in text[after:]
+            after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts)
+            assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
+            vm.terminal('create /invalid.nq','NX02:FILE_OK:CREATE');vm.terminal('write /invalid.nq not-a-circuit','NX02:FILE_OK:WRITE');vm.terminal('run /invalid.nq','NX02:SOURCE_REFUSED')
+            vm.terminal('ls','NX02:FILE_LIST:3');after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:];time.sleep(.6);pages.append(ppm(vm.shot('desktop-terminal-services'),'terminal-services'))
+            capture('6','NX02:VIEW:5','files')
+            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-file-selected'),'file-selected'))
+
         finally:vm.close()
         # Corrupt the latest slot and prove that the older CRC-valid checkpoint recovers.
         data=bytearray(state.read_bytes());assert struct.unpack_from('<Q',data,512+16)[0]==1 and struct.unpack_from('<Q',data,1024+16)[0]==2
         for offset in (512,1024):
             rec=bytearray(data[offset:offset+512]);crc=struct.unpack_from('<I',rec,84)[0];struct.pack_into('<I',rec,84,0);assert zlib.crc32(rec)&0xffffffff==crc
+        seq1,files1=disk_files(data);assert set(files1)=={'/.nexus-opt','/invalid.nq','/note.txt','/sample.nq'} and files1['/note.txt']==NOTE and files1['/sample.nq']==EXAMPLE and files1['/invalid.nq']==b'not-a-circuit';check_opt(files1['/.nexus-opt'],app_hash)
+        assert data[:512]==virgin[:512] and data[37*512:]==virgin[37*512:]
         data[1024+120]^=1;state.write_bytes(data)
         vm=VM(root,disk,state,firmware,vars_template,'boot2',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');assert 'NX02:RECOVERED:1:250000' in text;again=jobs(text,reference);assert again==result
             pages.append(ppm(vm.shot('desktop-recovered'),'recovered'))
+            after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
+            vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
+            vm.terminal('ls','NX02:FILE_LIST:3')
+            after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
+            vm.terminal('rename /note.txt /renamed.txt','NX02:FILE_OK:RENAME')
+            vm.terminal('read /renamed.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}');vm.terminal('read /note.txt','NX02:FILE_REFUSED:READ')
+            vm.terminal('delete /invalid.nq','NX02:FILE_OK:DELETE');vm.terminal('delete /renamed.txt','NX02:FILE_OK:DELETE');vm.terminal('ls','NX02:FILE_LIST:1')
         finally:vm.close()
         # The CRC is not an authenticity certificate. Forge a valid CRC over a
         # semantically false latest-slot hash and verify replay rejects it.
         data=bytearray(state.read_bytes());assert struct.unpack_from('<Q',data,512+16)[0]==1 and struct.unpack_from('<Q',data,1024+16)[0]==2
+        seq2,files2=disk_files(data);assert seq2>seq1 and files2=={'/.nexus-opt':files1['/.nexus-opt'],'/sample.nq':EXAMPLE};assert data[:512]==virgin[:512] and data[37*512:]==virgin[37*512:]
         rec=bytearray(data[1024:1536]);struct.pack_into('<Q',rec,48,struct.unpack_from('<Q',rec,48)[0]^1)
         struct.pack_into('<I',rec,84,0);struct.pack_into('<I',rec,84,zlib.crc32(rec)&0xffffffff)
         data[1024:1536]=rec;state.write_bytes(data)
         vm=VM(root,disk,state,firmware,vars_template,'boot3',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');assert 'NX02:RECOVERED:1:250000' in text;assert jobs(text,reference)==result
+            after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
+            vm.terminal('ls','NX02:FILE_LIST:1');vm.terminal('read /sample.nq',f'NX02:FILE_READ:{len(EXAMPLE)}:{fnv(EXAMPLE)}')
+            after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
         finally:vm.close()
-        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'ring3 dense and bounded sparse mathematical pilot, not complete V4','native_rust_sparse_probe':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
+        final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:]==virgin[37*512:]
+        (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':4,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
+        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
         (out/'native-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('disk',type=Path);p.add_argument('state',type=Path);p.add_argument('reference',type=Path);p.add_argument('out',type=Path);p.add_argument('--firmware',type=Path,default=Path('/usr/share/OVMF/OVMF_CODE_4M.fd'));p.add_argument('--vars',type=Path,default=Path('/usr/share/OVMF/OVMF_VARS_4M.fd'));a=p.parse_args();run(a.disk,a.state,a.reference,a.out,a.firmware,a.vars)

@@ -17,7 +17,7 @@ permissions:
 jobs:
   native-desktop:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -84,6 +84,25 @@ jobs:
           "$RUNNER_TEMP/nexus-stream" coordinate 250000 4 > "$RUNNER_TEMP/nx02-evidence/rust-10m.json"
           "$RUNNER_TEMP/nexus-stream" coordinate 25000000 4 > "$RUNNER_TEMP/nx02-evidence/rust-1b.json"
           python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads((p/"rust-10m.json").read_text()); x=json.loads((p/"host-reference.json").read_text())["examples"][0]; assert [r["zero"],r["one"]]==x["counts"] and int(r["serial_fnv64"])==x["fnv64"]' "$RUNNER_TEMP/nx02-evidence"
+      - name: Independent Rust filesystem, kernel service, compiler and QEC tests
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O --test --cfg 'feature="compiler"' "$root/rust/services.rs" -o "$RUNNER_TEMP/nexus-service-tests"
+          "$RUNNER_TEMP/nexus-service-tests"
+          rustc +1.85.1 --edition=2021 -O --test "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-tests"
+          "$RUNNER_TEMP/nexus-fs-tests" --nocapture
+          rustc +1.85.1 --edition=2021 --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-host.a"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation "$root/tests/filesystem_host.c" "$RUNNER_TEMP/nexus-fs-host.a" -lpthread -ldl -lm -o "$RUNNER_TEMP/nexus-fs-host"
+          python "$root/tools/filesystem_reference.py" "$RUNNER_TEMP/nexus-fs-host" --output "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
+          rustc +1.85.1 --edition=2021 --target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=small -C relocation-model=pic -C no-redzone=yes -C overflow-checks=yes "$root/rust/compiler_harness.rs" -o "$RUNNER_TEMP/compiler.a"
+          gcc -O2 -Wall -Wextra -Werror -no-pie "$root/tools/compiler_driver.c" "$RUNNER_TEMP/compiler.a" -o "$RUNNER_TEMP/compiler-driver"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python "$root/tools/compiler_reference.py" "$RUNNER_TEMP/compiler-driver" "$PWD" "$PWD/companions/axiom-gtc" "$RUNNER_TEMP/nx02-build/user.elf" "$RUNNER_TEMP/nx02-build/user.bin" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json"
+          python -c 'import json,sys,hashlib; from pathlib import Path; old,new,driver,user=map(Path,sys.argv[1:]); a=json.loads(old.read_bytes()); b=json.loads(new.read_bytes()); assert b.pop("native_sparse_image_sha256")==hashlib.sha256(user.read_bytes()).hexdigest(); assert b.pop("compiler_driver_sha256")==hashlib.sha256(driver.read_bytes()).hexdigest(); a.pop("native_sparse_image_sha256"); a.pop("compiler_driver_sha256"); assert a==b' "$root/evidence/compiler-reference.json" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json" "$RUNNER_TEMP/compiler-driver" "$RUNNER_TEMP/nx02-build/user.bin"
+          python -c 'import json,sys; from pathlib import Path; norm=lambda x:{k:norm(v) for k,v in x.items() if k!="seconds"} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(json.loads(Path(sys.argv[1]).read_bytes()))==norm(json.loads(Path(sys.argv[2]).read_bytes()))' "$root/evidence/filesystem-reference.json" "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
+          rustc +1.85.1 --edition=2021 -O --test "$root/rust/qec.rs" -o "$RUNNER_TEMP/nexus-qec-tests"
+          "$RUNNER_TEMP/nexus-qec-tests"
       - name: Actual native boot, isolation, graphics, input and cold recovery
         run: |
           python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
@@ -129,3 +148,67 @@ jobs:
           gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/hybrid_native.c -o "$RUNNER_TEMP/vqc_hybrid_native.so"
           export VQC_NATIVE="$RUNNER_TEMP/vqc_native.so" VQC_FACTOR_NATIVE="$RUNNER_TEMP/vqc_factor_native.so" VQC_HYBRID_NATIVE="$RUNNER_TEMP/vqc_hybrid_native.so"
           python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py
+  host-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Host dependencies and pinned Rust toolchain
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+          mkdir -p "$RUNNER_TEMP/nx02-evidence"
+      - name: Host TCP and resume verification (not guest transport)
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O -D warnings "$root/rust/nexus_distributed.rs" -o "$RUNNER_TEMP/nexus-distributed"
+          rustc +1.85.1 --edition=2021 -O -D warnings "$root/rust/stream.rs" -o "$RUNNER_TEMP/incumbent-stream"
+          python "$root/tools/test_nexus_distributed.py" "$RUNNER_TEMP/nexus-distributed" "$RUNNER_TEMP/nx02-evidence/network-receipt.json"
+          python "$root/tools/test_nexus_ghz_network.py" "$RUNNER_TEMP/nexus-distributed" "$RUNNER_TEMP/incumbent-stream" "$RUNNER_TEMP/nx02-evidence/ghz-network-receipt.json"
+      - name: Independent exact QEC physical-location subset replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O --crate-type cdylib "$root/rust/qec.rs" -o "$RUNNER_TEMP/libqec.so"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python "$root/tools/qec_reference.py" --library "$RUNNER_TEMP/libqec.so" --source-root research/nexus-qec/r14/binaries --loop-source "$PWD" --apedp-source "$PWD/companions/science" --seed 2027010137 --exclude-receipt "$root/evidence/qec-reference-v1.json" --exclude-receipt "$root/evidence/qec-reference-holdout.json" --exclude-receipt "$root/evidence/qec-reference-v2-strict-fresh.json" --out "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
+          python -c 'import json,sys; from pathlib import Path; a,b=map(lambda p:json.loads(Path(p).read_bytes()),sys.argv[1:]); norm=lambda x:{k:norm(v) for k,v in x.items() if k not in ("timing","library_sha256")} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(a)==norm(b)' "$root/evidence/qec-final-holdout.json" "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
+      - name: Execute bounded optimizer fleet and verify anchored restart
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          work="$RUNNER_TEMP/nexus-optimizer"
+          rustc_path=$(rustup which --toolchain 1.85.1 rustc)
+          args=(--work "$work" --v02 "$root" --loop "$PWD" --gtc "$PWD/companions/axiom-gtc" --rustc "$rustc_path")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --max-jobs 2 > "$RUNNER_TEMP/nx02-evidence/fleet-first.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-first.json")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --anchor "$anchor" > "$RUNNER_TEMP/nx02-evidence/fleet-second.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-second.json")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --anchor "$anchor" > "$RUNNER_TEMP/nx02-evidence/fleet-resume.json"
+          python "$root/tools/test_optimizer_fleet.py" "${args[@]}" > "$RUNNER_TEMP/nx02-evidence/fleet-hostile.json"
+          cp "$work/fleet-receipt.json" "$RUNNER_TEMP/nx02-evidence/optimizer-fleet-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-qos-host-research-replay
+          path: ${{ runner.temp }}/nx02-evidence/
