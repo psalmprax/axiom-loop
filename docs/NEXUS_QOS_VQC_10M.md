@@ -157,3 +157,19 @@ See [VQC-10M V2 adaptive runtime and benchmarks](../research/nexus-vqc/v2/README
 ## 10. V3 factorized Clifford execution milestone
 
 See [VQC V3 exact execution, independent verification and benchmark](../research/nexus-vqc/v3/README.md). V3 discovers circuit-connected components and canonical signed stabilizer states; supports independent repeated preparations with up to 64 qubits per template and arbitrary local X/Y/Z terminal measurements. Six 10M-slot workloads were materialized and independently validated. Warm RNG-inclusive throughput improved 44.72–189.75x versus Stim on these structured workloads; four of six workloads were faster than the strongest tested specialized classical comparator, with only modest wins on three and losses retained. These results remain classical structured simulation, do not establish universal quantum advantage, and do not establish a single ten-million-qubit entangled state. OS packaging and hardware validation are still separate.
+
+## 11. V4 exact hybrid and one-billion-slot streaming milestone
+
+See [VQC V4 exact hybrid execution](../research/nexus-vqc/v4/README.md). V4
+combines V3 affine stabilizer execution with exact sparse tensor factors,
+selective measurement-factor fusion and exact probability-translation
+quotienting for Clifford+T/CCX/CCZ. Six 10M-slot workloads and an actual
+1B-slot stream (25M independent 40-qubit non-Clifford preparations,
+200MB materialized in 2MB output batches) were independently replayed.
+A new exact prefix classifier and fixed structural dispatch improved
+verified equal-wall-budget throughput by 15.884% against the previous
+binary-search kernel; learned selection did not pass its stricter gate.
+Compiler and QEC adapters are executable and bounded. GPU implementation
+is unmeasured without an actual device. This is not a claim of a billion
+simultaneously resident or globally entangled qubits, universal quantum
+advantage, physical quantum performance, or a completed OS appliance.
