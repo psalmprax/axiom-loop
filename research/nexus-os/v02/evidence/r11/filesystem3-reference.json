@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "scope": "native Rust regular-file callbacks, no physical-media guarantee",
+  "cold_processes": 2413,
+  "random_large_file_roundtrips": 60,
+  "file_bytes_verified": 1495467,
+  "chunk_reads": 454,
+  "fault_cuts": {
+    "io": 325,
+    "exit": 325,
+    "torn": 161
+  },
+  "negative_controls": 14,
+  "capacity_entries": 128,
+  "max_file_bytes": 65536,
+  "legacy_R9_R10_and_other_sectors_exact": true,
+  "format_host_seconds": 0.02189275299997462,
+  "format_reads": 32933,
+  "full_upload_writes": 161,
+  "max_file_data_and_metadata_cow_flushes": 3
+}

@@ -67,6 +67,57 @@ static void explorer_tests(DesktopState*d,NxWindow w){
         else assert(canvas[y*CW+x]==0x123456);
     }assert(changed>(unsigned)(b.w*b.h)/2&&clip_x==0&&clip_y==0&&clip_r==(int)CW&&clip_b==(int)CH);
 }
+static unsigned task_hit(const DesktopState*d,const NxWindow*w,SciRect r){return tasks_client_action(d,w,(unsigned)(r.x+r.w/2),(unsigned)(r.y+r.h/2));}
+static void task_fixture(DesktopState*d){d->task_ready=1;d->task_recovered=1;d->task_selected_id=17;d->task_jobs[0]=(NxTaskView){.id=17,.source_hash=0x9fe1872b,.target=250000,.done=24576,.state=1,.width=4,.volume=2};
+    snprintf(d->task_jobs[0].path,sizeof d->task_jobs[0].path,"/experiment/r11-host-qa-fixture.nq");
+    d->task_jobs[1]=(NxTaskView){.id=18,.source_hash=0x7acd32,.target=4096,.done=4096,.state=2,.width=2,.result_hash=0x23d18a,.outcomes=2,.volume=1};
+    snprintf(d->task_jobs[1].path,sizeof d->task_jobs[1].path,"/experiment/completed-host-qa.nq");
+    snprintf(d->task_status,sizeof d->task_status,"HOST QA fixture - no guest execution claimed");
+}
+static void task_tests(DesktopState*d,NxWindow w){
+    task_fixture(d);TaskLayout l=tasks_layout(sci_client(&w));
+    assert(task_hit(d,&w,l.preset[0])==NX_TASK_PRESET&&task_hit(d,&w,l.preset[1])==NX_TASK_PRESET+1&&task_hit(d,&w,l.preset[2])==NX_TASK_PRESET+2);
+    assert(task_hit(d,&w,l.slot[0])==NX_TASK_SLOT&&task_hit(d,&w,l.slot[1])==NX_TASK_SLOT+1);
+    assert(task_hit(d,&w,l.cancel)==NX_TASK_CANCEL&&task_hit(d,&w,l.result)==0);
+    assert(task_hit(d,&w,l.pause)==NX_TASK_PAUSE&&task_hit(d,&w,l.mount)==NX_TASK_MOUNT&&task_hit(d,&w,l.files)==NX_TASK_FILES);
+    d->task_selected_id=18;assert(task_hit(d,&w,l.cancel)==0&&task_hit(d,&w,l.result)==NX_TASK_RESULT);
+    d->task_jobs[1].id=19;assert(!tasks_selected(d)&&task_hit(d,&w,l.result)==0);
+    d->task_selected_id=19;d->task_jobs[1].state=3;assert(!task_hit(d,&w,l.cancel)&&!task_hit(d,&w,l.result));
+    d->task_jobs[1].state=4;assert(!task_hit(d,&w,l.cancel)&&!task_hit(d,&w,l.result));
+    d->task_jobs[1].state=99;assert(!task_hit(d,&w,l.slot[1]));
+    d->task_ready=0;assert(!task_hit(d,&w,l.slot[0])&&!task_hit(d,&w,l.cancel)&&task_hit(d,&w,l.mount)==NX_TASK_MOUNT);
+    task_fixture(d);SciRect b=sci_client(&w);canvas=desktop_pixels;for(unsigned i=0;i<CW*CH;i++)canvas[i]=0x123456;tasks_draw(d,b);
+    unsigned changed=0;for(unsigned y=0;y<CH;y++)for(unsigned x=0;x<CW;x++){
+        if(sci_inside(b,(int)x,(int)y)){if(canvas[y*CW+x]!=0x123456)changed++;}else assert(canvas[y*CW+x]==0x123456);
+    }assert(changed>(unsigned)(b.w*b.h)/2&&clip_x==0&&clip_y==0&&clip_r==(int)CW&&clip_b==(int)CH);
+}
+static void stream_fixture(DesktopState*d){
+    d->file_volume=2;d->fs3_ready=1;d->file_count=128;d->file_selected=127;d->file_page=21;d->file_search_mode=0;
+    snprintf(d->file_path,sizeof d->file_path,"/experiments");
+    d->file_query[0]=0;d->file_status[0]=0;d->file_usage_valid=1;d->file_used_entries=128;d->file_max_entries=128;d->file_used_bytes=67000;d->file_max_file_bytes=65536;
+    for(unsigned i=0;i<NX_EXPLORER_MAX;i++){snprintf(d->file_names[i],sizeof d->file_names[i],"/experiments/fixture%03u.txt",i);d->file_kind[i]=0;d->file_sizes[i]=i==127?65536:1;}
+    d->file_len=65536;d->file_preview_index=127;d->file_preview_offset=127;d->file_preview_len=127;d->file_preview_ready=1;d->file_preview_generation=42;
+    snprintf(d->file_preview,sizeof d->file_preview,"HOST QA fixture: this is a bounded streamed byte-range sample, not actual media or guest storage.");
+}
+static void stream_tests(DesktopState*d,NxWindow w){
+    stream_fixture(d);FilesLayout l=files_layout(sci_client(&w));unsigned ids[NX_EXPLORER_MAX];
+    assert(files_visible_indices(d,ids)==128&&files_page(d,128)==21);
+    assert(test_hit(d,&w,l.row[0])==NX_FILE_ROW+126&&test_hit(d,&w,l.row[1])==NX_FILE_ROW+127&&!test_hit(d,&w,l.row[2]));
+    assert(test_hit(d,&w,l.chunk_home)==NX_FILE_CHUNK_HOME&&test_hit(d,&w,l.chunk_prev)==NX_FILE_CHUNK_PREV&&test_hit(d,&w,l.chunk_next)==NX_FILE_CHUNK_NEXT);
+    assert(!test_hit(d,&w,l.run)&&!test_hit(d,&w,l.edit));
+    d->file_preview_index=126;assert(!test_hit(d,&w,l.chunk_next)&&!test_hit(d,&w,l.chunk_prev));d->file_preview_index=127;
+    d->file_preview_generation=0;assert(!files_preview_valid(d)&&!test_hit(d,&w,l.chunk_next));d->file_preview_generation=42;
+    d->file_preview_offset=65500;d->file_preview_len=36;assert(files_preview_valid(d)&&!test_hit(d,&w,l.chunk_next)&&test_hit(d,&w,l.chunk_prev)==NX_FILE_CHUNK_PREV);
+    d->file_preview_len=37;assert(!files_preview_valid(d));d->file_preview_offset=0;d->file_preview_len=127;
+    assert(!test_hit(d,&w,l.chunk_prev)&&!test_hit(d,&w,l.chunk_home)&&test_hit(d,&w,l.chunk_next)==NX_FILE_CHUNK_NEXT);
+    d->file_len=512;assert(test_hit(d,&w,l.edit)==NX_FILE_EDIT&&test_hit(d,&w,l.run)==NX_FILE_RUN);d->task_ready=1;assert(test_hit(d,&w,l.submit)==NX_FILE_SUBMIT);d->task_ready=0;assert(!test_hit(d,&w,l.submit));d->task_ready=1;
+    d->file_preview_ready=0;assert(!test_hit(d,&w,l.run)&&!test_hit(d,&w,l.chunk_next)&&!test_hit(d,&w,l.submit));
+    d->fs3_ready=0;assert(!files_count(d)&&test_hit(d,&w,l.volume)==NX_FILE_VOLUME);
+    stream_fixture(d);snprintf(d->file_query,sizeof d->file_query,"FIXTURE127");assert(files_visible_indices(d,ids)==1&&ids[0]==127&&test_hit(d,&w,l.row[0])==NX_FILE_ROW+127);
+    stream_fixture(d);SciRect b=sci_client(&w);canvas=desktop_pixels;for(unsigned i=0;i<CW*CH;i++)canvas[i]=0x123456;files_draw(d,b);
+    for(unsigned y=0;y<CH;y++)for(unsigned x=0;x<CW;x++)if(!sci_inside(b,(int)x,(int)y))assert(canvas[y*CW+x]==0x123456);
+    assert(clip_x==0&&clip_y==0&&clip_r==(int)CW&&clip_b==(int)CH);
+}
 int main(int argc,char**argv){assert(argc==2);uint32_t*frame=calloc(CW*CH,sizeof(*frame));assert(frame);screen=(Display){(uint64_t)(uintptr_t)frame,CW*CH*4,CW,CH,CW,1};NxJob jobs[]={preset_stream_10m,preset_entangle,preset_phase};unsigned switches=0;for(unsigned i=0;i<3;i++){while(jobs[i].done<jobs[i].target){assert(nx_step(&jobs[i]));switches++;}}
     assert(jobs[0].counts[0]==213657&&jobs[0].counts[1]==36343&&jobs[1].counts[3]==4072&&jobs[2].counts[6]==3510);
     DesktopState d={.jobs={&jobs[0],&jobs[1],&jobs[2]},.completed=3,.faults=2,.nx_enabled=1,.storage_ok=1,.mouse_present=1,.sparse_verified=1,.ticks=1400,.switches=switches,.checkpoint_seq=1,.mouse_x=960,.mouse_y=540};
@@ -108,5 +159,14 @@ int main(int argc,char**argv){assert(argc==2);uint32_t*frame=calloc(CW*CH,sizeof
     d.fs2_ready=0;nx_draw(&d);save(argv[1],"explorer-unavailable-host-fixture");
     d.fs2_ready=1;d.shell_enabled=0;d.file_selected=7;d.file_page=1;nx_draw(&d);save(argv[1],"explorer-fullscreen-host-fixture");
     puts("Native explorer host QA: 32 rows, six/page, filtered raw index and empty/refusal controls, folder/edit/run separation, 3 sizes, exact clip and full-screen hit mapping passed.");
+    for(unsigned i=0;i<3;i++){task_tests(&d,layouts[i]);stream_tests(&d,layouts[i]);}
+    d.shell_enabled=1;d.shell_focus=3;d.view=2;d.windows[5].opened=0;d.windows[2]=layouts[0];task_fixture(&d);nx_draw(&d);save(argv[1],"r11-task-manager-normal-host-fixture");
+    d.windows[2]=layouts[1];nx_draw(&d);save(argv[1],"r11-task-manager-compact-host-fixture");
+    d.windows[2]=layouts[2];d.task_selected_id=18;nx_draw(&d);save(argv[1],"r11-task-manager-terminal-host-fixture");
+    d.windows[2].opened=0;d.shell_focus=6;d.view=5;d.windows[5]=layouts[0];stream_fixture(&d);nx_draw(&d);save(argv[1],"r11-stream-explorer-normal-host-fixture");
+    d.windows[5]=layouts[1];nx_draw(&d);save(argv[1],"r11-stream-explorer-compact-host-fixture");
+    d.windows[5]=layouts[2];d.file_preview_generation=0;nx_draw(&d);save(argv[1],"r11-stream-explorer-stale-host-fixture");
+    d.windows[5].opened=0;d.shell_enabled=0;d.view=2;TaskLayout tl=tasks_layout(sci_workspace());assert(tasks_workspace_action(&d,(unsigned)(tl.pause.x+10),(unsigned)(tl.pause.y+10))==NX_TASK_PAUSE);
+    puts("R11 host native UI QA: task identity, cancelled/failed/stale refusal, two jobs + three presets, 128-entry stream volume, chunk boundaries/large-file safeguards and three responsive layouts PASS.");
     unsigned x,y,vx,vy,vw,vh;nx_viewport(1280,800,&vx,&vy,&vw,&vh);assert(vx==0&&vy==40&&vw==1280&&vh==720);screen.width=1280;screen.height=800;screen.stride=1280;assert(!nx_pointer(10,10,&x,&y));assert(nx_pointer(640,400,&x,&y)&&x==960&&y==540);d.view=0;d.overlay=0;d.mouse_x=640;d.mouse_y=400;nx_draw(&d);assert(frame[0]==BG&&frame[40*1280]==SIDEBAR);save(argv[1],"fallback-1280x800");d.shell_enabled=1;d.shell_focus=0;d.windows[4].opened=0;d.windows[5].opened=0;nx_draw(&d);assert(frame[0]==BG&&frame[40*1280]==0x111d2f);save(argv[1],"shell-fallback-1280x800");free(frame);puts("Actual native compositor host preflight: 6 pages, 3 job circuit states, overlay, desktop shell, launcher, overlapping windows, precise pointer transform, actual responsive Scientific Studio geometry/clipping/hit-tests, and FHD/letterboxed fallback passed");return 0;
 }

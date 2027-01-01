@@ -49,11 +49,11 @@ def shell_ppm(path,page):
     return {'width':w,'height':h,'page':page,'distinct_main_colors':len(hist),'distinct_dock_colors':len(dock),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
 class VM:
-    def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None):
+    def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None,net_fd=None):
         self.out=out;self.tag=tag;self.serial=out/f'{tag}-serial.log';self.serial.unlink(missing_ok=True);self.stderr=(out/f'{tag}-stderr.log').open('wb');self.qmp=root/f'{tag}.sock';self.vars=root/f'{tag}-vars.fd';shutil.copyfile(vars_template,self.vars)
         if bridge is not None and Path(bridge).resolve()==self.qmp.resolve():raise ValueError('QMP and COM2 socket paths must be distinct')
         qemu=shutil.which('qemu-system-x86_64');assert qemu
-        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown','-net','none','-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr)
+        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown',*(['-net','none'] if net_fd is None else ['-netdev',f'socket,id=nqnet,fd={net_fd}','-device','rtl8139,netdev=nqnet,mac=52:54:00:11:22:33']),'-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr,pass_fds=() if net_fd is None else (net_fd,))
         self.sock=None
     def text(self):return self.serial.read_text(errors='replace') if self.serial.exists() else ''
     def wait(self,marker,timeout=100,after=0):
@@ -88,12 +88,12 @@ class VM:
     def shot(self,name):
         path=self.out/f'{name}.ppm';self.command('screendump',{'filename':str(path.resolve())});return path
     def key(self,key):self.command('send-key',{'keys':[{'type':'qcode','data':key}],'hold-time':80})
-    def terminal(self,line,marker):
+    def terminal(self,line,marker,timeout=100):
         after=len(self.text());self.key('ret');self.wait('NX02:COMMAND_READY',after=after)
         mapping={' ':'spc','/':'slash','.':'dot','-':'minus'}
         for c in line:
             self.key(mapping.get(c,c));time.sleep(.12)
-        after=len(self.text());self.key('ret');return self.wait(marker,after=after)
+        after=len(self.text());self.key('ret');return self.wait(marker,after=after,timeout=timeout)
     def _move(self,dx,dy,pause=.08):
         self.command('input-send-event',{'events':[{'type':'rel','data':{'axis':'x','value':dx}},{'type':'rel','data':{'axis':'y','value':dy}}]});time.sleep(pause)
     def move_to(self,width,height,logical_x,logical_y):
@@ -267,7 +267,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         for offset in (512,1024):
             rec=bytearray(data[offset:offset+512]);crc=struct.unpack_from('<I',rec,84)[0];struct.pack_into('<I',rec,84,0);assert zlib.crc32(rec)&0xffffffff==crc
         seq1,files1=disk_files(data);assert set(files1)=={'/.nexus-opt','/invalid.nq','/note.txt','/sample.nq'} and files1['/note.txt']==NOTE and files1['/sample.nq']==EXAMPLE and files1['/invalid.nq']==b'not-a-circuit';check_opt(files1['/.nexus-opt'],app_hash)
-        assert data[:512]==virgin[:512] and data[37*512:]==virgin[37*512:]
+        assert data[:512]==virgin[:512] and data[37*512:167*512]==virgin[37*512:167*512] and data[201*512:]==virgin[201*512:]
         data[1024+120]^=1;state.write_bytes(data)
         vm=VM(root,disk,state,firmware,vars_template,'boot2',out)
         try:
@@ -284,7 +284,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         # The CRC is not an authenticity certificate. Forge a valid CRC over a
         # semantically false latest-slot hash and verify replay rejects it.
         data=bytearray(state.read_bytes());assert struct.unpack_from('<Q',data,512+16)[0]==1 and struct.unpack_from('<Q',data,1024+16)[0]==2
-        seq2,files2=disk_files(data);assert seq2>seq1 and files2=={'/.nexus-opt':files1['/.nexus-opt'],'/sample.nq':EXAMPLE};assert data[:512]==virgin[:512] and data[37*512:]==virgin[37*512:]
+        seq2,files2=disk_files(data);assert seq2>seq1 and files2=={'/.nexus-opt':files1['/.nexus-opt'],'/sample.nq':EXAMPLE};assert data[:512]==virgin[:512] and data[37*512:167*512]==virgin[37*512:167*512] and data[201*512:]==virgin[201*512:]
         rec=bytearray(data[1024:1536]);struct.pack_into('<Q',rec,48,struct.unpack_from('<Q',rec,48)[0]^1)
         struct.pack_into('<I',rec,84,0);struct.pack_into('<I',rec,84,zlib.crc32(rec)&0xffffffff)
         data[1024:1536]=rec;state.write_bytes(data)
@@ -296,7 +296,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
         finally:vm.close()
         assert len({s['sha256'] for s in shell_pages})==len(shell_pages)
-        final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:]==virgin[37*512:]
+        final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:167*512]==virgin[37*512:167*512] and final[201*512:]==virgin[201*512:]
         (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'classical_matrix_exact':[5,11,11,25],'classical_shape':[2,2],'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':5,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
         receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_structured_exact_symbolic_event':True,'native_scientific_studio':True,'native_matrix_geometry_exact':True,'native_parameterized_nql':True,'native_readonly_hardware_inventory':{'vendor':vendor,'flags':int(flags),'buses':int(buses),'devices':int(devices),'retained':int(retained)},'native_atomic_copy_stat_snapshot':True,'native_declared_target_admission':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'windowed_editor_and_run':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
         (out/'native-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))

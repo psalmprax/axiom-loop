@@ -2,9 +2,12 @@
 #define NX_DESKTOP_H
 #include "abi.h"
 #define NX_DESKTOP_APPS 7u
-#define NX_EXPLORER_MAX 32u
+#define NX_EXPLORER_MAX 128u
+#define NX_FILE_PATH 81u
+#define NX_TASK_SLOTS 2u
+#define NX_FILE_CHUNK 127u
 #define NX_FILE_ROWS 6u
-#define NX_FILE_ROW 200u
+#define NX_FILE_ROW 1000u
 #define NX_FILE_UP 300u
 #define NX_FILE_REFRESH 301u
 #define NX_FILE_SEARCH 302u
@@ -15,11 +18,23 @@
 #define NX_FILE_RUN 307u
 #define NX_FILE_OPEN 308u
 #define NX_FILE_VOLUME 310u
+#define NX_FILE_CHUNK_PREV 311u
+#define NX_FILE_CHUNK_NEXT 312u
+#define NX_FILE_CHUNK_HOME 313u
+#define NX_FILE_SUBMIT 314u
+#define NX_TASK_SLOT 400u
+#define NX_TASK_PAUSE 410u
+#define NX_TASK_CANCEL 411u
+#define NX_TASK_RESULT 412u
+#define NX_TASK_MOUNT 413u
+#define NX_TASK_FILES 414u
+#define NX_TASK_PRESET 415u
 #define NX_SCI_SELECT_0 1u
 #define NX_SCI_RUN 100u
 #define NX_SCI_HELP 101u
 #define NX_SCI_BACK 102u
 typedef struct {int x,y,w,h;unsigned opened,minimized,maximized,z;int restore_x,restore_y,restore_w,restore_h;} NxWindow;
+typedef struct {uint64_t id,source_hash,target,done,result_hash;unsigned state,volume,width,outcomes;char path[NX_FILE_PATH];} NxTaskView;
 typedef struct {
     NxJob *jobs[3];
     unsigned active,view,completed,faults,nx_enabled,storage_ok,restored,paused,overlay,selected_job,sparse_verified;
@@ -36,9 +51,16 @@ typedef struct {
     char structured_preview[160];
     char classical_preview[160];
     unsigned file_kind[NX_EXPLORER_MAX],file_sizes[NX_EXPLORER_MAX];
-    unsigned file_search_mode,file_page,file_volume,fs2_ready;
-    char file_path[60],file_query[60],file_status[96];
-    char file_names[NX_EXPLORER_MAX][60],file_preview[128],term_input[1024],term_reply[160];
+    unsigned file_search_mode,file_page,file_volume,fs2_ready,fs3_ready;
+    unsigned file_used_entries,file_max_entries,file_used_bytes,file_max_file_bytes,file_staging_active,file_usage_valid;
+    unsigned file_preview_offset,file_preview_len,file_preview_index,file_preview_ready;
+    uint64_t file_preview_generation;
+    NxTaskView task_jobs[NX_TASK_SLOTS];
+    uint64_t task_selected_id;
+    unsigned task_ready,task_recovered;
+    char task_status[96];
+    char file_path[NX_FILE_PATH],file_query[NX_FILE_PATH],file_status[96];
+    char file_names[NX_EXPLORER_MAX][NX_FILE_PATH],file_preview[128],term_input[1024],term_reply[160];
 } DesktopState;
 static void nx_draw(const DesktopState*);
 #endif

@@ -6,7 +6,7 @@
 #define SHELL_DOCK_Y 1000
 #define SHELL_DOCK_W 599
 #define SHELL_DOCK_H 66
-static const char* shell_names[]={"Mission Control","Circuit Lab","Job Queue","System","Terminal","Files","Science Studio"};
+static const char* shell_names[]={"Mission Control","Circuit Lab","Task Manager","System","Terminal","Files","Science Studio"};
 static const char* shell_notes[]={"Quantum workspace","Gate explorer","Execution monitor","Kernel settings","Command workspace","Persistent storage","Scientific tools"};
 static const uint32_t shell_colors[]={0x53e1c4,0xb9a9ff,0x86caff,0x9ca8f5,0x80e5bc,0xf4ca91,0x63d9cd};
 static unsigned wallpaper_ready;
@@ -42,7 +42,7 @@ static int shell_to_workspace(const NxWindow*w,unsigned x,unsigned y,unsigned*ox
 static void shell_window_draw(const DesktopState*d,unsigned app){const NxWindow*w=shell_window(d,app);int x=w->x,y=w->y,ww=w->w,hh=w->h,focus=d->shell_focus==app+1;for(int z=24;z>=4;z-=4){int a=24-z;rounded(x-z/2,y+5-z/4,ww+z,hh+z,18,0x101928+(unsigned)a*0x000101);}
     rounded(x,y,ww,hh,15,focus?0x789db6:0x43536d);rounded(x+1,y+1,ww-2,hh-2,14,0x142032);rounded(x+2,y+2,ww-4,51,13,focus?0x2a3d54:0x223248);fill(x+2,y+40,ww-4,12,focus?0x2a3d54:0x223248);shell_icon(x+14,y+10,app,32);text(x+58,y+34,7,shell_names[app],INK);text(x+ww-340,y+33,6,focus?"ACTIVE WINDOW":"BACKGROUND",focus?MINT:DIM);
     int bx=x+ww-153;for(unsigned i=0;i<3;i++){rounded(bx+(int)i*47,y+9,43,33,7,i==2?0x542a3c:0x25364a);int q=bx+(int)i*47;if(i==0)fill(q+13,y+29,17,2,INK);else if(i==1){fill(q+13,y+18,17,2,INK);fill(q+13,y+31,17,2,INK);fill(q+13,y+18,2,15,INK);fill(q+28,y+18,2,15,INK);}else{thick(q+15,y+18,q+28,y+31,0xffa4ac);thick(q+28,y+18,q+15,y+31,0xffa4ac);}}
-    if(app==6){scientific_draw(d,sci_client(w));}else if(app==5){files_draw(d,sci_client(w));}else{
+    if(app==6){scientific_draw(d,sci_client(w));}else if(app==5){files_draw(d,sci_client(w));}else if(app==2){tasks_draw(d,sci_client(w));}else{
     DesktopState view=*d;view.view=app;view.overlay=0;canvas=app_pixels;render_workspace(&view);canvas=desktop_pixels;
     int cx,cy,cw,ch;shell_client(w,&cx,&cy,&cw,&ch);uint64_t stepx=(UINT64_C(1640)<<16)/(unsigned)cw,stepy=(UINT64_C(1080)<<16)/(unsigned)ch;for(int j=0;j<ch;j++){uint64_t fy=(uint64_t)j*stepy;unsigned a=(unsigned)(fy>>16),dy=(unsigned)(fy>>8)&255,b=a+1<CH?a+1:a;for(int i=0;i<cw;i++){uint64_t fx=((uint64_t)280<<16)+(uint64_t)i*stepx;unsigned u=(unsigned)(fx>>16),dx=(unsigned)(fx>>8)&255,v=u+1<CW?u+1:u;uint32_t p=mixrgb(mixrgb(app_pixels[a*CW+u],app_pixels[a*CW+v],dx),mixrgb(app_pixels[b*CW+u],app_pixels[b*CW+v],dx),dy);pixel(cx+i,cy+j,p);}}}
     if(!w->maximized){for(int i=0;i<3;i++)line(x+ww-8-i*4,y+hh-6,x+ww-6,y+hh-8-i*4,DIM);}

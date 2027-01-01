@@ -1,0 +1,309 @@
+{
+  "aggregate": {
+    "cases": 116,
+    "cold_r10_wall": 2.4731603360000918,
+    "cold_r11_wall": 2.375492030000146,
+    "fallback_matches": 116,
+    "promoted": 30,
+    "totals": {
+      "r10": {
+        "ccx": 138,
+        "ccz": 107,
+        "gates": 1874,
+        "logical_depth": 1291,
+        "native_cx": 2165,
+        "native_depth": 4193,
+        "native_gates": 6342,
+        "native_t": 1988,
+        "native_t_depth": 1149,
+        "peak_workspace": 367
+      },
+      "r11": {
+        "ccx": 136,
+        "ccz": 100,
+        "gates": 1857,
+        "logical_depth": 1258,
+        "native_cx": 2097,
+        "native_depth": 4033,
+        "native_gates": 6161,
+        "native_t": 1925,
+        "native_t_depth": 1107,
+        "peak_workspace": 367
+      }
+    },
+    "warm_r10_wall": 23.625861168499284,
+    "warm_r11_wall": 22.5060693154997
+  },
+  "base_commit": "f265ae22b6cddcc6eed322da88ec1f69aab67850",
+  "base_pins": {
+    "r10_host_source": "b2cf7d671c1ac00eaf3e9a6a0edd5dd36a046254029db83f65a9caf5f5ac3002",
+    "r10_native_source": "c63ee10f6753bcb3220536a2c4a8991a336554dddf1f0a48ef13e1c782d5d5d4"
+  },
+  "field": {
+    "actual_candidate_inspections": 1407,
+    "analytical_dirty_basis_domain": 68719476736,
+    "challenger": {
+      "ancilla": 0,
+      "ccx": 42,
+      "cx": 350,
+      "gates": 392,
+      "logical_depth": 114,
+      "native_cx": 602,
+      "native_depth": 392,
+      "native_gates": 980,
+      "native_t": 294,
+      "native_t_depth": 126,
+      "wires": 36
+    },
+    "fresh_literal_dirty_cases": 256,
+    "global_pareto_promoted": true,
+    "incumbent": {
+      "ancilla": 0,
+      "ccx": 42,
+      "cx": 350,
+      "gates": 392,
+      "logical_depth": 119,
+      "native_cx": 602,
+      "native_depth": 394,
+      "native_gates": 980,
+      "native_t": 294,
+      "native_t_depth": 126,
+      "wires": 36
+    },
+    "incumbent_sha256": "70fd786dda6ae75403437780789e834f9e08544f6573803d66512de56c7fb517",
+    "modulus": 4179,
+    "original": {
+      "ancilla": 0,
+      "ccx": 42,
+      "cx": 357,
+      "gates": 399,
+      "logical_depth": 129,
+      "native_cx": 609,
+      "native_depth": 401,
+      "native_gates": 987,
+      "native_t": 294,
+      "native_t_depth": 126,
+      "wires": 36
+    },
+    "original_sha256": "cd44c4daa01b9ec13babb3ce1e385c2ebc4906a82675c9c0c6928f8255a66f7c",
+    "promoted_windows": 8,
+    "proved_full_36_output_anf": true,
+    "scope": "archived 889Q decoder rank42 GF4096 multiplication component only; no full 889/900Q splice, score or circuit replay",
+    "selected": {
+      "ancilla": 0,
+      "ccx": 42,
+      "cx": 350,
+      "gates": 392,
+      "logical_depth": 114,
+      "native_cx": 602,
+      "native_depth": 392,
+      "native_gates": 980,
+      "native_t": 294,
+      "native_t_depth": 126,
+      "wires": 36
+    }
+  },
+  "panels": [
+    {
+      "additional_inspections": 90,
+      "cases": 64,
+      "cold_session_per_request": false,
+      "combined_process_lifecycle_s": 0.003061664000028941,
+      "exact_r10_fallback_matches": 64,
+      "long": false,
+      "memo": {
+        "metric_evals": 372,
+        "metric_hits": 212,
+        "proof_evals": 126,
+        "proof_hits": 192
+      },
+      "promoted": 12,
+      "r10_wall_s": 9.670231319999743,
+      "r11_wall_s": 9.09585235600008,
+      "schema": "nexus.r11.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101467,
+      "totals": {
+        "r10": {
+          "ccx": 49,
+          "ccz": 43,
+          "gates": 895,
+          "logical_depth": 631,
+          "native_cx": 886,
+          "native_depth": 1799,
+          "native_gates": 2647,
+          "native_t": 783,
+          "native_t_depth": 461,
+          "peak_workspace": 191
+        },
+        "r11": {
+          "ccx": 49,
+          "ccz": 42,
+          "gates": 886,
+          "logical_depth": 618,
+          "native_cx": 867,
+          "native_depth": 1755,
+          "native_gates": 2612,
+          "native_t": 776,
+          "native_t_depth": 454,
+          "peak_workspace": 191
+        }
+      },
+      "unplanted": true
+    },
+    {
+      "additional_inspections": 70,
+      "cases": 40,
+      "cold_session_per_request": false,
+      "combined_process_lifecycle_s": 0.0035545990000400707,
+      "exact_r10_fallback_matches": 40,
+      "long": true,
+      "memo": {
+        "metric_evals": 285,
+        "metric_hits": 127,
+        "proof_evals": 113,
+        "proof_hits": 120
+      },
+      "promoted": 16,
+      "r10_wall_s": 13.955629848499541,
+      "r11_wall_s": 13.410216959499621,
+      "schema": "nexus.r11.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101473,
+      "totals": {
+        "r10": {
+          "ccx": 74,
+          "ccz": 54,
+          "gates": 820,
+          "logical_depth": 552,
+          "native_cx": 1079,
+          "native_depth": 1996,
+          "native_gates": 3086,
+          "native_t": 1007,
+          "native_t_depth": 573,
+          "peak_workspace": 140
+        },
+        "r11": {
+          "ccx": 72,
+          "ccz": 48,
+          "gates": 812,
+          "logical_depth": 533,
+          "native_cx": 1030,
+          "native_depth": 1881,
+          "native_gates": 2944,
+          "native_t": 951,
+          "native_t_depth": 538,
+          "peak_workspace": 140
+        }
+      },
+      "unplanted": true
+    },
+    {
+      "additional_inspections": 6,
+      "cases": 12,
+      "cold_session_per_request": true,
+      "combined_process_lifecycle_s": 2.5540000478940783e-06,
+      "exact_r10_fallback_matches": 12,
+      "long": false,
+      "memo": {
+        "metric_evals": 82,
+        "metric_hits": 39,
+        "proof_evals": 32,
+        "proof_hits": 36
+      },
+      "promoted": 2,
+      "r10_wall_s": 2.4731603360000918,
+      "r11_wall_s": 2.375492030000146,
+      "schema": "nexus.r11.compiler-benchmark.v1",
+      "scope": "bounded signed exact width2..4 host compilation; no hardware execution",
+      "seed": 20270101489,
+      "totals": {
+        "r10": {
+          "ccx": 15,
+          "ccz": 10,
+          "gates": 159,
+          "logical_depth": 108,
+          "native_cx": 200,
+          "native_depth": 398,
+          "native_gates": 609,
+          "native_t": 198,
+          "native_t_depth": 115,
+          "peak_workspace": 36
+        },
+        "r11": {
+          "ccx": 15,
+          "ccz": 10,
+          "gates": 159,
+          "logical_depth": 107,
+          "native_cx": 200,
+          "native_depth": 397,
+          "native_gates": 605,
+          "native_t": 198,
+          "native_t_depth": 115,
+          "peak_workspace": 36
+        }
+      },
+      "unplanted": true
+    }
+  ],
+  "sha256": {
+    "compiler_r11.py": "20d8a27f1d9c760a6e32e745145d5d24066597c3600755d91bf5c61b03fc1f79",
+    "field-windows-final.json": "1aa0a069284040e66137c7564b2fa78ca92ab223a5b7ae39de6b3de97677a6b9",
+    "field_windows.py": "4a3c8eefe1c0ffcb1ac09cc353e26211d5c56f89c8591e68923a69297e1c0a64",
+    "fresh-cold.json": "7297ff6c1869ac26cbf5b0878997be7ad05348b0c2596f49fc024279a98efe4a",
+    "fresh-long.json": "90001685d80572fdc298bd5ace12d7b03fcda6786dbc4d7ca3f4c6c68c77c06f",
+    "fresh.json": "d74e1960d7193c0ada6f40335405fdff422f951da1592b24a16f41f45f66bf13",
+    "preliminary-v1.json": "95e45efd4553cda8d212ae90345447aa3401a11785fae88fa9d1fcc60ad8941b",
+    "run_bench.py": "3b1958ede6c91e0b6458ed7cea47af13669e156320cd22e83acf88eff02ff5f5",
+    "run_wide.py": "30451b1fecf340b33da417e2aad95384ba7dc08f3e0e04367a23b7550dbbd140",
+    "structural.py": "6c4b676015c6fb3738f481744befd9a306a93bc7cc0923970a434b330597ae8b",
+    "test-structural.log": "f723d4d3414be7c57bae388f5414b06c19ebdbfe0ff3d4addafefde4ac54b9b6",
+    "test_structural.py": "e49a9fce7d3a49800ebcd8eefff56ec740d113c6a41af002aaa60868d6132e7b",
+    "wide.json": "80c0b31ee9c64209ba9cd026582d20218d4a7c6417743d3559fb901d72be3e93"
+  },
+  "wide": {
+    "cases": 8,
+    "full_columns": 384,
+    "promoted": 2,
+    "scope": "separate width5/6 transfer vs actual supported prior native/GTC/local GEO routes, no full R10 comparison",
+    "seed": 20270101479,
+    "totals": {
+      "prior": {
+        "ccx": 6,
+        "ccz": 3,
+        "gates": 86,
+        "logical_depth": 43,
+        "native_cx": 90,
+        "native_depth": 144,
+        "native_gates": 260,
+        "native_t": 79,
+        "native_t_depth": 42,
+        "peak_workspace": 44
+      },
+      "raw": {
+        "ccx": 6,
+        "ccz": 3,
+        "gates": 97,
+        "logical_depth": 47,
+        "native_cx": 90,
+        "native_depth": 149,
+        "native_gates": 271,
+        "native_t": 81,
+        "native_t_depth": 44,
+        "peak_workspace": 44
+      },
+      "selected": {
+        "ccx": 6,
+        "ccz": 3,
+        "gates": 86,
+        "logical_depth": 43,
+        "native_cx": 90,
+        "native_depth": 143,
+        "native_gates": 260,
+        "native_t": 79,
+        "native_t_depth": 41,
+        "peak_workspace": 44
+      }
+    }
+  }
+}

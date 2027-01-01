@@ -56,4 +56,6 @@ int nx_qec_exact_span(uint32_t db,uint32_t lb,const QecLocation*loc,uint32_t loc
 typedef struct{uint32_t version,d,l,locations,alts,states,syndromes,support,selected_visits,dense_visits,selected_transitions,dense_transitions,grouped_terms,reserved[3];QecWide denominator,failure;uint64_t mass_hash,decision_hash,source_hash;} NxQecModelReceipt;
 _Static_assert(sizeof(NxQecModelReceipt)==120,"QEC model ABI");
 int nx_qecmodel_eval(const uint8_t*,uint32_t,void*,uint32_t,NxQecModelReceipt*,uint8_t*,uint32_t);
+#include "../rust/filesystem3.h"
+#include "../rust/qeccircuit_abi.h"
 #endif

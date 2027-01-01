@@ -68,6 +68,18 @@ int nxfs2_delete(const uint8_t*p,uint32_t n){(void)p;(void)n;return -1;}
 int nxfs2_list(const uint8_t*p,uint32_t n,uint32_t i,uint8_t*b,uint32_t c){(void)i;return nxfs2_read(p,n,b,c);}
 int nxfs2_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){return nxfs2_read(p,n,b,c);}
 int nx_eval_control(const uint8_t*p,uint32_t n,const int64_t*a,uint32_t c,NxControl*r){(void)p;(void)n;(void)a;(void)c;(void)r;return 1;}
+int nxfs3_mount(void){return -2;}int nxfs3_format(void){return -4;}
+int nxfs3_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){return nxfs2_stat(p,n,b,c);}
+int nxfs3_read_chunk(const uint8_t*p,uint32_t n,uint32_t o,uint8_t*b,uint32_t c,uint64_t g){(void)o;(void)g;return nxfs2_read(p,n,b,c);}
+int nxfs3_mkdir(const uint8_t*p,uint32_t n){return nxfs2_mkdir(p,n);}int nxfs3_delete(const uint8_t*p,uint32_t n){return nxfs2_delete(p,n);}
+int nxfs3_rename(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m){return nxfs2_rename(p,n,q,m);}
+int nxfs3_list(const uint8_t*p,uint32_t n,uint32_t i,uint8_t*b,uint32_t c){return nxfs2_list(p,n,i,b,c);}
+int nxfs3_usage(uint8_t*b,uint32_t c){(void)b;(void)c;return -1;}
+int nxfs3_create_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){return nxfs2_create_data(p,n,d,z);}
+int nxfs3_write_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z,uint64_t g){(void)g;return nxfs2_create_data(p,n,d,z);}
+int nxfs3_stage_begin(const uint8_t*p,uint32_t n,uint32_t z,uint32_t rep,uint64_t gen,uint64_t*t){(void)p;(void)n;(void)z;(void)rep;(void)gen;(void)t;return -1;}
+int nxfs3_stage_write(uint64_t t,uint32_t o,const uint8_t*d,uint32_t n){(void)t;(void)o;(void)d;(void)n;return -1;}int nxfs3_stage_commit(uint64_t t){(void)t;return -1;}int nxfs3_stage_abort(uint64_t t){(void)t;return -1;}
+int32_t nx_qeccircuit_eval(const uint8_t*s,uint32_t n,NxQecCircuitWorkspace*w,uint32_t z,NxQecCircuitReceipt*r,uint8_t*d,uint32_t c){(void)s;(void)n;(void)w;(void)z;(void)r;(void)d;(void)c;return -1;}
 #define NX_TEST_EDITOR_PROBE 1
 static int nx_dynamic_command(const char*a,const char*b,const char*c){(void)a;(void)b;(void)c;return 0;}
 int nx_qecmodel_eval(const uint8_t*a,uint32_t b,void*c,uint32_t d,NxQecModelReceipt*e,uint8_t*f,uint32_t g){(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;return 1;}

@@ -63,6 +63,7 @@ jobs:
           cmp "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-rebuild/BOOTX64.EFI"
           python research/nexus-os/v02/tools/bridge_link_reference.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-evidence/bridge-linked-pe.json"
           python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
+          python research/nexus-os/v02/tools/image_capacity_reference.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-evidence/image-capacity-r11.json"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
       - name: Native compositor host QA and fallback viewport
@@ -208,6 +209,85 @@ jobs:
           path: |
             ${{ runner.temp }}/nx10-bridge-vm/manifest.json
             ${{ runner.temp }}/nx10-bridge-evidence/
+  native-r11:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [stream-volume, persist-jobs, native-net]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned runtime and QEMU
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+      - name: Build exact R11 firmware and state image
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"; v="$RUNNER_TEMP/nx11-vm"
+          mkdir -p "$e"
+          make -C "$root/kernel" BUILD="$b" PYTHON=python RUSTC="rustc +1.85.1"
+          python "$root/tools/bridge_link_reference.py" "$b/BOOTX64.EFI" "$e/bridge-linked-pe.json"
+          python "$root/tools/image_v02.py" "$b/BOOTX64.EFI" "$v"
+          qemu-img compare -f raw -F vmdk "$v/NEXUS-KERNEL-flat.vmdk" "$v/NEXUS-KERNEL.vmdk"
+          qemu-img compare -f raw -F vmdk "$v/NEXUS-STATE-flat.vmdk" "$v/NEXUS-STATE.vmdk"
+      - name: Native stream volume and source circuit QEC independent host proof
+        if: matrix.route == 'stream-volume'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          rust=(rustc +1.85.1 --edition=2021)
+          for i in filesystem filesystem2 filesystem3; do "${rust[@]}" --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/$i.rs" -o "$b/$i.a"; done
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -I"$root/rust" "$root/tests/filesystem_host_r9.c" "$b/filesystem.a" -lpthread -ldl -lm -o "$b/fs-r9"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -I"$root/rust" "$root/tests/filesystem2_host.c" "$b/filesystem2.a" -lpthread -ldl -lm -o "$b/fs-r10"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -I"$root/rust" "$root/tests/filesystem3_host.c" "$b/filesystem3.a" -lpthread -ldl -lm -o "$b/fs-r11"
+          python "$root/tools/filesystem3_reference.py" --host "$b/fs-r11" --r9 "$b/fs-r9" --r10 "$b/fs-r10" --out "$e/filesystem3-reference.json"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/qeccircuit_harness.rs" -o "$b/libqeccircuit.so"
+          python "$root/r11_qec/tests/circuit_reference.py" --library "$b/libqeccircuit.so" --output "$e/qeccircuit-reference.json"
+          cmp "$root/evidence/r11/qeccircuit-reference.json" "$e/qeccircuit-reference.json"
+      - name: Actual R11 source-defined circuit QEC, stream volume and graphical queue
+        if: matrix.route == 'stream-volume'
+        run: python research/nexus-os/v02/tools/boot_stream_volume.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: Independent durable job cold-store host fault campaign
+        if: matrix.route == 'persist-jobs'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          rustc +1.85.1 --edition=2021 --target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=small -C relocation-model=pic -C no-redzone=yes -C overflow-checks=yes "$root/rust/compiler_harness.rs" -o "$b/compiler.a"
+          gcc -DNX_HOST -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -no-pie -I"$root/kernel" "$root/tests/job_persist_test.c" "$root/kernel/user.c" "$b/compiler.a" -o "$b/job-persist-tests"
+          "$b/job-persist-tests" | tee "$e/job-persist-reference.json"
+      - name: Actual four-cold-boot persistent isolated jobs, semantic tamper refusal
+        if: matrix.route == 'persist-jobs'
+        run: python research/nexus-os/v02/tools/boot_persist_jobs.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: Independent native Ethernet bounded frame oracle
+        if: matrix.route == 'native-net'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          gcc -DNX_NET_HOST -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -fPIC -shared -fsanitize=undefined "$root/kernel/native_net.c" -o "$b/libnative_net.so"
+          python "$root/tools/test_native_net.py" "$b/libnative_net.so" "$e/net-reference.json"
+      - name: Actual native RTL8139 DMA ARP IPv4 UDP exact parity, hostile and absent NIC controls
+        if: matrix.route == 'native-net'
+        run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-qos-r11-${{ matrix.route }}-evidence
+          path: |
+            ${{ runner.temp }}/nx11-vm/manifest.json
+            ${{ runner.temp }}/nx11-evidence/
   regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -390,6 +470,18 @@ jobs:
           python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --out "$evidence/compiler-r10-first.json"
           python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --seed 20270101437 --cases 48 --long --out "$evidence/compiler-r10-long.json"
           python "$r10/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --r9-native "$b/monomial-r9" --r10-native "$b/monomial-r10" --seed 20270101443 --cases 12 --cold --out "$evidence/compiler-r10-cold.json"
+      - name: R11 signed structural compiler and exact archived arithmetic component
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; evidence="$RUNNER_TEMP/nx02-evidence"; native="$RUNNER_TEMP/nexus-scientific-native"; b="$RUNNER_TEMP/nexus-r10-host"
+          r9="$root/r9_compiler"; r10="$root/r10_compiler"; r11="$root/r11_compiler"
+          export PYTHONPATH="$PWD/$r10:$PWD/$r9:$PWD/axiom_loop/nexusq/scientific:$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python "$r11/test_structural.py"
+          python "$r11/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial-r10" --seed 20270101467 --cases 64 --out "$evidence/compiler-r11-first.json"
+          python "$r11/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial-r10" --seed 20270101473 --cases 40 --long --out "$evidence/compiler-r11-long.json"
+          python "$r11/run_bench.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --native "$b/monomial-r10" --seed 20270101489 --cases 12 --cold --out "$evidence/compiler-r11-cold.json"
+          python "$r11/run_wide.py" --library "$native/libnexus_discover.so" --geo "$native/geo-driver" --out "$evidence/compiler-r11-wide.json"
+          python "$r11/field_windows.py" --original research/narrow889-multirow/rank42/literal-ops.json --incumbent "$root/evidence/objective-field-multiply-checkpoint.json" --out "$evidence/compiler-r11-field.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

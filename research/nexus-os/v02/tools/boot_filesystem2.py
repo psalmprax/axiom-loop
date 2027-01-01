@@ -80,7 +80,7 @@ def run(disk,state_path,out,firmware,vars_template):
         first=state.read_bytes();seq,entries=banks(first)
         assert sorted(entries)==['/saved','/saved/notes.txt','/saved/sub','/saved/sub/sample.nq','/saved/sub/sum.nq']
         assert entries['/saved/notes.txt']==(0,b'originalz') and entries['/saved'][0]==1
-        assert first[:512]==virgin[:512] and first[3*512:37*512]==legacy and first[167*512:]==virgin[167*512:]
+        assert first[:512]==virgin[:512] and first[3*512:37*512]==legacy and first[201*512:]==virgin[201*512:] and any(first[167*512:201*512])
         vm=VM(root,disk,state,firmware,vars_template,'fs2-boot2',out)
         try:
             vm.wait('NX02:FRAMEBUFFER_DONE');after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
@@ -89,7 +89,7 @@ def run(disk,state_path,out,firmware,vars_template):
             vm.terminal('v2call /saved/sub/sum.nq 6','NX10:CONTROL_DONE:1:14:6')
             vm.terminal('v2ls /saved/sub','NX10:FS2_LIST:2')
         finally:vm.close()
-        last=state.read_bytes();assert banks(last)==(seq,entries) and last[37*512:167*512]==first[37*512:167*512] and last[3*512:37*512]==legacy
+        last=state.read_bytes();assert banks(last)==(seq,entries) and last[37*512:167*512]==first[37*512:167*512] and last[3*512:37*512]==legacy and last[167*512:201*512]==first[167*512:201*512]
     receipt={'status':'passed','actual_QEMU':True,'native_control_results':[14,7],'native_control_bound_refusal':True,'native_nested_ring3_execution':True,'native_exact_QEC_model':True,'native_dynamic_queue_lifecycle':True,'legacy_volume_unchanged':True,'cold_persistence':True,'directory_subtree_rename':True,'directory_nonempty_and_missing_parent_refused':True,'direct_Explorer_search_edit':True,'generation':seq,'entries':sorted(entries),'screen_captures':pages}
     (out/'native-fs2-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':

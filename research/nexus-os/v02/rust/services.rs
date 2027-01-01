@@ -85,11 +85,15 @@ unsafe extern "C" fn memcmp(a:*const u8,b:*const u8,n:usize)->i32{for i in 0..n{
 #[cfg(feature="filesystem")]
 #[path="filesystem2.rs"] mod filesystem2;
 #[cfg(feature="filesystem")]
+#[path="filesystem3.rs"] mod filesystem3;
+#[cfg(feature="filesystem")]
 #[path="filesystem.rs"] mod filesystem;
 #[cfg(feature="qec")]
 #[path="qec.rs"] mod qec;
 #[cfg(feature="qec")]
 #[path="qecmodel.rs"] mod qecmodel;
+#[cfg(feature="qec")]
+#[path="qeccircuit.rs"] mod qeccircuit;
 
 #[cfg(test)]
 mod tests{use super::*;

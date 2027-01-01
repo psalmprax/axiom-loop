@@ -8,7 +8,7 @@ static void ata_delay(void){for(unsigned i=0;i<4;i++)(void)inb(0x3f6);}
 static int ata_wait(int data){for(unsigned i=0;i<2000000;i++){uint8_t s=inb(0x1f7);if(s==0xff||s==0)return 0;if(s&0x80)continue;if(s&0x21)return 0;if(!!(s&8)==!!data)return 1;}return 0;}
 static int ata_failed(const char*phase){serial("NX02:ATA_PHASE_FAILURE:");serial(phase);serial("\r\n");return 0;}
 static int ata_sector(uint32_t lba,void *buf,int write){
-    if(lba>166)return 0;
+    if(lba>33857)return 0;
     /* Slave selection, then wait. The writable partition is separately provisioned. */
     outb(0x1f6,(uint8_t)(0xf0|((lba>>24)&15)));ata_delay();
     if(!ata_wait(0))return ata_failed("select-idle");
@@ -50,3 +50,12 @@ int nx_fs_flush(void){if(!journal_ready())return 0;outb(0x1f6,0xf0);ata_delay();
 int nx_fs2_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=37&&lba<=166&&journal_ready()&&ata_sector(lba,buf,0);}
 int nx_fs2_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=37&&lba<=166&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
 int nx_fs2_flush(void){return nx_fs_flush();}
+
+/* Disjoint persistent queue (167..200) and R11 volume (1024..33857).
+ * All callbacks verify the separately provisioned primary slave identity. */
+static int nx_jobs_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=167&&lba<=200&&journal_ready()&&ata_sector(lba,buf,0);}
+static int nx_jobs_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=167&&lba<=200&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
+static int nx_jobs_flush(void){return nx_fs_flush();}
+int nx_fs3_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=1024&&lba<=33857&&journal_ready()&&ata_sector(lba,buf,0);}
+int nx_fs3_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=1024&&lba<=33857&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
+int nx_fs3_flush(void){return nx_fs_flush();}
