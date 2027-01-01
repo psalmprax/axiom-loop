@@ -1,6 +1,6 @@
 # NEXUS-QOS VQC-10M — Virtual Quantum Computer and Graphical Operating Environment
 
-**Design revision:** 1.0 | **Date:** 2027-01-01 | **Status:** proposed architecture, not a released OS or verified 10M-qubit simulator.
+**Design revision:** 1.1 | **Date:** 2027-01-01 | **Status:** first bounded 10M active-slot CPU runtime implemented and tested; complete VMware OS appliance remains unbuilt. See [runtime and benchmark evidence](../research/nexus-vqc/v1/README.md) and [1B scale design](NEXUS_QOS_VQC_1B.md).
 
 ## 1. Research baseline and objectives
 
@@ -140,7 +140,7 @@ A proposed build pipeline uses an Ubuntu installation image with pinned package 
 
 Publish raw timing, memory, confidence/error receipts, pinned source and environment, status and expected/observed outputs. The namespace count, independent memory trials, active qubits, maximally entangled component, simulated shot count, actual QPU physical qubits and logical code distance must be separate counters. The formerly quoted modeled 10M-memory bound must be independently regenerated under its exact assumptions before inclusion as a fresh result.
 
-Do not claim 10M general logical-qubit computation, a 10M physical QPU, an operating system release, near-zero physical errors, or general RSI based on the architecture or screenshots. No new code, VM, ISO or OVA is created by this documentation change. Desktop/UI choices, 8 vCPU/32 GB/100 GB and release gates are design decisions subject to profiling and user approval.
+Do not claim 10M general logical-qubit computation, a 10M physical QPU, an operating system release, near-zero physical errors, or general RSI based on the architecture or screenshots. The original design revision created no executable. Revision 1.1 includes a tested CPU runtime and local graphical control center, not a boot-tested VM, ISO or OVA. Desktop/UI choices, 8 vCPU/32 GB/100 GB and release gates are design decisions subject to profiling and user approval.
 
 ## 8. Technical reference sources
 

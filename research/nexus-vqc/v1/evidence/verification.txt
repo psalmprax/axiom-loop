@@ -1,0 +1,10 @@
+Local native + cross-repository R13/R14 regression:
+..........................................                               [100%]
+42 passed in 11.33s
+Local NumPy fallback regression:
+..........s..                                                            [100%]
+12 passed, 1 skipped in 0.74s
+Aggregate receipt replay: four receipts consistent.
+Syntax checks: guest provisioning bash -n, dashboard JavaScript node --check, browser smoke node --check passed.
+Browser launch blocked: /usr/bin/chromium wrapper points to missing /usr/lib/chromium/chromium. Browser action coverage not claimed; hosted smoke workflow provided.
+No VMware/QEMU, KVM, GPU or physical QPU was available; no guest boot or OVA test.

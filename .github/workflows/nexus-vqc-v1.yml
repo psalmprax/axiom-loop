@@ -1,0 +1,92 @@
+name: NEXUS-QOS VQC 10M
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'axiom_loop/vqc/**'
+      - 'research/nexus-vqc/v1/**'
+      - '.github/workflows/nexus-vqc-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Native and Python correctness
+        run: |
+          python -m pip install numpy==2.3.5 pytest
+          export PYTHONPATH="$PWD:$PWD/companions/axiom-gtc/src:$PWD/companions/science"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/native.c -o "$RUNNER_TEMP/vqc_native.so"
+          python -m pytest -q research/nexus-vqc/v1/test_vqc.py
+          export VQC_NATIVE="$RUNNER_TEMP/vqc_native.so"
+          python -m pytest -q research/nexus-vqc/v1/test_vqc.py
+          python research/nexus-vqc/v1/verify_evidence.py
+          python research/nexus-vqc/v1/benchmark.py --output "$RUNNER_TEMP/10m-native-cpu.json"
+          python research/nexus-vqc/v1/fused_bench.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vqc-10m-cpu
+          path: |
+            ${{ runner.temp }}/10m-native-cpu.json
+            research/nexus-vqc/v1/evidence/fused-native-cpu.json
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Browser smoke test
+        run: |
+          python -m pip install numpy==2.3.5
+          npm install --prefix "$RUNNER_TEMP/vqc-ui" playwright@1.62.1
+          "$RUNNER_TEMP/vqc-ui/node_modules/.bin/playwright" install --with-deps chromium
+          export NODE_PATH="$RUNNER_TEMP/vqc-ui/node_modules"
+          export PYTHONPATH="$PWD:$PWD/companions/axiom-gtc/src:$PWD/companions/science"
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          python -m axiom_loop.vqc.dashboard --port 8750 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8750/api/v1/status && break; sleep 1; done
+          node research/nexus-vqc/v1/ui-smoke.cjs
