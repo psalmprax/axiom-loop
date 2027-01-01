@@ -153,3 +153,7 @@ See [VQC-10M V2 adaptive runtime and benchmarks](../research/nexus-vqc/v2/README
 - [Mesa VMware SVGA3D driver](https://docs.mesa3d.org/drivers/svga3d.html)
 - [IBM Quantum simulation and debugging tools](https://quantum.cloud.ibm.com/docs/en/qiskit/debugging-tools)
 - [AXIOM-QPU R14 verified research baseline](../research/nexus-qec/r14/README.md)
+
+## 10. V3 factorized Clifford execution milestone
+
+See [VQC V3 exact execution, independent verification and benchmark](../research/nexus-vqc/v3/README.md). V3 discovers circuit-connected components and canonical signed stabilizer states; supports independent repeated preparations with up to 64 qubits per template and arbitrary local X/Y/Z terminal measurements. Six 10M-slot workloads were materialized and independently validated. Warm RNG-inclusive throughput improved 44.72–189.75x versus Stim on these structured workloads; four of six workloads were faster than the strongest tested specialized classical comparator, with only modest wins on three and losses retained. These results remain classical structured simulation, do not establish universal quantum advantage, and do not establish a single ten-million-qubit entangled state. OS packaging and hardware validation are still separate.
