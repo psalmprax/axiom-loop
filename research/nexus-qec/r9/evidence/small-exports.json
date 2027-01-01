@@ -1,0 +1,158 @@
+[
+  {
+    "basis": "x",
+    "distance": 3,
+    "physical_qubits": 17,
+    "measurements": 33,
+    "stim_file_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+    "qpy_file_sha256": "5b672da468b1986d2aa6afa25e86f4139bfbc8ac4a3c635e366a775181584251",
+    "operations": {
+      "cx": 72,
+      "h": 46,
+      "reset": 41,
+      "measure": 33,
+      "barrier": 28
+    },
+    "lowered": {
+      "R": 41,
+      "layers_R": 4,
+      "idle_qubit_intervals": 212,
+      "H": 46,
+      "layers_H": 8,
+      "CX": 72,
+      "layers_CX": 12,
+      "M": 33,
+      "layers_M": 4
+    }
+  },
+  {
+    "basis": "z",
+    "distance": 3,
+    "physical_qubits": 17,
+    "measurements": 33,
+    "stim_file_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+    "qpy_file_sha256": "e5239d68e936a46c202f226dcd08e9e0c23e0452c0143bbd8424ab76d8a6870f",
+    "operations": {
+      "cx": 72,
+      "reset": 41,
+      "measure": 33,
+      "h": 28,
+      "barrier": 27
+    },
+    "lowered": {
+      "R": 41,
+      "layers_R": 4,
+      "idle_qubit_intervals": 213,
+      "H": 28,
+      "layers_H": 7,
+      "CX": 72,
+      "layers_CX": 12,
+      "M": 33,
+      "layers_M": 4
+    }
+  },
+  {
+    "basis": "x",
+    "distance": 5,
+    "physical_qubits": 49,
+    "measurements": 145,
+    "stim_file_sha256": "ab06e535a8d3743f4f69bfc38a499becc3a2a81cbd24c303851a582b47f76f84",
+    "qpy_file_sha256": "fcd26280cc47773c26d72bd270748ce0fbb05f68a88007613a5c1128c889791f",
+    "operations": {
+      "cx": 400,
+      "h": 182,
+      "reset": 169,
+      "measure": 145,
+      "barrier": 44
+    },
+    "lowered": {
+      "R": 169,
+      "layers_R": 6,
+      "idle_qubit_intervals": 860,
+      "H": 182,
+      "layers_H": 12,
+      "CX": 400,
+      "layers_CX": 20,
+      "M": 145,
+      "layers_M": 6
+    }
+  },
+  {
+    "basis": "z",
+    "distance": 5,
+    "physical_qubits": 49,
+    "measurements": 145,
+    "stim_file_sha256": "d581a9453b1a387ab54b7bf05328d26b26482ecc9effed60dfb31da575e1e929",
+    "qpy_file_sha256": "34a1a0867b3765879904a38c1a1ec402513fd8e0208be8a0f363fcf7b55412ce",
+    "operations": {
+      "cx": 400,
+      "reset": 169,
+      "measure": 145,
+      "h": 132,
+      "barrier": 43
+    },
+    "lowered": {
+      "R": 169,
+      "layers_R": 6,
+      "idle_qubit_intervals": 861,
+      "H": 132,
+      "layers_H": 11,
+      "CX": 400,
+      "layers_CX": 20,
+      "M": 145,
+      "layers_M": 6
+    }
+  },
+  {
+    "basis": "x",
+    "distance": 7,
+    "physical_qubits": 97,
+    "measurements": 385,
+    "stim_file_sha256": "9e9f7732e665b0e148a65415f3e4a2fb330ad348e638fe56e1c0f13b410bd884",
+    "qpy_file_sha256": "7415efeb4e1ea0e49e1d3dba9243b1cd9842fe63db2767f563b7ff6f58207eb7",
+    "operations": {
+      "cx": 1176,
+      "h": 458,
+      "reset": 433,
+      "measure": 385,
+      "barrier": 60
+    },
+    "lowered": {
+      "R": 433,
+      "layers_R": 8,
+      "idle_qubit_intervals": 2192,
+      "H": 458,
+      "layers_H": 16,
+      "CX": 1176,
+      "layers_CX": 28,
+      "M": 385,
+      "layers_M": 8
+    }
+  },
+  {
+    "basis": "z",
+    "distance": 7,
+    "physical_qubits": 97,
+    "measurements": 385,
+    "stim_file_sha256": "0f1556a315a199e9f5e3cc81d88ead4acbd9085662a37735f9e3a31502ae8df6",
+    "qpy_file_sha256": "29c33926589c36a1dc04bd0d8ef545dc85731d0971a213ec9b46f2e70c64fea1",
+    "operations": {
+      "cx": 1176,
+      "reset": 433,
+      "measure": 385,
+      "h": 360,
+      "barrier": 59
+    },
+    "lowered": {
+      "R": 433,
+      "layers_R": 8,
+      "idle_qubit_intervals": 2193,
+      "H": 360,
+      "layers_H": 15,
+      "CX": 1176,
+      "layers_CX": 28,
+      "M": 385,
+      "layers_M": 8
+    }
+  }
+]
