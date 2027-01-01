@@ -52,6 +52,15 @@ jobs:
           python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
+      - name: Rust bounded worker and independent stream validation
+        run: |
+          rustc --version
+          rustc --edition=2021 -O --test research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream-tests"
+          "$RUNNER_TEMP/nexus-stream-tests"
+          rustc --edition=2021 -O research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream"
+          "$RUNNER_TEMP/nexus-stream" coordinate 250000 4 > "$RUNNER_TEMP/nx02-evidence/rust-10m.json"
+          "$RUNNER_TEMP/nexus-stream" coordinate 25000000 4 > "$RUNNER_TEMP/nx02-evidence/rust-1b.json"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads((p/"rust-10m.json").read_text()); x=json.loads((p/"host-reference.json").read_text())["examples"][0]; assert [r["zero"],r["one"]]==x["counts"] and int(r["serial_fnv64"])==x["fnv64"]' "$RUNNER_TEMP/nx02-evidence"
       - name: Actual native boot, isolation, graphics, input and cold recovery
         run: |
           python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
