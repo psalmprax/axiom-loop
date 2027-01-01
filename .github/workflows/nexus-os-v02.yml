@@ -167,7 +167,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: psalmprax/science
-          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          ref: 592f0d201cd85c4242fdec9afab0e28d6fcc46de
           path: companions/science
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -192,6 +192,7 @@ jobs:
           root=research/nexus-os/v02
           rustc +1.85.1 --edition=2021 -O --crate-type cdylib "$root/rust/qec.rs" -o "$RUNNER_TEMP/libqec.so"
           export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          echo "c757d4db2963b5e5a75ba5609b4f4b9482765060a064e4f4430861dcebf57bef  companions/science/apedp_dyn/nexus_qwp_r14.py" | sha256sum -c -
           python "$root/tools/qec_reference.py" --library "$RUNNER_TEMP/libqec.so" --source-root research/nexus-qec/r14/binaries --loop-source "$PWD" --apedp-source "$PWD/companions/science" --seed 2027010137 --exclude-receipt "$root/evidence/qec-reference-v1.json" --exclude-receipt "$root/evidence/qec-reference-holdout.json" --exclude-receipt "$root/evidence/qec-reference-v2-strict-fresh.json" --out "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
           python -c 'import json,sys; from pathlib import Path; a,b=map(lambda p:json.loads(Path(p).read_bytes()),sys.argv[1:]); norm=lambda x:{k:norm(v) for k,v in x.items() if k not in ("timing","library_sha256")} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(a)==norm(b)' "$root/evidence/qec-final-holdout.json" "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
       - name: Execute bounded optimizer fleet and verify anchored restart
@@ -209,6 +210,7 @@ jobs:
           python "$root/tools/test_optimizer_fleet.py" "${args[@]}" > "$RUNNER_TEMP/nx02-evidence/fleet-hostile.json"
           cp "$work/fleet-receipt.json" "$RUNNER_TEMP/nx02-evidence/optimizer-fleet-receipt.json"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: nexus-qos-host-research-replay
           path: ${{ runner.temp }}/nx02-evidence/
