@@ -1,0 +1,574 @@
+{
+  "scope": "historical Sherbrooke R13 calibration, declared synthetic drifting channels, no physical measurements",
+  "model_bank": [
+    "nominal",
+    "global",
+    "gate-hot",
+    "readout-hot",
+    "overlap"
+  ],
+  "policies": [
+    "r13_nominal",
+    "static_mix",
+    "pilot_hard",
+    "pilot_soft"
+  ],
+  "plan_sha256": "b116bd39594ccc06c5360b7622f8f94774b3f1a5fef180c005dcc5765cb2338d",
+  "bases": [
+    {
+      "basis": "x",
+      "source_sha256": "5fb5d04a2c753faf7a242b41c0d6538ff2f9a84e7c2469c1576bc668f6390fe6",
+      "qpy_sha256": "e95716ddcca2ad409a9245213c252b14b3934553713b6b395655cc5a60e747a5",
+      "reference": {
+        "cpu_wall_seconds": 7.731853250000086,
+        "states": 33554432,
+        "max_mass_difference": 1.3183898417423734e-16,
+        "risk_difference": 3.3306690738754696e-16,
+        "decision_disagreements": 0,
+        "nontrivial_disagreements": 0
+      },
+      "bank": [
+        {
+          "profile": "nominal",
+          "update_seconds": 0.05369342900007723,
+          "transform_seconds": 3.5316120330001013,
+          "states": 16777216,
+          "changed_locations": 703,
+          "unique_recomputed": 555,
+          "total_locations": 703,
+          "proof_bound": {
+            "retained_mass": "67102241/67108864",
+            "success_lower": "1561203943/2147483648",
+            "failure_upper": "586279705/2147483648"
+          },
+          "modeled_bayes_failure": 0.25025880254950783
+        },
+        {
+          "profile": "global",
+          "update_seconds": 0.063161675000174,
+          "transform_seconds": 3.6280373649999547,
+          "states": 16777216,
+          "changed_locations": 1366,
+          "unique_recomputed": 554,
+          "total_locations": 703,
+          "active_coefficients": 280,
+          "proof_bound": {
+            "retained_mass": "2147269969/2147483648",
+            "success_lower": "1469770935/2147483648",
+            "failure_upper": "677712713/2147483648"
+          },
+          "modeled_bayes_failure": 0.29949995392126666
+        },
+        {
+          "profile": "gate-hot",
+          "update_seconds": 0.04119581600002675,
+          "transform_seconds": 2.9650933850000456,
+          "states": 16777216,
+          "changed_locations": 1366,
+          "unique_recomputed": 78,
+          "total_locations": 703,
+          "active_coefficients": 280,
+          "proof_bound": {
+            "retained_mass": "2147270743/2147483648",
+            "success_lower": "1357521005/2147483648",
+            "failure_upper": "789962643/2147483648"
+          },
+          "modeled_bayes_failure": 0.3350717769439874
+        },
+        {
+          "profile": "readout-hot",
+          "update_seconds": 0.0498260259998915,
+          "transform_seconds": 3.7779308000001492,
+          "states": 16777216,
+          "changed_locations": 196,
+          "unique_recomputed": 8,
+          "total_locations": 703,
+          "active_coefficients": 280,
+          "proof_bound": {
+            "retained_mass": "8387775/8388608",
+            "success_lower": "772677883/1073741824",
+            "failure_upper": "301063941/1073741824"
+          },
+          "modeled_bayes_failure": 0.2564115101607583
+        },
+        {
+          "profile": "overlap",
+          "update_seconds": 0.09443210800009183,
+          "transform_seconds": 4.09808486299994,
+          "states": 16777216,
+          "changed_locations": 1433,
+          "unique_recomputed": 34,
+          "total_locations": 770,
+          "active_coefficients": 280,
+          "proof_bound": {
+            "retained_mass": "1073628083/1073741824",
+            "success_lower": "716934977/1073741824",
+            "failure_upper": "356806847/1073741824"
+          },
+          "modeled_bayes_failure": 0.3171378201498024
+        }
+      ],
+      "hot_sites": [
+        100,
+        110,
+        115,
+        118
+      ],
+      "heldout_hot_sites": [
+        96,
+        98,
+        99,
+        101
+      ],
+      "chosen": [
+        0,
+        1,
+        17,
+        16,
+        8,
+        9,
+        10,
+        2,
+        21,
+        5
+      ]
+    },
+    {
+      "basis": "z",
+      "source_sha256": "7698189ad0819a82191ea96fe6b297ddb0daa4f1e931412c7b8d2bbd0eb37b4c",
+      "qpy_sha256": "6a6f298a75e29836e75daafbe59f5060faa8a74d4fc071fcc6cd0b58e2d6f526",
+      "reference": {
+        "cpu_wall_seconds": 7.7309109889999945,
+        "states": 33554432,
+        "max_mass_difference": 2.42861286636753e-17,
+        "risk_difference": 5.551115123125783e-17,
+        "decision_disagreements": 0,
+        "nontrivial_disagreements": 0
+      },
+      "bank": [
+        {
+          "profile": "nominal",
+          "update_seconds": 0.0440160170001036,
+          "transform_seconds": 4.13184279799998,
+          "states": 16777216,
+          "changed_locations": 708,
+          "unique_recomputed": 561,
+          "total_locations": 708,
+          "proof_bound": {
+            "retained_mass": "268407325/268435456",
+            "success_lower": "1502208177/2147483648",
+            "failure_upper": "645275471/2147483648"
+          },
+          "modeled_bayes_failure": 0.230323100445687
+        },
+        {
+          "profile": "global",
+          "update_seconds": 0.053311327000074016,
+          "transform_seconds": 3.68038296099985,
+          "states": 16777216,
+          "changed_locations": 1376,
+          "unique_recomputed": 560,
+          "total_locations": 708,
+          "active_coefficients": 261,
+          "proof_bound": {
+            "retained_mass": "1073629279/1073741824",
+            "success_lower": "43865081/67108864",
+            "failure_upper": "23243783/67108864"
+          },
+          "modeled_bayes_failure": 0.28836877779030046
+        },
+        {
+          "profile": "gate-hot",
+          "update_seconds": 0.09729918600010024,
+          "transform_seconds": 4.310016591000021,
+          "states": 16777216,
+          "changed_locations": 1376,
+          "unique_recomputed": 78,
+          "total_locations": 708,
+          "active_coefficients": 261,
+          "proof_bound": {
+            "retained_mass": "1073629345/1073741824",
+            "success_lower": "1324345797/2147483648",
+            "failure_upper": "823137851/2147483648"
+          },
+          "modeled_bayes_failure": 0.3094753556880101
+        },
+        {
+          "profile": "readout-hot",
+          "update_seconds": 0.054089496000187864,
+          "transform_seconds": 4.0711274870000125,
+          "states": 16777216,
+          "changed_locations": 196,
+          "unique_recomputed": 8,
+          "total_locations": 708,
+          "active_coefficients": 261,
+          "proof_bound": {
+            "retained_mass": "268407323/268435456",
+            "success_lower": "1487804441/2147483648",
+            "failure_upper": "659679207/2147483648"
+          },
+          "modeled_bayes_failure": 0.23451437695962318
+        },
+        {
+          "profile": "overlap",
+          "update_seconds": 0.047704666999834444,
+          "transform_seconds": 3.6160408010000538,
+          "states": 16777216,
+          "changed_locations": 1443,
+          "unique_recomputed": 34,
+          "total_locations": 775,
+          "active_coefficients": 261,
+          "proof_bound": {
+            "retained_mass": "1073624269/1073741824",
+            "success_lower": "1375500225/2147483648",
+            "failure_upper": "771983423/2147483648"
+          },
+          "modeled_bayes_failure": 0.3057852719700727
+        }
+      ],
+      "hot_sites": [
+        100,
+        110,
+        115,
+        118
+      ],
+      "heldout_hot_sites": [
+        96,
+        98,
+        99,
+        101
+      ],
+      "chosen": [
+        23,
+        15,
+        21,
+        7,
+        13,
+        12,
+        3,
+        5,
+        1,
+        10
+      ]
+    }
+  ],
+  "panels": [
+    {
+      "basis": "x",
+      "panel": "matched",
+      "shots": 786432,
+      "pilot_shots": 49152,
+      "totals": {
+        "r13_nominal": 234067,
+        "static_mix": 234058,
+        "pilot_hard": 233874,
+        "pilot_soft": 233854
+      },
+      "episode_gains": [
+        22,
+        90,
+        -22,
+        53,
+        14,
+        -18,
+        7,
+        -13,
+        15,
+        5,
+        25,
+        26
+      ],
+      "wins": 9,
+      "losses": 3,
+      "p": 0.072998046875,
+      "episodes": [
+        {
+          "file": "episodes-x-0-00.json",
+          "sha256": "702102cac51e13d8cb74bb16e171d2b2e045ccb04fa320cefacbcfb89ea699c8"
+        },
+        {
+          "file": "episodes-x-0-01.json",
+          "sha256": "dcf8fb83528e90ebd26502c56c763ea2423d6dbd1fc04f61e48d9795f63d7e53"
+        },
+        {
+          "file": "episodes-x-0-02.json",
+          "sha256": "d72746ce8c861ae061de645f01c5b416815da9c06e11f5d8655ce62dedbe63c3"
+        },
+        {
+          "file": "episodes-x-0-03.json",
+          "sha256": "3d0480176ea4d44aac931bac52582bc2f9dd35a25e67fe3a6e2c957710a1ef1f"
+        },
+        {
+          "file": "episodes-x-0-04.json",
+          "sha256": "b437470cf24b33b2c00fc27ab706f152950e77c3e12339de194b49a263a0bedd"
+        },
+        {
+          "file": "episodes-x-0-05.json",
+          "sha256": "43573c5a778fd881b3d38caa7084a3295cc901f433c26739bc51d112e5387cca"
+        },
+        {
+          "file": "episodes-x-0-06.json",
+          "sha256": "4cc58d3964470a279a9d32861ad1e1842348a30b00c5afa0890a8a1c6f164424"
+        },
+        {
+          "file": "episodes-x-0-07.json",
+          "sha256": "f2948bc60e8b9c9e346e46052c40673c10658abceeae50d050b51f52227ef8d4"
+        },
+        {
+          "file": "episodes-x-0-08.json",
+          "sha256": "6462577244e95871b5b64ebd3304c84e837b0015388c05253288b507c5c8eabd"
+        },
+        {
+          "file": "episodes-x-0-09.json",
+          "sha256": "fd8c62b2e4de321c1c9470de1b1a635a876c7831e0c5616baea7635bea47b827"
+        },
+        {
+          "file": "episodes-x-0-10.json",
+          "sha256": "68151d51cc98393d079c59b06cb1b5f1ab4c85cccb9a5dbbe15d97fc4578b519"
+        },
+        {
+          "file": "episodes-x-0-11.json",
+          "sha256": "6ba6637f569c4eaf002012e73e9efbe5453d580089532c21fa525d89521c182e"
+        }
+      ]
+    },
+    {
+      "basis": "x",
+      "panel": "transfer",
+      "shots": 786432,
+      "pilot_shots": 49152,
+      "totals": {
+        "r13_nominal": 223552,
+        "static_mix": 223549,
+        "pilot_hard": 223451,
+        "pilot_soft": 223449
+      },
+      "episode_gains": [
+        77,
+        13,
+        25,
+        48,
+        -13,
+        -56,
+        -48,
+        40,
+        0,
+        -26,
+        -3,
+        43
+      ],
+      "wins": 6,
+      "losses": 5,
+      "p": 0.5,
+      "episodes": [
+        {
+          "file": "episodes-x-1-00.json",
+          "sha256": "338823304b46820f2c3fe0542ce071034678cb5d154e9bd27ba578fc0d6f4a2f"
+        },
+        {
+          "file": "episodes-x-1-01.json",
+          "sha256": "7dab1402e6f00510df4ec25cb5cdc72db0989666561344c2f33f29b7a6867582"
+        },
+        {
+          "file": "episodes-x-1-02.json",
+          "sha256": "7346dcab67a2f7ab0e2e119beae1da0ade6910cb0d8122948b471bf36ddcdad7"
+        },
+        {
+          "file": "episodes-x-1-03.json",
+          "sha256": "7bcd976c900e32566c82a45023d3be52e4a2218e0624e9df816d72b14073f1d6"
+        },
+        {
+          "file": "episodes-x-1-04.json",
+          "sha256": "e83c92e1ddf881e38c05cef57cc09f98b98f9f429e3fd94000647dbfe2f1d4b4"
+        },
+        {
+          "file": "episodes-x-1-05.json",
+          "sha256": "188c3f70a4b19517c057fb5f593969dd84eba3d5b0f8f76bab3e0a3d1a28f737"
+        },
+        {
+          "file": "episodes-x-1-06.json",
+          "sha256": "15b0d47c5b97049af3905c193ec6d671c0de4ee9f89739d4f12a2b83222b94c1"
+        },
+        {
+          "file": "episodes-x-1-07.json",
+          "sha256": "a4626036bef11c6f7c0cabc7eacd5452c006aa827a6f39bac9e6914b55715cdc"
+        },
+        {
+          "file": "episodes-x-1-08.json",
+          "sha256": "62243cd1822098852136d211933e96f33dfc80a0976e2225899f672a5e9f865f"
+        },
+        {
+          "file": "episodes-x-1-09.json",
+          "sha256": "dc0fc31b433ab5a1677215a17e7d6fc083404921843be56d052c32329afc7089"
+        },
+        {
+          "file": "episodes-x-1-10.json",
+          "sha256": "c59e932ee4f5242675e5fb37c918bfcb3c5349015351bd76d0be335e5eb4117e"
+        },
+        {
+          "file": "episodes-x-1-11.json",
+          "sha256": "376b571aa9cd639396ec58fb570f42c52c268c9e277cb7de128c6ebc23ed770a"
+        }
+      ]
+    },
+    {
+      "basis": "z",
+      "panel": "matched",
+      "shots": 786432,
+      "pilot_shots": 49152,
+      "totals": {
+        "r13_nominal": 222930,
+        "static_mix": 222722,
+        "pilot_hard": 222525,
+        "pilot_soft": 222364
+      },
+      "episode_gains": [
+        52,
+        -2,
+        84,
+        51,
+        31,
+        -62,
+        19,
+        -5,
+        -17,
+        5,
+        13,
+        189
+      ],
+      "wins": 8,
+      "losses": 4,
+      "p": 0.19384765625,
+      "episodes": [
+        {
+          "file": "episodes-z-0-00.json",
+          "sha256": "dad2360dc4a192072d126469a39370a07916bfd3ec6c8a21fae78b17410e8a86"
+        },
+        {
+          "file": "episodes-z-0-01.json",
+          "sha256": "7ae2342b97f6f342d75c72a7cb9846f94ab6f000626b7e4883d724167ac7560e"
+        },
+        {
+          "file": "episodes-z-0-02.json",
+          "sha256": "39d3510712dce62140a793c7244625abe22cc1ce9d3551d53dd27a650519cf90"
+        },
+        {
+          "file": "episodes-z-0-03.json",
+          "sha256": "7ff34850326f76c31a12cbeb33157a53389901cebf9b6898a596f3fd104c84d6"
+        },
+        {
+          "file": "episodes-z-0-04.json",
+          "sha256": "b13cf92a309e9cb8f6701814d7b2709be08136ce3c720aa5211f97de6985c605"
+        },
+        {
+          "file": "episodes-z-0-05.json",
+          "sha256": "a1c5d4d4569f2ff8b3966473c5df91f8e88a7e1041fd0b958510ff7935cbbfd1"
+        },
+        {
+          "file": "episodes-z-0-06.json",
+          "sha256": "fb67a4801387ab6e06f2a13a8b55d1af909a7dfba0874ca652fccb7b5a8e85be"
+        },
+        {
+          "file": "episodes-z-0-07.json",
+          "sha256": "ab95d3c534c7e7094e573edd4534504be25652b74b91f88928438a38e2b626e1"
+        },
+        {
+          "file": "episodes-z-0-08.json",
+          "sha256": "450bbf0bd305ce250d9854559108ced5c4b95979e9450dfacf1d18de3ad1faad"
+        },
+        {
+          "file": "episodes-z-0-09.json",
+          "sha256": "6f36a06c5d5d7992d2cd8d8f27155e481ed2d299fc199c29190c0b9bda657bb6"
+        },
+        {
+          "file": "episodes-z-0-10.json",
+          "sha256": "85ca10281971b828310aa7e232cea00dba9249398e2abfe6f4dc110fc3e68b99"
+        },
+        {
+          "file": "episodes-z-0-11.json",
+          "sha256": "69cbabd6fccacbfb3efd0a636c648f5f4b6d301ffc30b102a2eb2822ecc5743b"
+        }
+      ]
+    },
+    {
+      "basis": "z",
+      "panel": "transfer",
+      "shots": 786432,
+      "pilot_shots": 49152,
+      "totals": {
+        "r13_nominal": 215161,
+        "static_mix": 214962,
+        "pilot_hard": 215296,
+        "pilot_soft": 215120
+      },
+      "episode_gains": [
+        -27,
+        -25,
+        -23,
+        -12,
+        3,
+        22,
+        -69,
+        10,
+        -9,
+        10,
+        -28,
+        -10
+      ],
+      "wins": 4,
+      "losses": 8,
+      "p": 0.927001953125,
+      "episodes": [
+        {
+          "file": "episodes-z-1-00.json",
+          "sha256": "fb45590127c1cbeff3dfbbe405b603dd467748152b3ad9a4f76f36838bb2bbbd"
+        },
+        {
+          "file": "episodes-z-1-01.json",
+          "sha256": "31ce3d79bb2bdfd3861da772c774f77791c844bc6a4ec3c10fe67ee414ffceb7"
+        },
+        {
+          "file": "episodes-z-1-02.json",
+          "sha256": "c55a921fec281a3ef2d6f2152f7915af379bfb4b4cd8eeff7e90e1ede5cdfb95"
+        },
+        {
+          "file": "episodes-z-1-03.json",
+          "sha256": "363471f5e70d9c1dcc46cc3655ac2a78853588a701ee4d1be3e5d251e9d0cc69"
+        },
+        {
+          "file": "episodes-z-1-04.json",
+          "sha256": "685f206ac819ae040cd9179b608b5118edbc37e4adf6c4eb14676b07e74ca941"
+        },
+        {
+          "file": "episodes-z-1-05.json",
+          "sha256": "7c5efb832d0ca6ae1b62a799797068bfb8f3e7ed412991e1c0b12b7ad24180eb"
+        },
+        {
+          "file": "episodes-z-1-06.json",
+          "sha256": "bbda555a4e51a6ca08d54d87b89001238f7d949d0f331b6e303e2c24cf774852"
+        },
+        {
+          "file": "episodes-z-1-07.json",
+          "sha256": "dc462860d94e84f43d3edbed2fa483124900c2ec49029a053e67a545c60203ef"
+        },
+        {
+          "file": "episodes-z-1-08.json",
+          "sha256": "701a474dfe1de5be6fa7eb68501167f0698d4c5c7eb422cca7fccdb923a15329"
+        },
+        {
+          "file": "episodes-z-1-09.json",
+          "sha256": "ba3544096bdca5834c13054856b63bac4047f9578bbbd41dad199dd8b018684d"
+        },
+        {
+          "file": "episodes-z-1-10.json",
+          "sha256": "d100d3f7b7c3751c7a1f464c3b0cb8d885fe33569d0a459db652ab55bdbb0ab6"
+        },
+        {
+          "file": "episodes-z-1-11.json",
+          "sha256": "485f1ff174717a75c624ca9d6a7268ceb532815fc908c1f62ec7e810cee6ec50"
+        }
+      ]
+    }
+  ],
+  "strict_admission": false
+}

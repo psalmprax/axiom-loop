@@ -1,0 +1,82 @@
+{
+  "memory": {
+    "registers": 1024,
+    "width": 256,
+    "commits": 2048,
+    "writes": 8192,
+    "head": "682825f694ac45061f7cc3484071fc6a75204a43a08906fe7329e945cde3f328",
+    "verified": true
+  },
+  "quantum": {
+    "exact_cases": 18,
+    "verified_basis_probabilities": 400,
+    "mps_max_probability_error": 7.216449660063518e-16,
+    "exact_256": {
+      "metrics": {
+        "qubits": 256,
+        "frame_pauli_rows": 512,
+        "frame_mask_bits": 263168,
+        "active_support": 384,
+        "peak_active_support": 384,
+        "factor_count": 256,
+        "max_factor_support": 2,
+        "peak_factor_support": 2,
+        "cartesian_frame_support": 340282366920938463463374607431768211456,
+        "factor_merges": 0,
+        "coefficient_integer_count": 1536,
+        "coefficient_bits": 2176,
+        "denominator_exponent_max": 1,
+        "steps": 384,
+        "clifford_updates": 256,
+        "nonclifford_updates": 128
+      },
+      "wall_seconds": 0.0270157489999292,
+      "verified_bell_pairs": 128
+    },
+    "mps_64": {
+      "stored_amplitudes": 504,
+      "wall_seconds": 0.23895157300012215,
+      "discarded_norm_sum": 0.0,
+      "xx": 0.7071067811865475,
+      "norm": 0.9999999999999998
+    }
+  },
+  "processor": [
+    {
+      "basis": "x",
+      "fault_alternatives": 4059,
+      "outputs": 25,
+      "naive_xors": 6836,
+      "compiled_xors": 5015,
+      "compile_seconds": 1.85182933100009,
+      "events": 20000,
+      "equal_outputs": true,
+      "recompute_seconds": 0.18373263599983147,
+      "increment_seconds": 0.009434002000034525,
+      "edit_count": 64,
+      "factor_rebuild_seconds": 4.395456546000332,
+      "factor_patch_seconds": 0.05785049400014941,
+      "factor_recomputed": 52,
+      "baseline_recomputed": 35962,
+      "max_marginal_error": 1.5265566588595902e-16
+    },
+    {
+      "basis": "z",
+      "fault_alternatives": 4074,
+      "outputs": 25,
+      "naive_xors": 6924,
+      "compiled_xors": 5023,
+      "compile_seconds": 2.207396026999959,
+      "events": 20000,
+      "equal_outputs": true,
+      "recompute_seconds": 0.16759204599998156,
+      "increment_seconds": 0.00582729500001733,
+      "edit_count": 64,
+      "factor_rebuild_seconds": 4.186017903999755,
+      "factor_patch_seconds": 0.08402726799999982,
+      "factor_recomputed": 53,
+      "baseline_recomputed": 36384,
+      "max_marginal_error": 9.71445146547012e-17
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+name: AXIOM-QPU R14 verification
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r14/**'
+      - 'axiom_loop/research/qwp_memory.py'
+      - 'axiom_loop/research/qwp_controller.py'
+      - '.github/workflows/nexus-qpu-r14.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/non-neural-program-search
+          ref: 9812a6f0ec44c12a8a3bb8caa28e866651c7d531
+          path: companions/non-neural-program-search
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/mag-grav
+          ref: 1c62a1ada906ec583e41156147e1c7624a25fadb
+          path: companions/mag-grav
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simulator and decoder dependencies
+        run: python -m pip install -r research/nexus-qec/r9/requirements.txt pytest ldpc==3.0.0
+      - name: Build native processor and replay receipts
+        run: |
+          export PYTHONPATH="$PWD:$PWD/research/nexus-qec/r14:$PWD/research/nexus-qec/r13:$PWD/research/nexus-qec/r12:$PWD/research/nexus-qec/r11:$PWD/companions/science:$PWD/companions/axiom-gtc/src:$PWD/companions/non-neural-program-search/src:$PWD/companions/mag-grav/omega"
+          export QWP_NATIVE="$RUNNER_TEMP/xor_delta.so"
+          g++ -std=c++20 -O3 -fopenmp -shared -fPIC research/nexus-qec/r14/xor_delta.cpp -o "$QWP_NATIVE"
+          python research/nexus-qec/r14/verify_qwp_receipts.py
+          python -m pytest -q research/nexus-qec/r14/test_r14.py research/nexus-qec/r13/test_r13.py companions/axiom-gtc/tests/test_qwp_gtc_r14.py companions/non-neural-program-search/tests/test_qwp_scientia_r14.py companions/science/tests/test_nexus_qwp_r14.py companions/mag-grav/omega/test_qwp_r14.py companions/axiom-gtc/tests/test_exact_frame_simulator.py companions/axiom-gtc/tests/test_hardware_code_core.py companions/non-neural-program-search/tests/test_hardware_parity_r13.py companions/science/tests/test_nexus_hardware_r13.py companions/mag-grav/omega/test_nexus_hardware_r13_control.py
