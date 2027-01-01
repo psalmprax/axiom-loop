@@ -1,0 +1,101 @@
+{
+  "schema": "nexus-q-benchmark/1",
+  "results": [
+    {
+      "example": "stream_10m.nq",
+      "language_receipt": {
+        "abi": "nexus-q/0.1",
+        "program_sha256": "ea3a7d5230f54ffa48e2d7b60cce551419fedf38f3206df6633ca776e8c1a0f1",
+        "backend": "vqc-v4-cpu-exact",
+        "semantics": "independent clean-state preparations; terminal Z simulation",
+        "exactness": "exact supported model; sampled outcomes",
+        "physical_qpu": false,
+        "gpu": false,
+        "coherent_template_width": 40,
+        "component_sizes": [
+          40
+        ],
+        "modes": [
+          "factor-local-exact"
+        ],
+        "shots": 250000,
+        "logical_slots_processed": 10000000,
+        "globally_entangled_across_shots": false,
+        "seed": 42,
+        "batch": 250000,
+        "max_support": 4096,
+        "output_sha256_le_u64": "b7c123f8a1f363ca66a6abf7cdf2f72246358c92a7f66dacb003ffa2eeb7cb25",
+        "output_bytes_hashed": 2000000,
+        "max_output_batch_bytes": 2000000,
+        "counts_complete": true,
+        "counts": {
+          "0": 213281,
+          "1099511627775": 36719
+        },
+        "certificate": null,
+        "verification_status": "backend-executed",
+        "compile_seconds": 0.03708268500008671,
+        "certificate_seconds": 5.809999947814504e-07,
+        "stream_seconds": 0.03209308400005284,
+        "evidence_sha256": "384a83fc3f29de8c18e66a0c0ffc430d3678a3f02a3044b5dd92191546d13a58"
+      },
+      "language_total_wall_seconds": 0.06941350900001453,
+      "direct_v4_compile_seconds": 0.007760460000099556,
+      "direct_v4_stream_seconds": 0.005154812000000675,
+      "direct_v4_output_sha256": "b7c123f8a1f363ca66a6abf7cdf2f72246358c92a7f66dacb003ffa2eeb7cb25",
+      "direct_stream_parity": true,
+      "ghz_invalid_words": 0,
+      "all_one_words": 36719,
+      "process_peak_rss_kib_linux": 40688,
+      "scope": "CPU independent width-40 preparations, no cross-shot entanglement; timings include different accounting work"
+    },
+    {
+      "example": "stream_1b.nq",
+      "language_receipt": {
+        "abi": "nexus-q/0.1",
+        "program_sha256": "03e923b7055867b5f9b5390f4e147d0ca09b6d013719123397ba88d62afa7e09",
+        "backend": "vqc-v4-cpu-exact",
+        "semantics": "independent clean-state preparations; terminal Z simulation",
+        "exactness": "exact supported model; sampled outcomes",
+        "physical_qpu": false,
+        "gpu": false,
+        "coherent_template_width": 40,
+        "component_sizes": [
+          40
+        ],
+        "modes": [
+          "factor-local-exact"
+        ],
+        "shots": 25000000,
+        "logical_slots_processed": 1000000000,
+        "globally_entangled_across_shots": false,
+        "seed": 42,
+        "batch": 250000,
+        "max_support": 4096,
+        "output_sha256_le_u64": "2b900d5b1c0b7b163a071057d0de8aa4abeb67b10e44d7a5213d1f0e0d1fda5c",
+        "output_bytes_hashed": 200000000,
+        "max_output_batch_bytes": 2000000,
+        "counts_complete": true,
+        "counts": {
+          "0": 21339556,
+          "1099511627775": 3660444
+        },
+        "certificate": null,
+        "verification_status": "backend-executed",
+        "compile_seconds": 0.0051905049999732,
+        "certificate_seconds": 6.610000582440989e-07,
+        "stream_seconds": 0.5068982840000444,
+        "evidence_sha256": "244d342d720655656306e31e3dcf2bc217a4cbdebbb40e340bf238bcdae015d7"
+      },
+      "language_total_wall_seconds": 0.5135695629999191,
+      "direct_v4_compile_seconds": 0.005968884999902002,
+      "direct_v4_stream_seconds": 0.38590209700009837,
+      "direct_v4_output_sha256": "2b900d5b1c0b7b163a071057d0de8aa4abeb67b10e44d7a5213d1f0e0d1fda5c",
+      "direct_stream_parity": true,
+      "ghz_invalid_words": 0,
+      "all_one_words": 3660444,
+      "process_peak_rss_kib_linux": 40888,
+      "scope": "CPU independent width-40 preparations, no cross-shot entanglement; timings include different accounting work"
+    }
+  ]
+}
