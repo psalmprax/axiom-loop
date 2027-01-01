@@ -1,0 +1,15 @@
+discover fn optimize_circuit(circuit: Circuit) {
+  objective {
+    minimize toffoli_count;
+    minimize peak_workspace;
+    minimize execution_cost;
+  }
+  constraints {
+    preserve mathematical_equivalence;
+    preserve quantum_phase;
+    preserve output_contract;
+  }
+  search budget = 32;
+  verify using APEDP;
+  return best_verified_candidate;
+}

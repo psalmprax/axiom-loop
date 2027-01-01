@@ -1,0 +1,272 @@
+{
+  "baseline_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 10,
+    "peak_workspace": 4,
+    "toffoli_count": 2
+  },
+  "binding": "30f0018e4314dcfaaa64c48e5c1ce0a3261da4e5fe5935d2f05bd72c0a527ff1",
+  "budget": 2,
+  "contract": {
+    "apedp_sources": {
+      "commit": "5816c65833db903f9b93568b71e165eb7bf28f36",
+      "files": {
+        "apedp_dyn.omega_qdc_certificate": "1aacafe07291d9506647874af55cc91484dd329be4c0831a12c93c3eb9b3e375",
+        "apedp_dyn.omega_qdc_unitary": "74cee4abfad2c052ea4cb97894f36de2deee50f58765c79ec4e594cdc7f8f71b"
+      }
+    },
+    "constraints": [
+      "mathematical_equivalence",
+      "quantum_phase",
+      "output_contract"
+    ],
+    "native_library_sha256": "25c14390625e8e678b70f2d20fdac500b453663fb6d736930ebea53783c3f9b5",
+    "objectives": [
+      "toffoli_count",
+      "peak_workspace",
+      "execution_cost"
+    ],
+    "original_sha256": "eee664bb8424faf3feda45355ee0ce6b992d87686337205a48e17c542e8027f5",
+    "schema": "nexus-q/objective-discovery/v1",
+    "search_revision": "bounded-pareto-v1",
+    "verifier": "APEDP"
+  },
+  "distinct_generated": 7,
+  "evaluated": 2,
+  "fresh_evaluations": 2,
+  "history": [
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 10,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "baseline",
+      "promoted": true,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "ff5a8486e4c96786ac03976c360cd9ea821a34a8acf21990bde28ad59fa08f9c",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "T": 10,
+              "TDG": 6,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 38,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "eee664bb8424faf3feda45355ee0ce6b992d87686337205a48e17c542e8027f5",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 1,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "native-verified-rewrite",
+      "promoted": true,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "0e02a3a49dcde40ddea749bcff197a02331fadb8d9af3c20b5409a13572df02b",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "S": 1
+            },
+            "cx": 0,
+            "depth": 1,
+            "gates": 1,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "59b21541b0209599ea9733f632ac811d4b143fc315bc37533a855964fdbbdb12",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    }
+  ],
+  "native_proposal_evaluated": true,
+  "native_proposal_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 1,
+    "peak_workspace": 4,
+    "toffoli_count": 0
+  },
+  "native_proposal_sha256": "59b21541b0209599ea9733f632ac811d4b143fc315bc37533a855964fdbbdb12",
+  "original": {
+    "abi": "nexus-q/0.1",
+    "bit_order": "wire-0-lsb",
+    "copies": null,
+    "gates": [
+      [
+        "CCX",
+        0,
+        1,
+        2
+      ],
+      [
+        "Z",
+        3
+      ],
+      [
+        "CCX",
+        1,
+        0,
+        2
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "Z",
+        3
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "X",
+        2
+      ],
+      [
+        "X",
+        2
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "T",
+        1
+      ]
+    ],
+    "initial_state": "zero",
+    "measurement": "terminal-z",
+    "name": "sample",
+    "width": 4
+  },
+  "policy_sha256": "b8c2a6bb56325c767d5751b1814c466f6380ff2ad711a939d8d8bf3c1ab531f0",
+  "replayed_evaluations": 0,
+  "rewrite_inspections": 21,
+  "schema": "nexus-q/objective-discovery/v1",
+  "scope": "host APEDP exact full-unitary (global phase included), bounded logical cost; not total hardware execution cost or global optimum",
+  "search_status": "BUDGET_EXHAUSTED",
+  "selected": {
+    "abi": "nexus-q/0.1",
+    "bit_order": "wire-0-lsb",
+    "copies": null,
+    "gates": [
+      [
+        "S",
+        1
+      ]
+    ],
+    "initial_state": "zero",
+    "measurement": "terminal-z",
+    "name": "sample",
+    "width": 4
+  },
+  "selected_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 1,
+    "peak_workspace": 4,
+    "toffoli_count": 0
+  },
+  "status": "PROMOTED",
+  "wall_seconds": 0.022071946999858483
+}

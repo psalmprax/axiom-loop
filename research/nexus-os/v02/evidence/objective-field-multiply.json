@@ -1,0 +1,239 @@
+{
+  "baseline": {
+    "r6_chart0_canonicalized": {
+      "ancilla_qubits": 0,
+      "ccx": 42,
+      "computational_cost": 453,
+      "cx": 411,
+      "quantum_gates": 453,
+      "wires": 36
+    },
+    "r6_chart1_canonicalized": {
+      "ancilla_qubits": 0,
+      "ccx": 42,
+      "computational_cost": 481,
+      "cx": 439,
+      "quantum_gates": 481,
+      "wires": 36
+    },
+    "rank42_moving_incumbent": {
+      "ancilla_qubits": 0,
+      "ccx": 42,
+      "computational_cost": 399,
+      "cx": 357,
+      "quantum_gates": 399,
+      "wires": 36
+    },
+    "rank42_reset": {
+      "ancilla_qubits": 0,
+      "ccx": 42,
+      "computational_cost": 1086,
+      "cx": 1044,
+      "quantum_gates": 1086,
+      "wires": 36
+    },
+    "schoolbook": {
+      "ancilla_qubits": 0,
+      "ccx": 363,
+      "computational_cost": 363,
+      "cx": 0,
+      "quantum_gates": 363,
+      "wires": 36
+    }
+  },
+  "best_cost": {
+    "ancilla_qubits": 0,
+    "ccx": 42,
+    "computational_cost": 392,
+    "cx": 350,
+    "quantum_gates": 392,
+    "wires": 36
+  },
+  "best_sha256": "d50648c73b59ccef32d179eb6aa26d802bdf64ac1828d31830fe8870350725a9",
+  "generation": 5,
+  "history": [
+    {
+      "best_sha256": "deb4a26db4af2a50922371325e0f6bb7f5af4a9d8e93e4ea44c3113fc2dba1ab",
+      "candidate_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 394,
+        "cx": 352,
+        "quantum_gates": 394,
+        "wires": 36
+      },
+      "generation": 1,
+      "native_wall_s": 1.0324573550001332,
+      "parent_sha256": "3cf250fa994f05e83db51f261e43d716411567650d085b5ddf9fb4e9cb5a379b",
+      "previous_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 399,
+        "cx": 357,
+        "quantum_gates": 399,
+        "wires": 36
+      },
+      "promoted": true,
+      "seed": 3483462470877241727,
+      "work": {
+        "admitted": 5,
+        "ccx": 42,
+        "final": 394,
+        "not_improved": 99995,
+        "original": 399,
+        "proof_rejected": 0,
+        "trials": 100000
+      }
+    },
+    {
+      "best_sha256": "d50648c73b59ccef32d179eb6aa26d802bdf64ac1828d31830fe8870350725a9",
+      "candidate_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "generation": 2,
+      "native_wall_s": 1.0389304700001958,
+      "parent_sha256": "724b16e60360fe3cbf7298f1f55b09ef1c41d848cdbc29e1e005fbc842d3dd37",
+      "previous_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 394,
+        "cx": 352,
+        "quantum_gates": 394,
+        "wires": 36
+      },
+      "promoted": true,
+      "seed": 12127414394653116225,
+      "work": {
+        "admitted": 2,
+        "ccx": 42,
+        "final": 392,
+        "not_improved": 99998,
+        "original": 394,
+        "proof_rejected": 0,
+        "trials": 100000
+      }
+    },
+    {
+      "best_sha256": "d50648c73b59ccef32d179eb6aa26d802bdf64ac1828d31830fe8870350725a9",
+      "candidate_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "generation": 3,
+      "native_wall_s": 1.0618784949997462,
+      "parent_sha256": "2451d9b50f792393177190b75630992cd7317f22d3bbffb4931a2b3aced4f060",
+      "previous_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "promoted": false,
+      "seed": 404076322957304864,
+      "work": {
+        "admitted": 0,
+        "ccx": 42,
+        "final": 392,
+        "not_improved": 100000,
+        "original": 392,
+        "proof_rejected": 0,
+        "trials": 100000
+      }
+    },
+    {
+      "best_sha256": "d50648c73b59ccef32d179eb6aa26d802bdf64ac1828d31830fe8870350725a9",
+      "candidate_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "generation": 4,
+      "native_wall_s": 1.0343635439999161,
+      "parent_sha256": "ec68c3a6207b346458a25933f3b4f804d88dc8bd4de63a666b1e15fa4b6b3f1e",
+      "previous_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "promoted": false,
+      "seed": 6610590504706294534,
+      "work": {
+        "admitted": 0,
+        "ccx": 42,
+        "final": 392,
+        "not_improved": 100000,
+        "original": 392,
+        "proof_rejected": 0,
+        "trials": 100000
+      }
+    },
+    {
+      "best_sha256": "d50648c73b59ccef32d179eb6aa26d802bdf64ac1828d31830fe8870350725a9",
+      "candidate_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "generation": 5,
+      "native_wall_s": 1.0631985280001572,
+      "parent_sha256": "faf0f47e759adfcd754f6c3178ffdaecf6b48a835af8deb3c0727bb38f29b936",
+      "previous_cost": {
+        "ancilla_qubits": 0,
+        "ccx": 42,
+        "computational_cost": 392,
+        "cx": 350,
+        "quantum_gates": 392,
+        "wires": 36
+      },
+      "promoted": false,
+      "seed": 12155536987301077206,
+      "work": {
+        "admitted": 0,
+        "ccx": 42,
+        "final": 392,
+        "not_improved": 100000,
+        "original": 392,
+        "proof_rejected": 0,
+        "trials": 100000
+      }
+    }
+  ],
+  "source_hashes": {
+    "host_source": "0b9e94b7b8a9e2d1f11e37c2af397d55087aed8074b22bbbff866c3c393aaf09",
+    "native_binary": "b56148b7566349034edad61b423bf313c3308164ae0d906c204f2d30d4d3aa17",
+    "native_source": "f3f66a4154eed8159e386cb7b2282c800cf6989e3d3d4e61139546fd58994cc1",
+    "research/decoder_gauge_r2/rank/rank-r6-fixture.json": "746ed1788503a0382a575d8c851f6a7adae7dcd24f54d5052b3f66bb676fff47",
+    "research/narrow889-multirow/rank42/literal-ops.json": "cd44c4daa01b9ec13babb3ce1e385c2ebc4906a82675c9c0c6928f8255a66f7c",
+    "research/narrow889-multirow/rank42/prior-plan.json": "9292915031055decd2e6278c0c493d7e603a2f0d7b7a6f3355af4326b39f76e0"
+  },
+  "verification": {
+    "analytic_basis_domain": 68719476736,
+    "bilinear_basis_pairs": 144,
+    "boolean_anf_exact": true,
+    "fresh_dirty_state_checks": 256,
+    "fresh_seed": 2027010109,
+    "invalid_shape_controls_rejected": 5,
+    "isolated_gate_omissions_rejected": 392,
+    "omissions_checked": 392
+  }
+}

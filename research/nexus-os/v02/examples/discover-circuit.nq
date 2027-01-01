@@ -1,0 +1,14 @@
+quantum fn sample()->bits[4]{
+q=qubits[4]();
+CCX(q[0],q[1],q[2]);
+Z(q[3]);
+CCX(q[1],q[0],q[2]);
+H(q[0]);
+Z(q[3]);
+H(q[0]);
+X(q[2]);
+X(q[2]);
+T(q[1]);
+T(q[1]);
+return measure(q);
+}

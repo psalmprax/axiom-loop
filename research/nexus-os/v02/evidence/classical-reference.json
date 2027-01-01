@@ -1,0 +1,3596 @@
+{
+  "artifact_sha256": "433447d57d14f3230e631163d858c2fbe3d46822af9cb37ca42c581483b1ebb3",
+  "cases": 318,
+  "exact_scalar_entries": 725,
+  "refused": 31,
+  "scope": "actual no_std evaluator host bridge; independent Python Fraction exact oracle",
+  "results": [
+    {
+      "name": "known-gcd",
+      "source": "classical fn f()->rat{return rat(36,-48);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3/4"
+      ]
+    },
+    {
+      "name": "integer-min",
+      "source": "classical fn f()->int{return -9223372036854775807-1;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-9223372036854775808"
+      ]
+    },
+    {
+      "name": "short-circuit",
+      "source": "classical fn f()->bool{return false&&rat(1,0)==rat(0,1);}",
+      "tag": 3,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "static-unused-overflow",
+      "source": "classical fn f()->int{if false {let a:int=9223372036854775807+1;} return 3;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "3"
+      ]
+    },
+    {
+      "name": "nested-loops",
+      "source": "classical fn f()->int{let z:int=0;for i in 0..4{for j in 0..3{z=z+i*j;}}return z;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "18"
+      ]
+    },
+    {
+      "name": "integer-exact-division",
+      "source": "classical fn f()->rat{return -5/7;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/7"
+      ]
+    },
+    {
+      "name": "int-0",
+      "source": "classical fn f()->int{let x:int=-513619;let y:int=836482;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "322863"
+      ]
+    },
+    {
+      "name": "rat-0",
+      "source": "classical fn f()->rat{let x:rat=rat(-698,7);let y:rat=rat(649,23);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-16054/4543"
+      ]
+    },
+    {
+      "name": "int-1",
+      "source": "classical fn f()->int{let x:int=-390172;let y:int=-337010;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-727182"
+      ]
+    },
+    {
+      "name": "rat-1",
+      "source": "classical fn f()->rat{let x:rat=rat(397,30);let y:rat=rat(27,1);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "397/810"
+      ]
+    },
+    {
+      "name": "int-2",
+      "source": "classical fn f()->int{let x:int=-833273;let y:int=-22104;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-811169"
+      ]
+    },
+    {
+      "name": "rat-2",
+      "source": "classical fn f()->rat{let x:rat=rat(-700,13);let y:rat=rat(65,6);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-840/169"
+      ]
+    },
+    {
+      "name": "int-3",
+      "source": "classical fn f()->int{let x:int=555707;let y:int=518304;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1074011"
+      ]
+    },
+    {
+      "name": "rat-3",
+      "source": "classical fn f()->rat{let x:rat=rat(938,39);let y:rat=rat(813,25);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "254198/325"
+      ]
+    },
+    {
+      "name": "int-4",
+      "source": "classical fn f()->int{let x:int=220414;let y:int=205915;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "14499"
+      ]
+    },
+    {
+      "name": "rat-4",
+      "source": "classical fn f()->rat{let x:rat=rat(41,3);let y:rat=rat(857,38);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1558/2571"
+      ]
+    },
+    {
+      "name": "int-5",
+      "source": "classical fn f()->int{let x:int=105553;let y:int=765540;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "871093"
+      ]
+    },
+    {
+      "name": "rat-5",
+      "source": "classical fn f()->rat{let x:rat=rat(157,22);let y:rat=rat(159,1);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "3655/22"
+      ]
+    },
+    {
+      "name": "int-6",
+      "source": "classical fn f()->int{let x:int=289317;let y:int=541619;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "830936"
+      ]
+    },
+    {
+      "name": "rat-6",
+      "source": "classical fn f()->rat{let x:rat=rat(-951,34);let y:rat=rat(146,13);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-69423/221"
+      ]
+    },
+    {
+      "name": "int-7",
+      "source": "classical fn f()->int{let x:int=114034;let y:int=79040;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "34994"
+      ]
+    },
+    {
+      "name": "rat-7",
+      "source": "classical fn f()->rat{let x:rat=rat(580,3);let y:rat=rat(89,2);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1427/6"
+      ]
+    },
+    {
+      "name": "int-8",
+      "source": "classical fn f()->int{let x:int=155349;let y:int=347820;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-192471"
+      ]
+    },
+    {
+      "name": "rat-8",
+      "source": "classical fn f()->rat{let x:rat=rat(-49,5);let y:rat=rat(416,17);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1247/85"
+      ]
+    },
+    {
+      "name": "int-9",
+      "source": "classical fn f()->int{let x:int=618955;let y:int=-616976;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1235931"
+      ]
+    },
+    {
+      "name": "rat-9",
+      "source": "classical fn f()->rat{let x:rat=rat(603,22);let y:rat=rat(80,3);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "49/66"
+      ]
+    },
+    {
+      "name": "int-10",
+      "source": "classical fn f()->int{let x:int=-208013;let y:int=-675131;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "467118"
+      ]
+    },
+    {
+      "name": "rat-10",
+      "source": "classical fn f()->rat{let x:rat=rat(-42,11);let y:rat=rat(709,19);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "7001/209"
+      ]
+    },
+    {
+      "name": "int-11",
+      "source": "classical fn f()->int{let x:int=-460518;let y:int=-620814;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "285896021652"
+      ]
+    },
+    {
+      "name": "rat-11",
+      "source": "classical fn f()->rat{let x:rat=rat(-195,31);let y:rat=rat(637,38);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-124215/1178"
+      ]
+    },
+    {
+      "name": "int-12",
+      "source": "classical fn f()->int{let x:int=-76201;let y:int=323773;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-399974"
+      ]
+    },
+    {
+      "name": "rat-12",
+      "source": "classical fn f()->rat{let x:rat=rat(-277,16);let y:rat=rat(158,39);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-8275/624"
+      ]
+    },
+    {
+      "name": "int-13",
+      "source": "classical fn f()->int{let x:int=-929436;let y:int=-560677;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1490113"
+      ]
+    },
+    {
+      "name": "rat-13",
+      "source": "classical fn f()->rat{let x:rat=rat(-153,1);let y:rat=rat(323,25);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-49419/25"
+      ]
+    },
+    {
+      "name": "int-14",
+      "source": "classical fn f()->int{let x:int=-65274;let y:int=47622;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-17652"
+      ]
+    },
+    {
+      "name": "rat-14",
+      "source": "classical fn f()->rat{let x:rat=rat(67,27);let y:rat=rat(723,23);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1541/19521"
+      ]
+    },
+    {
+      "name": "int-15",
+      "source": "classical fn f()->int{let x:int=339024;let y:int=-57733;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-19572872592"
+      ]
+    },
+    {
+      "name": "rat-15",
+      "source": "classical fn f()->rat{let x:rat=rat(718,19);let y:rat=rat(7,6);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "2513/57"
+      ]
+    },
+    {
+      "name": "int-16",
+      "source": "classical fn f()->int{let x:int=541473;let y:int=-531403;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "10070"
+      ]
+    },
+    {
+      "name": "rat-16",
+      "source": "classical fn f()->rat{let x:rat=rat(-56,3);let y:rat=rat(450,1);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-8400"
+      ]
+    },
+    {
+      "name": "int-17",
+      "source": "classical fn f()->int{let x:int=-56943;let y:int=578109;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-32919260787"
+      ]
+    },
+    {
+      "name": "rat-17",
+      "source": "classical fn f()->rat{let x:rat=rat(-289,15);let y:rat=rat(974,11);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-17789/165"
+      ]
+    },
+    {
+      "name": "int-18",
+      "source": "classical fn f()->int{let x:int=-124026;let y:int=461326;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-57216418476"
+      ]
+    },
+    {
+      "name": "rat-18",
+      "source": "classical fn f()->rat{let x:rat=rat(110,1);let y:rat=rat(46,3);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "165/23"
+      ]
+    },
+    {
+      "name": "int-19",
+      "source": "classical fn f()->int{let x:int=101106;let y:int=651752;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "65896037712"
+      ]
+    },
+    {
+      "name": "rat-19",
+      "source": "classical fn f()->rat{let x:rat=rat(46,5);let y:rat=rat(975,23);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "5933/115"
+      ]
+    },
+    {
+      "name": "int-20",
+      "source": "classical fn f()->int{let x:int=727684;let y:int=197875;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "925559"
+      ]
+    },
+    {
+      "name": "rat-20",
+      "source": "classical fn f()->rat{let x:rat=rat(694,15);let y:rat=rat(800,13);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2978/195"
+      ]
+    },
+    {
+      "name": "int-21",
+      "source": "classical fn f()->int{let x:int=292944;let y:int=334423;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "97967211312"
+      ]
+    },
+    {
+      "name": "rat-21",
+      "source": "classical fn f()->rat{let x:rat=rat(-799,35);let y:rat=rat(433,11);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-23944/385"
+      ]
+    },
+    {
+      "name": "int-22",
+      "source": "classical fn f()->int{let x:int=-454355;let y:int=815792;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1270147"
+      ]
+    },
+    {
+      "name": "rat-22",
+      "source": "classical fn f()->rat{let x:rat=rat(456,29);let y:rat=rat(53,6);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "2736/1537"
+      ]
+    },
+    {
+      "name": "int-23",
+      "source": "classical fn f()->int{let x:int=-720701;let y:int=-15092;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-735793"
+      ]
+    },
+    {
+      "name": "rat-23",
+      "source": "classical fn f()->rat{let x:rat=rat(-359,3);let y:rat=rat(977,8);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5803/24"
+      ]
+    },
+    {
+      "name": "int-24",
+      "source": "classical fn f()->int{let x:int=-324285;let y:int=165304;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-53605607640"
+      ]
+    },
+    {
+      "name": "rat-24",
+      "source": "classical fn f()->rat{let x:rat=rat(-277,9);let y:rat=rat(81,1);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "452/9"
+      ]
+    },
+    {
+      "name": "int-25",
+      "source": "classical fn f()->int{let x:int=760;let y:int=-618231;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-617471"
+      ]
+    },
+    {
+      "name": "rat-25",
+      "source": "classical fn f()->rat{let x:rat=rat(-129,7);let y:rat=rat(457,24);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3096/3199"
+      ]
+    },
+    {
+      "name": "int-26",
+      "source": "classical fn f()->int{let x:int=-508892;let y:int=986323;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-501931884116"
+      ]
+    },
+    {
+      "name": "rat-26",
+      "source": "classical fn f()->rat{let x:rat=rat(-597,20);let y:rat=rat(25,6);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2041/60"
+      ]
+    },
+    {
+      "name": "int-27",
+      "source": "classical fn f()->int{let x:int=-478620;let y:int=849238;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1327858"
+      ]
+    },
+    {
+      "name": "rat-27",
+      "source": "classical fn f()->rat{let x:rat=rat(217,25);let y:rat=rat(241,3);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "52297/75"
+      ]
+    },
+    {
+      "name": "int-28",
+      "source": "classical fn f()->int{let x:int=-31788;let y:int=-794603;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "25258840164"
+      ]
+    },
+    {
+      "name": "rat-28",
+      "source": "classical fn f()->rat{let x:rat=rat(59,14);let y:rat=rat(498,17);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "14691/119"
+      ]
+    },
+    {
+      "name": "int-29",
+      "source": "classical fn f()->int{let x:int=648944;let y:int=-853615;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-553948332560"
+      ]
+    },
+    {
+      "name": "rat-29",
+      "source": "classical fn f()->rat{let x:rat=rat(798,13);let y:rat=rat(125,7);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "5586/1625"
+      ]
+    },
+    {
+      "name": "int-30",
+      "source": "classical fn f()->int{let x:int=342151;let y:int=-567826;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "909977"
+      ]
+    },
+    {
+      "name": "rat-30",
+      "source": "classical fn f()->rat{let x:rat=rat(414,1);let y:rat=rat(625,1);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1039"
+      ]
+    },
+    {
+      "name": "int-31",
+      "source": "classical fn f()->int{let x:int=-392892;let y:int=-419451;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-812343"
+      ]
+    },
+    {
+      "name": "rat-31",
+      "source": "classical fn f()->rat{let x:rat=rat(-745,3);let y:rat=rat(386,37);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-27565/1158"
+      ]
+    },
+    {
+      "name": "int-32",
+      "source": "classical fn f()->int{let x:int=107232;let y:int=-410480;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-303248"
+      ]
+    },
+    {
+      "name": "rat-32",
+      "source": "classical fn f()->rat{let x:rat=rat(34,15);let y:rat=rat(723,34);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1156/10845"
+      ]
+    },
+    {
+      "name": "int-33",
+      "source": "classical fn f()->int{let x:int=464707;let y:int=466626;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "216844368582"
+      ]
+    },
+    {
+      "name": "rat-33",
+      "source": "classical fn f()->rat{let x:rat=rat(113,8);let y:rat=rat(105,22);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "11865/176"
+      ]
+    },
+    {
+      "name": "int-34",
+      "source": "classical fn f()->int{let x:int=-175917;let y:int=-316095;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "55606484115"
+      ]
+    },
+    {
+      "name": "rat-34",
+      "source": "classical fn f()->rat{let x:rat=rat(-3,1);let y:rat=rat(342,17);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-393/17"
+      ]
+    },
+    {
+      "name": "int-35",
+      "source": "classical fn f()->int{let x:int=330909;let y:int=492080;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "822989"
+      ]
+    },
+    {
+      "name": "rat-35",
+      "source": "classical fn f()->rat{let x:rat=rat(188,3);let y:rat=rat(948,7);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1528/21"
+      ]
+    },
+    {
+      "name": "int-36",
+      "source": "classical fn f()->int{let x:int=340362;let y:int=483176;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-142814"
+      ]
+    },
+    {
+      "name": "rat-36",
+      "source": "classical fn f()->rat{let x:rat=rat(704,37);let y:rat=rat(919,22);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "15488/34003"
+      ]
+    },
+    {
+      "name": "int-37",
+      "source": "classical fn f()->int{let x:int=-197261;let y:int=-765613;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-962874"
+      ]
+    },
+    {
+      "name": "rat-37",
+      "source": "classical fn f()->rat{let x:rat=rat(310,39);let y:rat=rat(419,9);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "930/5447"
+      ]
+    },
+    {
+      "name": "int-38",
+      "source": "classical fn f()->int{let x:int=936846;let y:int=-64531;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1001377"
+      ]
+    },
+    {
+      "name": "rat-38",
+      "source": "classical fn f()->rat{let x:rat=rat(-929,6);let y:rat=rat(466,9);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3719/18"
+      ]
+    },
+    {
+      "name": "int-39",
+      "source": "classical fn f()->int{let x:int=624025;let y:int=543772;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "80253"
+      ]
+    },
+    {
+      "name": "rat-39",
+      "source": "classical fn f()->rat{let x:rat=rat(-413,11);let y:rat=rat(876,7);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "6745/77"
+      ]
+    },
+    {
+      "name": "int-40",
+      "source": "classical fn f()->int{let x:int=721592;let y:int=-565295;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-407912349640"
+      ]
+    },
+    {
+      "name": "rat-40",
+      "source": "classical fn f()->rat{let x:rat=rat(197,9);let y:rat=rat(299,38);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "4795/342"
+      ]
+    },
+    {
+      "name": "int-41",
+      "source": "classical fn f()->int{let x:int=831882;let y:int=204916;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1036798"
+      ]
+    },
+    {
+      "name": "rat-41",
+      "source": "classical fn f()->rat{let x:rat=rat(449,14);let y:rat=rat(701,4);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4009/28"
+      ]
+    },
+    {
+      "name": "int-42",
+      "source": "classical fn f()->int{let x:int=-799315;let y:int=892630;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1691945"
+      ]
+    },
+    {
+      "name": "rat-42",
+      "source": "classical fn f()->rat{let x:rat=rat(-737,36);let y:rat=rat(379,16);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-279323/576"
+      ]
+    },
+    {
+      "name": "int-43",
+      "source": "classical fn f()->int{let x:int=-606284;let y:int=-894079;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1500363"
+      ]
+    },
+    {
+      "name": "rat-43",
+      "source": "classical fn f()->rat{let x:rat=rat(87,4);let y:rat=rat(894,37);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "38889/74"
+      ]
+    },
+    {
+      "name": "int-44",
+      "source": "classical fn f()->int{let x:int=-901827;let y:int=729;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-657431883"
+      ]
+    },
+    {
+      "name": "rat-44",
+      "source": "classical fn f()->rat{let x:rat=rat(-808,21);let y:rat=rat(11,9);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-8888/189"
+      ]
+    },
+    {
+      "name": "int-45",
+      "source": "classical fn f()->int{let x:int=-490778;let y:int=-628444;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "137666"
+      ]
+    },
+    {
+      "name": "rat-45",
+      "source": "classical fn f()->rat{let x:rat=rat(-869,10);let y:rat=rat(989,16);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-6952/4945"
+      ]
+    },
+    {
+      "name": "int-46",
+      "source": "classical fn f()->int{let x:int=-156222;let y:int=-580400;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "424178"
+      ]
+    },
+    {
+      "name": "rat-46",
+      "source": "classical fn f()->rat{let x:rat=rat(-548,23);let y:rat=rat(168,19);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-14276/437"
+      ]
+    },
+    {
+      "name": "int-47",
+      "source": "classical fn f()->int{let x:int=-325049;let y:int=676274;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1001323"
+      ]
+    },
+    {
+      "name": "rat-47",
+      "source": "classical fn f()->rat{let x:rat=rat(-29,8);let y:rat=rat(435,13);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3857/104"
+      ]
+    },
+    {
+      "name": "int-48",
+      "source": "classical fn f()->int{let x:int=-546179;let y:int=-382660;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "209000856140"
+      ]
+    },
+    {
+      "name": "rat-48",
+      "source": "classical fn f()->rat{let x:rat=rat(-859,10);let y:rat=rat(477,28);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-14411/140"
+      ]
+    },
+    {
+      "name": "int-49",
+      "source": "classical fn f()->int{let x:int=272373;let y:int=829313;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-556940"
+      ]
+    },
+    {
+      "name": "rat-49",
+      "source": "classical fn f()->rat{let x:rat=rat(-869,7);let y:rat=rat(78,1);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-67782/7"
+      ]
+    },
+    {
+      "name": "int-50",
+      "source": "classical fn f()->int{let x:int=18631;let y:int=-215331;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4011831861"
+      ]
+    },
+    {
+      "name": "rat-50",
+      "source": "classical fn f()->rat{let x:rat=rat(-807,28);let y:rat=rat(391,7);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "757/28"
+      ]
+    },
+    {
+      "name": "int-51",
+      "source": "classical fn f()->int{let x:int=66794;let y:int=-317455;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-21204089270"
+      ]
+    },
+    {
+      "name": "rat-51",
+      "source": "classical fn f()->rat{let x:rat=rat(193,19);let y:rat=rat(328,11);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4109/209"
+      ]
+    },
+    {
+      "name": "int-52",
+      "source": "classical fn f()->int{let x:int=-871068;let y:int=982368;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "111300"
+      ]
+    },
+    {
+      "name": "rat-52",
+      "source": "classical fn f()->rat{let x:rat=rat(37,15);let y:rat=rat(943,18);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "34891/270"
+      ]
+    },
+    {
+      "name": "int-53",
+      "source": "classical fn f()->int{let x:int=255884;let y:int=-882066;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-626182"
+      ]
+    },
+    {
+      "name": "rat-53",
+      "source": "classical fn f()->rat{let x:rat=rat(533,24);let y:rat=rat(471,11);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "5863/11304"
+      ]
+    },
+    {
+      "name": "int-54",
+      "source": "classical fn f()->int{let x:int=156521;let y:int=-94468;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "250989"
+      ]
+    },
+    {
+      "name": "rat-54",
+      "source": "classical fn f()->rat{let x:rat=rat(449,32);let y:rat=rat(592,15);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "6735/18944"
+      ]
+    },
+    {
+      "name": "int-55",
+      "source": "classical fn f()->int{let x:int=-740446;let y:int=869683;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "129237"
+      ]
+    },
+    {
+      "name": "rat-55",
+      "source": "classical fn f()->rat{let x:rat=rat(433,17);let y:rat=rat(194,17);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "627/17"
+      ]
+    },
+    {
+      "name": "int-56",
+      "source": "classical fn f()->int{let x:int=339188;let y:int=-548196;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "887384"
+      ]
+    },
+    {
+      "name": "rat-56",
+      "source": "classical fn f()->rat{let x:rat=rat(-969,25);let y:rat=rat(59,4);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-57171/100"
+      ]
+    },
+    {
+      "name": "int-57",
+      "source": "classical fn f()->int{let x:int=-257996;let y:int=240333;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-62004952668"
+      ]
+    },
+    {
+      "name": "rat-57",
+      "source": "classical fn f()->rat{let x:rat=rat(-196,19);let y:rat=rat(49,4);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1715/76"
+      ]
+    },
+    {
+      "name": "int-58",
+      "source": "classical fn f()->int{let x:int=-599486;let y:int=-605514;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "362997165804"
+      ]
+    },
+    {
+      "name": "rat-58",
+      "source": "classical fn f()->rat{let x:rat=rat(891,31);let y:rat=rat(317,3);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "12500/93"
+      ]
+    },
+    {
+      "name": "int-59",
+      "source": "classical fn f()->int{let x:int=874373;let y:int=-405223;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "469150"
+      ]
+    },
+    {
+      "name": "rat-59",
+      "source": "classical fn f()->rat{let x:rat=rat(-878,37);let y:rat=rat(59,3);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-451/111"
+      ]
+    },
+    {
+      "name": "int-60",
+      "source": "classical fn f()->int{let x:int=973146;let y:int=113411;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1086557"
+      ]
+    },
+    {
+      "name": "rat-60",
+      "source": "classical fn f()->rat{let x:rat=rat(-20,17);let y:rat=rat(933,16);return x/y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-320/15861"
+      ]
+    },
+    {
+      "name": "int-61",
+      "source": "classical fn f()->int{let x:int=-443264;let y:int=-355682;return x+y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-798946"
+      ]
+    },
+    {
+      "name": "rat-61",
+      "source": "classical fn f()->rat{let x:rat=rat(-199,7);let y:rat=rat(285,1);return x*y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-56715/7"
+      ]
+    },
+    {
+      "name": "int-62",
+      "source": "classical fn f()->int{let x:int=299912;let y:int=-253666;return x*y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-76077477392"
+      ]
+    },
+    {
+      "name": "rat-62",
+      "source": "classical fn f()->rat{let x:rat=rat(-81,8);let y:rat=rat(6,17);return x+y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1329/136"
+      ]
+    },
+    {
+      "name": "int-63",
+      "source": "classical fn f()->int{let x:int=-592802;let y:int=-942639;return x-y;}",
+      "tag": 1,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "349837"
+      ]
+    },
+    {
+      "name": "rat-63",
+      "source": "classical fn f()->rat{let x:rat=rat(-79,4);let y:rat=rat(356,17);return x-y;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2767/68"
+      ]
+    },
+    {
+      "name": "loop-0",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..15{a=a+rat(i,9);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "38/3"
+      ]
+    },
+    {
+      "name": "loop-1",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..7{a=a+rat(i,10);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "11/10"
+      ]
+    },
+    {
+      "name": "loop-2",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..8{a=a+rat(i,2);}if a>rat(3,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "15"
+      ]
+    },
+    {
+      "name": "loop-3",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,5);}if a>rat(4,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-4",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..15{a=a+rat(i,11);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "116/11"
+      ]
+    },
+    {
+      "name": "loop-5",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,5);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4/5"
+      ]
+    },
+    {
+      "name": "loop-6",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..4{a=a+rat(i,10);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2/5"
+      ]
+    },
+    {
+      "name": "loop-7",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..10{a=a+rat(i,9);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "4"
+      ]
+    },
+    {
+      "name": "loop-8",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..3{a=a+rat(i,4);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1/4"
+      ]
+    },
+    {
+      "name": "loop-9",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..5{a=a+rat(i,3);}if a>rat(8,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "7/3"
+      ]
+    },
+    {
+      "name": "loop-10",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..6{a=a+rat(i,6);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "3/2"
+      ]
+    },
+    {
+      "name": "loop-11",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,5);}if a>rat(1,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-12",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,11);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-13",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,11);}if a>rat(3,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-14",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,4);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3/4"
+      ]
+    },
+    {
+      "name": "loop-15",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..10{a=a+rat(i,10);}if a>rat(8,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "7/2"
+      ]
+    },
+    {
+      "name": "loop-16",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,11);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-10/11"
+      ]
+    },
+    {
+      "name": "loop-17",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..7{a=a+rat(i,8);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "13/8"
+      ]
+    },
+    {
+      "name": "loop-18",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..8{a=a+rat(i,2);}if a>rat(2,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "15"
+      ]
+    },
+    {
+      "name": "loop-19",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,11);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-20",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..8{a=a+rat(i,1);}if a>rat(2,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "29"
+      ]
+    },
+    {
+      "name": "loop-21",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..12{a=a+rat(i,4);}if a>rat(3,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "35/2"
+      ]
+    },
+    {
+      "name": "loop-22",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..11{a=a+rat(i,5);}if a>rat(2,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "12"
+      ]
+    },
+    {
+      "name": "loop-23",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..8{a=a+rat(i,5);}if a>rat(3,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "33/5"
+      ]
+    },
+    {
+      "name": "loop-24",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..13{a=a+rat(i,1);}if a>rat(2,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "79"
+      ]
+    },
+    {
+      "name": "loop-25",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..13{a=a+rat(i,2);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "40"
+      ]
+    },
+    {
+      "name": "loop-26",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..3{a=a+rat(i,6);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1/2"
+      ]
+    },
+    {
+      "name": "loop-27",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..6{a=a+rat(i,3);}if a>rat(4,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "6"
+      ]
+    },
+    {
+      "name": "loop-28",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..13{a=a+rat(i,11);}if a>rat(0,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "89/11"
+      ]
+    },
+    {
+      "name": "loop-29",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..4{a=a+rat(i,7);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1/7"
+      ]
+    },
+    {
+      "name": "loop-30",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,6);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/6"
+      ]
+    },
+    {
+      "name": "loop-31",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..13{a=a+rat(i,9);}if a>rat(8,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "29/3"
+      ]
+    },
+    {
+      "name": "loop-32",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..7{a=a+rat(i,10);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "11/10"
+      ]
+    },
+    {
+      "name": "loop-33",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..12{a=a+rat(i,3);}if a>rat(4,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "23"
+      ]
+    },
+    {
+      "name": "loop-34",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,1);}if a>rat(7,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "loop-35",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..3{a=a+rat(i,8);}if a>rat(1,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/8"
+      ]
+    },
+    {
+      "name": "loop-36",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..14{a=a+rat(i,1);}if a>rat(8,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "92"
+      ]
+    },
+    {
+      "name": "loop-37",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..2{a=a+rat(i,3);}if a>rat(7,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2/3"
+      ]
+    },
+    {
+      "name": "loop-38",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..8{a=a+rat(i,9);}if a>rat(1,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "37/9"
+      ]
+    },
+    {
+      "name": "loop-39",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..11{a=a+rat(i,4);}if a>rat(3,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "59/4"
+      ]
+    },
+    {
+      "name": "loop-40",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..15{a=a+rat(i,6);}if a>rat(2,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "37/2"
+      ]
+    },
+    {
+      "name": "loop-41",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..12{a=a+rat(i,10);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "38/5"
+      ]
+    },
+    {
+      "name": "loop-42",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..10{a=a+rat(i,11);}if a>rat(5,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "34/11"
+      ]
+    },
+    {
+      "name": "loop-43",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..12{a=a+rat(i,10);}if a>rat(6,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "38/5"
+      ]
+    },
+    {
+      "name": "loop-44",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..1{a=a+rat(i,1);}if a>rat(7,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "loop-45",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..6{a=a+rat(i,8);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "7/8"
+      ]
+    },
+    {
+      "name": "loop-46",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..5{a=a+rat(i,9);}if a>rat(9,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1/9"
+      ]
+    },
+    {
+      "name": "loop-47",
+      "source": "classical fn f()->rat{let a:rat=rat(0,1);for i in 0..15{a=a+rat(i,1);}if a>rat(7,1){a=a+rat(1,1);}else{a=a-rat(1,1);}return a;}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "106"
+      ]
+    },
+    {
+      "name": "dot-0",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(-1,2),rat(1,2),rat(3,2),rat(1,4));let y:vec[4]=vec(rat(1,1),rat(1,1),rat(-5,4),rat(-1,3));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-47/24"
+      ]
+    },
+    {
+      "name": "scale-0",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(-1,2),rat(1,2),rat(3,2),rat(1,4));return scale(rat(2,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "-1",
+        "1",
+        "3",
+        "1/2"
+      ]
+    },
+    {
+      "name": "dot-1",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(0,1),rat(2,3));let y:vec[2]=vec(rat(3,2),rat(-1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2/3"
+      ]
+    },
+    {
+      "name": "scale-1",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(0,1),rat(2,3));return scale(rat(-3,4),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "0",
+        "-1/2"
+      ]
+    },
+    {
+      "name": "dot-2",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(1,2),rat(-3,4),rat(2,3));let y:vec[3]=vec(rat(-1,3),rat(5,4),rat(-1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-85/48"
+      ]
+    },
+    {
+      "name": "scale-2",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(1,2),rat(-3,4),rat(2,3));return scale(rat(-5,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-5/2",
+        "15/4",
+        "-10/3"
+      ]
+    },
+    {
+      "name": "dot-3",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(3,4),rat(-3,1),rat(2,3));let y:vec[3]=vec(rat(0,1),rat(1,1),rat(-1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-11/3"
+      ]
+    },
+    {
+      "name": "scale-3",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(3,4),rat(-3,1),rat(2,3));return scale(rat(-4,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-3",
+        "12",
+        "-8/3"
+      ]
+    },
+    {
+      "name": "dot-4",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(3,2),rat(-1,2));let y:vec[2]=vec(rat(1,3),rat(-2,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "3/2"
+      ]
+    },
+    {
+      "name": "scale-4",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(3,2),rat(-1,2));return scale(rat(-1,3),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-1/2",
+        "1/6"
+      ]
+    },
+    {
+      "name": "dot-5",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(-5,4));let y:vec[1]=vec(rat(1,2));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/8"
+      ]
+    },
+    {
+      "name": "scale-5",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(-5,4));return scale(rat(-3,2),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "15/8"
+      ]
+    },
+    {
+      "name": "dot-6",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(1,1),rat(-2,1),rat(-5,2),rat(-2,1));let y:vec[4]=vec(rat(0,1),rat(-1,4),rat(-1,4),rat(-1,2));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "17/8"
+      ]
+    },
+    {
+      "name": "scale-6",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(1,1),rat(-2,1),rat(-5,2),rat(-2,1));return scale(rat(-5,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "-5",
+        "10",
+        "25/2",
+        "10"
+      ]
+    },
+    {
+      "name": "dot-7",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(0,1),rat(3,2),rat(-1,1),rat(-2,3));let y:vec[4]=vec(rat(5,2),rat(-1,2),rat(0,1),rat(1,4));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-11/12"
+      ]
+    },
+    {
+      "name": "scale-7",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(0,1),rat(3,2),rat(-1,1),rat(-2,3));return scale(rat(1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "0",
+        "3/2",
+        "-1",
+        "-2/3"
+      ]
+    },
+    {
+      "name": "dot-8",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(-2,1),rat(1,3));let y:vec[2]=vec(rat(5,2),rat(4,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-11/3"
+      ]
+    },
+    {
+      "name": "scale-8",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(-2,1),rat(1,3));return scale(rat(-1,2),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "1",
+        "-1/6"
+      ]
+    },
+    {
+      "name": "dot-9",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(2,1));let y:vec[1]=vec(rat(-1,2));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1"
+      ]
+    },
+    {
+      "name": "scale-9",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(2,1));return scale(rat(-3,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-6"
+      ]
+    },
+    {
+      "name": "dot-10",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(1,2),rat(1,3));let y:vec[2]=vec(rat(4,1),rat(1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "7/3"
+      ]
+    },
+    {
+      "name": "scale-10",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(1,2),rat(1,3));return scale(rat(-1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-1/2",
+        "-1/3"
+      ]
+    },
+    {
+      "name": "dot-11",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(-4,1),rat(1,1),rat(-5,3),rat(3,2));let y:vec[4]=vec(rat(-2,1),rat(-2,1),rat(-1,1),rat(-2,3));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "20/3"
+      ]
+    },
+    {
+      "name": "scale-11",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(-4,1),rat(1,1),rat(-5,3),rat(3,2));return scale(rat(-1,3),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "4/3",
+        "-1/3",
+        "5/9",
+        "-1/2"
+      ]
+    },
+    {
+      "name": "dot-12",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(1,1),rat(2,1),rat(-1,1),rat(1,1));let y:vec[4]=vec(rat(1,2),rat(-5,2),rat(1,1),rat(3,2));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4"
+      ]
+    },
+    {
+      "name": "scale-12",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(1,1),rat(2,1),rat(-1,1),rat(1,1));return scale(rat(2,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "2",
+        "4",
+        "-2",
+        "2"
+      ]
+    },
+    {
+      "name": "dot-13",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(-1,4),rat(-5,2));let y:vec[2]=vec(rat(-3,1),rat(-1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "13/4"
+      ]
+    },
+    {
+      "name": "scale-13",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(-1,4),rat(-5,2));return scale(rat(-4,3),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "1/3",
+        "10/3"
+      ]
+    },
+    {
+      "name": "dot-14",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(0,1),rat(-3,2),rat(1,2));let y:vec[3]=vec(rat(-2,3),rat(-1,1),rat(1,4));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "13/8"
+      ]
+    },
+    {
+      "name": "scale-14",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(0,1),rat(-3,2),rat(1,2));return scale(rat(5,4),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "0",
+        "-15/8",
+        "5/8"
+      ]
+    },
+    {
+      "name": "dot-15",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(5,3),rat(1,2));let y:vec[2]=vec(rat(1,1),rat(-1,3));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "3/2"
+      ]
+    },
+    {
+      "name": "scale-15",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(5,3),rat(1,2));return scale(rat(-4,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-20/3",
+        "-2"
+      ]
+    },
+    {
+      "name": "dot-16",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(0,1));let y:vec[1]=vec(rat(-2,3));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "scale-16",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(0,1));return scale(rat(-1,2),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "dot-17",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(-1,4),rat(2,1),rat(-5,1),rat(0,1));let y:vec[4]=vec(rat(1,2),rat(-1,1),rat(-1,1),rat(-2,3));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "23/8"
+      ]
+    },
+    {
+      "name": "scale-17",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(-1,4),rat(2,1),rat(-5,1),rat(0,1));return scale(rat(-1,2),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "1/8",
+        "-1",
+        "5/2",
+        "0"
+      ]
+    },
+    {
+      "name": "dot-18",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(-1,4));let y:vec[1]=vec(rat(3,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-3/4"
+      ]
+    },
+    {
+      "name": "scale-18",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(-1,4));return scale(rat(1,4),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-1/16"
+      ]
+    },
+    {
+      "name": "dot-19",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(-1,4),rat(-1,4),rat(2,1),rat(1,1));let y:vec[4]=vec(rat(2,3),rat(-4,1),rat(-1,1),rat(3,4));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/12"
+      ]
+    },
+    {
+      "name": "scale-19",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(-1,4),rat(-1,4),rat(2,1),rat(1,1));return scale(rat(0,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "dot-20",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(-1,1),rat(1,2));let y:vec[2]=vec(rat(1,2),rat(5,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "2"
+      ]
+    },
+    {
+      "name": "scale-20",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(-1,1),rat(1,2));return scale(rat(-2,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "2",
+        "-1"
+      ]
+    },
+    {
+      "name": "dot-21",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(1,1));let y:vec[1]=vec(rat(0,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "scale-21",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(1,1));return scale(rat(1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1"
+      ]
+    },
+    {
+      "name": "dot-22",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(-5,2));let y:vec[1]=vec(rat(-2,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "5"
+      ]
+    },
+    {
+      "name": "scale-22",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(-5,2));return scale(rat(0,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "dot-23",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(-1,3),rat(-1,2));let y:vec[2]=vec(rat(-1,3),rat(0,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "1/9"
+      ]
+    },
+    {
+      "name": "scale-23",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(-1,3),rat(-1,2));return scale(rat(-3,4),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "1/4",
+        "3/8"
+      ]
+    },
+    {
+      "name": "dot-24",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(-5,4),rat(-1,2),rat(-1,2));let y:vec[3]=vec(rat(1,3),rat(-5,1),rat(-3,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "43/12"
+      ]
+    },
+    {
+      "name": "scale-24",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(-5,4),rat(-1,2),rat(-1,2));return scale(rat(0,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "dot-25",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(1,1),rat(0,1),rat(-1,1),rat(1,1));let y:vec[4]=vec(rat(2,3),rat(-4,3),rat(-2,1),rat(-1,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "5/3"
+      ]
+    },
+    {
+      "name": "scale-25",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(1,1),rat(0,1),rat(-1,1),rat(1,1));return scale(rat(5,3),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "5/3",
+        "0",
+        "-5/3",
+        "5/3"
+      ]
+    },
+    {
+      "name": "dot-26",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(-2,1),rat(-5,1),rat(-5,1),rat(-1,1));let y:vec[4]=vec(rat(-5,2),rat(1,3),rat(3,2),rat(-3,4));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-41/12"
+      ]
+    },
+    {
+      "name": "scale-26",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(-2,1),rat(-5,1),rat(-5,1),rat(-1,1));return scale(rat(4,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "-8",
+        "-20",
+        "-20",
+        "-4"
+      ]
+    },
+    {
+      "name": "dot-27",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(2,3),rat(-3,4),rat(2,1));let y:vec[3]=vec(rat(2,3),rat(-4,1),rat(0,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "31/9"
+      ]
+    },
+    {
+      "name": "scale-27",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(2,3),rat(-3,4),rat(2,1));return scale(rat(-1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-2/3",
+        "3/4",
+        "-2"
+      ]
+    },
+    {
+      "name": "dot-28",
+      "source": "classical fn f()->rat{let x:vec[4]=vec(rat(3,4),rat(-5,4),rat(-3,4),rat(5,1));let y:vec[4]=vec(rat(0,1),rat(-1,4),rat(-4,1),rat(0,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "53/16"
+      ]
+    },
+    {
+      "name": "scale-28",
+      "source": "classical fn f()->vec[4]{let v:vec[4]=vec(rat(3,4),rat(-5,4),rat(-3,4),rat(5,1));return scale(rat(2,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "3/2",
+        "-5/2",
+        "-3/2",
+        "10"
+      ]
+    },
+    {
+      "name": "dot-29",
+      "source": "classical fn f()->rat{let x:vec[2]=vec(rat(-2,3),rat(-3,4));let y:vec[2]=vec(rat(1,2),rat(5,2));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-53/24"
+      ]
+    },
+    {
+      "name": "scale-29",
+      "source": "classical fn f()->vec[2]{let v:vec[2]=vec(rat(-2,3),rat(-3,4));return scale(rat(1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-2/3",
+        "-3/4"
+      ]
+    },
+    {
+      "name": "dot-30",
+      "source": "classical fn f()->rat{let x:vec[3]=vec(rat(-3,1),rat(-3,1),rat(2,3));let y:vec[3]=vec(rat(-1,4),rat(1,4),rat(-5,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-10/3"
+      ]
+    },
+    {
+      "name": "scale-30",
+      "source": "classical fn f()->vec[3]{let v:vec[3]=vec(rat(-3,1),rat(-3,1),rat(2,3));return scale(rat(0,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "dot-31",
+      "source": "classical fn f()->rat{let x:vec[1]=vec(rat(5,4));let y:vec[1]=vec(rat(0,1));return dot(x,y);}",
+      "tag": 2,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "0"
+      ]
+    },
+    {
+      "name": "scale-31",
+      "source": "classical fn f()->vec[1]{let v:vec[1]=vec(rat(5,4));return scale(rat(-1,1),v);}",
+      "tag": 4,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-5/4"
+      ]
+    },
+    {
+      "name": "matmul-0",
+      "source": "classical fn f()->mat[4,1]{let a:mat[4,2]=mat(4,2,rat(-4,1),rat(-3,2),rat(1,1),rat(-2,1),rat(2,3),rat(-1,1),rat(-1,1),rat(4,3));let b:mat[2,1]=mat(2,1,rat(0,1),rat(7,3));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 1,
+      "exact": [
+        "-7/2",
+        "-14/3",
+        "-7/3",
+        "28/9"
+      ]
+    },
+    {
+      "name": "transpose-0",
+      "source": "classical fn f()->mat[2,4]{let a:mat[4,2]=mat(4,2,rat(-4,1),rat(-3,2),rat(1,1),rat(-2,1),rat(2,3),rat(-1,1),rat(-1,1),rat(4,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "-4",
+        "1",
+        "2/3",
+        "-1",
+        "-3/2",
+        "-2",
+        "-1",
+        "4/3"
+      ]
+    },
+    {
+      "name": "matmul-1",
+      "source": "classical fn f()->mat[2,1]{let a:mat[2,4]=mat(2,4,rat(-1,3),rat(2,1),rat(5,2),rat(7,4),rat(0,1),rat(1,1),rat(7,4),rat(1,1));let b:mat[4,1]=mat(4,1,rat(-2,1),rat(-7,3),rat(-5,2),rat(4,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "-13/4",
+        "-65/24"
+      ]
+    },
+    {
+      "name": "transpose-1",
+      "source": "classical fn f()->mat[4,2]{let a:mat[2,4]=mat(2,4,rat(-1,3),rat(2,1),rat(5,2),rat(7,4),rat(0,1),rat(1,1),rat(7,4),rat(1,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 2,
+      "exact": [
+        "-1/3",
+        "0",
+        "2",
+        "1",
+        "5/2",
+        "7/4",
+        "7/4",
+        "1"
+      ]
+    },
+    {
+      "name": "matmul-2",
+      "source": "classical fn f()->mat[3,4]{let a:mat[3,2]=mat(3,2,rat(1,4),rat(-1,1),rat(-1,1),rat(1,3),rat(3,1),rat(1,2));let b:mat[2,4]=mat(2,4,rat(-4,3),rat(0,1),rat(-1,1),rat(7,2),rat(3,2),rat(-1,1),rat(-1,1),rat(1,4));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 4,
+      "exact": [
+        "-11/6",
+        "1",
+        "3/4",
+        "5/8",
+        "11/6",
+        "-1/3",
+        "2/3",
+        "-41/12",
+        "-13/4",
+        "-1/2",
+        "-7/2",
+        "85/8"
+      ]
+    },
+    {
+      "name": "transpose-2",
+      "source": "classical fn f()->mat[2,3]{let a:mat[3,2]=mat(3,2,rat(1,4),rat(-1,1),rat(-1,1),rat(1,3),rat(3,1),rat(1,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "1/4",
+        "-1",
+        "3",
+        "-1",
+        "1/3",
+        "1/2"
+      ]
+    },
+    {
+      "name": "matmul-3",
+      "source": "classical fn f()->mat[1,2]{let a:mat[1,1]=mat(1,1,rat(-4,1));let b:mat[1,2]=mat(1,2,rat(3,1),rat(3,2));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-12",
+        "-6"
+      ]
+    },
+    {
+      "name": "transpose-3",
+      "source": "classical fn f()->mat[1,1]{let a:mat[1,1]=mat(1,1,rat(-4,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-4"
+      ]
+    },
+    {
+      "name": "matmul-4",
+      "source": "classical fn f()->mat[2,3]{let a:mat[2,4]=mat(2,4,rat(-2,1),rat(7,4),rat(1,1),rat(-5,1),rat(3,1),rat(7,4),rat(1,1),rat(3,1));let b:mat[4,3]=mat(4,3,rat(-2,1),rat(-2,3),rat(-3,4),rat(1,2),rat(1,1),rat(-1,3),rat(5,4),rat(1,2),rat(-1,4),rat(3,1),rat(1,3),rat(-3,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "-71/8",
+        "23/12",
+        "47/3",
+        "41/8",
+        "5/4",
+        "-145/12"
+      ]
+    },
+    {
+      "name": "transpose-4",
+      "source": "classical fn f()->mat[4,2]{let a:mat[2,4]=mat(2,4,rat(-2,1),rat(7,4),rat(1,1),rat(-5,1),rat(3,1),rat(7,4),rat(1,1),rat(3,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 2,
+      "exact": [
+        "-2",
+        "3",
+        "7/4",
+        "7/4",
+        "1",
+        "1",
+        "-5",
+        "3"
+      ]
+    },
+    {
+      "name": "matmul-5",
+      "source": "classical fn f()->mat[1,1]{let a:mat[1,2]=mat(1,2,rat(1,1),rat(-7,2));let b:mat[2,1]=mat(2,1,rat(-2,3),rat(0,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 1,
+      "exact": [
+        "-2/3"
+      ]
+    },
+    {
+      "name": "transpose-5",
+      "source": "classical fn f()->mat[2,1]{let a:mat[1,2]=mat(1,2,rat(1,1),rat(-7,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "1",
+        "-7/2"
+      ]
+    },
+    {
+      "name": "matmul-6",
+      "source": "classical fn f()->mat[3,3]{let a:mat[3,2]=mat(3,2,rat(2,3),rat(1,1),rat(-3,1),rat(1,1),rat(1,1),rat(-1,4));let b:mat[2,3]=mat(2,3,rat(1,1),rat(1,4),rat(1,4),rat(-1,1),rat(1,1),rat(-5,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 3,
+      "exact": [
+        "-1/3",
+        "7/6",
+        "-29/6",
+        "-4",
+        "1/4",
+        "-23/4",
+        "5/4",
+        "0",
+        "3/2"
+      ]
+    },
+    {
+      "name": "transpose-6",
+      "source": "classical fn f()->mat[2,3]{let a:mat[3,2]=mat(3,2,rat(2,3),rat(1,1),rat(-3,1),rat(1,1),rat(1,1),rat(-1,4));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "2/3",
+        "-3",
+        "1",
+        "1",
+        "1",
+        "-1/4"
+      ]
+    },
+    {
+      "name": "matmul-7",
+      "source": "classical fn f()->mat[3,3]{let a:mat[3,4]=mat(3,4,rat(2,1),rat(1,2),rat(0,1),rat(1,1),rat(-4,1),rat(0,1),rat(2,1),rat(7,1),rat(7,4),rat(3,4),rat(-3,4),rat(-1,1));let b:mat[4,3]=mat(4,3,rat(7,3),rat(7,3),rat(3,2),rat(5,3),rat(0,1),rat(-5,3),rat(-7,4),rat(-5,2),rat(6,1),rat(2,1),rat(-1,2),rat(-1,4));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 3,
+      "exact": [
+        "15/2",
+        "25/6",
+        "23/12",
+        "7/6",
+        "-107/6",
+        "17/4",
+        "223/48",
+        "155/24",
+        "-23/8"
+      ]
+    },
+    {
+      "name": "transpose-7",
+      "source": "classical fn f()->mat[4,3]{let a:mat[3,4]=mat(3,4,rat(2,1),rat(1,2),rat(0,1),rat(1,1),rat(-4,1),rat(0,1),rat(2,1),rat(7,1),rat(7,4),rat(3,4),rat(-3,4),rat(-1,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 3,
+      "exact": [
+        "2",
+        "-4",
+        "7/4",
+        "1/2",
+        "0",
+        "3/4",
+        "0",
+        "2",
+        "-3/4",
+        "1",
+        "7",
+        "-1"
+      ]
+    },
+    {
+      "name": "matmul-8",
+      "source": "classical fn f()->mat[1,3]{let a:mat[1,3]=mat(1,3,rat(-2,1),rat(-1,1),rat(1,2));let b:mat[3,3]=mat(3,3,rat(7,4),rat(-1,2),rat(2,1),rat(-1,3),rat(-7,3),rat(-1,1),rat(1,1),rat(1,3),rat(-1,2));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-8/3",
+        "7/2",
+        "-13/4"
+      ]
+    },
+    {
+      "name": "transpose-8",
+      "source": "classical fn f()->mat[3,1]{let a:mat[1,3]=mat(1,3,rat(-2,1),rat(-1,1),rat(1,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 1,
+      "exact": [
+        "-2",
+        "-1",
+        "1/2"
+      ]
+    },
+    {
+      "name": "matmul-9",
+      "source": "classical fn f()->mat[3,2]{let a:mat[3,3]=mat(3,3,rat(-5,4),rat(-1,1),rat(-4,1),rat(0,1),rat(5,3),rat(7,2),rat(-5,4),rat(-3,4),rat(-3,4));let b:mat[3,2]=mat(3,2,rat(5,4),rat(-5,1),rat(-4,3),rat(1,3),rat(-2,3),rat(-7,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "39/16",
+        "407/12",
+        "-41/9",
+        "-431/18",
+        "-1/16",
+        "45/4"
+      ]
+    },
+    {
+      "name": "transpose-9",
+      "source": "classical fn f()->mat[3,3]{let a:mat[3,3]=mat(3,3,rat(-5,4),rat(-1,1),rat(-4,1),rat(0,1),rat(5,3),rat(7,2),rat(-5,4),rat(-3,4),rat(-3,4));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 3,
+      "exact": [
+        "-5/4",
+        "0",
+        "-5/4",
+        "-1",
+        "5/3",
+        "-3/4",
+        "-4",
+        "7/2",
+        "-3/4"
+      ]
+    },
+    {
+      "name": "matmul-10",
+      "source": "classical fn f()->mat[2,2]{let a:mat[2,3]=mat(2,3,rat(0,1),rat(4,3),rat(-5,4),rat(-6,1),rat(6,1),rat(-2,3));let b:mat[3,2]=mat(3,2,rat(-5,1),rat(0,1),rat(3,1),rat(-3,2),rat(-2,1),rat(-7,3));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 2,
+      "exact": [
+        "13/2",
+        "11/12",
+        "148/3",
+        "-67/9"
+      ]
+    },
+    {
+      "name": "transpose-10",
+      "source": "classical fn f()->mat[3,2]{let a:mat[2,3]=mat(2,3,rat(0,1),rat(4,3),rat(-5,4),rat(-6,1),rat(6,1),rat(-2,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "0",
+        "-6",
+        "4/3",
+        "6",
+        "-5/4",
+        "-2/3"
+      ]
+    },
+    {
+      "name": "matmul-11",
+      "source": "classical fn f()->mat[2,1]{let a:mat[2,1]=mat(2,1,rat(-1,4),rat(7,2));let b:mat[1,1]=mat(1,1,rat(5,4));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "-5/16",
+        "35/8"
+      ]
+    },
+    {
+      "name": "transpose-11",
+      "source": "classical fn f()->mat[1,2]{let a:mat[2,1]=mat(2,1,rat(-1,4),rat(7,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-1/4",
+        "7/2"
+      ]
+    },
+    {
+      "name": "matmul-12",
+      "source": "classical fn f()->mat[2,2]{let a:mat[2,2]=mat(2,2,rat(3,1),rat(-3,4),rat(2,1),rat(-4,3));let b:mat[2,2]=mat(2,2,rat(-2,3),rat(3,2),rat(-2,1),rat(2,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 2,
+      "exact": [
+        "-1/2",
+        "3",
+        "4/3",
+        "1/3"
+      ]
+    },
+    {
+      "name": "transpose-12",
+      "source": "classical fn f()->mat[2,2]{let a:mat[2,2]=mat(2,2,rat(3,1),rat(-3,4),rat(2,1),rat(-4,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 2,
+      "exact": [
+        "3",
+        "2",
+        "-3/4",
+        "-4/3"
+      ]
+    },
+    {
+      "name": "matmul-13",
+      "source": "classical fn f()->mat[1,4]{let a:mat[1,2]=mat(1,2,rat(1,1),rat(5,1));let b:mat[2,4]=mat(2,4,rat(0,1),rat(1,2),rat(-7,2),rat(-2,1),rat(-6,1),rat(-2,1),rat(6,1),rat(2,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "-30",
+        "-19/2",
+        "53/2",
+        "8"
+      ]
+    },
+    {
+      "name": "transpose-13",
+      "source": "classical fn f()->mat[2,1]{let a:mat[1,2]=mat(1,2,rat(1,1),rat(5,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "1",
+        "5"
+      ]
+    },
+    {
+      "name": "matmul-14",
+      "source": "classical fn f()->mat[3,3]{let a:mat[3,2]=mat(3,2,rat(6,1),rat(-1,4),rat(-5,2),rat(-2,1),rat(-1,1),rat(5,2));let b:mat[2,3]=mat(2,3,rat(1,2),rat(-1,1),rat(-3,1),rat(2,1),rat(3,4),rat(-3,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 3,
+      "exact": [
+        "5/2",
+        "-99/16",
+        "-69/4",
+        "-21/4",
+        "1",
+        "27/2",
+        "9/2",
+        "23/8",
+        "-9/2"
+      ]
+    },
+    {
+      "name": "transpose-14",
+      "source": "classical fn f()->mat[2,3]{let a:mat[3,2]=mat(3,2,rat(6,1),rat(-1,4),rat(-5,2),rat(-2,1),rat(-1,1),rat(5,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "6",
+        "-5/2",
+        "-1",
+        "-1/4",
+        "-2",
+        "5/2"
+      ]
+    },
+    {
+      "name": "matmul-15",
+      "source": "classical fn f()->mat[3,2]{let a:mat[3,2]=mat(3,2,rat(-7,4),rat(1,1),rat(0,1),rat(3,2),rat(2,1),rat(7,2));let b:mat[2,2]=mat(2,2,rat(-2,1),rat(-3,4),rat(1,2),rat(5,3));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "4",
+        "143/48",
+        "3/4",
+        "5/2",
+        "-9/4",
+        "13/3"
+      ]
+    },
+    {
+      "name": "transpose-15",
+      "source": "classical fn f()->mat[2,3]{let a:mat[3,2]=mat(3,2,rat(-7,4),rat(1,1),rat(0,1),rat(3,2),rat(2,1),rat(7,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "-7/4",
+        "0",
+        "2",
+        "1",
+        "3/2",
+        "7/2"
+      ]
+    },
+    {
+      "name": "matmul-16",
+      "source": "classical fn f()->mat[1,2]{let a:mat[1,4]=mat(1,4,rat(3,2),rat(5,4),rat(2,3),rat(1,1));let b:mat[4,2]=mat(4,2,rat(-4,1),rat(-2,1),rat(-5,1),rat(3,2),rat(0,1),rat(-5,2),rat(1,1),rat(-3,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-45/4",
+        "-139/24"
+      ]
+    },
+    {
+      "name": "transpose-16",
+      "source": "classical fn f()->mat[4,1]{let a:mat[1,4]=mat(1,4,rat(3,2),rat(5,4),rat(2,3),rat(1,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 1,
+      "exact": [
+        "3/2",
+        "5/4",
+        "2/3",
+        "1"
+      ]
+    },
+    {
+      "name": "matmul-17",
+      "source": "classical fn f()->mat[4,1]{let a:mat[4,4]=mat(4,4,rat(-5,4),rat(-7,1),rat(-6,1),rat(-5,4),rat(5,3),rat(5,2),rat(-7,2),rat(7,2),rat(-3,1),rat(-3,2),rat(-7,2),rat(2,3),rat(-1,1),rat(-1,3),rat(7,3),rat(-1,1));let b:mat[4,1]=mat(4,1,rat(-4,3),rat(7,1),rat(5,3),rat(-1,2));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 1,
+      "exact": [
+        "-1361/24",
+        "277/36",
+        "-38/3",
+        "61/18"
+      ]
+    },
+    {
+      "name": "transpose-17",
+      "source": "classical fn f()->mat[4,4]{let a:mat[4,4]=mat(4,4,rat(-5,4),rat(-7,1),rat(-6,1),rat(-5,4),rat(5,3),rat(5,2),rat(-7,2),rat(7,2),rat(-3,1),rat(-3,2),rat(-7,2),rat(2,3),rat(-1,1),rat(-1,3),rat(7,3),rat(-1,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 4,
+      "exact": [
+        "-5/4",
+        "5/3",
+        "-3",
+        "-1",
+        "-7",
+        "5/2",
+        "-3/2",
+        "-1/3",
+        "-6",
+        "-7/2",
+        "-7/2",
+        "7/3",
+        "-5/4",
+        "7/2",
+        "2/3",
+        "-1"
+      ]
+    },
+    {
+      "name": "matmul-18",
+      "source": "classical fn f()->mat[3,3]{let a:mat[3,4]=mat(3,4,rat(-1,4),rat(1,2),rat(7,4),rat(-5,2),rat(-3,1),rat(-3,4),rat(1,1),rat(4,3),rat(7,1),rat(-4,1),rat(7,4),rat(4,1));let b:mat[4,3]=mat(4,3,rat(1,4),rat(-1,1),rat(-7,1),rat(-5,1),rat(3,2),rat(-1,3),rat(0,1),rat(-2,3),rat(2,1),rat(1,2),rat(7,1),rat(-2,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 3,
+      "exact": [
+        "-61/16",
+        "-53/3",
+        "121/12",
+        "11/3",
+        "253/24",
+        "247/12",
+        "95/4",
+        "83/6",
+        "-313/6"
+      ]
+    },
+    {
+      "name": "transpose-18",
+      "source": "classical fn f()->mat[4,3]{let a:mat[3,4]=mat(3,4,rat(-1,4),rat(1,2),rat(7,4),rat(-5,2),rat(-3,1),rat(-3,4),rat(1,1),rat(4,3),rat(7,1),rat(-4,1),rat(7,4),rat(4,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 3,
+      "exact": [
+        "-1/4",
+        "-3",
+        "7",
+        "1/2",
+        "-3/4",
+        "-4",
+        "7/4",
+        "1",
+        "7/4",
+        "-5/2",
+        "4/3",
+        "4"
+      ]
+    },
+    {
+      "name": "matmul-19",
+      "source": "classical fn f()->mat[2,4]{let a:mat[2,1]=mat(2,1,rat(-2,3),rat(7,2));let b:mat[1,4]=mat(1,4,rat(7,1),rat(-7,3),rat(2,1),rat(1,2));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "-14/3",
+        "14/9",
+        "-4/3",
+        "-1/3",
+        "49/2",
+        "-49/6",
+        "7",
+        "7/4"
+      ]
+    },
+    {
+      "name": "transpose-19",
+      "source": "classical fn f()->mat[1,2]{let a:mat[2,1]=mat(2,1,rat(-2,3),rat(7,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "-2/3",
+        "7/2"
+      ]
+    },
+    {
+      "name": "matmul-20",
+      "source": "classical fn f()->mat[2,4]{let a:mat[2,4]=mat(2,4,rat(5,4),rat(1,4),rat(1,1),rat(1,1),rat(-6,1),rat(2,1),rat(-5,2),rat(7,2));let b:mat[4,4]=mat(4,4,rat(5,3),rat(-7,4),rat(2,1),rat(-7,2),rat(1,1),rat(1,1),rat(-5,3),rat(-3,1),rat(1,1),rat(0,1),rat(-7,1),rat(-3,2),rat(5,3),rat(-1,3),rat(-3,2),rat(3,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "5",
+        "-109/48",
+        "-77/12",
+        "-29/8",
+        "-14/3",
+        "34/3",
+        "-37/12",
+        "117/4"
+      ]
+    },
+    {
+      "name": "transpose-20",
+      "source": "classical fn f()->mat[4,2]{let a:mat[2,4]=mat(2,4,rat(5,4),rat(1,4),rat(1,1),rat(1,1),rat(-6,1),rat(2,1),rat(-5,2),rat(7,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 2,
+      "exact": [
+        "5/4",
+        "-6",
+        "1/4",
+        "2",
+        "1",
+        "-5/2",
+        "1",
+        "7/2"
+      ]
+    },
+    {
+      "name": "matmul-21",
+      "source": "classical fn f()->mat[2,1]{let a:mat[2,1]=mat(2,1,rat(5,4),rat(5,4));let b:mat[1,1]=mat(1,1,rat(5,4));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "25/16",
+        "25/16"
+      ]
+    },
+    {
+      "name": "transpose-21",
+      "source": "classical fn f()->mat[1,2]{let a:mat[2,1]=mat(2,1,rat(5,4),rat(5,4));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "5/4",
+        "5/4"
+      ]
+    },
+    {
+      "name": "matmul-22",
+      "source": "classical fn f()->mat[2,1]{let a:mat[2,3]=mat(2,3,rat(-1,2),rat(-2,1),rat(-7,4),rat(1,2),rat(-5,2),rat(-1,2));let b:mat[3,1]=mat(3,1,rat(5,4),rat(1,1),rat(1,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 1,
+      "exact": [
+        "-35/8",
+        "-19/8"
+      ]
+    },
+    {
+      "name": "transpose-22",
+      "source": "classical fn f()->mat[3,2]{let a:mat[2,3]=mat(2,3,rat(-1,2),rat(-2,1),rat(-7,4),rat(1,2),rat(-5,2),rat(-1,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "-1/2",
+        "1/2",
+        "-2",
+        "-5/2",
+        "-7/4",
+        "-1/2"
+      ]
+    },
+    {
+      "name": "matmul-23",
+      "source": "classical fn f()->mat[4,3]{let a:mat[4,3]=mat(4,3,rat(2,1),rat(-3,2),rat(3,1),rat(0,1),rat(-7,3),rat(-2,3),rat(2,1),rat(5,2),rat(4,1),rat(7,2),rat(1,1),rat(-4,3));let b:mat[3,3]=mat(3,3,rat(1,2),rat(-2,1),rat(-4,3),rat(-1,1),rat(2,1),rat(1,1),rat(4,3),rat(-2,1),rat(0,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 3,
+      "exact": [
+        "13/2",
+        "-13",
+        "-25/6",
+        "13/9",
+        "-10/3",
+        "-7/3",
+        "23/6",
+        "-7",
+        "-1/6",
+        "-37/36",
+        "-7/3",
+        "-11/3"
+      ]
+    },
+    {
+      "name": "transpose-23",
+      "source": "classical fn f()->mat[3,4]{let a:mat[4,3]=mat(4,3,rat(2,1),rat(-3,2),rat(3,1),rat(0,1),rat(-7,3),rat(-2,3),rat(2,1),rat(5,2),rat(4,1),rat(7,2),rat(1,1),rat(-4,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 4,
+      "exact": [
+        "2",
+        "0",
+        "2",
+        "7/2",
+        "-3/2",
+        "-7/3",
+        "5/2",
+        "1",
+        "3",
+        "-2/3",
+        "4",
+        "-4/3"
+      ]
+    },
+    {
+      "name": "matmul-24",
+      "source": "classical fn f()->mat[4,1]{let a:mat[4,2]=mat(4,2,rat(1,1),rat(7,2),rat(7,1),rat(2,1),rat(-7,4),rat(5,4),rat(-7,3),rat(-7,1));let b:mat[2,1]=mat(2,1,rat(-1,1),rat(1,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 1,
+      "exact": [
+        "5/2",
+        "-5",
+        "3",
+        "-14/3"
+      ]
+    },
+    {
+      "name": "transpose-24",
+      "source": "classical fn f()->mat[2,4]{let a:mat[4,2]=mat(4,2,rat(1,1),rat(7,2),rat(7,1),rat(2,1),rat(-7,4),rat(5,4),rat(-7,3),rat(-7,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "1",
+        "7",
+        "-7/4",
+        "-7/3",
+        "7/2",
+        "2",
+        "5/4",
+        "-7"
+      ]
+    },
+    {
+      "name": "matmul-25",
+      "source": "classical fn f()->mat[3,2]{let a:mat[3,4]=mat(3,4,rat(-7,1),rat(1,1),rat(-3,1),rat(7,2),rat(3,2),rat(5,3),rat(1,3),rat(-7,2),rat(-2,3),rat(0,1),rat(-1,4),rat(-1,4));let b:mat[4,2]=mat(4,2,rat(-4,1),rat(-5,2),rat(1,1),rat(2,3),rat(1,3),rat(1,4),rat(3,1),rat(7,3));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "77/2",
+        "307/12",
+        "-265/18",
+        "-193/18",
+        "11/6",
+        "49/48"
+      ]
+    },
+    {
+      "name": "transpose-25",
+      "source": "classical fn f()->mat[4,3]{let a:mat[3,4]=mat(3,4,rat(-7,1),rat(1,1),rat(-3,1),rat(7,2),rat(3,2),rat(5,3),rat(1,3),rat(-7,2),rat(-2,3),rat(0,1),rat(-1,4),rat(-1,4));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 3,
+      "exact": [
+        "-7",
+        "3/2",
+        "-2/3",
+        "1",
+        "5/3",
+        "0",
+        "-3",
+        "1/3",
+        "-1/4",
+        "7/2",
+        "-7/2",
+        "-1/4"
+      ]
+    },
+    {
+      "name": "matmul-26",
+      "source": "classical fn f()->mat[2,3]{let a:mat[2,2]=mat(2,2,rat(-1,1),rat(1,1),rat(1,1),rat(-1,1));let b:mat[2,3]=mat(2,3,rat(6,1),rat(1,2),rat(-5,4),rat(5,2),rat(0,1),rat(7,2));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "-7/2",
+        "-1/2",
+        "19/4",
+        "7/2",
+        "1/2",
+        "-19/4"
+      ]
+    },
+    {
+      "name": "transpose-26",
+      "source": "classical fn f()->mat[2,2]{let a:mat[2,2]=mat(2,2,rat(-1,1),rat(1,1),rat(1,1),rat(-1,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 2,
+      "exact": [
+        "-1",
+        "1",
+        "1",
+        "-1"
+      ]
+    },
+    {
+      "name": "matmul-27",
+      "source": "classical fn f()->mat[2,4]{let a:mat[2,1]=mat(2,1,rat(3,1),rat(2,1));let b:mat[1,4]=mat(1,4,rat(5,2),rat(1,1),rat(5,3),rat(-1,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "15/2",
+        "3",
+        "5",
+        "-3",
+        "5",
+        "2",
+        "10/3",
+        "-2"
+      ]
+    },
+    {
+      "name": "transpose-27",
+      "source": "classical fn f()->mat[1,2]{let a:mat[2,1]=mat(2,1,rat(3,1),rat(2,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "3",
+        "2"
+      ]
+    },
+    {
+      "name": "matmul-28",
+      "source": "classical fn f()->mat[2,4]{let a:mat[2,3]=mat(2,3,rat(-7,3),rat(-1,1),rat(-5,4),rat(-1,4),rat(-3,2),rat(7,3));let b:mat[3,4]=mat(3,4,rat(-5,2),rat(-5,2),rat(2,1),rat(2,1),rat(-3,1),rat(-7,3),rat(1,1),rat(1,1),rat(-2,1),rat(4,1),rat(-7,4),rat(-4,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "34/3",
+        "19/6",
+        "-167/48",
+        "-2/3",
+        "11/24",
+        "323/24",
+        "-73/12",
+        "-34/3"
+      ]
+    },
+    {
+      "name": "transpose-28",
+      "source": "classical fn f()->mat[3,2]{let a:mat[2,3]=mat(2,3,rat(-7,3),rat(-1,1),rat(-5,4),rat(-1,4),rat(-3,2),rat(7,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "-7/3",
+        "-1/4",
+        "-1",
+        "-3/2",
+        "-5/4",
+        "7/3"
+      ]
+    },
+    {
+      "name": "matmul-29",
+      "source": "classical fn f()->mat[1,4]{let a:mat[1,3]=mat(1,3,rat(0,1),rat(1,1),rat(2,1));let b:mat[3,4]=mat(3,4,rat(-7,4),rat(3,1),rat(1,4),rat(-6,1),rat(-3,2),rat(-4,3),rat(0,1),rat(-7,2),rat(1,2),rat(2,1),rat(-5,1),rat(-1,4));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 4,
+      "exact": [
+        "-1/2",
+        "8/3",
+        "-10",
+        "-4"
+      ]
+    },
+    {
+      "name": "transpose-29",
+      "source": "classical fn f()->mat[3,1]{let a:mat[1,3]=mat(1,3,rat(0,1),rat(1,1),rat(2,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 1,
+      "exact": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "matmul-30",
+      "source": "classical fn f()->mat[2,4]{let a:mat[2,3]=mat(2,3,rat(5,2),rat(1,3),rat(-1,3),rat(1,1),rat(3,1),rat(3,2));let b:mat[3,4]=mat(3,4,rat(-1,4),rat(1,1),rat(2,3),rat(-3,1),rat(-2,3),rat(-1,3),rat(2,1),rat(7,4),rat(-2,1),rat(0,1),rat(1,2),rat(-4,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 4,
+      "exact": [
+        "-13/72",
+        "43/18",
+        "13/6",
+        "-67/12",
+        "-21/4",
+        "0",
+        "89/12",
+        "-15/4"
+      ]
+    },
+    {
+      "name": "transpose-30",
+      "source": "classical fn f()->mat[3,2]{let a:mat[2,3]=mat(2,3,rat(5,2),rat(1,3),rat(-1,3),rat(1,1),rat(3,1),rat(3,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "5/2",
+        "1",
+        "1/3",
+        "3",
+        "-1/3",
+        "3/2"
+      ]
+    },
+    {
+      "name": "matmul-31",
+      "source": "classical fn f()->mat[2,3]{let a:mat[2,1]=mat(2,1,rat(6,1),rat(-1,2));let b:mat[1,3]=mat(1,3,rat(4,3),rat(5,2),rat(7,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "8",
+        "15",
+        "42",
+        "-2/3",
+        "-5/4",
+        "-7/2"
+      ]
+    },
+    {
+      "name": "transpose-31",
+      "source": "classical fn f()->mat[1,2]{let a:mat[2,1]=mat(2,1,rat(6,1),rat(-1,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 2,
+      "exact": [
+        "6",
+        "-1/2"
+      ]
+    },
+    {
+      "name": "matmul-32",
+      "source": "classical fn f()->mat[1,3]{let a:mat[1,4]=mat(1,4,rat(2,3),rat(0,1),rat(-3,1),rat(-5,3));let b:mat[4,3]=mat(4,3,rat(5,4),rat(-1,2),rat(1,1),rat(-1,1),rat(-2,1),rat(-1,3),rat(1,1),rat(-6,1),rat(4,3),rat(1,1),rat(-5,4),rat(-1,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-23/6",
+        "79/4",
+        "-5/3"
+      ]
+    },
+    {
+      "name": "transpose-32",
+      "source": "classical fn f()->mat[4,1]{let a:mat[1,4]=mat(1,4,rat(2,3),rat(0,1),rat(-3,1),rat(-5,3));return transpose(a);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 1,
+      "exact": [
+        "2/3",
+        "0",
+        "-3",
+        "-5/3"
+      ]
+    },
+    {
+      "name": "matmul-33",
+      "source": "classical fn f()->mat[3,4]{let a:mat[3,1]=mat(3,1,rat(-5,2),rat(-5,1),rat(5,2));let b:mat[1,4]=mat(1,4,rat(-1,1),rat(-7,1),rat(0,1),rat(-3,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 4,
+      "exact": [
+        "5/2",
+        "35/2",
+        "0",
+        "15/2",
+        "5",
+        "35",
+        "0",
+        "15",
+        "-5/2",
+        "-35/2",
+        "0",
+        "-15/2"
+      ]
+    },
+    {
+      "name": "transpose-33",
+      "source": "classical fn f()->mat[1,3]{let a:mat[3,1]=mat(3,1,rat(-5,2),rat(-5,1),rat(5,2));return transpose(a);}",
+      "tag": 5,
+      "rows": 1,
+      "cols": 3,
+      "exact": [
+        "-5/2",
+        "-5",
+        "5/2"
+      ]
+    },
+    {
+      "name": "matmul-34",
+      "source": "classical fn f()->mat[3,2]{let a:mat[3,2]=mat(3,2,rat(-2,3),rat(-3,1),rat(-5,3),rat(1,1),rat(-1,1),rat(3,4));let b:mat[2,2]=mat(2,2,rat(-6,1),rat(7,3),rat(-1,3),rat(-5,3));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 2,
+      "exact": [
+        "5",
+        "31/9",
+        "29/3",
+        "-50/9",
+        "23/4",
+        "-43/12"
+      ]
+    },
+    {
+      "name": "transpose-34",
+      "source": "classical fn f()->mat[2,3]{let a:mat[3,2]=mat(3,2,rat(-2,3),rat(-3,1),rat(-5,3),rat(1,1),rat(-1,1),rat(3,4));return transpose(a);}",
+      "tag": 5,
+      "rows": 2,
+      "cols": 3,
+      "exact": [
+        "-2/3",
+        "-5/3",
+        "-1",
+        "-3",
+        "1",
+        "3/4"
+      ]
+    },
+    {
+      "name": "matmul-35",
+      "source": "classical fn f()->mat[4,2]{let a:mat[4,3]=mat(4,3,rat(0,1),rat(1,2),rat(1,2),rat(-2,1),rat(-1,4),rat(-3,4),rat(-1,1),rat(3,1),rat(0,1),rat(-1,4),rat(-4,3),rat(-4,1));let b:mat[3,2]=mat(3,2,rat(0,1),rat(0,1),rat(-3,2),rat(1,2),rat(-7,3),rat(1,1));return matmul(a,b);}",
+      "tag": 5,
+      "rows": 4,
+      "cols": 2,
+      "exact": [
+        "-23/12",
+        "3/4",
+        "17/8",
+        "-7/8",
+        "-9/2",
+        "3/2",
+        "34/3",
+        "-14/3"
+      ]
+    },
+    {
+      "name": "transpose-35",
+      "source": "classical fn f()->mat[3,4]{let a:mat[4,3]=mat(4,3,rat(0,1),rat(1,2),rat(1,2),rat(-2,1),rat(-1,4),rat(-3,4),rat(-1,1),rat(3,1),rat(0,1),rat(-1,4),rat(-4,3),rat(-4,1));return transpose(a);}",
+      "tag": 5,
+      "rows": 3,
+      "cols": 4,
+      "exact": [
+        "0",
+        "-2",
+        "-1",
+        "-1/4",
+        "1/2",
+        "-1/4",
+        "3",
+        "-4/3",
+        "1/2",
+        "-3/4",
+        "0",
+        "-4"
+      ]
+    }
+  ]
+}

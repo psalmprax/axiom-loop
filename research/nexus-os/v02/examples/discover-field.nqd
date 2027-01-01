@@ -1,0 +1,5 @@
+discover fn field_multiply(a: GF<4096>, b: GF<4096>) -> GF<4096> {
+  ensure result == a * b;
+  minimize { quantum_gates, ancilla_qubits, computational_cost }
+  certify exact;
+}

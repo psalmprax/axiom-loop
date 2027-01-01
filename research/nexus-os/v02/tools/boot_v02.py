@@ -35,6 +35,17 @@ def ppm(path, page="overview", *, require_hd=True):
     if page in ('overview','circuit','bell','phase') and (chart[(83,225,196)]<8 or chart[(185,169,255)]<1):raise RuntimeError(f'actual measurement bars/ideal markers missing: {page}')
     return {'width':width,'height':height,'page':page,'distinct_main_colors':len(hist),'distinct_sidebar_colors':len(sidebar),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
+def shell_ppm(path,page):
+    with path.open('rb') as f:
+        assert f.readline().strip()==b'P6';w,h=map(int,f.readline().split());assert f.readline().strip()==b'255';data=f.read()
+    assert w>=1600 and h>=900 and w*9==h*16 and len(data)==w*h*3
+    def px(x,y):
+        x=x*w//1920;y=y*h//1080;off=3*(y*w+x);return tuple(data[off:off+3])
+    assert px(3,10)==(17,29,47), (page,px(3,10))
+    hist=Counter(px(x,y) for y in range(60,980,7) for x in range(10,1910,7));dock=Counter(px(x,y) for y in range(1000,1066,2) for x in range(696,1224,3))
+    assert len(hist)>300 and len(dock)>30, (page,len(hist),len(dock))
+    return {'width':w,'height':h,'page':page,'distinct_main_colors':len(hist),'distinct_dock_colors':len(dock),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+
 class VM:
     def __init__(self,root,disk,state,firmware,vars_template,tag,out):
         self.out=out;self.tag=tag;self.serial=out/f'{tag}-serial.log';self.serial.unlink(missing_ok=True);self.stderr=(out/f'{tag}-stderr.log').open('wb');self.qmp=root/f'{tag}.sock';self.vars=root/f'{tag}-vars.fd';shutil.copyfile(vars_template,self.vars)
@@ -72,18 +83,25 @@ class VM:
         for c in line:
             self.key(mapping.get(c,c));time.sleep(.12)
         after=len(self.text());self.key('ret');return self.wait(marker,after=after)
-    def mouse(self,width,height,logical_x=100,logical_y=215):
-        # Move to the origin by saturation, then enter the overview button.
-        def move(dx,dy):
-            self.command('input-send-event',{'events':[{'type':'rel','data':{'axis':'x','value':dx}},{'type':'rel','data':{'axis':'y','value':dy}}]})
-            time.sleep(.06)
-        for _ in range(25):move(-100,-100)
+    def _move(self,dx,dy,pause=.08):
+        self.command('input-send-event',{'events':[{'type':'rel','data':{'axis':'x','value':dx}},{'type':'rel','data':{'axis':'y','value':dy}}]});time.sleep(pause)
+    def move_to(self,width,height,logical_x,logical_y):
+        for _ in range(25):self._move(-100,-100)
         vw=min(width,height*1920//1080);vh=min(height,width*1080//1920)
         dx=(width-vw)//2+logical_x*vw//1920;dy=(height-vh)//2+logical_y*vh//1080
         while dx or dy:
-            x=min(100,dx);y=min(100,dy);move(x,y);dx-=x;dy-=y
-        self.command('input-send-event',{'events':[{'type':'btn','data':{'down':True,'button':'left'}}]})
-        time.sleep(.1);self.command('input-send-event',{'events':[{'type':'btn','data':{'down':False,'button':'left'}}]})
+            x=min(100,dx);y=min(100,dy);self._move(x,y);dx-=x;dy-=y
+        time.sleep(.2)
+    def mouse_button(self,down):
+        self.command('input-send-event',{'events':[{'type':'btn','data':{'down':down,'button':'left'}}]});time.sleep(.12)
+    def mouse(self,width,height,logical_x=100,logical_y=215):
+        self.move_to(width,height,logical_x,logical_y);self.mouse_button(True);self.mouse_button(False)
+    def drag(self,width,height,x,y,dx,dy):
+        self.move_to(width,height,x,y);self.mouse_button(True)
+        dx=dx*width//1920;dy=dy*height//1080
+        while dx or dy:
+            vx=max(-40,min(40,dx));vy=max(-40,min(40,dy));self._move(vx,vy,.15);dx-=vx;dy-=vy
+        self.mouse_button(False)
     def close(self):
         if self.sock:self.stream.close();self.sock.close()
         self.proc.terminate()
@@ -153,7 +171,19 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         vm=VM(root,disk,state,firmware,vars_template,'boot1',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');positions=[text.index(m) for m in MARKERS];assert positions==sorted(positions)
-            result=jobs(text,reference);graphics=ppm(vm.shot('desktop-overview'));pages=[graphics]
+            result=jobs(text,reference);shell_pages=[shell_ppm(vm.shot('desktop-shell-home'),'shell-home')];width,height=shell_pages[0]['width'],shell_pages[0]['height']
+            def shell_click(x,y,marker):
+                after=len(vm.text());vm.mouse(width,height,x,y);seen=vm.wait(marker,after=after);time.sleep(.4);return seen[after:]
+            shell_click(730,1030,'NX02:SHELL_LAUNCHER_OPEN');shell_pages.append(shell_ppm(vm.shot('desktop-shell-launcher'),'shell-launcher'))
+            shell_click(1167,772,'NX02:SHELL_OPEN:5');shell_click(1082,1030,'NX02:SHELL_OPEN:4');shell_pages.append(shell_ppm(vm.shot('desktop-shell-overlap'),'shell-overlap'))
+            after=len(vm.text());vm.drag(width,height,800,159,50,-50);seen=vm.wait('NX02:SHELL_MOVED:4:',after=after)[after:];m=re.search(r'SHELL_MOVED:4:(\d+):(\d+)',seen);assert m;x,y=map(int,m.groups());assert x>570 and y<138 and 0<=x<=630 and 50<=y<=176,(x,y)
+            after=len(vm.text());vm.drag(width,height,x+1282,y+802,-90,-50);seen=vm.wait('NX02:SHELL_RESIZED:4:',after=after)[after:];m=re.search(r'SHELL_RESIZED:4:(\d+):(\d+)',seen);assert m;ww,hh=map(int,m.groups());assert 860<=ww<1290 and 620<=hh<810,(ww,hh)
+            shell_pages.append(shell_ppm(vm.shot('desktop-shell-resized'),'shell-resized'))
+            shell_click(x+ww-153+20,y+26,'NX02:SHELL_MINIMIZED:4');shell_click(1082,1030,'NX02:SHELL_OPEN:4')
+            shell_click(x+ww-153+47+20,y+26,'NX02:SHELL_MAXIMIZED:4');shell_pages.append(shell_ppm(vm.shot('desktop-shell-maximized'),'shell-maximized'))
+            shell_click(8+1904-153+47+20,54+26,'NX02:SHELL_RESTORED:4');shell_click(x+ww-153+94+20,y+26,'NX02:SHELL_CLOSED:4')
+            shell_click(230+1320-153+94+20,75+26,'NX02:SHELL_CLOSED:5')
+            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_FULLSCREEN',after=after);after=len(vm.text());vm.key('1');vm.wait('NX02:VIEW:0',after=after);time.sleep(.4);graphics=ppm(vm.shot('desktop-overview'));pages=[graphics]
             assert f"NX02:GOP:{graphics['width']}:{graphics['height']}" in text
             assert 'NX02:CHECKPOINT_SAVED:1:250000' in text and 'NX02:CHECKPOINT_FAILED' not in text, text
             assert 'NX02:RUST_QEC_TERMINAL_PASS:122956:268435456:1021:2432:2432' in text, text
@@ -174,14 +204,24 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             vm.terminal('ls','NX02:FILE_LIST:1')
             vm.terminal('create /bad/name','NX02:FILE_REFUSED:CREATE');vm.terminal('create /extra unwanted','NX02:COMMAND_REFUSED:ARITY')
             vm.terminal('example /sample.nq','NX02:FILE_OK:EXAMPLE')
+            vm.terminal('policy /policy.nqd','NX02:FILE_OK:DISCOVERY_EXAMPLE');vm.terminal('plan /policy.nqd /sample.nq','NX02:DISCOVERY_PLAN:32:3:7:1:7:3:HOST_REQUIRED');vm.terminal('delete /policy.nqd','NX02:FILE_OK:DELETE')
+            vm.terminal('field /field.nqd','NX02:FILE_OK:FIELD_EXAMPLE');vm.terminal('planfield /field.nqd','NX02:FIELD_PLAN:4096:4179:1:HOST_REQUIRED');vm.terminal('delete /field.nqd','NX02:FILE_OK:DELETE')
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts)
             assert app_marker in text[after:] and 'NX02:OPT_PROMOTED:7:3:2' in text[after:] and 'NX02:OPT_CHECKPOINT_SAVED' in text[after:]
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts)
             assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
             vm.terminal('create /invalid.nq','NX02:FILE_OK:CREATE');vm.terminal('write /invalid.nq not-a-circuit','NX02:FILE_OK:WRITE');vm.terminal('run /invalid.nq','NX02:SOURCE_REFUSED')
+            vm.terminal('write /invalid.nq classical invalid','NX02:FILE_OK:WRITE');vm.terminal('run /invalid.nq','NX02:CLASSICAL_REFUSED');vm.terminal('write /invalid.nq not-a-circuit','NX02:FILE_OK:WRITE')
+            vm.terminal('classical /matrix.nq','NX02:FILE_OK:CLASSICAL_EXAMPLE');after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1750,550);vm.wait('NX02:CLASSICAL_DONE:5:2:2:4:5/1:11/1:11/1:25/1',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-classical'),'classical'));vm.terminal('delete /matrix.nq','NX02:FILE_OK:DELETE')
             vm.terminal('ls','NX02:FILE_LIST:3');after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:];time.sleep(.6);pages.append(ppm(vm.shot('desktop-terminal-services'),'terminal-services'))
             capture('6','NX02:VIEW:5','files')
             after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);time.sleep(.6);pages.append(ppm(vm.shot('desktop-file-selected'),'file-selected'))
+            after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1560,550);vm.wait('NX02:EDITOR_OPEN',after=after);vm.key('end');time.sleep(.2);vm.key('minus');time.sleep(.15);vm.key('v');time.sleep(.15);vm.key('2');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:14:{fnv(NOTE+b"-v2")}')
+            after=len(vm.text());vm.key('6');vm.wait('NX02:VIEW:5',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],500,390);vm.wait('NX02:FILE_SELECTED:1',after=after);after=len(vm.text());vm.mouse(graphics['width'],graphics['height'],1560,550);vm.wait('NX02:EDITOR_OPEN',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-editor'),'editor'));vm.key('end');time.sleep(.2)
+            for _ in range(3):vm.key('backspace');time.sleep(.15)
+            after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
+
+            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_DESKTOP',after=after);after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);after=len(vm.text());vm.key('5');vm.wait('NX02:SHELL_OPEN:4',after=after);time.sleep(.5);shell_pages.append(shell_ppm(vm.shot('desktop-shell-files-terminal'),'shell-files-terminal'))
 
         finally:vm.close()
         # Corrupt the latest slot and prove that the older CRC-valid checkpoint recovers.
@@ -194,7 +234,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         vm=VM(root,disk,state,firmware,vars_template,'boot2',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');assert 'NX02:RECOVERED:1:250000' in text;again=jobs(text,reference);assert again==result
-            pages.append(ppm(vm.shot('desktop-recovered'),'recovered'))
+            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_FULLSCREEN',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-recovered'),'recovered'))
             after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
             vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
             vm.terminal('ls','NX02:FILE_LIST:3')
@@ -213,13 +253,13 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         vm=VM(root,disk,state,firmware,vars_template,'boot3',out)
         try:
             text=vm.wait('NX02:FRAMEBUFFER_DONE');assert 'NX02:RECOVERED:1:250000' in text;assert jobs(text,reference)==result
-            after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
+            after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_FULLSCREEN',after=after);after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
             vm.terminal('ls','NX02:FILE_LIST:1');vm.terminal('read /sample.nq',f'NX02:FILE_READ:{len(EXAMPLE)}:{fnv(EXAMPLE)}')
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
         finally:vm.close()
         final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:]==virgin[37*512:]
-        (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':4,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
-        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
+        (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'classical_matrix_exact':[5,11,11,25],'classical_shape':[2,2],'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':4,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
+        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
         (out/'native-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('disk',type=Path);p.add_argument('state',type=Path);p.add_argument('reference',type=Path);p.add_argument('out',type=Path);p.add_argument('--firmware',type=Path,default=Path('/usr/share/OVMF/OVMF_CODE_4M.fd'));p.add_argument('--vars',type=Path,default=Path('/usr/share/OVMF/OVMF_VARS_4M.fd'));a=p.parse_args();run(a.disk,a.state,a.reference,a.out,a.firmware,a.vars)

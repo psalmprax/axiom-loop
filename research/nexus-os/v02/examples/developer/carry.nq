@@ -1,0 +1,7 @@
+quantum fn reversible_carry()->bits[3] {
+  q=qubits[3]();
+  X(q[0]);
+  X(q[1]);
+  CCX(q[0],q[1],q[2]);
+  return measure(q);
+}

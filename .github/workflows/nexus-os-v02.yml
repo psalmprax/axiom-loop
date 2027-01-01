@@ -70,6 +70,7 @@ jobs:
           gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -DNX_HOST -I"$RUNNER_TEMP/nx02-build" research/nexus-os/v02/kernel/test_desktop.c research/nexus-os/v02/kernel/user.c "$RUNNER_TEMP/nx02-build/assets.o" -o "$RUNNER_TEMP/nx02-desktop-tests"
           "$RUNNER_TEMP/nx02-desktop-tests" "$RUNNER_TEMP/nx02-host-preflight" | tee "$RUNNER_TEMP/nx02-evidence/host-renderer-preflight.log"
           cp "$RUNNER_TEMP/nx02-host-preflight/fallback-1280x800.ppm" "$RUNNER_TEMP/nx02-evidence/host-renderer-fallback-1280x800.ppm"
+          cp "$RUNNER_TEMP/nx02-host-preflight/shell-fallback-1280x800.ppm" "$RUNNER_TEMP/nx02-evidence/shell-fallback-1280x800.ppm"
       - name: Rust freestanding sparse executor and linked-byte reference
         run: |
           rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/sparse.rs -o "$RUNNER_TEMP/sparse-tests"
@@ -88,7 +89,7 @@ jobs:
         run: |
           set -euo pipefail
           root=research/nexus-os/v02
-          rustc +1.85.1 --edition=2021 -O --test --cfg 'feature="compiler"' "$root/rust/services.rs" -o "$RUNNER_TEMP/nexus-service-tests"
+          rustc +1.85.1 --edition=2021 -O --test --cfg 'feature="compiler"' --cfg 'feature="classical"' --cfg 'feature="discovery"' "$root/rust/services.rs" -o "$RUNNER_TEMP/nexus-service-tests"
           "$RUNNER_TEMP/nexus-service-tests"
           rustc +1.85.1 --edition=2021 -O --test "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-tests"
           "$RUNNER_TEMP/nexus-fs-tests" --nocapture
@@ -175,7 +176,7 @@ jobs:
           python-version: '3.12'
       - name: Host dependencies and pinned Rust toolchain
         run: |
-          python -m pip install -r research/nexus-qec/r9/requirements.txt
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
           rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
           mkdir -p "$RUNNER_TEMP/nx02-evidence"
       - name: Host TCP and resume verification (not guest transport)
@@ -209,6 +210,33 @@ jobs:
           python "$root/tools/optimizer_fleet.py" "${args[@]}" --anchor "$anchor" > "$RUNNER_TEMP/nx02-evidence/fleet-resume.json"
           python "$root/tools/test_optimizer_fleet.py" "${args[@]}" > "$RUNNER_TEMP/nx02-evidence/fleet-hostile.json"
           cp "$work/fleet-receipt.json" "$RUNNER_TEMP/nx02-evidence/optimizer-fleet-receipt.json"
+      - name: Native classical, objective and host developer proof replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nql-proof"; mkdir -p "$b"
+          rust=(rustc +1.85.1 --edition=2021)
+          freestanding=(--target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes)
+          "${rust[@]}" --test -O "$root/rust/classical_harness.rs" -o "$b/classical-tests"; "$b/classical-tests"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/classical_harness.rs" -o "$b/classical.a"
+          gcc -O2 -Wall -Wextra -Werror -no-pie "$root/tools/classical_driver.c" "$b/classical.a" -o "$b/classical-driver"
+          python "$root/tools/classical_reference.py" "$b/classical-driver" "$RUNNER_TEMP/nx02-evidence/classical-reference.json"
+          "${rust[@]}" --test -O "$root/rust/discover_harness.rs" -o "$b/objective-tests"; "$b/objective-tests"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/discover_harness.rs" -o "$b/libnexus_discover.so"
+          "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$root/rust/objective_field.rs" -o "$b/objective-field"
+          "${rust[@]}" --test -O "$root/rust/objective_field.rs" -o "$b/objective-field-tests"; "$b/objective-field-tests"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          export NEXUS_DISCOVER_LIBRARY="$b/libnexus_discover.so" NEXUS_FIELD_REPO="$PWD" NEXUS_FIELD_BINARY="$b/objective-field" NEXUS_FRESH_RECEIPT="$RUNNER_TEMP/nx02-evidence/objective-fresh-receipt.json"
+          python -m pytest -q tests/test_nexusq_objective.py | tee "$RUNNER_TEMP/nx02-evidence/objective-tests.log"
+          NEXUS_OBJECTIVE_REPO="$PWD" NEXUS_OBJECTIVE_BINARY="$b/objective-field" python "$root/tools/test_objective_field_synthesis.py"
+          python "$root/tools/objective_field_synthesis.py" --repo-root . --binary "$b/objective-field" --checkpoint "$b/field-checkpoint.json" --trials 100000 --rounds 3 --receipt "$RUNNER_TEMP/nx02-evidence/field-first.json"
+          python "$root/tools/objective_field_synthesis.py" --repo-root . --binary "$b/objective-field" --checkpoint "$b/field-checkpoint.json" --trials 100000 --rounds 2 --receipt "$RUNNER_TEMP/nx02-evidence/field-final.json"
+          python -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c["generation"]==5 and c["best_cost"]["ccx"]==42 and c["best_cost"]["quantum_gates"]==392 and c["verification"]["boolean_anf_exact"]' "$RUNNER_TEMP/nx02-evidence/field-final.json"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/compiler_harness.rs" -o "$b/compiler.a"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/sparse.rs" -o "$b/sparse.a"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/compiler_driver.c" "$b/compiler.a" -o "$b/compiler-driver"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/developer_sparse_driver.c" "$b/sparse.a" -o "$b/sparse-driver"
+          python "$root/tools/test_developer_workspace.py" . axiom_loop/nexusq/developer_workspace.py "$b/compiler-driver" "$b/sparse-driver" "$RUNNER_TEMP/nx02-evidence/developer-workspace.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
