@@ -12,6 +12,10 @@ R10 immutable baseline is PR15 commit `173ac78f1590acbb66bc2d7b82ee119932e777f4`
 
 * Native dynamic NQL exact bounded joint measurement-record distribution (4 qubits / 4 mid-circuit measurements / 128 operations), `dynamic-example`, `dynamiceval`, `v3dynamiceval`, and `run FILE` dispatch. Real logical conditional X/Z/CX feedback, no physical feed-forward latency or arbitrary runtime execution; see DYNAMIC_QUANTUM.md.
 
+## ATA transient failure correction
+
+The first dynamic-linked hosted native-main run actually reached all native quantum preset completions but failed disk format at `flush-complete`, and subsequent queue mount failed at `select-idle`. This is not a passed boot. The corrective driver extends bounded phase polling, tolerates transient missing status, distinguishes stale previous-command ERR only at idle from strict data/completion ERR/DF refusal, verifies nonbusy/non-DRQ before selection and retries only idempotent FLUSH CACHE on the already selected slave. No uncertain sector write is reissued by this change; native COW metadata, exact readback, storage capability ranges and journal checks remain intact. Exhaustive phase classifier and actual final cold boots required.
+
 ## Verification
 
 Separate host exact-model tests, unchanged historical/native R10 regressions, and actual QEMU focused boot jobs are required before promotion; generated screenshots must originate from the native guest. Hosted acceptance is not equivalent to actual VMware hypervisor execution, device or hardware fault validation. New host receipts retain original baselines and source pins. Preserved original physical QEC benchmark and decoder evidence; native circuit model does not replace them.
