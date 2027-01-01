@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "tag": "primary",
+  "qubits": 100000,
+  "seed": 202612311541,
+  "used_wires": 100000,
+  "blocks": 1171,
+  "family_histogram": {
+    "low-rank": 816,
+    "rank-one": 227,
+    "full-rank": 128
+  },
+  "rank_histogram": {
+    "1": 227,
+    "3": 237,
+    "5": 5,
+    "6": 17,
+    "7": 368,
+    "8": 14,
+    "9": 26,
+    "10": 30,
+    "11": 12,
+    "12": 16,
+    "13": 14,
+    "14": 15,
+    "15": 18,
+    "16": 6,
+    "17": 15,
+    "18": 14,
+    "19": 13,
+    "20": 9,
+    "21": 4,
+    "22": 2,
+    "23": 7,
+    "24": 8,
+    "25": 4,
+    "26": 1,
+    "27": 2,
+    "28": 4,
+    "29": 5,
+    "30": 1,
+    "31": 5,
+    "32": 3,
+    "34": 1,
+    "35": 2,
+    "36": 3,
+    "37": 6,
+    "38": 2,
+    "39": 2,
+    "40": 2,
+    "41": 2,
+    "42": 7,
+    "43": 2,
+    "45": 5,
+    "46": 1,
+    "47": 3,
+    "48": 1,
+    "49": 3,
+    "50": 2,
+    "51": 1,
+    "53": 2,
+    "54": 3,
+    "55": 2,
+    "56": 2,
+    "58": 3,
+    "59": 3,
+    "60": 2,
+    "61": 1,
+    "62": 4,
+    "63": 2
+  },
+  "exact_classical_reversible_Toffoli_lower_bound": 10786,
+  "lower_bound_scope": "measurement-free X/CX/SWAP/CCX Boolean permutation implementations (any arbitrary dirty intermediate and clean extra scratch), no arbitrary quantum or measurement-based lower bound",
+  "source_T": 1268458,
+  "strong_T": 42184,
+  "candidate_T": 10786,
+  "source_operations": 1268458,
+  "strong_operations": 2494732,
+  "candidate_operations": 583784,
+  "compiler_time_ns": 7423716047,
+  "symbolic_output_identities": 100228,
+  "actual_dirty_basis_lanes_each": 128,
+  "actual_wire_bit_comparisons_each": 12800000,
+  "omitted_gate_controls_rejected": 64,
+  "analytical_basis_states_covered": "2^100000",
+  "artifacts": {
+    "source": {
+      "path": "primary-source.json.gz",
+      "sha256_canonical": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+      "compressed_bytes": 5609939,
+      "gate_count": 1268458,
+      "counts": {
+        "CCX": 1268458
+      },
+      "used_wires": 100000
+    },
+    "strong": {
+      "path": "primary-strong.json.gz",
+      "sha256_canonical": "9093add2511962b11594b10a597c90da9d37339edd4f9f2efc9a0f32a8bee409",
+      "compressed_bytes": 2493759,
+      "gate_count": 2494732,
+      "counts": {
+        "CCX": 42184,
+        "CX": 2452548
+      },
+      "used_wires": 100000
+    },
+    "optimized": {
+      "path": "primary-optimized.json.gz",
+      "sha256_canonical": "bf3606c826fad5bb45b897eae87e57934a7f06f1e04a341868314183197c5442",
+      "compressed_bytes": 1757615,
+      "gate_count": 583784,
+      "counts": {
+        "CCX": 10786,
+        "CX": 572998
+      },
+      "used_wires": 100000
+    }
+  },
+  "literal_replay": [
+    {
+      "seed": 202593939436,
+      "shots": 64,
+      "nonzero_input_planes": 100000,
+      "changed_output_planes": 49213,
+      "output_sha256": "bf3b18c28caf356ddecab8733a730f2eaf9ac8354b6496c3d5eacebb07dfeab7",
+      "conventional": {
+        "actual_literal_gates": 1268458,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 418842184
+      },
+      "strong": {
+        "actual_literal_gates": 2494732,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 295161067
+      },
+      "optimized": {
+        "actual_literal_gates": 583784,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 94743206
+      }
+    },
+    {
+      "seed": 202633581688,
+      "shots": 64,
+      "nonzero_input_planes": 100000,
+      "changed_output_planes": 49213,
+      "output_sha256": "8ca267d1767d852e70ab9b3d1ae05f06b582b42238d8f74a509a4c685a94262d",
+      "conventional": {
+        "actual_literal_gates": 1268458,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 407163075
+      },
+      "strong": {
+        "actual_literal_gates": 2494732,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 293762955
+      },
+      "optimized": {
+        "actual_literal_gates": 583784,
+        "basis_lanes": 64,
+        "wire_bit_comparisons": 6400000,
+        "time_ns": 92011787
+      }
+    }
+  ],
+  "semantic_note": "exact equality of Boolean basis permutations lifts linearly to equality on arbitrary amplitudes, but bitplane runtime itself is computational basis only"
+}

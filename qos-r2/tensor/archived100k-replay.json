@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "transcripts": [
+    {
+      "baseline_match": true,
+      "measurement_metrics": {
+        "conditional_deterministic": 0,
+        "conditional_nonuniform": 0,
+        "conditional_probabilities": 100000,
+        "random_bits": 100000
+      },
+      "measurement_seconds": 1.189526,
+      "measurement_sha256": "7ef20daab688c629368fbe9de9c1403add9ebd193b798c680ec89955e1154f66",
+      "mode": "none",
+      "seed": 20261231154230,
+      "width": 100000
+    },
+    {
+      "baseline_match": true,
+      "measurement_metrics": {
+        "conditional_deterministic": 0,
+        "conditional_nonuniform": 1,
+        "conditional_probabilities": 100000,
+        "random_bits": 100000
+      },
+      "measurement_seconds": 1.212445,
+      "measurement_sha256": "02aec031a3a2632d6d354035a3fb92b93fcd09421a5e04a8b090f948a590bdd5",
+      "mode": "single",
+      "seed": 20261231154231,
+      "width": 100000
+    }
+  ]
+}

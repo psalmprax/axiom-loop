@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "scope": "actual 100k-wire block-partitioned measurement-free reversible basis permutation; exact quadratic ANF equality implies same coherent permutation unitary; no global connected-circuit or arbitrary universal optimality claim",
+  "block_partition": {
+    "block_count": 1159,
+    "rank_sum": 12142,
+    "matrix_quadratic_terms": 1202942,
+    "largest_block": 127,
+    "all_wires_partitioned": true
+  },
+  "restricted_lower_bound": "rank sum is also lower bound for any measurement-free X/CX/SWAP/CCX implementation of these exact Boolean outputs: affine gates preserve span of nonlinear quotient classes, each CCX adds at most one class, disjoint block monomials independent; not unrestricted quantum lower bound",
+  "rows": [
+    {
+      "name": "source",
+      "circuit_sha256": "41783a7a83d94258ddd3267668ac60103811998ee342461d030d8b18ea9d6078",
+      "resources": {
+        "width": 100000,
+        "gate_count": 1202942,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 127,
+        "connected_components": 1159,
+        "multiwire_gates": 1202942,
+        "static_toffoli_like": 1202942,
+        "static_ccx": 1202942,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CCX": 1202942
+        }
+      },
+      "all_100000_anf_outputs_equal": true,
+      "max_intermediate_terms": 81,
+      "max_degree": 2,
+      "proof_ms": 3367,
+      "dirty_basis_controls": [
+        {
+          "seed": 20261231022,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "b8732c6d1b46cf91eae2dbfbd16424aa79520047818ac0ef75a0b1f2e1db3a86"
+        },
+        {
+          "seed": 20261231077,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "1560ba3cb71ba8bf160d596291301886fc2909870e7297f86f707ec00992a1ef"
+        }
+      ]
+    },
+    {
+      "name": "optimized",
+      "circuit_sha256": "2ce5c87ec135c3ccb1ef6735c27a72b9bfefab5dcb8e5f63ed2c7c2c3dfbe7f1",
+      "resources": {
+        "width": 100000,
+        "gate_count": 691396,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 127,
+        "connected_components": 1159,
+        "multiwire_gates": 691396,
+        "static_toffoli_like": 12142,
+        "static_ccx": 12142,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CCX": 12142,
+          "CX": 679254
+        }
+      },
+      "all_100000_anf_outputs_equal": true,
+      "max_intermediate_terms": 81,
+      "max_degree": 2,
+      "proof_ms": 1797,
+      "dirty_basis_controls": [
+        {
+          "seed": 20261231022,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "b8732c6d1b46cf91eae2dbfbd16424aa79520047818ac0ef75a0b1f2e1db3a86"
+        },
+        {
+          "seed": 20261231077,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "1560ba3cb71ba8bf160d596291301886fc2909870e7297f86f707ec00992a1ef"
+        }
+      ]
+    },
+    {
+      "name": "strong",
+      "circuit_sha256": "3fe789c574164ce0e6540844bc91a900fd9cfaaf289cd07a5f53785ba20dc48d",
+      "resources": {
+        "width": 100000,
+        "gate_count": 2363822,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 127,
+        "connected_components": 1159,
+        "multiwire_gates": 2363822,
+        "static_toffoli_like": 42062,
+        "static_ccx": 42062,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CCX": 42062,
+          "CX": 2321760
+        }
+      },
+      "all_100000_anf_outputs_equal": true,
+      "max_intermediate_terms": 81,
+      "max_degree": 2,
+      "proof_ms": 4602,
+      "dirty_basis_controls": [
+        {
+          "seed": 20261231022,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "b8732c6d1b46cf91eae2dbfbd16424aa79520047818ac0ef75a0b1f2e1db3a86"
+        },
+        {
+          "seed": 20261231077,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "1560ba3cb71ba8bf160d596291301886fc2909870e7297f86f707ec00992a1ef"
+        }
+      ]
+    },
+    {
+      "name": "v2-optimized",
+      "circuit_sha256": "c1072cc9ef72c4907b1c5c94a5aab7c9c467db18a191e6c98271170db729914e",
+      "resources": {
+        "width": 100000,
+        "gate_count": 543704,
+        "touched_wires": 100000,
+        "interacted_wires": 100000,
+        "largest_connected_component": 127,
+        "connected_components": 1159,
+        "multiwire_gates": 543704,
+        "static_toffoli_like": 12142,
+        "static_ccx": 12142,
+        "static_ccz": 0,
+        "static_cswap": 0,
+        "static_t_rotations": 0,
+        "gate_histogram": {
+          "CCX": 12142,
+          "CX": 531562
+        }
+      },
+      "all_100000_anf_outputs_equal": true,
+      "max_intermediate_terms": 81,
+      "max_degree": 2,
+      "proof_ms": 1571,
+      "dirty_basis_controls": [
+        {
+          "seed": 20261231022,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "b8732c6d1b46cf91eae2dbfbd16424aa79520047818ac0ef75a0b1f2e1db3a86"
+        },
+        {
+          "seed": 20261231077,
+          "lanes": 64,
+          "all_wires_equal": true,
+          "digest": "1560ba3cb71ba8bf160d596291301886fc2909870e7297f86f707ec00992a1ef"
+        }
+      ]
+    }
+  ]
+}

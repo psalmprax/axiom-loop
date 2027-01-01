@@ -1,0 +1,11 @@
+#include<bits/stdc++.h>
+#include<sys/mman.h>
+#include<sys/stat.h>
+#include<fcntl.h>
+#include<unistd.h>
+using namespace std; using U=uint32_t;using I=uint64_t;U r4(const unsigned char*p){U x;memcpy(&x,p,4);return x;}I r8(const unsigned char*p){I x;memcpy(&x,p,8);return x;}
+int main(int argc,char**argv){int fd=open(argv[1],O_RDONLY);struct stat st{};assert(!fstat(fd,&st));size_t size=st.st_size;auto p=(const unsigned char*)mmap(nullptr,size,PROT_READ,MAP_PRIVATE,fd,0);I pos=104;for(U i=0;i<r4(p+28);i++)pos+=16+r8(p+pos+8); array<const unsigned char*,12> sec{};array<I,12> len{},ix{};while(pos<size){I k=r8(p+pos),n=r8(p+pos+8);pos+=16;assert(k<=11);sec[k]=p+pos;len[k]=n;pos+=n;}auto next=[&](int k){assert(ix[k]+4<=len[k]);U v=r4(sec[k]+ix[k]);ix[k]+=4;return v;};I start=stoull(argv[2]),mid=stoull(argv[3]),stop=stoull(argv[4]);vector<bool> def(106028);vector<vector<U>> scope(1);I reads=0,writes=0,ops=0,branches=0,conditional_writes=0;U maxbit=0;auto read=[&](U b,I t){if(b>=106028||!def[b]){cerr<<"illegal or uninitialized read bit "<<b<<" at "<<t<<"\n";exit(2);}reads++;maxbit=max(maxbit,b);};auto report=[&](I t){cout<<"cut "<<t<<" ops "<<ops<<" reads "<<reads<<" writes "<<writes<<" branch scopes "<<branches<<" conditional writes "<<conditional_writes<<" max bit "<<maxbit<<"\n";};
+ for(I t=0;t<=stop;t++){if(t==start||t==mid||t==stop){assert(scope.size()==1);if(t!=start)report(t);fill(def.begin(),def.end(),false);fill(def.begin(),def.begin()+49140,true);scope[0].clear();reads=writes=ops=branches=conditional_writes=0;maxbit=0;}if(t==stop)break;
+ U g=sec[1][t],arity=(g%64)/16;array<U,3>a{};if(arity==1)a[0]=next(7);else if(arity==2){a[0]=next(5);a[1]=next(6);}else if(arity==3){a[0]=next(2);a[1]=next(3);a[2]=next(4);}U b=0,c=0;if(g&64)b=next(8);if(g&128)c=next(9);if(t<start)continue;ops++;
+ if(g&128)read(c,t);if(g==129){branches++;scope.emplace_back();continue;}if(g==1){assert(scope.size()>1);for(U b:scope.back())def[b]=false;scope.pop_back();continue;}if(g==144){assert(a[0]<840);continue;}int base=g&127;assert(base>=64&&base<=66);assert(b<106028);writes++;maxbit=max(maxbit,b);if(base==66)read(b,t);else if(!(g&128)&&!def[b]){def[b]=true;scope.back().push_back(b);}else if(g&128){conditional_writes++;} }
+}

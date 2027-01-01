@@ -1,0 +1,7 @@
+quantum fn phase_interference()->bits[1] {
+  q=qubits[1]();
+  H(q[0]);
+  T(q[0]);
+  H(q[0]);
+  return measure(q);
+}

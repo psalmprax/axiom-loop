@@ -5,13 +5,19 @@ on:
     paths:
       - 'research/nexus-os/v02/**'
       - '.github/workflows/nexus-os-v02.yml'
+  pull_request:
+    paths:
+      - 'axiom_loop/nexusq/**'
+      - 'axiom_loop/vqc/**'
+      - 'research/nexus-os/**'
+      - '.github/workflows/nexus-os-v02.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   native-desktop:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -39,28 +45,67 @@ jobs:
           python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+          rustc +1.85.1 --version
       - name: Independent native mathematical reference
         run: |
           mkdir -p "$RUNNER_TEMP/nx02-evidence"
           export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
           python research/nexus-os/v02/tools/host_reference.py "$RUNNER_TEMP/nx02-evidence/host-reference.json"
+      - name: Verify native checkpoint semantic replay and negative controls
+        run: |
+          gcc -std=c17 -O2 -Wall -Wextra -Werror research/nexus-os/v02/kernel/test_journal.c -o "$RUNNER_TEMP/nexus-journal-tests"
+          "$RUNNER_TEMP/nexus-journal-tests"
       - name: Reproducible image and independent disk checks
         run: |
-          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-build" PYTHON=python
-          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-rebuild" PYTHON=python
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-build" PYTHON=python RUSTC="rustc +1.85.1"
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-rebuild" PYTHON=python RUSTC="rustc +1.85.1"
           cmp "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-rebuild/BOOTX64.EFI"
           python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
           qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
+      - name: Native compositor host QA and fallback viewport
+        run: |
+          mkdir -p "$RUNNER_TEMP/nx02-host-preflight"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -DNX_HOST -I"$RUNNER_TEMP/nx02-build" research/nexus-os/v02/kernel/test_desktop.c research/nexus-os/v02/kernel/user.c "$RUNNER_TEMP/nx02-build/assets.o" -o "$RUNNER_TEMP/nx02-desktop-tests"
+          "$RUNNER_TEMP/nx02-desktop-tests" "$RUNNER_TEMP/nx02-host-preflight" | tee "$RUNNER_TEMP/nx02-evidence/host-renderer-preflight.log"
+          cp "$RUNNER_TEMP/nx02-host-preflight/fallback-1280x800.ppm" "$RUNNER_TEMP/nx02-evidence/host-renderer-fallback-1280x800.ppm"
+          cp "$RUNNER_TEMP/nx02-host-preflight/shell-fallback-1280x800.ppm" "$RUNNER_TEMP/nx02-evidence/shell-fallback-1280x800.ppm"
+      - name: Rust freestanding sparse executor and linked-byte reference
+        run: |
+          rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/sparse.rs -o "$RUNNER_TEMP/sparse-tests"
+          "$RUNNER_TEMP/sparse-tests"
+          python research/nexus-os/v02/tools/sparse_reference.py "$RUNNER_TEMP/nx02-build/user.elf" "$RUNNER_TEMP/nx02-build/user.bin" "$RUNNER_TEMP/nx02-evidence/sparse-reference.json"
       - name: Rust bounded worker and independent stream validation
         run: |
-          rustc --version
-          rustc --edition=2021 -O --test research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream-tests"
+          rustc +1.85.1 --version
+          rustc +1.85.1 --edition=2021 -O --test research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream-tests"
           "$RUNNER_TEMP/nexus-stream-tests"
-          rustc --edition=2021 -O research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream"
+          rustc +1.85.1 --edition=2021 -O research/nexus-os/v02/rust/stream.rs -o "$RUNNER_TEMP/nexus-stream"
           "$RUNNER_TEMP/nexus-stream" coordinate 250000 4 > "$RUNNER_TEMP/nx02-evidence/rust-10m.json"
           "$RUNNER_TEMP/nexus-stream" coordinate 25000000 4 > "$RUNNER_TEMP/nx02-evidence/rust-1b.json"
           python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); r=json.loads((p/"rust-10m.json").read_text()); x=json.loads((p/"host-reference.json").read_text())["examples"][0]; assert [r["zero"],r["one"]]==x["counts"] and int(r["serial_fnv64"])==x["fnv64"]' "$RUNNER_TEMP/nx02-evidence"
+      - name: Independent Rust filesystem, kernel service, compiler and QEC tests
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O --test --cfg 'feature="compiler"' --cfg 'feature="classical"' --cfg 'feature="discovery"' "$root/rust/services.rs" -o "$RUNNER_TEMP/nexus-service-tests"
+          "$RUNNER_TEMP/nexus-service-tests"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function "$root/tests/input_probe.c" -o "$RUNNER_TEMP/nexus-input-tests"
+          "$RUNNER_TEMP/nexus-input-tests"
+          rustc +1.85.1 --edition=2021 -O --test "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-tests"
+          "$RUNNER_TEMP/nexus-fs-tests" --nocapture
+          rustc +1.85.1 --edition=2021 --crate-type staticlib -C opt-level=3 -C overflow-checks=yes "$root/rust/filesystem.rs" -o "$RUNNER_TEMP/nexus-fs-host.a"
+          gcc -O2 -Wall -Wextra -Werror -Wno-misleading-indentation "$root/tests/filesystem_host.c" "$RUNNER_TEMP/nexus-fs-host.a" -lpthread -ldl -lm -o "$RUNNER_TEMP/nexus-fs-host"
+          python "$root/tools/filesystem_reference.py" "$RUNNER_TEMP/nexus-fs-host" --output "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
+          rustc +1.85.1 --edition=2021 --target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=small -C relocation-model=pic -C no-redzone=yes -C overflow-checks=yes "$root/rust/compiler_harness.rs" -o "$RUNNER_TEMP/compiler.a"
+          gcc -O2 -Wall -Wextra -Werror -no-pie "$root/tools/compiler_driver.c" "$RUNNER_TEMP/compiler.a" -o "$RUNNER_TEMP/compiler-driver"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python "$root/tools/compiler_reference.py" "$RUNNER_TEMP/compiler-driver" "$PWD" "$PWD/companions/axiom-gtc" "$RUNNER_TEMP/nx02-build/user.elf" "$RUNNER_TEMP/nx02-build/user.bin" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json"
+          python -c 'import json,sys,hashlib; from pathlib import Path; old,new,driver,user=map(Path,sys.argv[1:]); a=json.loads(old.read_bytes()); b=json.loads(new.read_bytes()); assert b.pop("native_sparse_image_sha256")==hashlib.sha256(user.read_bytes()).hexdigest(); assert b.pop("compiler_driver_sha256")==hashlib.sha256(driver.read_bytes()).hexdigest(); a.pop("native_sparse_image_sha256"); a.pop("compiler_driver_sha256"); assert a==b' "$root/evidence/compiler-reference.json" "$RUNNER_TEMP/nx02-evidence/compiler-reference.json" "$RUNNER_TEMP/compiler-driver" "$RUNNER_TEMP/nx02-build/user.bin"
+          python -c 'import json,sys; from pathlib import Path; norm=lambda x:{k:norm(v) for k,v in x.items() if k!="seconds"} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(json.loads(Path(sys.argv[1]).read_bytes()))==norm(json.loads(Path(sys.argv[2]).read_bytes()))' "$root/evidence/filesystem-reference.json" "$RUNNER_TEMP/nx02-evidence/filesystem-reference.json"
+          rustc +1.85.1 --edition=2021 -O --test "$root/rust/qec.rs" -o "$RUNNER_TEMP/nexus-qec-tests"
+          "$RUNNER_TEMP/nexus-qec-tests"
       - name: Actual native boot, isolation, graphics, input and cold recovery
         run: |
           python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
@@ -106,3 +151,108 @@ jobs:
           gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/hybrid_native.c -o "$RUNNER_TEMP/vqc_hybrid_native.so"
           export VQC_NATIVE="$RUNNER_TEMP/vqc_native.so" VQC_FACTOR_NATIVE="$RUNNER_TEMP/vqc_factor_native.so" VQC_HYBRID_NATIVE="$RUNNER_TEMP/vqc_hybrid_native.so"
           python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py
+  host-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 592f0d201cd85c4242fdec9afab0e28d6fcc46de
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Host dependencies and pinned Rust toolchain
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
+          mkdir -p "$RUNNER_TEMP/nx02-evidence"
+      - name: Host TCP and resume verification (not guest transport)
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O -D warnings "$root/rust/nexus_distributed.rs" -o "$RUNNER_TEMP/nexus-distributed"
+          rustc +1.85.1 --edition=2021 -O -D warnings "$root/rust/stream.rs" -o "$RUNNER_TEMP/incumbent-stream"
+          python "$root/tools/test_nexus_distributed.py" "$RUNNER_TEMP/nexus-distributed" "$RUNNER_TEMP/nx02-evidence/network-receipt.json"
+          python "$root/tools/test_nexus_ghz_network.py" "$RUNNER_TEMP/nexus-distributed" "$RUNNER_TEMP/incumbent-stream" "$RUNNER_TEMP/nx02-evidence/ghz-network-receipt.json"
+      - name: Independent exact QEC physical-location subset replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          rustc +1.85.1 --edition=2021 -O --crate-type cdylib "$root/rust/qec.rs" -o "$RUNNER_TEMP/libqec.so"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          echo "c757d4db2963b5e5a75ba5609b4f4b9482765060a064e4f4430861dcebf57bef  companions/science/apedp_dyn/nexus_qwp_r14.py" | sha256sum -c -
+          python "$root/tools/qec_reference.py" --library "$RUNNER_TEMP/libqec.so" --source-root research/nexus-qec/r14/binaries --loop-source "$PWD" --apedp-source "$PWD/companions/science" --seed 2027010137 --exclude-receipt "$root/evidence/qec-reference-v1.json" --exclude-receipt "$root/evidence/qec-reference-holdout.json" --exclude-receipt "$root/evidence/qec-reference-v2-strict-fresh.json" --out "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
+          python -c 'import json,sys; from pathlib import Path; a,b=map(lambda p:json.loads(Path(p).read_bytes()),sys.argv[1:]); norm=lambda x:{k:norm(v) for k,v in x.items() if k not in ("timing","library_sha256")} if isinstance(x,dict) else [norm(y) for y in x] if isinstance(x,list) else x; assert norm(a)==norm(b)' "$root/evidence/qec-final-holdout.json" "$RUNNER_TEMP/nx02-evidence/qec-final-holdout.json"
+      - name: Execute bounded optimizer fleet and verify anchored restart
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          work="$RUNNER_TEMP/nexus-optimizer"
+          rustc_path=$(rustup which --toolchain 1.85.1 rustc)
+          args=(--work "$work" --v02 "$root" --loop "$PWD" --gtc "$PWD/companions/axiom-gtc" --rustc "$rustc_path")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --max-jobs 2 > "$RUNNER_TEMP/nx02-evidence/fleet-first.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-first.json")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --anchor "$anchor" > "$RUNNER_TEMP/nx02-evidence/fleet-second.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-second.json")
+          python "$root/tools/optimizer_fleet.py" "${args[@]}" --anchor "$anchor" > "$RUNNER_TEMP/nx02-evidence/fleet-resume.json"
+          python "$root/tools/test_optimizer_fleet.py" "${args[@]}" > "$RUNNER_TEMP/nx02-evidence/fleet-hostile.json"
+          cp "$work/fleet-receipt.json" "$RUNNER_TEMP/nx02-evidence/optimizer-fleet-receipt.json"
+      - name: Native classical, objective and host developer proof replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          b="$RUNNER_TEMP/nql-proof"; mkdir -p "$b"
+          rust=(rustc +1.85.1 --edition=2021)
+          freestanding=(--target x86_64-unknown-none --crate-type staticlib -C opt-level=s -C panic=abort -C code-model=large -C relocation-model=static -C no-redzone=yes -C overflow-checks=yes)
+          "${rust[@]}" --test -O "$root/rust/classical_harness.rs" -o "$b/classical-tests"; "$b/classical-tests"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/classical_harness.rs" -o "$b/classical.a"
+          gcc -O2 -Wall -Wextra -Werror -no-pie "$root/tools/classical_driver.c" "$b/classical.a" -o "$b/classical-driver"
+          python "$root/tools/classical_reference.py" "$b/classical-driver" "$RUNNER_TEMP/nx02-evidence/classical-reference.json"
+          "${rust[@]}" --test -O "$root/rust/discover_harness.rs" -o "$b/objective-tests"; "$b/objective-tests"
+          "${rust[@]}" --crate-type cdylib -C opt-level=3 -C overflow-checks=yes "$root/rust/discover_harness.rs" -o "$b/libnexus_discover.so"
+          gcc -std=c17 -g -O1 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fsanitize=address,undefined -no-pie "$root/tests/editor_plan_probe.c" -L"$b" -Wl,-rpath,"$b" -lnexus_discover -o "$b/editor-plan-probe"
+          ASAN_OPTIONS=detect_leaks=0 "$b/editor-plan-probe" | tee "$RUNNER_TEMP/nx02-evidence/editor-plan-probe.log"
+          "${rust[@]}" -D warnings -C opt-level=3 -C overflow-checks=yes "$root/rust/objective_field.rs" -o "$b/objective-field"
+          "${rust[@]}" --test -O "$root/rust/objective_field.rs" -o "$b/objective-field-tests"; "$b/objective-field-tests"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          export NEXUS_DISCOVER_LIBRARY="$b/libnexus_discover.so" NEXUS_FIELD_REPO="$PWD" NEXUS_FIELD_BINARY="$b/objective-field" NEXUS_FRESH_RECEIPT="$RUNNER_TEMP/nx02-evidence/objective-fresh-receipt.json"
+          python -m pytest -q tests/test_nexusq_objective.py | tee "$RUNNER_TEMP/nx02-evidence/objective-tests.log"
+          NEXUS_OBJECTIVE_REPO="$PWD" NEXUS_OBJECTIVE_BINARY="$b/objective-field" python "$root/tools/test_objective_field_synthesis.py"
+          python "$root/tools/objective_field_synthesis.py" --repo-root . --binary "$b/objective-field" --checkpoint "$b/field-checkpoint.json" --trials 100000 --rounds 3 --receipt "$RUNNER_TEMP/nx02-evidence/field-first.json"
+          python "$root/tools/objective_field_synthesis.py" --repo-root . --binary "$b/objective-field" --checkpoint "$b/field-checkpoint.json" --trials 100000 --rounds 2 --receipt "$RUNNER_TEMP/nx02-evidence/field-final.json"
+          python -c 'import json,sys; c=json.load(open(sys.argv[1])); assert c["generation"]==5 and c["best_cost"]["ccx"]==42 and c["best_cost"]["quantum_gates"]==392 and c["verification"]["boolean_anf_exact"]' "$RUNNER_TEMP/nx02-evidence/field-final.json"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/compiler_harness.rs" -o "$b/compiler.a"
+          "${rust[@]}" "${freestanding[@]}" "$root/rust/sparse.rs" -o "$b/sparse.a"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/compiler_driver.c" "$b/compiler.a" -o "$b/compiler-driver"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/developer_sparse_driver.c" "$b/sparse.a" -o "$b/sparse-driver"
+          python "$root/tools/test_developer_workspace.py" . axiom_loop/nexusq/developer_workspace.py "$b/compiler-driver" "$b/sparse-driver" "$RUNNER_TEMP/nx02-evidence/developer-workspace.json"
+      - name: Public scientific acceleration router and exact backend replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          rustc_path=$(rustup which --toolchain 1.85.1 rustc)
+          python -m axiom_loop.nexusq scientific --build-native "$RUNNER_TEMP/nexus-scientific-native" --rustc "$rustc_path" --output "$RUNNER_TEMP/nx02-evidence/scientific-native-build.json"
+          python -m axiom_loop.nexusq scientific --capabilities --native-dir "$RUNNER_TEMP/nexus-scientific-native" --output "$RUNNER_TEMP/nx02-evidence/scientific-capabilities.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-resume.json")
+          python "$root/tools/scientific_reference.py" --native-dir "$RUNNER_TEMP/nexus-scientific-native" --gtc-root "$PWD/companions/axiom-gtc" --rustc "$rustc_path" --fleet-work "$RUNNER_TEMP/nexus-optimizer" --fleet-anchor "$anchor" --output "$RUNNER_TEMP/nx02-evidence/scientific-cli-reference.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-qos-host-research-replay
+          path: ${{ runner.temp }}/nx02-evidence/

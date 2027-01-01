@@ -1,0 +1,65 @@
+{
+  "elapsed_ns": 17337909924,
+  "job": {
+    "audit": {
+      "backend_receipt_replayed": true,
+      "batches": 1,
+      "event_head_sha256": "b454f31fa43e9325eecad689a864a0e6c282eed1e788b1fa0bfe2f3d9fd44fad",
+      "external_anchor_checked": true,
+      "independently_verified_batches": 1,
+      "job_id": "b377e140fb7d4335be8d0be52aa69673",
+      "passed": true,
+      "scope": "durable integrity and optional backend verifier replay; not hardware or arbitrary quantum accuracy certification",
+      "shots": 2,
+      "verified_batches": 1
+    },
+    "batch_digest_root": "9dd3852f8bae530bd1e7b02b6fc393073f9091113aba02c8458915080263963a",
+    "batch_results": [
+      {
+        "first_measurement": null,
+        "measurement_bits": 100000,
+        "measurement_encoding": "shot-major ascii bits, no delimiter",
+        "measurement_sha256": "ddcc44bee0e28e734f104aea4c795bc56e9461b47805f38b0936ace0e9eaa52c",
+        "metrics": {
+          "basis_phase_parity": 0,
+          "logical_shot_toffoli_like": 21572,
+          "scope": "computational-basis reversible only",
+          "static_toffoli_like": 10786
+        },
+        "shots": 2
+      }
+    ],
+    "batch_verifications": [
+      {
+        "independent": true,
+        "passed": true,
+        "scope": "independent set-state exact value and signed phase verification on computational-basis circuit"
+      }
+    ],
+    "event_head_sha256": "b454f31fa43e9325eecad689a864a0e6c282eed1e788b1fa0bfe2f3d9fd44fad",
+    "status": {
+      "backend": "basis-exact-v1",
+      "cancel_requested": false,
+      "circuit_sha256": "96d3d9906e27ff28761ba8c22d9f1461be033c75b37733be965371fdab4b470b",
+      "committed_batches": 1,
+      "completed_shots": 2,
+      "failure": null,
+      "job_id": "b377e140fb7d4335be8d0be52aa69673",
+      "namespace": "qos-benchmark",
+      "qubits": 100000,
+      "request_sha256": "e33b8a39278368124a8417b40335ed2e279f823f9f0dbdec32b084e6678bcbe8",
+      "require_verified": true,
+      "result_bytes": 493,
+      "shots": 2,
+      "state": "SUCCEEDED"
+    }
+  },
+  "matching_prior_measurement_sha256": "ddcc44bee0e28e734f104aea4c795bc56e9461b47805f38b0936ace0e9eaa52c",
+  "passed": true,
+  "scope": "Persistent 100k-wire V2 compiler candidate, exact full-width dirty basis output and independent set-state replay. V1 and V2 rank-optimal scoped Toffoli counts equal; new V2 reduces CX, not T-like. No arbitrary coherent sampling inferred.",
+  "source_artifact_sha256": "22cf511a4bc9526cc7033405693cf12b140690b6bb5bf9bb6cf92f0ed1c583c6",
+  "v1_gates": 583784,
+  "v1_toffoli_like": 10786,
+  "v2_gates": 482736,
+  "v2_toffoli_like": 10786
+}

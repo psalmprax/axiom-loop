@@ -6,6 +6,12 @@ on:
       - 'axiom_loop/nexusq/**'
       - 'research/nexus-os/**'
       - '.github/workflows/nexus-os-v01.yml'
+  pull_request:
+    paths:
+      - 'axiom_loop/nexusq/**'
+      - 'axiom_loop/vqc/**'
+      - 'research/nexus-os/**'
+      - '.github/workflows/nexus-os-v01.yml'
   workflow_dispatch:
 permissions:
   contents: read

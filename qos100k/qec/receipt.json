@@ -1,0 +1,291 @@
+{
+  "scope": "Circuit-level rotated surface memory, independent synthetic gate, idle-data, reset and readout noise; matching decoder; memory X/Z separately, not universal logical computation.",
+  "versions": {
+    "stim": "1.16.0",
+    "pymatching": "2.4.0"
+  },
+  "confidence": "Exact one-sided Clopper-Pearson with Bonferroni correction across planned rows (familywise 95%).",
+  "circuit_rows": [
+    {
+      "failures": 190,
+      "force_wrong_failure": 199810,
+      "uncorrected_failure": 4516,
+      "nonzero_detector_shots": 31573,
+      "basis": "x",
+      "distance": 3,
+      "rounds": 3,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159265,
+      "logical_rate": 0.00095,
+      "physical_qubits_used": 17,
+      "allocated_index_range": 26,
+      "detectors": 24,
+      "dem_edges": 78,
+      "circuit_sha256": "9dd6e84ab040958f016fde97edc83f9f069e48c5e9b31960a6f662bcbed1e310",
+      "dem_sha256": "83eebcaf52e05b33f7d65807fe6436382cead6a8ae8d41bb85f3b3c54b3f0e74",
+      "simultaneous_95pct_one_sided_upper": 0.0011361962998186644,
+      "per_logical_lt_0_05_percent": false,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 22,
+      "force_wrong_failure": 199978,
+      "uncorrected_failure": 11649,
+      "nonzero_detector_shots": 115474,
+      "basis": "x",
+      "distance": 5,
+      "rounds": 5,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159266,
+      "logical_rate": 0.00011,
+      "physical_qubits_used": 49,
+      "allocated_index_range": 64,
+      "detectors": 120,
+      "dem_edges": 502,
+      "circuit_sha256": "d50a533f90eae47ab70b1ee86689d7f2739305563b864cf66243c79b03f6471c",
+      "dem_sha256": "49ccf5a83901ea1f674263b2e1f0f58b6cff3fd78885cda31a9a17122086c9c2",
+      "simultaneous_95pct_one_sided_upper": 0.00018352711557363305,
+      "per_logical_lt_0_05_percent": true,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 4,
+      "force_wrong_failure": 199996,
+      "uncorrected_failure": 21022,
+      "nonzero_detector_shots": 182346,
+      "basis": "x",
+      "distance": 7,
+      "rounds": 7,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159267,
+      "logical_rate": 2e-05,
+      "physical_qubits_used": 97,
+      "allocated_index_range": 118,
+      "detectors": 336,
+      "dem_edges": 1558,
+      "circuit_sha256": "6e311e046a995de22cb43db662a15b7d336a7338f9579357c3e61fc7360d3daf",
+      "dem_sha256": "24a4c2df44fce489976a6bef4c92551bd03fa0c8b114fc8372b98c6ac0287413",
+      "simultaneous_95pct_one_sided_upper": 6.13929748188725e-05,
+      "per_logical_lt_0_05_percent": true,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 2369,
+      "force_wrong_failure": 197631,
+      "uncorrected_failure": 69198,
+      "nonzero_detector_shots": 200000,
+      "basis": "x",
+      "distance": 7,
+      "rounds": 7,
+      "physical_parameter": 0.005,
+      "shots": 200000,
+      "seed": 314159268,
+      "logical_rate": 0.011845,
+      "physical_qubits_used": 97,
+      "allocated_index_range": 118,
+      "detectors": 336,
+      "dem_edges": 1558,
+      "circuit_sha256": "8459284cbec4f6ba57fa0ec5f0d6256456c440aa0c6ca6068256bb7a1cbabe67",
+      "dem_sha256": "159bc9e0465d47f4bed6ea50e3cf7cd5d8c08aaf4fea97559aa723be0d3bc4b5",
+      "simultaneous_95pct_one_sided_upper": 0.012462813698122152,
+      "per_logical_lt_0_05_percent": false,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 166,
+      "force_wrong_failure": 199834,
+      "uncorrected_failure": 4606,
+      "nonzero_detector_shots": 31413,
+      "basis": "z",
+      "distance": 3,
+      "rounds": 3,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159269,
+      "logical_rate": 0.00083,
+      "physical_qubits_used": 17,
+      "allocated_index_range": 26,
+      "detectors": 24,
+      "dem_edges": 78,
+      "circuit_sha256": "434e204bfbaaf708a0e174a7ab0963c21139601c3ec89f83475f05fc51e67e96",
+      "dem_sha256": "f23d111adb64f3d7cbcb74139a77649b879805ec57eb30a05ddd11c1e6ba5c18",
+      "simultaneous_95pct_one_sided_upper": 0.001005004660184027,
+      "per_logical_lt_0_05_percent": false,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 32,
+      "force_wrong_failure": 199968,
+      "uncorrected_failure": 11418,
+      "nonzero_detector_shots": 115150,
+      "basis": "z",
+      "distance": 5,
+      "rounds": 5,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159270,
+      "logical_rate": 0.00016,
+      "physical_qubits_used": 49,
+      "allocated_index_range": 64,
+      "detectors": 120,
+      "dem_edges": 502,
+      "circuit_sha256": "340de2731f9148b8da891541644047f316658f0df4ba6067cf99b4f9b90fa380",
+      "dem_sha256": "67e754a94cd0b0e3e11547b68d8235663509ad0d61d3cea765fe0bb3ba17de88",
+      "simultaneous_95pct_one_sided_upper": 0.0002453908740878173,
+      "per_logical_lt_0_05_percent": true,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 3,
+      "force_wrong_failure": 199997,
+      "uncorrected_failure": 21048,
+      "nonzero_detector_shots": 182306,
+      "basis": "z",
+      "distance": 7,
+      "rounds": 7,
+      "physical_parameter": 0.001,
+      "shots": 200000,
+      "seed": 314159271,
+      "logical_rate": 1.5e-05,
+      "physical_qubits_used": 97,
+      "allocated_index_range": 118,
+      "detectors": 336,
+      "dem_edges": 1558,
+      "circuit_sha256": "3fbd12597e83b09a18df9939abcc8804ad2be30761a9d75dbd8ee94878ac56f5",
+      "dem_sha256": "9e4b04bd2fa5cd80ba113460fd23add58ddcf38fcfe5f36f39af370c54e92396",
+      "simultaneous_95pct_one_sided_upper": 5.339916145110931e-05,
+      "per_logical_lt_0_05_percent": true,
+      "100k_union_upper_from_sample": 1
+    },
+    {
+      "failures": 2082,
+      "force_wrong_failure": 197918,
+      "uncorrected_failure": 69269,
+      "nonzero_detector_shots": 199999,
+      "basis": "z",
+      "distance": 7,
+      "rounds": 7,
+      "physical_parameter": 0.005,
+      "shots": 200000,
+      "seed": 314159272,
+      "logical_rate": 0.01041,
+      "physical_qubits_used": 97,
+      "allocated_index_range": 118,
+      "detectors": 336,
+      "dem_edges": 1558,
+      "circuit_sha256": "9358c1990989cb0f21b7f1fae86e8c9b5dcb78d42580bce1e65bec9a90096a2d",
+      "dem_sha256": "c069fd7e86c1eb66f0e0131da121b60cce94e0045318eb54d87dbf5abadf4f12",
+      "simultaneous_95pct_one_sided_upper": 0.01099048352433283,
+      "per_logical_lt_0_05_percent": false,
+      "100k_union_upper_from_sample": 1
+    }
+  ],
+  "perfect_recovery_composition": {
+    "scope": "Independent single-shot data depolarizing Pauli errors; concatenated [[7,1,3]] CSS, ideal syndrome and recovery and no gates or measurement faults. Not circuit-level guarantee.",
+    "exact_error_patterns_per_level": 16384,
+    "single_errors_corrected": 21,
+    "wrong_two_error_control_rejected": true,
+    "independent_block_composition": [
+      {
+        "physical_depolarization": "1/1000",
+        "stages": [
+          {
+            "level": 1,
+            "physical_data_per_logical": 7,
+            "physical_data_for_100k_logical": 700000,
+            "logical_any_pauli_upper": "0.000016277421405467120900",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "2442561c16943c71454b01f332d6afb10df9e2a5a65c38d88f4371090cf8c9ca",
+            "joint_lt_0_05_percent": false
+          },
+          {
+            "level": 2,
+            "physical_data_per_logical": 49,
+            "physical_data_for_100k_logical": 4900000,
+            "logical_any_pauli_upper": "0.000000003521665711647885",
+            "100k_joint_failure_union_upper": "0.000352166571164788472100",
+            "exact_probability_sha256": "0398d9a58df216063403f0455fbc55772d614144e5d1c6bf2f48dcb761e808d3",
+            "joint_lt_0_05_percent": true
+          },
+          {
+            "level": 3,
+            "physical_data_per_logical": 343,
+            "physical_data_for_100k_logical": 34300000,
+            "logical_any_pauli_upper": "0.000000000000000138527205",
+            "100k_joint_failure_union_upper": "0.000000000013852720418216",
+            "exact_probability_sha256": "38025d633a0b59d32d821b073b39a0cdf2760751ce4be1f1bf6a59936aa125e5",
+            "joint_lt_0_05_percent": true
+          }
+        ]
+      },
+      {
+        "physical_depolarization": "1/100",
+        "stages": [
+          {
+            "level": 1,
+            "physical_data_per_logical": 7,
+            "physical_data_for_100k_logical": 700000,
+            "logical_any_pauli_upper": "0.001578207244838628257888",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "7e4a45c53ebc02bcd53d216262fabf48169609002e838dfd71d2748c79b913a5",
+            "joint_lt_0_05_percent": false
+          },
+          {
+            "level": 2,
+            "physical_data_per_logical": 49,
+            "physical_data_for_100k_logical": 4900000,
+            "logical_any_pauli_upper": "0.000033094673790083161215",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "43b8160de2cace380e4403389e8595d6187d1ee7444cb73a19cd5169cb3e9ff5",
+            "joint_lt_0_05_percent": false
+          },
+          {
+            "level": 3,
+            "physical_data_per_logical": 343,
+            "physical_data_for_100k_logical": 34300000,
+            "logical_any_pauli_upper": "0.000000012275998680492692",
+            "100k_joint_failure_union_upper": "0.001227599868049269162913",
+            "exact_probability_sha256": "a00cd8fde7d672adc65a36d8abe604da1ccc28e9b27cfbc4221e80dfebcdc98c",
+            "joint_lt_0_05_percent": false
+          }
+        ]
+      },
+      {
+        "physical_depolarization": "1/20",
+        "stages": [
+          {
+            "level": 1,
+            "physical_data_per_logical": 7,
+            "physical_data_for_100k_logical": 700000,
+            "logical_any_pauli_upper": "0.034361035939643347050755",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "17829e887ba6125071a034190e20e7e0b5170bc8add312ca7c2c6d1a1e60213d",
+            "joint_lt_0_05_percent": false
+          },
+          {
+            "level": 2,
+            "physical_data_per_logical": 49,
+            "physical_data_for_100k_logical": 4900000,
+            "logical_any_pauli_upper": "0.014446502260611252284011",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "94c15b4e3100843adf2ef94ad3e06d1cb48c854674d9df34b5272ab16c4c8c66",
+            "joint_lt_0_05_percent": false
+          },
+          {
+            "level": 3,
+            "physical_data_per_logical": 343,
+            "physical_data_for_100k_logical": 34300000,
+            "logical_any_pauli_upper": "0.002330173944468023735680",
+            "100k_joint_failure_union_upper": "1.000000000000000000000000",
+            "exact_probability_sha256": "4526aef3f0ef0ab39ed3e5013c24dee56ec96145fded1ec5e68b5a8f3ffd9b45",
+            "joint_lt_0_05_percent": false
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_seconds": 6.383285881999996
+}

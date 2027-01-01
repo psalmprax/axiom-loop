@@ -16,8 +16,13 @@ def main():
     r=sub.add_parser('run'); r.add_argument('source'); r.add_argument('--ir',action='store_true'); r.add_argument('--shots',type=int)
     r.add_argument('--seed',type=int,default=0); r.add_argument('--batch',type=int,default=250000); r.add_argument('--certify',action='store_true')
     s=sub.add_parser('studio'); s.add_argument('--port',type=int,default=8751)
+    from .scientific_dispatch import add_cli
+    add_cli(sub)
     a=p.parse_args()
     try:
+        if a.command=='scientific':
+            from .scientific_dispatch import cli
+            raise SystemExit(cli(a))
         if a.command=='studio':
             from .studio import serve
             return serve(a.port)

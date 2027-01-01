@@ -1,0 +1,44 @@
+{
+  "scope": "native Rust file service on ordinary dedicated host file block region; no physical disk/power-failure claim",
+  "source_sha256": "d607e2287eca348118737e0ec91122d3c9ee5401517f8d21860b688ab5fb0cbc",
+  "random_oracle": {
+    "panels": [
+      {
+        "seed": 20270101,
+        "operations": 240,
+        "files_final": 6
+      },
+      {
+        "seed": 19770525,
+        "operations": 240,
+        "files_final": 8
+      }
+    ],
+    "all_raw_states_matched": true,
+    "observed_sector_writes": 1887,
+    "successful_noop_writes": 31,
+    "sector_writes_avoided": 527
+  },
+  "transaction_recovery": {
+    "io_failure_cuts": 70,
+    "actual_process_exit_cuts": 36,
+    "torn_write_cuts": 17,
+    "all_recovered_old_or_new": true
+  },
+  "corruption_controls": {
+    "single_bank_fallback": 6,
+    "dual_bank_refusal": true,
+    "dirty_virgin_refused": true,
+    "protected_adjacent_sectors_unchanged": true
+  },
+  "noop_optimization": {
+    "repeats": 64,
+    "actual_written_sectors": 0,
+    "unconditional_full_snapshot_equivalent_sectors": 1088,
+    "avoided_flushes": 128,
+    "seconds": 0.0884521529999347,
+    "byte_exact_unchanged": true
+  },
+  "native_process_invocations": 846,
+  "seconds": 1.2879252100001395
+}

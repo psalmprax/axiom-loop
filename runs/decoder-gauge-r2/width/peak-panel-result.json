@@ -1,0 +1,148 @@
+{
+  "accepted": [
+    {
+      "end": 110493907,
+      "freed": 885,
+      "hole": 899,
+      "new_T": 9,
+      "new_ops": 106,
+      "old_T": 7,
+      "old_ops": 97,
+      "start": 110493811,
+      "stats": {
+        "eliminated_target_updates": 4,
+        "expanded_control_uses": 0,
+        "final_polynomial": [
+          [
+            874,
+            892
+          ],
+          [
+            874,
+            893
+          ],
+          [
+            886,
+            893
+          ],
+          [
+            887,
+            892
+          ],
+          [
+            892,
+            893
+          ],
+          [
+            893,
+            894
+          ]
+        ],
+        "max_degree": 2,
+        "peak_terms": 10
+      }
+    },
+    {
+      "end": 142480404,
+      "freed": 878,
+      "hole": 872,
+      "new_T": 11,
+      "new_ops": 189,
+      "old_T": 4,
+      "old_ops": 77,
+      "start": 142480328,
+      "stats": {
+        "eliminated_target_updates": 1,
+        "expanded_control_uses": 7,
+        "final_polynomial": [
+          [
+            770
+          ],
+          [
+            841
+          ],
+          [
+            158,
+            206
+          ],
+          [
+            158,
+            210
+          ],
+          [
+            158,
+            770
+          ],
+          [
+            158,
+            841
+          ],
+          [
+            206,
+            654
+          ],
+          [
+            206,
+            768
+          ],
+          [
+            206,
+            770
+          ],
+          [
+            206,
+            841
+          ],
+          [
+            210,
+            654
+          ],
+          [
+            210,
+            768
+          ],
+          [
+            210,
+            770
+          ],
+          [
+            210,
+            841
+          ],
+          [
+            654,
+            770
+          ],
+          [
+            654,
+            841
+          ],
+          [
+            768,
+            770
+          ],
+          [
+            768,
+            841
+          ]
+        ],
+        "max_degree": 2,
+        "peak_terms": 36
+      }
+    }
+  ],
+  "counts": {
+    "accepted": 2,
+    "chart expression budget": 23,
+    "guard unsupported": 8,
+    "measurement consumes required chart variable": 47,
+    "multiple_boundary": 1,
+    "non_HMR_closure": 15,
+    "outside_length_budget": 261,
+    "same_hole_closure": 496,
+    "swap involving hole unsupported": 1,
+    "virtual control depends on target": 34
+  },
+  "peak_count": 888,
+  "scope": "bounded local reconstruction proposals; first peak independently native-tested, others not yet native-replayed"
+}

@@ -1,0 +1,335 @@
+{
+  "controls": [
+    {
+      "admission": {
+        "abi": "axiom.kernel.signed-reversible.v1",
+        "candidate_cost": {
+          "gates": 1,
+          "t_like": 0,
+          "wires": 4
+        },
+        "candidate_sha256": "e05a9b79f80b09e3cf1256703ec2bed669c3433a240b117f221ed6e28ccdcd78",
+        "max_extra_gates": 2,
+        "passed": true,
+        "proof": {
+          "checked": 11,
+          "degree_bound": 2,
+          "evaluation_sha256": "c62f1fd5b19f37a2f130cb6fef82b0a6d3fd279fafd6f9b15c6f222107c17d3a"
+        },
+        "reference_cost": {
+          "gates": 3,
+          "t_like": 2,
+          "wires": 4
+        },
+        "reference_sha256": "c7046b09cd994b20ed575d5648e47a757c4e8d966670b79e45a84b562ca4834b"
+      },
+      "admitted": true,
+      "kind": "cancel",
+      "new_native": [
+        {
+          "native_t_like": 0,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 0,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "old_native": [
+        {
+          "native_t_like": 32,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 32,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "phase_tamper_refused": true,
+      "physical_wires": [
+        0,
+        1,
+        2,
+        840
+      ],
+      "strict_default": true
+    },
+    {
+      "admission": {
+        "abi": "axiom.kernel.signed-reversible.v1",
+        "candidate_cost": {
+          "gates": 3,
+          "t_like": 1,
+          "wires": 4
+        },
+        "candidate_sha256": "ae7d4ec9dc8ddd616dad06bc4fdf332eaca66ccaee8329a71f82efead782db05",
+        "max_extra_gates": 2,
+        "passed": true,
+        "proof": {
+          "checked": 11,
+          "degree_bound": 2,
+          "evaluation_sha256": "622b5126200b1e1a696342cf7754a73b0924ea5fa05e5d2c78002daa08f84662"
+        },
+        "reference_cost": {
+          "gates": 2,
+          "t_like": 2,
+          "wires": 4
+        },
+        "reference_sha256": "b53ef0ab741d8ed9e74b2559937a495f4be3e74ee13ab91f58811080d03e8c13"
+      },
+      "admitted": true,
+      "kind": "merge",
+      "new_native": [
+        {
+          "native_t_like": 16,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 16,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "old_native": [
+        {
+          "native_t_like": 32,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 32,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "phase_tamper_refused": true,
+      "physical_wires": [
+        0,
+        1,
+        2,
+        840
+      ],
+      "strict_default": false
+    },
+    {
+      "admission": {
+        "abi": "axiom.kernel.signed-reversible.v1",
+        "candidate_cost": {
+          "gates": 4,
+          "t_like": 1,
+          "wires": 5
+        },
+        "candidate_sha256": "52541dcb0dd8f2269614f5af1aaf34135cafe7fb4a8c626fa4c4cb5a49546b7e",
+        "max_extra_gates": 2,
+        "passed": true,
+        "proof": {
+          "checked": 16,
+          "degree_bound": 2,
+          "evaluation_sha256": "dbd8ae47e93c70bb107ccba2c194e6b56a8bc7b621c1e0943f45d0640e21b99e"
+        },
+        "reference_cost": {
+          "gates": 3,
+          "t_like": 2,
+          "wires": 5
+        },
+        "reference_sha256": "a67d5c109a12798fccf82ad30200e2f76723ce3ed331468ae65fbcb7544c545f"
+      },
+      "admitted": true,
+      "kind": "fanout",
+      "new_native": [
+        {
+          "native_t_like": 32,
+          "seed": 738397,
+          "shots": 32
+        },
+        {
+          "native_t_like": 32,
+          "seed": 965731,
+          "shots": 32
+        }
+      ],
+      "old_native": [
+        {
+          "native_t_like": 64,
+          "seed": 738397,
+          "shots": 32
+        },
+        {
+          "native_t_like": 64,
+          "seed": 965731,
+          "shots": 32
+        }
+      ],
+      "phase_tamper_refused": true,
+      "physical_wires": [
+        0,
+        1,
+        840,
+        841,
+        842
+      ],
+      "strict_default": false
+    },
+    {
+      "admitted": false,
+      "kind": "sink",
+      "scope": "HMR measurement/feedback unsupported by ABI"
+    },
+    {
+      "admission": {
+        "abi": "axiom.kernel.signed-reversible.v1",
+        "candidate_cost": {
+          "gates": 3,
+          "t_like": 1,
+          "wires": 4
+        },
+        "candidate_sha256": "4db1ebfd13861e9127f5e91dc50befe1ce948950707feb1d8237ab40860c2ec3",
+        "max_extra_gates": 2,
+        "passed": true,
+        "proof": {
+          "checked": 15,
+          "degree_bound": 3,
+          "evaluation_sha256": "da8d60400392d3a0642f0bab35cb2d86c43c0274f0d05dfdebf25e5717059bb8"
+        },
+        "reference_cost": {
+          "gates": 2,
+          "t_like": 2,
+          "wires": 4
+        },
+        "reference_sha256": "6b838574553adad0f9f7c216e5b2aba0526673319c953906db8b140188ea9d62"
+      },
+      "admitted": true,
+      "kind": "phase_merge",
+      "new_native": [
+        {
+          "native_t_like": 16,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 16,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "old_native": [
+        {
+          "native_t_like": 32,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 32,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "phase_tamper_refused": true,
+      "physical_wires": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "strict_default": false
+    },
+    {
+      "admission": {
+        "abi": "axiom.kernel.signed-reversible.v1",
+        "candidate_cost": {
+          "gates": 3,
+          "t_like": 1,
+          "wires": 4
+        },
+        "candidate_sha256": "155234b69b8f47ff1967e52195b68dfde2ffaaaeb74856741fe25e4e9b52352d",
+        "max_extra_gates": 2,
+        "passed": true,
+        "proof": {
+          "checked": 15,
+          "degree_bound": 3,
+          "evaluation_sha256": "d3f5461f8060d96fc3f8f87f521ee11b3e97b5eefaa0fd6fb75b00f95c6b1647"
+        },
+        "reference_cost": {
+          "gates": 2,
+          "t_like": 2,
+          "wires": 4
+        },
+        "reference_sha256": "f804b9b7b8955a32a755d14b440bef549743f9ad2dca103e839120ef90ca7399"
+      },
+      "admitted": true,
+      "kind": "mixed",
+      "new_native": [
+        {
+          "native_t_like": 16,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 16,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "old_native": [
+        {
+          "native_t_like": 32,
+          "seed": 738397,
+          "shots": 16
+        },
+        {
+          "native_t_like": 32,
+          "seed": 965731,
+          "shots": 16
+        }
+      ],
+      "phase_tamper_refused": true,
+      "physical_wires": [
+        0,
+        1,
+        2,
+        840
+      ],
+      "strict_default": false
+    }
+  ],
+  "controls_admitted": 5,
+  "full_decoder_admitted": false,
+  "model_domain_dispatch": {
+    "candidate_admitted": false,
+    "mismatches": [
+      "domain",
+      "cardinality",
+      "characteristic",
+      "representation",
+      "primitive",
+      "effects"
+    ],
+    "mode": "incumbent-only",
+    "reason": "different operation semantics"
+  },
+  "native_executions": 384,
+  "passed": true,
+  "scope": "Source-pinned R1 local signed-reversible control ABI; not a production OS, full decoder, HMR verifier or model speedup",
+  "sources": [
+    {
+      "path": "research/langlands_ccx/native/controls.py",
+      "revision": "c39b7778dde2bc190a149956b1f4aef4af0ea6d2",
+      "sha256": "31df7bb5bdaca56352e36d96e8a6bab05623afa2c5b3b2780353347b7fd8590f"
+    },
+    {
+      "path": "research/langlands_ccx/native/projected_control.py",
+      "revision": "c39b7778dde2bc190a149956b1f4aef4af0ea6d2",
+      "sha256": "8fc79c937b2b058890dd3689676d6223f25d2c4b42dc4c15abeb6a6c4056a2d7"
+    },
+    {
+      "file": "kickmix.so",
+      "sha256": "c66b3216c4029e0cdfd09054306aa0feadf53ab2f50c1164e37f752874e5005e"
+    }
+  ],
+  "strict_default_controls": 1
+}

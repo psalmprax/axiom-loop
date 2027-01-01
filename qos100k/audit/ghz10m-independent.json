@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "scope": "independently regenerated actual 10M-width GHZ exact-support raw bytes; proof from connected GHZ state not generic literal execution; literal 64-shot archived receipts checked but do not meet <.05% bound",
+  "ideal_connected_width": 10000000,
+  "support_rows": [
+    {
+      "basis": "z",
+      "method": "exact-ghz-support",
+      "actual_transcript_bytes": 10240000000,
+      "measurement_sha256": "a8702de728fecc61c67af17a267275b77f252f1a6ff062f72d38fb738030370c",
+      "all_counters_match": true,
+      "ideal_connected_width": 10000000,
+      "confidence": {
+        "failures": 0,
+        "shots": 8192,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.00045020129670868416",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": true,
+        "threshold_exact_integer_decision": true
+      },
+      "literal_gates_executed": false
+    },
+    {
+      "basis": "x",
+      "method": "exact-ghz-support",
+      "actual_transcript_bytes": 10240000000,
+      "measurement_sha256": "22bc1a208aa84f97bbb8dbf6add1fda7e1bad6b1f9efdc2c6efb36a8979d4d59",
+      "all_counters_match": true,
+      "ideal_connected_width": 10000000,
+      "confidence": {
+        "failures": 0,
+        "shots": 8192,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.00045020129670868416",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": true,
+        "threshold_exact_integer_decision": true
+      },
+      "literal_gates_executed": false
+    }
+  ],
+  "literal_receipt_rows": [
+    {
+      "basis": "z",
+      "method": "literal-stim",
+      "actual_transcript_bytes_reported": 80000000,
+      "measurement_sha256": "397b57f5b9fd30460b044b434b7208f824ae6a591dfcf9aa299c52b7d2614c30",
+      "confidence": {
+        "failures": 0,
+        "shots": 64,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.056009089386636582",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": false,
+        "threshold_exact_integer_decision": true
+      },
+      "independent_counter_replay": false,
+      "literal_gates_executed": true
+    },
+    {
+      "basis": "x",
+      "method": "literal-stim",
+      "actual_transcript_bytes_reported": 80000000,
+      "measurement_sha256": "57a727557f2b36512f6e80970852a3f5d5f2d876fa35a3bb42833c7a8508ff37",
+      "confidence": {
+        "failures": 0,
+        "shots": 64,
+        "observed_error_fraction": "0",
+        "cp_upper_fraction": "0.056009089386636582",
+        "familywise_confidence": "0.95",
+        "predeclared_family_size": 2,
+        "target_fraction": "0.0005",
+        "strictly_below_target": false,
+        "threshold_exact_integer_decision": true
+      },
+      "independent_counter_replay": false,
+      "literal_gates_executed": true
+    }
+  ],
+  "support_bytes_replayed": 20480000000,
+  "elapsed_ms": 33730
+}

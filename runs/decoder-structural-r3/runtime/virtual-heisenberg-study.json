@@ -1,0 +1,1341 @@
+{
+  "baseline_coefficient_helper_calls": {
+    "_add": 37311,
+    "_iphase": 11703,
+    "_mul": 50628,
+    "_neg": 4339,
+    "_scale": 304
+  },
+  "baseline_forward_nonlinear_updates": 788,
+  "baseline_ns": 310574538,
+  "batches": 40,
+  "candidate_charged_nonlinear_units": 469,
+  "candidate_coefficient_helper_calls": {
+    "_add": 32863,
+    "_iphase": 7022,
+    "_mul": 45368,
+    "_neg": 2859,
+    "_scale": 5646
+  },
+  "candidate_ns": 381826243,
+  "frozen_panel_sha256": "e64dd8fca7966e4955daa4de89c70acf2ff46238bf719f7f55edfb5709044a42",
+  "heisenberg_batches": 11,
+  "independent_dense_random": {
+    "maximum_absolute_difference": "8.8818519593785407e-16",
+    "random_dense_pauli_checks": 864
+  },
+  "passed": true,
+  "queries": 370,
+  "reference_equal": true,
+  "rows": [
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 13,
+        "_iphase": 2,
+        "_mul": 27,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "candidate_ns": 312722,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_24_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 13,
+        "_iphase": 2,
+        "_mul": 27,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 328736,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 9,
+        "_iphase": 1,
+        "_mul": 26,
+        "_neg": 44,
+        "_scale": 0
+      },
+      "candidate_ns": 768469,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_24_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 9,
+        "_iphase": 1,
+        "_mul": 26,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 336438,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 12,
+        "_iphase": 4,
+        "_mul": 25,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "candidate_ns": 252050,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_25_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 12,
+        "_iphase": 4,
+        "_mul": 25,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 210207,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 12,
+        "_iphase": 4,
+        "_mul": 32,
+        "_neg": 44,
+        "_scale": 0
+      },
+      "candidate_ns": 753427,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_25_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 12,
+        "_iphase": 4,
+        "_mul": 32,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 553775,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 3,
+        "_iphase": 0,
+        "_mul": 8,
+        "_neg": 1,
+        "_scale": 0
+      },
+      "candidate_ns": 199851,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_26_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 3,
+        "_iphase": 0,
+        "_mul": 8,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 162545,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 10,
+        "_iphase": 4,
+        "_mul": 28,
+        "_neg": 36,
+        "_scale": 0
+      },
+      "candidate_ns": 610722,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_26_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 10,
+        "_iphase": 4,
+        "_mul": 28,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 351030,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 23,
+        "_iphase": 3,
+        "_mul": 47,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "candidate_ns": 338030,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_27_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 23,
+        "_iphase": 3,
+        "_mul": 47,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 378201,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 6,
+        "_iphase": 4,
+        "_mul": 20,
+        "_neg": 42,
+        "_scale": 0
+      },
+      "candidate_ns": 673576,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_27_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 6,
+        "_iphase": 4,
+        "_mul": 20,
+        "_neg": 0,
+        "_scale": 0
+      },
+      "reference_ns": 329948,
+      "reference_updates": 0,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 0,
+        "route": "forward",
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 39,
+        "_iphase": 14,
+        "_mul": 52,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "candidate_ns": 527495,
+      "charged_candidate_nonlinear_units": 3,
+      "name": "gtc_random12_28_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 39,
+        "_iphase": 14,
+        "_mul": 52,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "reference_ns": 533505,
+      "reference_updates": 3,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 3,
+        "route": "forward",
+        "upper_expansions": 3
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 30,
+        "_iphase": 14,
+        "_mul": 42,
+        "_neg": 16,
+        "_scale": 0
+      },
+      "candidate_ns": 866447,
+      "charged_candidate_nonlinear_units": 3,
+      "name": "gtc_random12_28_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 30,
+        "_iphase": 14,
+        "_mul": 42,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "reference_ns": 577641,
+      "reference_updates": 3,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 3,
+        "route": "forward",
+        "upper_expansions": 27
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 51,
+        "_iphase": 0,
+        "_mul": 50,
+        "_neg": 4,
+        "_scale": 102
+      },
+      "candidate_ns": 608488,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_29_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 51,
+        "_iphase": 19,
+        "_mul": 66,
+        "_neg": 7,
+        "_scale": 0
+      },
+      "reference_ns": 438131,
+      "reference_updates": 5,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 5,
+        "peak_terms": 1,
+        "route": "heisenberg",
+        "term_visits": 50,
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 46,
+        "_iphase": 23,
+        "_mul": 63,
+        "_neg": 17,
+        "_scale": 0
+      },
+      "candidate_ns": 767889,
+      "charged_candidate_nonlinear_units": 5,
+      "name": "gtc_random12_29_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 46,
+        "_iphase": 23,
+        "_mul": 63,
+        "_neg": 6,
+        "_scale": 0
+      },
+      "reference_ns": 619064,
+      "reference_updates": 5,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 5,
+        "route": "forward",
+        "upper_expansions": 119
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 51,
+        "_iphase": 0,
+        "_mul": 50,
+        "_neg": 2,
+        "_scale": 102
+      },
+      "candidate_ns": 600787,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_30_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 37,
+        "_iphase": 9,
+        "_mul": 59,
+        "_neg": 3,
+        "_scale": 0
+      },
+      "reference_ns": 343328,
+      "reference_updates": 2,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 2,
+        "peak_terms": 1,
+        "route": "heisenberg",
+        "term_visits": 50,
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 19,
+        "_iphase": 10,
+        "_mul": 33,
+        "_neg": 14,
+        "_scale": 0
+      },
+      "candidate_ns": 783472,
+      "charged_candidate_nonlinear_units": 2,
+      "name": "gtc_random12_30_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 19,
+        "_iphase": 10,
+        "_mul": 33,
+        "_neg": 3,
+        "_scale": 0
+      },
+      "reference_ns": 459424,
+      "reference_updates": 2,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 2,
+        "route": "forward",
+        "upper_expansions": 13
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 51,
+        "_iphase": 0,
+        "_mul": 50,
+        "_neg": 4,
+        "_scale": 102
+      },
+      "candidate_ns": 465362,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_random12_31_local",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 33,
+        "_iphase": 13,
+        "_mul": 47,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "reference_ns": 321194,
+      "reference_updates": 2,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 2,
+        "peak_terms": 1,
+        "route": "heisenberg",
+        "term_visits": 50,
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 28,
+        "_iphase": 15,
+        "_mul": 44,
+        "_neg": 12,
+        "_scale": 0
+      },
+      "candidate_ns": 647957,
+      "charged_candidate_nonlinear_units": 2,
+      "name": "gtc_random12_31_broad",
+      "queries": 8,
+      "reference_exact_coefficient_calls": {
+        "_add": 28,
+        "_iphase": 15,
+        "_mul": 44,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "reference_ns": 437099,
+      "reference_updates": 2,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 2,
+        "route": "forward",
+        "upper_expansions": 9
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 27,
+        "_iphase": 0,
+        "_mul": 26,
+        "_neg": 2,
+        "_scale": 54
+      },
+      "candidate_ns": 263507,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_ghz_12_Z",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 31,
+        "_iphase": 16,
+        "_mul": 54,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "reference_ns": 259040,
+      "reference_updates": 1,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 1,
+        "peak_terms": 1,
+        "route": "heisenberg",
+        "term_visits": 26,
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 31,
+        "_iphase": 8,
+        "_mul": 54,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "candidate_ns": 402197,
+      "charged_candidate_nonlinear_units": 1,
+      "name": "gtc_ghz_12_phase",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 31,
+        "_iphase": 8,
+        "_mul": 54,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "reference_ns": 311770,
+      "reference_updates": 1,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 1,
+        "route": "forward",
+        "upper_expansions": 2
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 84,
+        "_iphase": 0,
+        "_mul": 78,
+        "_neg": 7,
+        "_scale": 168
+      },
+      "candidate_ns": 729060,
+      "charged_candidate_nonlinear_units": 2,
+      "name": "gtc_product_12_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 110,
+        "_iphase": 32,
+        "_mul": 123,
+        "_neg": 26,
+        "_scale": 0
+      },
+      "reference_ns": 658704,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 2,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "peak_terms": 2,
+        "route": "heisenberg",
+        "term_visits": 76,
+        "upper_expansions": 2
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 792,
+        "_iphase": 120,
+        "_mul": 1146,
+        "_neg": 48,
+        "_scale": 0
+      },
+      "candidate_ns": 4609715,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "gtc_product_12_all_axes",
+      "queries": 36,
+      "reference_exact_coefficient_calls": {
+        "_add": 792,
+        "_iphase": 120,
+        "_mul": 1146,
+        "_neg": 48,
+        "_scale": 0
+      },
+      "reference_ns": 3821306,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 24
+      },
+      "secondary_exact_forward": true,
+      "source": "frozen GTC source",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 347,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "candidate_ns": 2033769,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_0_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 347,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "reference_ns": 1873858,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 288,
+        "_iphase": 225,
+        "_mul": 329,
+        "_neg": 80,
+        "_scale": 6
+      },
+      "candidate_ns": 2092898,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_0_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 288,
+        "_iphase": 225,
+        "_mul": 329,
+        "_neg": 79,
+        "_scale": 6
+      },
+      "reference_ns": 1916552,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 278835
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 350,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "candidate_ns": 1874748,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_1_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 350,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "reference_ns": 1716840,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 288,
+        "_iphase": 225,
+        "_mul": 335,
+        "_neg": 80,
+        "_scale": 6
+      },
+      "candidate_ns": 1942431,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_1_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 288,
+        "_iphase": 225,
+        "_mul": 335,
+        "_neg": 79,
+        "_scale": 6
+      },
+      "reference_ns": 1595517,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 380211
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 346,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "candidate_ns": 3024644,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_2_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 346,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "reference_ns": 2763636,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 296,
+        "_iphase": 233,
+        "_mul": 340,
+        "_neg": 92,
+        "_scale": 6
+      },
+      "candidate_ns": 3081689,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_2_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 296,
+        "_iphase": 233,
+        "_mul": 340,
+        "_neg": 91,
+        "_scale": 6
+      },
+      "reference_ns": 2835148,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 357845
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 349,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "candidate_ns": 2879214,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_3_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 304,
+        "_iphase": 226,
+        "_mul": 349,
+        "_neg": 75,
+        "_scale": 6
+      },
+      "reference_ns": 2754826,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 280,
+        "_iphase": 217,
+        "_mul": 324,
+        "_neg": 81,
+        "_scale": 6
+      },
+      "candidate_ns": 2990051,
+      "charged_candidate_nonlinear_units": 12,
+      "name": "fresh_sector_12_3_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 280,
+        "_iphase": 217,
+        "_mul": 324,
+        "_neg": 79,
+        "_scale": 6
+      },
+      "reference_ns": 2693153,
+      "reference_updates": 12,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 12,
+        "route": "forward",
+        "upper_expansions": 447307
+      },
+      "secondary_exact_forward": true,
+      "source": "fresh seeded structured holdout",
+      "width": 12
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 131,
+        "_iphase": 0,
+        "_mul": 130,
+        "_neg": 2,
+        "_scale": 262
+      },
+      "candidate_ns": 2453732,
+      "charged_candidate_nonlinear_units": 0,
+      "name": "gtc_ghz_64_Z",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 135,
+        "_iphase": 68,
+        "_mul": 262,
+        "_neg": 2,
+        "_scale": 0
+      },
+      "reference_ns": 2363967,
+      "reference_updates": 1,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 1,
+        "peak_terms": 1,
+        "route": "heisenberg",
+        "term_visits": 130,
+        "upper_expansions": 0
+      },
+      "secondary_exact_forward": false,
+      "source": "frozen GTC source",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 135,
+        "_iphase": 8,
+        "_mul": 262,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "candidate_ns": 3285628,
+      "charged_candidate_nonlinear_units": 1,
+      "name": "gtc_ghz_64_phase",
+      "queries": 2,
+      "reference_exact_coefficient_calls": {
+        "_add": 135,
+        "_iphase": 8,
+        "_mul": 262,
+        "_neg": 4,
+        "_scale": 0
+      },
+      "reference_ns": 1259570,
+      "reference_updates": 1,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 1,
+        "route": "forward",
+        "upper_expansions": 2
+      },
+      "secondary_exact_forward": false,
+      "source": "frozen GTC source",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 396,
+        "_iphase": 0,
+        "_mul": 390,
+        "_neg": 7,
+        "_scale": 792
+      },
+      "candidate_ns": 3515314,
+      "charged_candidate_nonlinear_units": 2,
+      "name": "gtc_product_64_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 578,
+        "_iphase": 136,
+        "_mul": 643,
+        "_neg": 130,
+        "_scale": 0
+      },
+      "reference_ns": 7711415,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 2,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "peak_terms": 2,
+        "route": "heisenberg",
+        "term_visits": 388,
+        "upper_expansions": 2
+      },
+      "secondary_exact_forward": false,
+      "source": "frozen GTC source",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 20864,
+        "_iphase": 640,
+        "_mul": 31072,
+        "_neg": 256,
+        "_scale": 0
+      },
+      "candidate_ns": 236837286,
+      "charged_candidate_nonlinear_units": 64,
+      "name": "gtc_product_64_all_axes",
+      "queries": 192,
+      "reference_exact_coefficient_calls": {
+        "_add": 20864,
+        "_iphase": 640,
+        "_mul": 31072,
+        "_neg": 256,
+        "_scale": 0
+      },
+      "reference_ns": 157530829,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "route": "forward",
+        "upper_expansions": 128
+      },
+      "secondary_exact_forward": false,
+      "source": "frozen GTC source",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 486,
+        "_iphase": 0,
+        "_mul": 586,
+        "_neg": 9,
+        "_scale": 972
+      },
+      "candidate_ns": 4822318,
+      "charged_candidate_nonlinear_units": 5,
+      "name": "fresh_sector_64_0_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1552,
+        "_iphase": 1097,
+        "_mul": 1783,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 12334073,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 5,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "peak_terms": 5,
+        "route": "heisenberg",
+        "term_visits": 469,
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 1424,
+        "_iphase": 1088,
+        "_mul": 1642,
+        "_neg": 402,
+        "_scale": 32
+      },
+      "candidate_ns": 22853844,
+      "charged_candidate_nonlinear_units": 64,
+      "name": "fresh_sector_64_0_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1424,
+        "_iphase": 1088,
+        "_mul": 1642,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 10844331,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "route": "forward",
+        "upper_expansions": 3000003
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 486,
+        "_iphase": 0,
+        "_mul": 586,
+        "_neg": 9,
+        "_scale": 972
+      },
+      "candidate_ns": 4839394,
+      "charged_candidate_nonlinear_units": 5,
+      "name": "fresh_sector_64_1_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1552,
+        "_iphase": 1097,
+        "_mul": 1775,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 14713109,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 5,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "peak_terms": 5,
+        "route": "heisenberg",
+        "term_visits": 469,
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 1416,
+        "_iphase": 1080,
+        "_mul": 1625,
+        "_neg": 406,
+        "_scale": 32
+      },
+      "candidate_ns": 23111602,
+      "charged_candidate_nonlinear_units": 64,
+      "name": "fresh_sector_64_1_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1416,
+        "_iphase": 1080,
+        "_mul": 1625,
+        "_neg": 404,
+        "_scale": 32
+      },
+      "reference_ns": 12583820,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "route": "forward",
+        "upper_expansions": 3000003
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 486,
+        "_iphase": 0,
+        "_mul": 586,
+        "_neg": 9,
+        "_scale": 972
+      },
+      "candidate_ns": 4850572,
+      "charged_candidate_nonlinear_units": 5,
+      "name": "fresh_sector_64_2_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1552,
+        "_iphase": 1097,
+        "_mul": 1789,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 11365850,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 5,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "peak_terms": 5,
+        "route": "heisenberg",
+        "term_visits": 469,
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 1432,
+        "_iphase": 1096,
+        "_mul": 1655,
+        "_neg": 401,
+        "_scale": 32
+      },
+      "candidate_ns": 13057287,
+      "charged_candidate_nonlinear_units": 64,
+      "name": "fresh_sector_64_2_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1432,
+        "_iphase": 1096,
+        "_mul": 1655,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 19407174,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "route": "forward",
+        "upper_expansions": 3000003
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 486,
+        "_iphase": 0,
+        "_mul": 586,
+        "_neg": 9,
+        "_scale": 972
+      },
+      "candidate_ns": 6572775,
+      "charged_candidate_nonlinear_units": 5,
+      "name": "fresh_sector_64_3_local",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1552,
+        "_iphase": 1097,
+        "_mul": 1777,
+        "_neg": 400,
+        "_scale": 32
+      },
+      "reference_ns": 11583368,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 5,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "peak_terms": 5,
+        "route": "heisenberg",
+        "term_visits": 469,
+        "upper_expansions": 48
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    },
+    {
+      "candidate_exact_coefficient_calls": {
+        "_add": 1416,
+        "_iphase": 1080,
+        "_mul": 1627,
+        "_neg": 405,
+        "_scale": 32
+      },
+      "candidate_ns": 20525824,
+      "charged_candidate_nonlinear_units": 64,
+      "name": "fresh_sector_64_3_wide",
+      "queries": 3,
+      "reference_exact_coefficient_calls": {
+        "_add": 1416,
+        "_iphase": 1080,
+        "_mul": 1627,
+        "_neg": 404,
+        "_scale": 32
+      },
+      "reference_ns": 19296416,
+      "reference_updates": 64,
+      "route": {
+        "actual_nonlinear_expansions": 0,
+        "discarded_nonlinear_work": 0,
+        "forward_nonlinear_updates": 64,
+        "route": "forward",
+        "upper_expansions": 3000003
+      },
+      "secondary_exact_forward": false,
+      "source": "fresh seeded structured holdout",
+      "width": 64
+    }
+  ],
+  "scope": "Pauli observable query batches on structured Clifford+T circuits from |0>; exact reverse operator or incumbent forward; no whole-state replacement or physical speedup",
+  "source_commit": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+  "sources": {
+    "benchmarks/virtual_quantum_benchmark.py": "1eda96dbd9311b06aabfd40f57803f4981033aa703f809ab782972bd80bfcae9",
+    "src/axiom_gtc/exact_frame_simulator.py": "601ca605bd3e220adea196eb5864751a9ddfd06a3251f747b0981784c337cb6a"
+  },
+  "zero_nonlinear_expansion_batches": 5
+}

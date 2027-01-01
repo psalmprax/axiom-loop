@@ -1,0 +1,21 @@
+# AXIOM-LANGLANDS: integral joint-action and chart gate
+
+**Scope:** finite local algebra; not a new global Langlands theorem or complete absolute shtuka. No decoder or LLM benchmark is modified or promoted.
+
+This additive partial-shtuka bridge guard implements an elementary finite-ring analogue of the joint-local-action and integral-lattice distinctions discussed in OpenAI Math Release 30 December 2026, exact [release revision](https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185), manuscripts 389 XXII, XXV, XXVI and XXVIII. In particular, matching marginal eigenvalues or traces is not proof of matching ordered local actions, and reduction modulo a prime may hide depth and torsion. This does not assert the manuscripts' general conclusions or claim new mathematics.
+
+## Admission contract
+
+The existing `research/partial-shtuka-bridge/modular_realization.py` builds actual level-one cusp Hecke matrices from Fourier coefficients, with extra unused coefficient checks. `joint_hecke_admission.py` regenerates those matrices, binds the ordered prime places and scalar labels, verifies a single integral chart C with a two-sided integral inverse, and independently checks the full chart action `T'_i = C T_i C^{-1} mod p^k` using SCIENTIA-X's `verify_joint_chart`. Noncommuting actions, invalid or nonintegral charts, wrong operator order, altered metadata, and out-of-budget input are refused. The exact linked source file digest is enforced at runtime alongside the existing three Fourier implementation digests. The complete bounded common kernel of `(T'_i-lambda_i I)^j` is certified by SCIENTIA-X's exact diagonal witness and independently replayed. A primitive common eigenvector is admitted only at `j=1`; torsion-only, zero-kernel, and `j>1` evidence never promote an eigenline. A particular candidate vector needs its own vector check; this gate admits an existence proposition, not an arbitrary supplied vector.
+
+- SCIENTIA-X exact candidate: [22c78833616574d350e3bed8a3dfd945a75c5146](https://github.com/psalmprax/non-neural-program-search/commit/22c78833616574d350e3bed8a3dfd945a75c5146), `src/scientia_x/integral_joint_action.py` SHA-256 `e1dc428aa360c580a702a52f66838f7976911500486924888a64cbb7104e6555`.
+- Frozen Fourier source SHA-256 `42afcf263aa8a4c75bffcf5de353693cf6d3c456ff5efeef891ba0e8fdbb7c49`; companion imports checked by the admission module. Existing source and evidence are unchanged.
+- Bounded accepted query: nonempty even level-one cusp spaces at weights 12–48; up to four distinct ordered places from 5,7,11,13,17,19; coefficient primes up to 257, depths 1–8, powers 1–16; strict integer matrices and exact unimodular integral chart. These limits are implementation bounds, not exhaustive tests of all cases.
+
+## Actual finite validation
+
+2,005 joint tuples in 13 source-regenerated panels verified against independently enumerated full vector sets and primitive counts. This includes 1,906 original tuples at weights 24 and 36 and 99 new tuples at weight 48, places 13,17,19. Both original and chart-transformed vector enumeration agree. A separate independent reviewer replay checks another 50 tuples on other place combinations and lower-triangular chart, four primitive admissions, and 14 hostile input mutations. Main negative panel has 33 refusal controls. At weight 24 modulo 4, eight joint tuples allow nonzero vectors but only one has a primitive vector; modulo 9, 27 versus three. Neither nonzero kernels nor marginal spectra suffice for admission.
+
+Primary reproducible receipt: `research/partial-shtuka-bridge/joint_hecke_admission_receipt.json`, SHA-256 `0086a21f58c7e18c7ca9dd10720a103c746e6981764b359befe5eab93225e2d4`. The independent portable replay and receipt are alongside it. The dedicated Actions workflow fetches the exact sibling candidate, enforces both pins and compares freshly regenerated receipt bytes. Production and historical stage pins remain separate.
+
+This gate verifies finite arithmetic identities and actual source regeneration; it does not establish unrestricted reciprocity, arbitrary derived equivalence, a new full absolute shtuka, physical QEC or quantum computational advantage. Further work needs chain-map/cohomology certificates and integral local-to-global comparison under proved mathematical hypotheses.

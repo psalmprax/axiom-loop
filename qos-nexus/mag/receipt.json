@@ -1,0 +1,2364 @@
+{
+  "passed": true,
+  "campaign_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "scope": "generic exact metrology: evidence reconciliation, bounded declared model and host sample envelope only",
+  "sources": [
+    {
+      "path": "qos-nexus/campaign.json",
+      "sha256": "d7a2252dfe60a6ed59d6699b4289258d3a10e9c054b00c49cdb8d41b438605e0"
+    },
+    {
+      "path": "qos-r2/qec/tie_replay_receipt.json",
+      "sha256": "a07bf792bd177130e180e956b4b276fcb0ed9b378101f62e48137b8d56302d0e"
+    },
+    {
+      "path": "qos-r2/qec/tiebound_receipt.json",
+      "sha256": "e79019e181272a5d3bb8ae60253e9b94f13f9898aea5b5c559e627777683dc60"
+    },
+    {
+      "path": "qos-r3/program/results/native10m.json",
+      "sha256": "a609ad8c49f098291daf028f065d85d8fe5dcee47a5e60a5c1223c83c8a20734"
+    },
+    {
+      "path": "qos-r3/program/results/stable10m/program.json",
+      "sha256": "206f5beb7075127d713e4695b5c0d2283719675c6610f08bccc096d056d31e57"
+    },
+    {
+      "path": "qos-r3/qec/receipt.json",
+      "sha256": "fe0ff6f362598096bea14152b5df03e1201a746de544caef4224c9b83f91d4c9"
+    },
+    {
+      "path": "qos-r3/qec/w10m.json",
+      "sha256": "94691a3f70860a8711e63c4ce4017cfd1db8a2fab60ae86b383640a0386cc468"
+    },
+    {
+      "path": "qos-r3/qec/w10m.json.proofs/0994c1e6754be2fcb7b20e84bd940279f463ae338e97c1abdb6a9d4cace9b199.json",
+      "sha256": "5fa2a9fde8ee5db98ddde2821918a844d80da509c0bcb423fb268faad88fb93e"
+    },
+    {
+      "path": "qos-r4/audit/offset-independent.json",
+      "sha256": "dd06097b8cb4f4331c1c0a8bdaa1beda8d4355c3827f7f3128073f1955960f97"
+    },
+    {
+      "path": "qos-r4/engine/results/10m-integrated.json",
+      "sha256": "3c4d64c6a1a72a2e3066d5457feb147afc348e79521a583039485a4709fbaba5"
+    },
+    {
+      "path": "qos-r4/proof/output/heldout-benchmark.json",
+      "sha256": "15b8871dd535130e5685159f90dcdf9ebb8528a10c5fa47a0e434d8100835eb1"
+    },
+    {
+      "path": "qos-r4/proof/output/primary-benchmark.json",
+      "sha256": "7a75eb6045b031fdaed86e82c5b137f7a258037935a4fb5a7c5ac58c43a3ce4a"
+    },
+    {
+      "path": "metrology/ledger_reconciliation.py",
+      "sha256": "d8eae0dbee1e68e21ae0c443d3033fb163dbe55844034157066be4027c91a443",
+      "repository": "psalmprax/mag-grav",
+      "revision": "5db5b2cf60a8163d654f2ae66f63d21e70e7e4fc"
+    },
+    {
+      "path": "metrology/scalable_ledger.py",
+      "sha256": "eb6b823fd8921909b111853cc917a482e32236943705bd577b2ba05f8712457d",
+      "repository": "psalmprax/mag-grav",
+      "revision": "5db5b2cf60a8163d654f2ae66f63d21e70e7e4fc"
+    }
+  ],
+  "qec": {
+    "logical_width": 10000000,
+    "modeled_physical_qubits": 3370000000,
+    "distance": 13,
+    "joint_upper_probability": "2273715698333514373/6250000000000000000000",
+    "joint_upper_percent": "2273715698333514373/62500000000000000000",
+    "r2_upper_probability": "36541501278388308354354341/100000000000000000000000000000",
+    "budget_probability": "1/2000",
+    "headroom_probability": "851284301666485627/6250000000000000000000",
+    "source": "R3 exact proof, reused in R4 campaign; R2 empirical evidence reused separately",
+    "scope": "modeled_phenomenological_memory",
+    "fresh_native_shots": 0,
+    "historical_memory_shots": 200000,
+    "empirical_scope": "per-memory sampled X/Z with batch-shared jitter; no IID whole-10M statistical certificate and no hardware estimate",
+    "positive_ledger": {
+      "input": {
+        "unit": "dimensionless",
+        "expected_quantities": [
+          "x_per_logical_bound",
+          "z_per_logical_bound",
+          "joint_probability",
+          "joint_percent_numeric",
+          "budget_probability",
+          "headroom_probability",
+          "prior_R2_bound",
+          "bound_improvement"
+        ],
+        "measurements": [
+          {
+            "id": "x_per_logical_bound",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/125000000000000000000000000000"
+          },
+          {
+            "id": "z_per_logical_bound",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/125000000000000000000000000000"
+          },
+          {
+            "id": "joint_probability",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/6250000000000000000000"
+          },
+          {
+            "id": "joint_percent_numeric",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/62500000000000000000"
+          },
+          {
+            "id": "budget_probability",
+            "unit": "dimensionless",
+            "nominal": "1/2000"
+          },
+          {
+            "id": "headroom_probability",
+            "unit": "dimensionless",
+            "nominal": "851284301666485627/6250000000000000000000"
+          },
+          {
+            "id": "prior_R2_bound",
+            "unit": "dimensionless",
+            "nominal": "36541501278388308354354341/100000000000000000000000000000"
+          },
+          {
+            "id": "bound_improvement",
+            "unit": "dimensionless",
+            "nominal": "162050105052078386354341/100000000000000000000000000000"
+          }
+        ],
+        "balances": [
+          {
+            "id": "sum_bases",
+            "terms": {
+              "x_per_logical_bound": "10000000",
+              "z_per_logical_bound": "10000000",
+              "joint_probability": "-1"
+            }
+          },
+          {
+            "id": "percent_to_probability",
+            "terms": {
+              "joint_percent_numeric": "1/100",
+              "joint_probability": "-1"
+            }
+          },
+          {
+            "id": "error_budget",
+            "terms": {
+              "budget_probability": "1",
+              "joint_probability": "-1",
+              "headroom_probability": "-1"
+            }
+          },
+          {
+            "id": "prior_comparison",
+            "terms": {
+              "prior_R2_bound": "1",
+              "joint_probability": "-1",
+              "bound_improvement": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "Model proof upper only, normalized percent; no hardware calibration.",
+            "expected_uncertainties": [
+              "u_x_per_logical_bound",
+              "u_z_per_logical_bound",
+              "u_joint_probability",
+              "u_joint_percent_numeric",
+              "u_budget_probability",
+              "u_headroom_probability",
+              "u_prior_R2_bound",
+              "u_bound_improvement"
+            ],
+            "nuisances": [
+              {
+                "id": "u_x_per_logical_bound",
+                "kind": "independent",
+                "quantities": [
+                  "x_per_logical_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_z_per_logical_bound",
+                "kind": "independent",
+                "quantities": [
+                  "z_per_logical_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_joint_probability",
+                "kind": "independent",
+                "quantities": [
+                  "joint_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_joint_percent_numeric",
+                "kind": "independent",
+                "quantities": [
+                  "joint_percent_numeric"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_budget_probability",
+                "kind": "independent",
+                "quantities": [
+                  "budget_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_headroom_probability",
+                "kind": "independent",
+                "quantities": [
+                  "headroom_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_prior_R2_bound",
+                "kind": "independent",
+                "quantities": [
+                  "prior_R2_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_bound_improvement",
+                "kind": "independent",
+                "quantities": [
+                  "bound_improvement"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "x_per_logical_bound": {
+                "u_x_per_logical_bound": "1"
+              },
+              "z_per_logical_bound": {
+                "u_z_per_logical_bound": "1"
+              },
+              "joint_probability": {
+                "u_joint_probability": "1"
+              },
+              "joint_percent_numeric": {
+                "u_joint_percent_numeric": "1"
+              },
+              "budget_probability": {
+                "u_budget_probability": "1"
+              },
+              "headroom_probability": {
+                "u_headroom_probability": "1"
+              },
+              "prior_R2_bound": {
+                "u_prior_R2_bound": "1"
+              },
+              "bound_improvement": {
+                "u_bound_improvement": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "Model proof upper only, normalized percent; no hardware calibration."
+      },
+      "certificate": {
+        "record_sha256": "4508cc92f5fb4d2b8e049d8a982f83fc99a5eb95ed410a59a7c0ed0715ae9fcb",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "sum_bases": [
+                "0",
+                "0"
+              ],
+              "percent_to_probability": [
+                "0",
+                "0"
+              ],
+              "error_budget": [
+                "0",
+                "0"
+              ],
+              "prior_comparison": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_x_per_logical_bound": "0",
+              "u_z_per_logical_bound": "0",
+              "u_joint_probability": "0",
+              "u_joint_percent_numeric": "0",
+              "u_budget_probability": "0",
+              "u_headroom_probability": "0",
+              "u_prior_R2_bound": "0",
+              "u_bound_improvement": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    },
+    "negative_percent_control": {
+      "input": {
+        "unit": "dimensionless",
+        "expected_quantities": [
+          "x_per_logical_bound",
+          "z_per_logical_bound",
+          "joint_probability",
+          "joint_percent_numeric",
+          "budget_probability",
+          "headroom_probability",
+          "prior_R2_bound",
+          "bound_improvement"
+        ],
+        "measurements": [
+          {
+            "id": "x_per_logical_bound",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/125000000000000000000000000000"
+          },
+          {
+            "id": "z_per_logical_bound",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/125000000000000000000000000000"
+          },
+          {
+            "id": "joint_probability",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/62500000000000000000"
+          },
+          {
+            "id": "joint_percent_numeric",
+            "unit": "dimensionless",
+            "nominal": "2273715698333514373/62500000000000000000"
+          },
+          {
+            "id": "budget_probability",
+            "unit": "dimensionless",
+            "nominal": "1/2000"
+          },
+          {
+            "id": "headroom_probability",
+            "unit": "dimensionless",
+            "nominal": "851284301666485627/6250000000000000000000"
+          },
+          {
+            "id": "prior_R2_bound",
+            "unit": "dimensionless",
+            "nominal": "36541501278388308354354341/100000000000000000000000000000"
+          },
+          {
+            "id": "bound_improvement",
+            "unit": "dimensionless",
+            "nominal": "162050105052078386354341/100000000000000000000000000000"
+          }
+        ],
+        "balances": [
+          {
+            "id": "sum_bases",
+            "terms": {
+              "x_per_logical_bound": "10000000",
+              "z_per_logical_bound": "10000000",
+              "joint_probability": "-1"
+            }
+          },
+          {
+            "id": "percent_to_probability",
+            "terms": {
+              "joint_percent_numeric": "1/100",
+              "joint_probability": "-1"
+            }
+          },
+          {
+            "id": "error_budget",
+            "terms": {
+              "budget_probability": "1",
+              "joint_probability": "-1",
+              "headroom_probability": "-1"
+            }
+          },
+          {
+            "id": "prior_comparison",
+            "terms": {
+              "prior_R2_bound": "1",
+              "joint_probability": "-1",
+              "bound_improvement": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "Controlled percent-as-probability conversion fault.",
+            "expected_uncertainties": [
+              "u_x_per_logical_bound",
+              "u_z_per_logical_bound",
+              "u_joint_probability",
+              "u_joint_percent_numeric",
+              "u_budget_probability",
+              "u_headroom_probability",
+              "u_prior_R2_bound",
+              "u_bound_improvement"
+            ],
+            "nuisances": [
+              {
+                "id": "u_x_per_logical_bound",
+                "kind": "independent",
+                "quantities": [
+                  "x_per_logical_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_z_per_logical_bound",
+                "kind": "independent",
+                "quantities": [
+                  "z_per_logical_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_joint_probability",
+                "kind": "independent",
+                "quantities": [
+                  "joint_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_joint_percent_numeric",
+                "kind": "independent",
+                "quantities": [
+                  "joint_percent_numeric"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_budget_probability",
+                "kind": "independent",
+                "quantities": [
+                  "budget_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_headroom_probability",
+                "kind": "independent",
+                "quantities": [
+                  "headroom_probability"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_prior_R2_bound",
+                "kind": "independent",
+                "quantities": [
+                  "prior_R2_bound"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_bound_improvement",
+                "kind": "independent",
+                "quantities": [
+                  "bound_improvement"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "x_per_logical_bound": {
+                "u_x_per_logical_bound": "1"
+              },
+              "z_per_logical_bound": {
+                "u_z_per_logical_bound": "1"
+              },
+              "joint_probability": {
+                "u_joint_probability": "1"
+              },
+              "joint_percent_numeric": {
+                "u_joint_percent_numeric": "1"
+              },
+              "budget_probability": {
+                "u_budget_probability": "1"
+              },
+              "headroom_probability": {
+                "u_headroom_probability": "1"
+              },
+              "prior_R2_bound": {
+                "u_prior_R2_bound": "1"
+              },
+              "bound_improvement": {
+                "u_bound_improvement": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "Controlled percent-as-probability conversion fault."
+      },
+      "certificate": {
+        "record_sha256": "5947e22af53127ceaccb1952d78f50cc795b22a28bfaa7a6af83064c341801c0",
+        "coverage": "declared_finite_models_only",
+        "status": "all_declared_models_inconsistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "sum_bases": [
+                "-225097854135017922927/6250000000000000000000",
+                "-225097854135017922927/6250000000000000000000"
+              ],
+              "percent_to_probability": [
+                "-225097854135017922927/6250000000000000000000",
+                "-225097854135017922927/6250000000000000000000"
+              ],
+              "error_budget": [
+                "-225097854135017922927/6250000000000000000000",
+                "-225097854135017922927/6250000000000000000000"
+              ],
+              "prior_comparison": [
+                "-225097854135017922927/6250000000000000000000",
+                "-225097854135017922927/6250000000000000000000"
+              ]
+            },
+            "aggregate_interval": [
+              "-225097854135017922927/1562500000000000000000",
+              "-225097854135017922927/1562500000000000000000"
+            ],
+            "status": "inconsistent",
+            "certificate": {
+              "0": "62500000000000000000000000000/225097854135017922927",
+              "2": "62500000000000000000000000000/225097854135017922927",
+              "5": "6250000000000000000000/225097854135017922927",
+              "17": "6250000000000000000000/225097854135017922927"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "inconsistent",
+      "initial_solver_status": "inconsistent",
+      "independent_replayed": true
+    },
+    "physical_ledger": {
+      "input": {
+        "unit": "qubit_count",
+        "expected_quantities": [
+          "virtual_logical",
+          "modeled_physical"
+        ],
+        "measurements": [
+          {
+            "id": "virtual_logical",
+            "unit": "qubit_count",
+            "nominal": "10000000"
+          },
+          {
+            "id": "modeled_physical",
+            "unit": "qubit_count",
+            "nominal": "3370000000"
+          }
+        ],
+        "balances": [
+          {
+            "id": "encoded_footprint",
+            "terms": {
+              "virtual_logical": "337",
+              "modeled_physical": "-1"
+            }
+          }
+        ],
+        "expected_models": [
+          "declared"
+        ],
+        "models": [
+          {
+            "id": "declared",
+            "rationale": "Modeled data-plus-syndrome footprint; separate from allocated virtual width.",
+            "expected_uncertainties": [
+              "u_virtual_logical",
+              "u_modeled_physical"
+            ],
+            "nuisances": [
+              {
+                "id": "u_virtual_logical",
+                "kind": "independent",
+                "quantities": [
+                  "virtual_logical"
+                ],
+                "lower": "0",
+                "upper": "0"
+              },
+              {
+                "id": "u_modeled_physical",
+                "kind": "independent",
+                "quantities": [
+                  "modeled_physical"
+                ],
+                "lower": "0",
+                "upper": "0"
+              }
+            ],
+            "errors": {
+              "virtual_logical": {
+                "u_virtual_logical": "1"
+              },
+              "modeled_physical": {
+                "u_modeled_physical": "1"
+              }
+            }
+          }
+        ],
+        "coverage_note": "Modeled data-plus-syndrome footprint; separate from allocated virtual width."
+      },
+      "certificate": {
+        "record_sha256": "cb7231acb1fa7964046e0106cabdd0f2def437288a371473cf69e615cd8a5ce6",
+        "coverage": "declared_finite_models_only",
+        "status": "some_declared_model_consistent",
+        "models": [
+          {
+            "id": "declared",
+            "intervals": {
+              "encoded_footprint": [
+                "0",
+                "0"
+              ]
+            },
+            "aggregate_interval": [
+              "0",
+              "0"
+            ],
+            "status": "consistent",
+            "certificate": {
+              "u_virtual_logical": "0",
+              "u_modeled_physical": "0"
+            }
+          }
+        ]
+      },
+      "expected_model_status": "consistent",
+      "initial_solver_status": "consistent",
+      "independent_replayed": true
+    }
+  },
+  "arithmetic": {
+    "virtual_allocated_width": 10000000,
+    "tiles": 100,
+    "gates": 44379900,
+    "toffoli_like": 1146400,
+    "native_dirty_bit_checks": 640000000,
+    "scope": "disjoint reversible arithmetic offsets only; no physical-QEC meaning",
+    "ledgers": [
+      {
+        "input": {
+          "unit": "gate_count",
+          "expected_quantities": [
+            "template_1",
+            "template_0",
+            "total",
+            "r3",
+            "native"
+          ],
+          "measurements": [
+            {
+              "id": "template_1",
+              "unit": "gate_count",
+              "nominal": "412066"
+            },
+            {
+              "id": "template_0",
+              "unit": "gate_count",
+              "nominal": "475532"
+            },
+            {
+              "id": "total",
+              "unit": "gate_count",
+              "nominal": "44379900"
+            },
+            {
+              "id": "r3",
+              "unit": "gate_count",
+              "nominal": "44379900"
+            },
+            {
+              "id": "native",
+              "unit": "gate_count",
+              "nominal": "44379900"
+            }
+          ],
+          "balances": [
+            {
+              "id": "tile_sum",
+              "terms": {
+                "template_1": "50",
+                "template_0": "50",
+                "total": "-1"
+              }
+            },
+            {
+              "id": "r3_preservation",
+              "terms": {
+                "r3": "1",
+                "total": "-1"
+              }
+            },
+            {
+              "id": "native_matches",
+              "terms": {
+                "native": "1",
+                "total": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_template_1",
+                "u_template_0",
+                "u_total",
+                "u_r3",
+                "u_native"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_template_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "template_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_template_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "template_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_native",
+                  "kind": "independent",
+                  "quantities": [
+                    "native"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "template_1": {
+                  "u_template_1": "1"
+                },
+                "template_0": {
+                  "u_template_0": "1"
+                },
+                "total": {
+                  "u_total": "1"
+                },
+                "r3": {
+                  "u_r3": "1"
+                },
+                "native": {
+                  "u_native": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "7e3f00788988721d76fdcf54b8dca596ce39fbe9157fcc724c89f2a4e8641195",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "tile_sum": [
+                  "0",
+                  "0"
+                ],
+                "r3_preservation": [
+                  "0",
+                  "0"
+                ],
+                "native_matches": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_template_1": "0",
+                "u_template_0": "0",
+                "u_total": "0",
+                "u_r3": "0",
+                "u_native": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      {
+        "input": {
+          "unit": "toffoli_like_count",
+          "expected_quantities": [
+            "template_1",
+            "template_0",
+            "total",
+            "r3",
+            "native"
+          ],
+          "measurements": [
+            {
+              "id": "template_1",
+              "unit": "toffoli_like_count",
+              "nominal": "10786"
+            },
+            {
+              "id": "template_0",
+              "unit": "toffoli_like_count",
+              "nominal": "12142"
+            },
+            {
+              "id": "total",
+              "unit": "toffoli_like_count",
+              "nominal": "1146400"
+            },
+            {
+              "id": "r3",
+              "unit": "toffoli_like_count",
+              "nominal": "1146400"
+            },
+            {
+              "id": "native",
+              "unit": "toffoli_like_count",
+              "nominal": "1146400"
+            }
+          ],
+          "balances": [
+            {
+              "id": "tile_sum",
+              "terms": {
+                "template_1": "50",
+                "template_0": "50",
+                "total": "-1"
+              }
+            },
+            {
+              "id": "r3_preservation",
+              "terms": {
+                "r3": "1",
+                "total": "-1"
+              }
+            },
+            {
+              "id": "native_matches",
+              "terms": {
+                "native": "1",
+                "total": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_template_1",
+                "u_template_0",
+                "u_total",
+                "u_r3",
+                "u_native"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_template_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "template_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_template_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "template_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_native",
+                  "kind": "independent",
+                  "quantities": [
+                    "native"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "template_1": {
+                  "u_template_1": "1"
+                },
+                "template_0": {
+                  "u_template_0": "1"
+                },
+                "total": {
+                  "u_total": "1"
+                },
+                "r3": {
+                  "u_r3": "1"
+                },
+                "native": {
+                  "u_native": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "454114396f86ef8df68ef3fff7ab93b37079643857d04e6c15ce15d7e1705d56",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "tile_sum": [
+                  "0",
+                  "0"
+                ],
+                "r3_preservation": [
+                  "0",
+                  "0"
+                ],
+                "native_matches": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_template_1": "0",
+                "u_template_0": "0",
+                "u_total": "0",
+                "u_r3": "0",
+                "u_native": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    ]
+  },
+  "reopen_timing": [
+    {
+      "tag": "primary",
+      "samples_per_arm": 2,
+      "scope": "host proof-reopen timing, not quantum or native circuit throughput",
+      "r3_median_ns": "19129462567",
+      "r4_median_ns": "2559044913",
+      "anchor_once_ns": 38146959621,
+      "speedup_ratio": "19129462567/2559044913",
+      "observed_savings_envelope_ns": [
+        16022237391,
+        17118597917
+      ],
+      "median_break_even_reopens": 3,
+      "observed_range_worst_break_even_reopens": 3,
+      "statistical_claim": "not admitted: two samples per arm; no population confidence",
+      "exact_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "r3_sample_0",
+            "r3_sample_1",
+            "r4_sample_0",
+            "r4_sample_1",
+            "r3_median",
+            "r4_median",
+            "anchor",
+            "median_saving",
+            "amortized_margin"
+          ],
+          "measurements": [
+            {
+              "id": "r3_sample_0",
+              "unit": "ns",
+              "nominal": "19490829662"
+            },
+            {
+              "id": "r3_sample_1",
+              "unit": "ns",
+              "nominal": "18768095472"
+            },
+            {
+              "id": "r4_sample_0",
+              "unit": "ns",
+              "nominal": "2745858081"
+            },
+            {
+              "id": "r4_sample_1",
+              "unit": "ns",
+              "nominal": "2372231745"
+            },
+            {
+              "id": "r3_median",
+              "unit": "ns",
+              "nominal": "19129462567"
+            },
+            {
+              "id": "r4_median",
+              "unit": "ns",
+              "nominal": "2559044913"
+            },
+            {
+              "id": "anchor",
+              "unit": "ns",
+              "nominal": "38146959621"
+            },
+            {
+              "id": "median_saving",
+              "unit": "ns",
+              "nominal": "16570417654"
+            },
+            {
+              "id": "amortized_margin",
+              "unit": "ns",
+              "nominal": "11564293341"
+            }
+          ],
+          "balances": [
+            {
+              "id": "r3_median",
+              "terms": {
+                "r3_sample_0": "1",
+                "r3_sample_1": "1",
+                "r3_median": "-2"
+              }
+            },
+            {
+              "id": "r4_median",
+              "terms": {
+                "r4_sample_0": "1",
+                "r4_sample_1": "1",
+                "r4_median": "-2"
+              }
+            },
+            {
+              "id": "median_saving",
+              "terms": {
+                "r3_median": "1",
+                "r4_median": "-1",
+                "median_saving": "-1"
+              }
+            },
+            {
+              "id": "amortization",
+              "terms": {
+                "median_saving": "3",
+                "anchor": "-1",
+                "amortized_margin": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "Observed host wall samples, trusted warm reopen versus full uncached proof; separate anchor.",
+              "expected_uncertainties": [
+                "u_r3_sample_0",
+                "u_r3_sample_1",
+                "u_r4_sample_0",
+                "u_r4_sample_1",
+                "u_r3_median",
+                "u_r4_median",
+                "u_anchor",
+                "u_median_saving",
+                "u_amortized_margin"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_r3_sample_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_sample_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3_sample_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_sample_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_sample_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_sample_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_sample_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_sample_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3_median",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_median"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_median",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_median"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_anchor",
+                  "kind": "independent",
+                  "quantities": [
+                    "anchor"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_median_saving",
+                  "kind": "independent",
+                  "quantities": [
+                    "median_saving"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_amortized_margin",
+                  "kind": "independent",
+                  "quantities": [
+                    "amortized_margin"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "r3_sample_0": {
+                  "u_r3_sample_0": "1"
+                },
+                "r3_sample_1": {
+                  "u_r3_sample_1": "1"
+                },
+                "r4_sample_0": {
+                  "u_r4_sample_0": "1"
+                },
+                "r4_sample_1": {
+                  "u_r4_sample_1": "1"
+                },
+                "r3_median": {
+                  "u_r3_median": "1"
+                },
+                "r4_median": {
+                  "u_r4_median": "1"
+                },
+                "anchor": {
+                  "u_anchor": "1"
+                },
+                "median_saving": {
+                  "u_median_saving": "1"
+                },
+                "amortized_margin": {
+                  "u_amortized_margin": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Observed host wall samples, trusted warm reopen versus full uncached proof; separate anchor."
+        },
+        "certificate": {
+          "record_sha256": "472a8867a740795ffa2df609a2c9690f7087a57a2fd27b0598c89bf941d233e6",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "r3_median": [
+                  "0",
+                  "0"
+                ],
+                "r4_median": [
+                  "0",
+                  "0"
+                ],
+                "median_saving": [
+                  "0",
+                  "0"
+                ],
+                "amortization": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_r3_sample_0": "0",
+                "u_r3_sample_1": "0",
+                "u_r4_sample_0": "0",
+                "u_r4_sample_1": "0",
+                "u_r3_median": "0",
+                "u_r4_median": "0",
+                "u_anchor": "0",
+                "u_median_saving": "0",
+                "u_amortized_margin": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "observed_range_equal_latency_null": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "r3",
+            "r4"
+          ],
+          "measurements": [
+            {
+              "id": "r3",
+              "unit": "ns",
+              "nominal": "19129462567"
+            },
+            {
+              "id": "r4",
+              "unit": "ns",
+              "nominal": "2559044913"
+            }
+          ],
+          "balances": [
+            {
+              "id": "equal_latency_null",
+              "terms": {
+                "r3": "1",
+                "r4": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "Observed range envelope only, conditional exact equality null; not future confidence interval.",
+              "expected_uncertainties": [
+                "u_r3",
+                "u_r4"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_r3",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3"
+                  ],
+                  "lower": "-361367095",
+                  "upper": "361367095"
+                },
+                {
+                  "id": "u_r4",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4"
+                  ],
+                  "lower": "-186813168",
+                  "upper": "186813168"
+                }
+              ],
+              "errors": {
+                "r3": {
+                  "u_r3": "1"
+                },
+                "r4": {
+                  "u_r4": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Observed range envelope only, conditional exact equality null; not future confidence interval."
+        },
+        "certificate": {
+          "record_sha256": "75bf2783cf2a71517f8adcd08f37ba5cc07c8e51a48d94b07154f3654afc2e2c",
+          "coverage": "declared_finite_models_only",
+          "status": "all_declared_models_inconsistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "equal_latency_null": [
+                  "16022237391",
+                  "17118597917"
+                ]
+              },
+              "aggregate_interval": [
+                "16022237391",
+                "17118597917"
+              ],
+              "status": "inconsistent",
+              "certificate": {
+                "1": "1",
+                "2": "1",
+                "4": "1"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "inconsistent",
+        "initial_solver_status": "abstain",
+        "independent_replayed": true
+      }
+    },
+    {
+      "tag": "heldout",
+      "samples_per_arm": 2,
+      "scope": "host proof-reopen timing, not quantum or native circuit throughput",
+      "r3_median_ns": "18997823398",
+      "r4_median_ns": "2284275217",
+      "anchor_once_ns": 37481012248,
+      "speedup_ratio": "18997823398/2284275217",
+      "observed_savings_envelope_ns": [
+        16376387768,
+        17050708594
+      ],
+      "median_break_even_reopens": 3,
+      "observed_range_worst_break_even_reopens": 3,
+      "statistical_claim": "not admitted: two samples per arm; no population confidence",
+      "exact_ledger": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "r3_sample_0",
+            "r3_sample_1",
+            "r4_sample_0",
+            "r4_sample_1",
+            "r3_median",
+            "r4_median",
+            "anchor",
+            "median_saving",
+            "amortized_margin"
+          ],
+          "measurements": [
+            {
+              "id": "r3_sample_0",
+              "unit": "ns",
+              "nominal": "18846414335"
+            },
+            {
+              "id": "r3_sample_1",
+              "unit": "ns",
+              "nominal": "19149232461"
+            },
+            {
+              "id": "r4_sample_0",
+              "unit": "ns",
+              "nominal": "2470026567"
+            },
+            {
+              "id": "r4_sample_1",
+              "unit": "ns",
+              "nominal": "2098523867"
+            },
+            {
+              "id": "r3_median",
+              "unit": "ns",
+              "nominal": "18997823398"
+            },
+            {
+              "id": "r4_median",
+              "unit": "ns",
+              "nominal": "2284275217"
+            },
+            {
+              "id": "anchor",
+              "unit": "ns",
+              "nominal": "37481012248"
+            },
+            {
+              "id": "median_saving",
+              "unit": "ns",
+              "nominal": "16713548181"
+            },
+            {
+              "id": "amortized_margin",
+              "unit": "ns",
+              "nominal": "12659632295"
+            }
+          ],
+          "balances": [
+            {
+              "id": "r3_median",
+              "terms": {
+                "r3_sample_0": "1",
+                "r3_sample_1": "1",
+                "r3_median": "-2"
+              }
+            },
+            {
+              "id": "r4_median",
+              "terms": {
+                "r4_sample_0": "1",
+                "r4_sample_1": "1",
+                "r4_median": "-2"
+              }
+            },
+            {
+              "id": "median_saving",
+              "terms": {
+                "r3_median": "1",
+                "r4_median": "-1",
+                "median_saving": "-1"
+              }
+            },
+            {
+              "id": "amortization",
+              "terms": {
+                "median_saving": "3",
+                "anchor": "-1",
+                "amortized_margin": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "Observed host wall samples, trusted warm reopen versus full uncached proof; separate anchor.",
+              "expected_uncertainties": [
+                "u_r3_sample_0",
+                "u_r3_sample_1",
+                "u_r4_sample_0",
+                "u_r4_sample_1",
+                "u_r3_median",
+                "u_r4_median",
+                "u_anchor",
+                "u_median_saving",
+                "u_amortized_margin"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_r3_sample_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_sample_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3_sample_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_sample_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_sample_0",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_sample_0"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_sample_1",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_sample_1"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r3_median",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3_median"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_r4_median",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4_median"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_anchor",
+                  "kind": "independent",
+                  "quantities": [
+                    "anchor"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_median_saving",
+                  "kind": "independent",
+                  "quantities": [
+                    "median_saving"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_amortized_margin",
+                  "kind": "independent",
+                  "quantities": [
+                    "amortized_margin"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "r3_sample_0": {
+                  "u_r3_sample_0": "1"
+                },
+                "r3_sample_1": {
+                  "u_r3_sample_1": "1"
+                },
+                "r4_sample_0": {
+                  "u_r4_sample_0": "1"
+                },
+                "r4_sample_1": {
+                  "u_r4_sample_1": "1"
+                },
+                "r3_median": {
+                  "u_r3_median": "1"
+                },
+                "r4_median": {
+                  "u_r4_median": "1"
+                },
+                "anchor": {
+                  "u_anchor": "1"
+                },
+                "median_saving": {
+                  "u_median_saving": "1"
+                },
+                "amortized_margin": {
+                  "u_amortized_margin": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Observed host wall samples, trusted warm reopen versus full uncached proof; separate anchor."
+        },
+        "certificate": {
+          "record_sha256": "2818c958da39ab7ebd932fbee9ae7fdd3e8e62776b1f6f0572c81e09b402f14d",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "r3_median": [
+                  "0",
+                  "0"
+                ],
+                "r4_median": [
+                  "0",
+                  "0"
+                ],
+                "median_saving": [
+                  "0",
+                  "0"
+                ],
+                "amortization": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_r3_sample_0": "0",
+                "u_r3_sample_1": "0",
+                "u_r4_sample_0": "0",
+                "u_r4_sample_1": "0",
+                "u_r3_median": "0",
+                "u_r4_median": "0",
+                "u_anchor": "0",
+                "u_median_saving": "0",
+                "u_amortized_margin": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      "observed_range_equal_latency_null": {
+        "input": {
+          "unit": "ns",
+          "expected_quantities": [
+            "r3",
+            "r4"
+          ],
+          "measurements": [
+            {
+              "id": "r3",
+              "unit": "ns",
+              "nominal": "18997823398"
+            },
+            {
+              "id": "r4",
+              "unit": "ns",
+              "nominal": "2284275217"
+            }
+          ],
+          "balances": [
+            {
+              "id": "equal_latency_null",
+              "terms": {
+                "r3": "1",
+                "r4": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "Observed range envelope only, conditional exact equality null; not future confidence interval.",
+              "expected_uncertainties": [
+                "u_r3",
+                "u_r4"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_r3",
+                  "kind": "independent",
+                  "quantities": [
+                    "r3"
+                  ],
+                  "lower": "-151409063",
+                  "upper": "151409063"
+                },
+                {
+                  "id": "u_r4",
+                  "kind": "independent",
+                  "quantities": [
+                    "r4"
+                  ],
+                  "lower": "-185751350",
+                  "upper": "185751350"
+                }
+              ],
+              "errors": {
+                "r3": {
+                  "u_r3": "1"
+                },
+                "r4": {
+                  "u_r4": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "Observed range envelope only, conditional exact equality null; not future confidence interval."
+        },
+        "certificate": {
+          "record_sha256": "f39f2588a121f6125f631ad646a5d74068bea5a66c3e22f7cb7e7c64b65334e1",
+          "coverage": "declared_finite_models_only",
+          "status": "all_declared_models_inconsistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "equal_latency_null": [
+                  "16376387768",
+                  "17050708594"
+                ]
+              },
+              "aggregate_interval": [
+                "16376387768",
+                "17050708594"
+              ],
+              "status": "inconsistent",
+              "certificate": {
+                "1": "1",
+                "2": "1",
+                "4": "1"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "inconsistent",
+        "initial_solver_status": "abstain",
+        "independent_replayed": true
+      }
+    }
+  ],
+  "native_baseline_timing": {
+    "scope": "actual literal dirty-bitplane circuit replay; host timing excludes compile/load/oracle/init; no quantum hardware extrapolation",
+    "timed_samples_per_arm": 2,
+    "allocated_state_bytes": 240000000,
+    "native_candidate_reported_ns": 126182202,
+    "conventional_midpoint_ns": "111129042",
+    "statistic_caveat": "source reports upper median for two timed rounds; conventional midpoint differs; no inference",
+    "gate_ledgers": [
+      {
+        "input": {
+          "unit": "gate_count",
+          "expected_quantities": [
+            "total",
+            "ccx",
+            "cx"
+          ],
+          "measurements": [
+            {
+              "id": "total",
+              "unit": "gate_count",
+              "nominal": "123570000"
+            },
+            {
+              "id": "ccx",
+              "unit": "gate_count",
+              "nominal": "123570000"
+            },
+            {
+              "id": "cx",
+              "unit": "gate_count",
+              "nominal": "0"
+            }
+          ],
+          "balances": [
+            {
+              "id": "arithmetic_partition",
+              "terms": {
+                "total": "1",
+                "ccx": "-1",
+                "cx": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_total",
+                "u_ccx",
+                "u_cx"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_ccx",
+                  "kind": "independent",
+                  "quantities": [
+                    "ccx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_cx",
+                  "kind": "independent",
+                  "quantities": [
+                    "cx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "total": {
+                  "u_total": "1"
+                },
+                "ccx": {
+                  "u_ccx": "1"
+                },
+                "cx": {
+                  "u_cx": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "2f2b8d2c7f4c5acd8de9a9d4fb8192d1d44d13e64b2e1f2ef8280832a468fae4",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "arithmetic_partition": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_total": "0",
+                "u_ccx": "0",
+                "u_cx": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      {
+        "input": {
+          "unit": "gate_count",
+          "expected_quantities": [
+            "total",
+            "ccx",
+            "cx"
+          ],
+          "measurements": [
+            {
+              "id": "total",
+              "unit": "gate_count",
+              "nominal": "242927700"
+            },
+            {
+              "id": "ccx",
+              "unit": "gate_count",
+              "nominal": "4212300"
+            },
+            {
+              "id": "cx",
+              "unit": "gate_count",
+              "nominal": "238715400"
+            }
+          ],
+          "balances": [
+            {
+              "id": "arithmetic_partition",
+              "terms": {
+                "total": "1",
+                "ccx": "-1",
+                "cx": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_total",
+                "u_ccx",
+                "u_cx"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_ccx",
+                  "kind": "independent",
+                  "quantities": [
+                    "ccx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_cx",
+                  "kind": "independent",
+                  "quantities": [
+                    "cx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "total": {
+                  "u_total": "1"
+                },
+                "ccx": {
+                  "u_ccx": "1"
+                },
+                "cx": {
+                  "u_cx": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "d2d410fcffcc944d33087546d45c8d64571da91d35bbff316669e4d00abf1584",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "arithmetic_partition": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_total": "0",
+                "u_ccx": "0",
+                "u_cx": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      {
+        "input": {
+          "unit": "gate_count",
+          "expected_quantities": [
+            "total",
+            "ccx",
+            "cx"
+          ],
+          "measurements": [
+            {
+              "id": "total",
+              "unit": "gate_count",
+              "nominal": "51322000"
+            },
+            {
+              "id": "ccx",
+              "unit": "gate_count",
+              "nominal": "1146400"
+            },
+            {
+              "id": "cx",
+              "unit": "gate_count",
+              "nominal": "50175600"
+            }
+          ],
+          "balances": [
+            {
+              "id": "arithmetic_partition",
+              "terms": {
+                "total": "1",
+                "ccx": "-1",
+                "cx": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_total",
+                "u_ccx",
+                "u_cx"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_ccx",
+                  "kind": "independent",
+                  "quantities": [
+                    "ccx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_cx",
+                  "kind": "independent",
+                  "quantities": [
+                    "cx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "total": {
+                  "u_total": "1"
+                },
+                "ccx": {
+                  "u_ccx": "1"
+                },
+                "cx": {
+                  "u_cx": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "75d9ce24a7e923308230ec46cd3e0111217367afc7c2a43db76ad5d912f20fb0",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "arithmetic_partition": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_total": "0",
+                "u_ccx": "0",
+                "u_cx": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      },
+      {
+        "input": {
+          "unit": "gate_count",
+          "expected_quantities": [
+            "total",
+            "ccx",
+            "cx"
+          ],
+          "measurements": [
+            {
+              "id": "total",
+              "unit": "gate_count",
+              "nominal": "44379900"
+            },
+            {
+              "id": "ccx",
+              "unit": "gate_count",
+              "nominal": "1146400"
+            },
+            {
+              "id": "cx",
+              "unit": "gate_count",
+              "nominal": "43233500"
+            }
+          ],
+          "balances": [
+            {
+              "id": "arithmetic_partition",
+              "terms": {
+                "total": "1",
+                "ccx": "-1",
+                "cx": "-1"
+              }
+            }
+          ],
+          "expected_models": [
+            "declared"
+          ],
+          "models": [
+            {
+              "id": "declared",
+              "rationale": "exact receipt arithmetic; not a new experiment",
+              "expected_uncertainties": [
+                "u_total",
+                "u_ccx",
+                "u_cx"
+              ],
+              "nuisances": [
+                {
+                  "id": "u_total",
+                  "kind": "independent",
+                  "quantities": [
+                    "total"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_ccx",
+                  "kind": "independent",
+                  "quantities": [
+                    "ccx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                },
+                {
+                  "id": "u_cx",
+                  "kind": "independent",
+                  "quantities": [
+                    "cx"
+                  ],
+                  "lower": "0",
+                  "upper": "0"
+                }
+              ],
+              "errors": {
+                "total": {
+                  "u_total": "1"
+                },
+                "ccx": {
+                  "u_ccx": "1"
+                },
+                "cx": {
+                  "u_cx": "1"
+                }
+              }
+            }
+          ],
+          "coverage_note": "exact receipt arithmetic; not a new experiment"
+        },
+        "certificate": {
+          "record_sha256": "30b460ab252fd4c9e4803cf4de583d83e953bbf5440f177aab72c45db52a69af",
+          "coverage": "declared_finite_models_only",
+          "status": "some_declared_model_consistent",
+          "models": [
+            {
+              "id": "declared",
+              "intervals": {
+                "arithmetic_partition": [
+                  "0",
+                  "0"
+                ]
+              },
+              "aggregate_interval": [
+                "0",
+                "0"
+              ],
+              "status": "consistent",
+              "certificate": {
+                "u_total": "0",
+                "u_ccx": "0",
+                "u_cx": "0"
+              }
+            }
+          ]
+        },
+        "expected_model_status": "consistent",
+        "initial_solver_status": "consistent",
+        "independent_replayed": true
+      }
+    ]
+  },
+  "scope_mutations_refused": [
+    [
+      "physical_hardware",
+      "analytic_upper_bound"
+    ],
+    [
+      "modeled_phenomenological_memory",
+      "empirical_whole_10m"
+    ],
+    [
+      "full_circuit_level",
+      "analytic_upper_bound"
+    ]
+  ]
+}

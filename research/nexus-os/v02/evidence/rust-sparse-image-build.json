@@ -1,0 +1,49 @@
+{
+  "revision": "0.2",
+  "scope": "native isolated quantum pilot and interactive desktop; not complete V4 or CPython",
+  "format_verification": {
+    "protective_mbr": true,
+    "primary_backup_gpt_crc": true,
+    "fat32_mirrors": true,
+    "efi_path": "EFI/BOOT/BOOTX64.EFI",
+    "efi_payload_sha256": "e4cbdfe37ec1217c8f40856a891367e009ace3157f0f1f9f962dab7832c652a1",
+    "disk_bytes": 73400320,
+    "status": "passed format checks only"
+  },
+  "pe": {
+    "machine": "x86_64",
+    "subsystem": "EFI application",
+    "entry_rva": 23712,
+    "image_bytes": 4575232,
+    "relocation_bytes": 40,
+    "sha256": "e4cbdfe37ec1217c8f40856a891367e009ace3157f0f1f9f962dab7832c652a1"
+  },
+  "actual_vmware_boot": "not tested",
+  "files": {
+    "NEXUS-KERNEL-flat.vmdk": {
+      "sha256": "4f5def468df94f3efda45f323c3ee95dd86d9d40ecbcda5d52e4fc93249b8ed7",
+      "bytes": 73400320
+    },
+    "NEXUS-KERNEL.vmdk": {
+      "sha256": "55a3632f5808e84d2ee72c0d8f1591fedb6bd1166e38c5b50bc3a6d45f3ef20e",
+      "bytes": 336
+    },
+    "NEXUS-KERNEL.vmx": {
+      "bytes": 569,
+      "sha256": "1bcb6f54289b5c82a6e05ab63cbd2d2a54913a28a8a083ca249844f70ff32d9e"
+    },
+    "BOOTX64.EFI": {
+      "sha256": "e4cbdfe37ec1217c8f40856a891367e009ace3157f0f1f9f962dab7832c652a1",
+      "bytes": 138164
+    },
+    "NEXUS-STATE-flat.vmdk": {
+      "bytes": 4194304,
+      "sha256": "a552933d1e10370fbbb87eb1dab711d6783f38b5ca841b41f14de6067e1e9c20"
+    },
+    "NEXUS-STATE.vmdk": {
+      "bytes": 332,
+      "sha256": "cd30cb279158bfbf8621d6fcec11b0d55da87be341e2357e2f688ab488f500be"
+    }
+  },
+  "checkpoint_disk": "separate primary IDE slave; sector 0 magic; alternating sectors 1/2"
+}

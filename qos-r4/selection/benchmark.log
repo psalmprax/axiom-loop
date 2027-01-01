@@ -1,0 +1,123 @@
+dev dev-inverse-0 6
+dev dev-inverse-1 6
+dev dev-rank-0 5
+dev dev-rank-1 5
+dev dev-commuting-0 8
+dev dev-commuting-1 8
+dev dev-mixed-0 11
+dev dev-mixed-1 11
+dev dev-plateau-0 4
+dev dev-plateau-1 4
+dev dev-barrier-0 6
+dev dev-barrier-1 6
+holdout fresh-inverse-0 6 5 {'gates': 4, 'toffoli_like': 0} {'gates': 4, 'toffoli_like': 0}
+holdout fresh-inverse-1 6 5 {'gates': 3, 'toffoli_like': 0} {'gates': 3, 'toffoli_like': 0}
+holdout fresh-inverse-2 6 5 {'gates': 4, 'toffoli_like': 0} {'gates': 4, 'toffoli_like': 0}
+holdout fresh-rank-0 5 5 {'gates': 22, 'toffoli_like': 2} {'gates': 22, 'toffoli_like': 2}
+holdout fresh-rank-1 5 5 {'gates': 22, 'toffoli_like': 2} {'gates': 22, 'toffoli_like': 2}
+holdout fresh-rank-2 5 5 {'gates': 22, 'toffoli_like': 2} {'gates': 22, 'toffoli_like': 2}
+holdout fresh-commuting-0 8 5 {'gates': 5, 'toffoli_like': 0} {'gates': 5, 'toffoli_like': 0}
+holdout fresh-commuting-1 8 5 {'gates': 5, 'toffoli_like': 0} {'gates': 5, 'toffoli_like': 0}
+holdout fresh-commuting-2 8 5 {'gates': 4, 'toffoli_like': 0} {'gates': 4, 'toffoli_like': 0}
+holdout fresh-mixed-0 11 7 {'gates': 25, 'toffoli_like': 2} {'gates': 25, 'toffoli_like': 2}
+holdout fresh-mixed-1 11 7 {'gates': 25, 'toffoli_like': 2} {'gates': 25, 'toffoli_like': 2}
+holdout fresh-mixed-2 11 7 {'gates': 25, 'toffoli_like': 2} {'gates': 25, 'toffoli_like': 2}
+holdout fresh-plateau-0 4 4 {'gates': 10, 'toffoli_like': 2} {'gates': 10, 'toffoli_like': 2}
+holdout fresh-plateau-1 4 4 {'gates': 9, 'toffoli_like': 2} {'gates': 9, 'toffoli_like': 2}
+holdout fresh-plateau-2 4 4 {'gates': 9, 'toffoli_like': 2} {'gates': 9, 'toffoli_like': 2}
+holdout fresh-barrier-0 6 5 {'gates': 11, 'toffoli_like': 6} {'gates': 11, 'toffoli_like': 6}
+holdout fresh-barrier-1 6 5 {'gates': 11, 'toffoli_like': 6} {'gates': 11, 'toffoli_like': 6}
+holdout fresh-barrier-2 6 5 {'gates': 12, 'toffoli_like': 6} {'gates': 12, 'toffoli_like': 6}
+holdout fresh-wide-inverse 6 5 {'gates': 27, 'toffoli_like': 0} {'gates': 27, 'toffoli_like': 0}
+holdout fresh-wide-mixed 11 8 {'gates': 49, 'toffoli_like': 2} {'gates': 49, 'toffoli_like': 2}
+holdout fresh-wide-commuting 10 6 {'gates': 28, 'toffoli_like': 0} {'gates': 28, 'toffoli_like': 0}
+{
+  "passed": true,
+  "scope": "actual R4 controller frozen fresh literal panel, exact semantic proofs; order-only selector, no dropped eligible passes; timings local and paired counterbalanced",
+  "model_sha256": "23c765e307f74e489402214a30632b867593f336d5c786d544e3c572dbfc6b41",
+  "fresh_fixture_sha256": "1c862e15e4c75953c8d8e6648623f577b29b5dfc975b8562d605ab70e8b344d2",
+  "development_fixture_sha256": "32eba6c7e411d01ecea2d6eab3382819b52bf4c9e52eb8c9cfbdeb29bbaf1010",
+  "development_cases": 12,
+  "fresh_cases": 21,
+  "frozen_history": [
+    {
+      "tag": "primary",
+      "frozen_best_metric": {
+        "gates": 412066,
+        "toffoli_like": 10786
+      },
+      "frozen_records": 4,
+      "historical_completed": 4,
+      "eligible_new_passes": [
+        "parallel_components"
+      ],
+      "no_historical_reruns": true,
+      "sampled_features": {
+        "gate_count": 412066,
+        "sampled_rows": 8192,
+        "windows": 32,
+        "opaque": 0,
+        "ccx": 173,
+        "inverse_removed": 0,
+        "inverse_tlike_removed": 0,
+        "rank_proxy_tlike": 0,
+        "shared_runs": 17,
+        "max_shared_run": 54,
+        "commuting_extra_pairs": 0,
+        "commuting_extra_tlike_pairs": 0
+      },
+      "scope": "frozen R3 chain/actual artifact digest checked; no new native shots or full proof rerun"
+    },
+    {
+      "tag": "heldout",
+      "frozen_best_metric": {
+        "gates": 475532,
+        "toffoli_like": 12142
+      },
+      "frozen_records": 4,
+      "historical_completed": 4,
+      "eligible_new_passes": [
+        "parallel_components"
+      ],
+      "no_historical_reruns": true,
+      "sampled_features": {
+        "gate_count": 475532,
+        "sampled_rows": 8192,
+        "windows": 32,
+        "opaque": 0,
+        "ccx": 190,
+        "inverse_removed": 0,
+        "inverse_tlike_removed": 0,
+        "rank_proxy_tlike": 0,
+        "shared_runs": 24,
+        "max_shared_run": 35,
+        "commuting_extra_pairs": 0,
+        "commuting_extra_tlike_pairs": 0
+      },
+      "scope": "frozen R3 chain/actual artifact digest checked; no new native shots or full proof rerun"
+    }
+  ],
+  "fixed": {
+    "attempts": 147,
+    "accepts": 27,
+    "wall_ns": 4009551851,
+    "process_cpu_ns": 383987007,
+    "validation_ns": 12153240,
+    "selector_wall_ns": 0,
+    "selector_cpu_ns": 0
+  },
+  "adaptive": {
+    "attempts": 112,
+    "accepts": 27,
+    "wall_ns": 4150887540,
+    "process_cpu_ns": 380381996,
+    "validation_ns": 11210298,
+    "selector_wall_ns": 16700526,
+    "selector_cpu_ns": 16624207
+  },
+  "final_equal": 21,
+  "final_adaptive_strict_wins": 0,
+  "final_adaptive_regressions_or_tradeoffs": 0,
+  "eligible_for_work_count_candidate": true,
+  "automatic_promotion": false
+}

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "100k_first_pass_cursor": 1,
+  "100k_resumed_cursor": 3,
+  "10m_distinct_templates": 2,
+  "10m_attempts_total": 6,
+  "10m_restart_new_attempts": 0,
+  "r2_best_hashes_preserved": [
+    "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65",
+    "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c"
+  ],
+  "10m_metrics": {
+    "after": {
+      "gates": 44379900,
+      "toffoli_like": 1146400
+    },
+    "before": {
+      "gates": 44379900,
+      "toffoli_like": 1146400
+    }
+  },
+  "native_100k_wire_bit_checks": 25600000,
+  "native_10m_wire_bit_checks": 2560000000,
+  "fresh_native_results_passed": true,
+  "scope": "Same final engine and individual pass identities, actual pause/resume and bit-identical restart; native replay matches same current candidates."
+}

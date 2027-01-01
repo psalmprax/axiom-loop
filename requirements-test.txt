@@ -8,3 +8,6 @@ pytest==9.2.0
 transformers==4.57.3
 safetensors>=0.4.3,<1
 threadpoolctl==3.6.0
+# AXIOM-NEXUS R2 tests are collected by the historical CPU regression.
+scikit-learn==1.8.0
+cryptography==50.0.0

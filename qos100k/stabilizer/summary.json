@@ -1,0 +1,51 @@
+{
+  "benchmarks": {
+    "ghz-x": {
+      "measured_bits": 100000,
+      "measurement_sha256": "52f4ea9e95fd24585f3c6cb2b8be9ccf2716398d2a879d48cc3b4294b06ac28e",
+      "passed": true,
+      "peak_rss_bytes": 96747520,
+      "qubits": 100000,
+      "shots": 8192,
+      "toffoli_count": 0,
+      "violations": 0,
+      "wall_seconds": 6.618198084000028
+    },
+    "ghz-z": {
+      "measured_bits": 100000,
+      "measurement_sha256": "b31a71b1c3acf3cc671e19b29ca055d1287380a0ab519a1e85609a4f65756346",
+      "passed": true,
+      "peak_rss_bytes": 79052800,
+      "qubits": 100000,
+      "shots": 8192,
+      "toffoli_count": 0,
+      "violations": 0,
+      "wall_seconds": 5.706421263999971
+    },
+    "pauli100k": {
+      "measured_bits": 64,
+      "measurement_sha256": "b066e8cc93483f5e8ebdd814a6d26a5fcd606fd7ab5e349cfba6cb2435eb6440",
+      "passed": true,
+      "peak_rss_bytes": 110403584,
+      "qubits": 100000,
+      "shots": 8192,
+      "toffoli_count": 0,
+      "violations": 0,
+      "wall_seconds": 12.984383678999961
+    }
+  },
+  "ghz_pair_upper_95_decimal": 0.0004502012967086966,
+  "passed": true,
+  "scope": "ideal Clifford stabilizer witness sampling and bounded general terminal Clifford reference",
+  "sha256": {
+    "README.md": "ba1ae81aae1e27361ed29585746ac36dcf23ddb1d4fd2cf53b13a0fffd68336c",
+    "benchmark_ghz.py": "c753553073c8f4a0d1327ee6588d87127123e7035631a6ae1df7cc6edb29f96d",
+    "benchmark_pauli.py": "918d9fa310ac5666e32aee1b24389b67ad42e1d01586906dc2a4996e261d5301",
+    "ghz-x-receipt.json": "7be2c47cfa227a83052650c3bef2cf9725bbc9664fb1725db1f655160ba970e5",
+    "ghz-z-receipt.json": "3107bbb08ed1076e3674993944bd35d10856877b35f3b98bed0c612eb1d4868d",
+    "pauli100k-receipt.json": "8dd4bb2b09f6760fa8c06f9d21a6e5e6a22a7e779c630eb7e4ef0e0a09d5f480",
+    "stabilizer_backend.py": "322bd8fcc1f10c09b3856d8ce236b38074678275532d43bdf52d586bc736c79a",
+    "test_stabilizer.py": "7fc89cea473877204de664b95017bfc461c3986df16065c2c10c3fe49f2826c3",
+    "tests.log": "0b795081873aac4943176ed100b51b588fa0baa91a696fcd9787dd3c5457ce93"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "cancelled_unexecuted": 2,
+  "canonical_and_parse_work": {
+    "canonical_bytes": 171734124,
+    "canonical_calls": 671,
+    "parse_calls": 17,
+    "parse_gate_rows": 9057838
+  },
+  "executed_jobs": 1,
+  "fixture": "compiled-v2",
+  "gates": 532814,
+  "logical_payload_bytes": 10101651,
+  "passed": true,
+  "process_cpu_ns": 25409626427,
+  "process_peak_rss_bytes": 502984704,
+  "qubits": 100000,
+  "r2_work": {
+    "circuit_blob_bytes_hashed": 222190210,
+    "circuit_blob_verifications": 22,
+    "dedup_insert_hits": 2,
+    "descriptor_structural_checks": 12,
+    "execution_circuit_parses": 1,
+    "execution_circuit_reuses": 1,
+    "unique_objects_inserted": 1
+  },
+  "results": [
+    {
+      "batch_digest_root": "5ba422d9b22efd4abd2d9e1725a19cf377f06e5b0eece6911b31a78d1529327c",
+      "batch_seeds": [
+        5943762339304875993,
+        3277283704170143442
+      ],
+      "independent_batches": 2,
+      "measurement_sha256": [
+        "253c484b1e535c0d5f9f2fcfcea3b3fc9083d56264f8738e7b16566440a39eb0",
+        "253c484b1e535c0d5f9f2fcfcea3b3fc9083d56264f8738e7b16566440a39eb0"
+      ],
+      "request_sha256": "2757b7c80e89e86565942625d60b3f614de21c7e9ce6074761911ded3fe25037",
+      "verified_batches": 2
+    }
+  ],
+  "source_circuit_sha256": "96d3d9906e27ff28761ba8c22d9f1461be033c75b37733be965371fdab4b470b",
+  "sqlite_file_bytes": 10158080,
+  "stored_circuit_bytes": 10099555,
+  "stored_job_request_bytes": 1110,
+  "submit_wall_ns": 11489617836,
+  "submitted_jobs": 3,
+  "unique_circuit_objects": 1,
+  "variant": "r2",
+  "wall_ns": 25469932680
+}

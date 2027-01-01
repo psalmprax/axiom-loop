@@ -1,0 +1,96 @@
+{
+  "source_sha256": "0f50fc4da804f5118948f6fed905d55683b91663747fadbc8e4e4e2725445def",
+  "candidate_sha256": "c697b35e272ef079cf82c0305ec6aeb9b7d8c107a1939f4deb666ff23ea1efd4",
+  "source_ops": 49659989,
+  "candidate_ops": 64208179,
+  "static_T_like": 334686,
+  "width": 889,
+  "old_bits": 55262,
+  "new_bits": 104467,
+  "cuts": [
+    4490223,
+    10963292,
+    26471899
+  ],
+  "mode": {
+    "mode_bits": [
+      104426,
+      104427,
+      104428,
+      104429,
+      104430,
+      104431,
+      104432,
+      104433,
+      104434,
+      104435,
+      104436,
+      104437
+    ],
+    "mode_count_bits": [
+      104450,
+      104451,
+      104452,
+      104453,
+      104454,
+      104455,
+      104456,
+      104457,
+      104458,
+      104459,
+      104460,
+      104461
+    ],
+    "comparator_count": 159744,
+    "search_ops": 20873304,
+    "padding_zero_keys": 70
+  },
+  "positions": [
+    {
+      "name": "fixed",
+      "start": 0,
+      "end": 4490223
+    },
+    {
+      "name": "mode",
+      "start": 4490223,
+      "end": 25363527
+    },
+    {
+      "name": "phase",
+      "start": 25363527,
+      "end": 25365653
+    },
+    {
+      "name": "delta",
+      "start": 25365653,
+      "end": 25413965
+    },
+    {
+      "name": "native_core",
+      "start": 25413965,
+      "end": 40922572
+    },
+    {
+      "name": "restore",
+      "start": 40922572,
+      "end": 40970884
+    },
+    {
+      "name": "clear",
+      "start": 40970884,
+      "end": 41020089
+    },
+    {
+      "name": "native_tail",
+      "start": 41020089,
+      "end": 64208179
+    }
+  ],
+  "added_ops": 21021259,
+  "removed_ops": 6473069,
+  "added_quantum_T": 0,
+  "added_conditional_Z": 2126,
+  "source_sections_verified": true,
+  "scope": "complete direct full12 exact mode replacing original restricted6 adaptive stage; restore pivot0 prior source close; rank/core unchanged; native verification separate"
+}

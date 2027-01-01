@@ -1,0 +1,54 @@
+name: Finite integral joint Hecke chart admission
+on:
+  pull_request:
+    paths:
+      - 'research/partial-shtuka-bridge/**'
+      - 'scripts/research-pr-pins.txt'
+      - '.github/workflows/finite-joint-hecke.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'research/partial-shtuka-bridge/**'
+      - 'scripts/research-pr-pins.txt'
+      - '.github/workflows/finite-joint-hecke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite-joint-action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch verified SCIENTIA candidate and check exact source identity
+        run: |
+          set -euo pipefail
+          expected=22c78833616574d350e3bed8a3dfd945a75c5146
+          test "$(awk '$1=="non-neural-program-search"{print $2}' scripts/research-pr-pins.txt)" = "$expected"
+          git init -q "$RUNNER_TEMP/hecke-scientia"
+          git -C "$RUNNER_TEMP/hecke-scientia" fetch -q --depth=1 https://github.com/psalmprax/non-neural-program-search.git "$expected"
+          git -C "$RUNNER_TEMP/hecke-scientia" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/hecke-scientia" rev-parse HEAD)" = "$expected"
+          echo 'e1dc428aa360c580a702a52f66838f7976911500486924888a64cbb7104e6555  '$RUNNER_TEMP'/hecke-scientia/src/scientia_x/integral_joint_action.py' | sha256sum -c -
+          python -m pip install sympy==1.14.0
+      - name: Regenerate Fourier action and independently replay all finite kernels
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$RUNNER_TEMP/hecke-scientia/src"
+          bridge=research/partial-shtuka-bridge
+          python -B "$bridge/test_joint_hecke_admission.py" -v
+          python -B "$bridge/test_joint_hecke_admission.py" --receipt "$RUNNER_TEMP/joint-hecke.json"
+          cmp "$bridge/joint_hecke_admission_receipt.json" "$RUNNER_TEMP/joint-hecke.json"
+          python -B "$bridge/audit_joint_hecke_independent.py" > "$RUNNER_TEMP/joint-hecke-independent.json"
+          cmp "$bridge/joint_hecke_independent_receipt.json" "$RUNNER_TEMP/joint-hecke-independent.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finite-integral-joint-hecke-replay
+          path: |
+            ${{ runner.temp }}/joint-hecke.json
+            ${{ runner.temp }}/joint-hecke-independent.json

@@ -1,0 +1,130 @@
+heldout merged candidate 469790 12142 d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643
+{
+  "passed": true,
+  "tag": "heldout",
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "campaign_sha256": "d7a2252dfe60a6ed59d6699b4289258d3a10e9c054b00c49cdb8d41b438605e0",
+  "qubits": 100000,
+  "source_sha256": "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+  "candidate_sha256": "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643",
+  "source_gates": 475532,
+  "candidate_gates": 469790,
+  "source_CCX": 12142,
+  "candidate_CCX": 12142,
+  "strict_win": true,
+  "saved_gates": 5742,
+  "gtc_only_gates": 473564,
+  "dual_only_gates": 471746,
+  "gtc_only_sha256": "48202bf1c3753ae985ad981f60d66ae165e2f8d4aa40b7ca699b24e5eab82b2b",
+  "dual_only_sha256": "d321e91804cfdf799cb03fbe3cee95483e014900d801f75db4963b5a169ee9f8",
+  "parent_r3_chain_head": "af7d984f2a1749072a89b4e1e1d1c4e6152f0a6192ee44a6072746137bff1749",
+  "pinned_sources": {
+    "repository": "psalmprax/axiom-gtc",
+    "commit": "eed94a2069f0011530ac3030bf68c30ec777ab29",
+    "files": [
+      {
+        "relative_path": "src/axiom_gtc/axiom_ir_linear_network.py",
+        "sha256": "052baf46b5f9126a7245bc9dad01e0eef6375dc846dcdd16f3611140046ead74"
+      },
+      {
+        "relative_path": "src/axiom_gtc/blocked_linear_chart_r30.py",
+        "sha256": "4e40bcff1dd11ededc658033ba77ee9ac7c164f725a660b174fb91362434987a"
+      },
+      {
+        "relative_path": "src/axiom_gtc/affine_phase_network.py",
+        "sha256": "512345528f2e633ba918fe6f11bed15403d20bf0521fe0f86fa370b34b17df49"
+      },
+      {
+        "relative_path": "src/axiom_gtc/parallel_affine_stars.py",
+        "sha256": "89f66a984e33b8b4bd2fde55bed42d3b485d7521cdb82edab761e04fdee4c5f3"
+      }
+    ]
+  },
+  "r2_dual_source_files": [
+    {
+      "relative_path": "qos-r2/compiler/optimizer.py",
+      "sha256": "6f0bef614aa7c990d5360fd8d458bf2a48809540737f919139c570cd724e957f"
+    },
+    {
+      "relative_path": "qos-r2/compiler/optimizer_v2.py",
+      "sha256": "faf9d8780874437743e03e12b5174b35373ed8c4b7f7a43a5df3e5cce840b81a"
+    },
+    {
+      "relative_path": "qos-r2/compiler/optimizer_v3.py",
+      "sha256": "6dfa9216d83ab8e305d47c0b4f3a2ecb012f30239cbef389780602f53af90747"
+    }
+  ],
+  "selected_blocks": {
+    "R4": 754,
+    "dual_GTC": 309,
+    "GTC": 96
+  },
+  "proof_sha256": "05b8d7850a8127edbdf5249fcd3b8562ac68bbe2dc2fb894b995e64d3c877ebe",
+  "proof_counts": {
+    "regions": 1159,
+    "literal_equal_regions": 754,
+    "fresh_anf_regions": 405,
+    "trusted_reused_regions": 0,
+    "same_run_reused_regions": 0,
+    "source_gates_owned": 475532,
+    "candidate_gates_owned": 469790
+  },
+  "native_dirty_basis_lanes_per_arm": 192,
+  "native": [
+    {
+      "seed": 202701011019,
+      "lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "oracle_sha256": "04fba2c3dcd01d4b3a2f741e52c5c5657a60d1ce7aac162b5b10347650a93284",
+      "arms": [
+        {
+          "label": "R4",
+          "gate_replay_ns": 125983092,
+          "gates": 475532
+        },
+        {
+          "label": "GTC",
+          "gate_replay_ns": 127908799,
+          "gates": 469790
+        }
+      ]
+    },
+    {
+      "seed": 202701011020,
+      "lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "oracle_sha256": "24cf38699d3a39027f23c3fbd4030fb3491f74956414118d540a735e9550393d",
+      "arms": [
+        {
+          "label": "R4",
+          "gate_replay_ns": 131165552,
+          "gates": 475532
+        },
+        {
+          "label": "GTC",
+          "gate_replay_ns": 130158512,
+          "gates": 469790
+        }
+      ]
+    },
+    {
+      "seed": 202701011021,
+      "lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "oracle_sha256": "f55ef2b9b1ac7201446c002819b07930a9db832c34394160e8d27fab6bebf1fa",
+      "arms": [
+        {
+          "label": "R4",
+          "gate_replay_ns": 165278158,
+          "gates": 475532
+        },
+        {
+          "label": "GTC",
+          "gate_replay_ns": 136689872,
+          "gates": 469790
+        }
+      ]
+    }
+  ],
+  "scope": "mutually exclusive per-block strict selection of actual R4 circuit, pinned GTC CNOT layout/commutation refeed, and exact transposed GF2 rank chart followed by real pinned GTC resynthesis; independent exact R4 ANF plus original row oracle; no new width or CCX, no universal circuit minimality"
+}

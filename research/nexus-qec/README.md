@@ -13,6 +13,8 @@ python verify.py
 python -m pip install -r requirements.txt
 python verify.py --tests
 python verify.py --companions
+python verify.py --archive-identity
+python test_portability.py
 ```
 
 The first command checks the imported files against sources.json, verifies archived optimizer anchors, recomputes rational risk aggregation and checks shard boundaries. The test option builds native code and runs isolated regression fixtures in a temporary directory. The companion option expects sibling Git checkouts at the revisions in [the research pins](../../scripts/research-project-pins.txt). It checks the kernel sources in AXIOM-GTC, the lattice and proposal code in SCIENTIA-X, the certificate vectors in APEDP and the resource evidence in MAG-GRAV. The pinned integration command at the repository root is `bash scripts/test_research_projects.sh`.
@@ -30,3 +32,5 @@ python run_all.py --parallel 2 --work-root "$RUN/checkpoints"
 Use a new absolute directory for RUN. The output is `$RUN/checkpoints/fleet-receipt.json`. Keep the same path and sources for a restart. Rerun the same command for independent adapter revalidation or supply your independently retained per-track checkpoint hashes via `--anchors`. The archive anchors refer to the original source paths and original code. They cannot authorize a different workspace. Keep Python assertions enabled. Use only trusted adapters.
 
 The staged controller closes locks after failed initialization, resolves installed simulation dependencies and writes fresh results outside the archived receipt. New runs therefore receive new identities. The archive's separate [lineage pilot](qos-nexus-qec-r6/lineage/README.md) demonstrates a reviewed source change. No original checkpoint was migrated or overwritten.
+
+The portability audit compares the frozen R6 receipt's engine, dispatcher and geometry adapter source hashes against the current imported sources; the report explicitly refuses to equate a portable checkout with an authorized archive resume. The candidate companion PR matrix has a separate exact pin set (`scripts/research-pr-pins.txt`) and can be verified without changing the historical stage pin set using `python verify.py --companions --pins ../../scripts/research-pr-pins.txt`. No checkpoint databases are committed by this check.

@@ -1,0 +1,220 @@
+{
+  "active_wires": 9000,
+  "adaptive": {
+    "accepts": 1,
+    "attempts": 5,
+    "best_metric": {
+      "gates": 0,
+      "toffoli_like": 0
+    },
+    "best_sha256": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+    "events": [
+      {
+        "decision": "accepted",
+        "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+        "input": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "disjoint_inverse",
+        "reason": "strict_pareto_exact"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "disjoint_inverse",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "da1f135a4c834650d1333fe498781b7696b15045c779e849fbfedfa8345276af",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "parallel_components",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "ddae6566b4a30a3e28507a5fcbab34120a81573be0f17236d3c7d9614d693a45",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "rank_geometry_refeed",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      }
+    ],
+    "family": "inverse-heavy-synthetic",
+    "mode": "adaptive",
+    "name": "disclosed-replicated-inverse-100k",
+    "pass_runs": [
+      {
+        "decision": "accepted",
+        "elapsed_ns": 401316095,
+        "pass": "disjoint_inverse",
+        "reason": "strict_pareto_exact"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 376942,
+        "pass": "disjoint_inverse",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 763829,
+        "pass": "parallel_components",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 338055,
+        "pass": "rank_geometry_refeed",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 304014,
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      }
+    ],
+    "process_cpu_ns": 498941476,
+    "proof_sha256": "9ad78c7d12cb40b6ffdab41af2d24094e823a3f6f4702658fd6691d6c2c1d95e",
+    "qubits": 100000,
+    "selector_cpu_ns": 35359021,
+    "selector_wall_ns": 35359660,
+    "selector_work": {
+      "calls": 5,
+      "feature_scans": 2,
+      "sampled_rows": 8192
+    },
+    "source_gates": 10000,
+    "source_sha256": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+    "state": "converged",
+    "validation_ns": 28725621,
+    "wall_ns": 498969946
+  },
+  "fixed": {
+    "accepts": 1,
+    "attempts": 6,
+    "best_metric": {
+      "gates": 0,
+      "toffoli_like": 0
+    },
+    "best_sha256": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+    "events": [
+      {
+        "decision": "rejected",
+        "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+        "input": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+        "output": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "accepted",
+        "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+        "input": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "disjoint_inverse",
+        "reason": "strict_pareto_exact"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "9fbd88a85fccf677974bbd1097d8e556365da863e081fa22dacdb9fb00c1f89b",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "f73951411ca6dae063d4e10cdc350e5cbedd1563f6c5ad5b54cd50582932b3c8",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "disjoint_inverse",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "ddae6566b4a30a3e28507a5fcbab34120a81573be0f17236d3c7d9614d693a45",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "rank_geometry_refeed",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "fingerprint": "da1f135a4c834650d1333fe498781b7696b15045c779e849fbfedfa8345276af",
+        "input": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "output": "872c07ba94b594ffeb0415fb37197477d12a5a70181df44feb72b319342dc2fd",
+        "pass": "parallel_components",
+        "reason": "no_strict_pareto"
+      }
+    ],
+    "family": "inverse-heavy-synthetic",
+    "mode": "fixed",
+    "name": "disclosed-replicated-inverse-100k",
+    "pass_runs": [
+      {
+        "decision": "rejected",
+        "elapsed_ns": 188621084,
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "accepted",
+        "elapsed_ns": 411126324,
+        "pass": "disjoint_inverse",
+        "reason": "strict_pareto_exact"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 352757,
+        "pass": "rank_geometry_v3",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 342831,
+        "pass": "disjoint_inverse",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 366227,
+        "pass": "rank_geometry_refeed",
+        "reason": "no_strict_pareto"
+      },
+      {
+        "decision": "rejected",
+        "elapsed_ns": 1397826,
+        "pass": "parallel_components",
+        "reason": "no_strict_pareto"
+      }
+    ],
+    "process_cpu_ns": 659375947,
+    "proof_sha256": "9ad78c7d12cb40b6ffdab41af2d24094e823a3f6f4702658fd6691d6c2c1d95e",
+    "qubits": 100000,
+    "selector_cpu_ns": 0,
+    "selector_wall_ns": 0,
+    "selector_work": null,
+    "source_gates": 10000,
+    "source_sha256": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9",
+    "state": "converged",
+    "validation_ns": 28365464,
+    "wall_ns": 659404362
+  },
+  "passed": true,
+  "qubits": 100000,
+  "scope": "disclosed favorable synthetic replicated inverse workload, no selector tuning or new training; actual R4 controller verified exact dirty-state equivalence; not full-width native quantum execution",
+  "source_gates": 10000,
+  "source_sha256": "cd840dbbc5af273a69234e38734516472a4e80b53874d44f60c9cb7314ade6b9"
+}

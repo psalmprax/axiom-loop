@@ -1,0 +1,39 @@
+name: AXIOM-QOS R4 incremental proof and optimization
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'qos-r4/**'
+      - 'qos-r3/**'
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r4.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'qos-r4/**'
+      - 'qos-r3/**'
+      - 'qos-r2/**'
+      - 'qos100k/**'
+      - 'QOS-requirements.txt'
+      - '.github/workflows/qos-r4.yml'
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r QOS-requirements.txt
+      - run: |
+          for test in proof/test_incremental.py parallel/test_parallel.py engine/test_controller.py selection/test_selector.py; do
+            PYTHONPATH="$PWD/qos-r4/$(dirname "$test"):$PWD/qos-r4/proof:$PWD/qos-r4/engine:$PWD/qos-r3/optimizer:$PWD/qos-r3/local:$PWD" python -m pytest -q "qos-r4/$test" || exit 1
+          done
+      - run: python qos-r4/engine/cli_r4.py --help

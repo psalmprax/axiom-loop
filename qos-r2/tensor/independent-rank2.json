@@ -1,0 +1,58 @@
+{
+  "all_adjacent_dimensions_checked": 10199997,
+  "baseline_10m_exact_byte_match": true,
+  "dense_cyclotomic_table_receipt": {
+    "amplitude_entries_checked": 20,
+    "cut_witnesses_checked": 3,
+    "gate_local_basis_checks": 0,
+    "passed": true,
+    "scope": "Independent exact dense cyclotomic polynomial arithmetic verifies every precompiled local transition, no MPS ring operations reused.",
+    "transfer_entries_checked": 173,
+    "weight_entries_checked": 42
+  },
+  "local_fused_block_basis_checks": 100,
+  "minimum_bond_scope": "Every contiguous cut has Schmidt rank at least2 (exact Gram witnesses), and explicit rank-two representation gives upper bound2. Exact minimal max bond for these workloads.",
+  "passed": true,
+  "transcripts": [
+    {
+      "actual_bytes_verified": 10000000,
+      "measurement_sha256": "534f428d2b7edc078d5f0dca21a1ba6fe986c2cd498ff1ab0ff87383f3b6f4a2",
+      "mode": "all",
+      "nonuniform": 3333333,
+      "rng_bits": 13333493,
+      "seconds": 6.201,
+      "seed": 20261231155123,
+      "width": 10000000
+    },
+    {
+      "actual_bytes_verified": 100000,
+      "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+      "mode": "none",
+      "nonuniform": 0,
+      "rng_bits": 100000,
+      "seconds": 0.021,
+      "seed": 20261231155123,
+      "width": 100000
+    },
+    {
+      "actual_bytes_verified": 100000,
+      "measurement_sha256": "d82ac6163cd30d726a7bd19b6508d0c4941d6a62fb432c9bd77e0723eabecf3e",
+      "mode": "single",
+      "nonuniform": 1,
+      "rng_bits": 100000,
+      "seconds": 0.027,
+      "seed": 20261231155123,
+      "width": 100000
+    },
+    {
+      "actual_bytes_verified": 100000,
+      "measurement_sha256": "a3b073321332fc4d448527cce401409758c823ad7026d2714fe0e78c3df22d71",
+      "mode": "single",
+      "nonuniform": 1,
+      "rng_bits": 100001,
+      "seconds": 0.027,
+      "seed": 9,
+      "width": 100000
+    }
+  ]
+}

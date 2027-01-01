@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "tag": "primary",
+  "qubits": 100000,
+  "used_wires": 100000,
+  "source_sha256": "be1d38270462448e48df89f5e9cadaeb959fbc3b1ec1f238c19fc0dafa586cc0",
+  "v1_sha256": "bf3606c826fad5bb45b897eae87e57934a7f06f1e04a341868314183197c5442",
+  "v2_sha256": "22cf511a4bc9526cc7033405693cf12b140690b6bb5bf9bb6cf92f0ed1c583c6",
+  "v1_T": 10786,
+  "v2_T": 10786,
+  "v1_ops": 583784,
+  "v2_ops": 482736,
+  "v1_CX": 572998,
+  "v2_CX": 471950,
+  "lower_bound": 10786,
+  "policy_counts": {
+    "fanout-tie": 356,
+    "first": 269,
+    "markowitz": 716,
+    "minsum": 58
+  },
+  "compiler_time_ns": 14011697675,
+  "symbolic_identities": 100228,
+  "actual_dirty_lanes_each": 128,
+  "actual_wire_bit_checks_each": 12800000,
+  "tests": [
+    {
+      "seed": 202593939436,
+      "output_sha256": "bf3b18c28caf356ddecab8733a730f2eaf9ac8354b6496c3d5eacebb07dfeab7",
+      "basis_lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "v1": {
+        "actual_literal_gates": 583784,
+        "time_ns": 77230471
+      },
+      "v2": {
+        "actual_literal_gates": 482736,
+        "time_ns": 90692028
+      }
+    },
+    {
+      "seed": 202633581688,
+      "output_sha256": "8ca267d1767d852e70ab9b3d1ae05f06b582b42238d8f74a509a4c685a94262d",
+      "basis_lanes": 64,
+      "wire_bit_comparisons_per_arm": 6400000,
+      "v2": {
+        "actual_literal_gates": 482736,
+        "time_ns": 97323112
+      },
+      "v1": {
+        "actual_literal_gates": 583784,
+        "time_ns": 89414924
+      }
+    }
+  ],
+  "compressed_bytes": 1491841,
+  "scope": "same fixed source map, exact rank and lower bound retained; no-swap pivot portfolio reduces literal linear CX, V1 fallback; actual bitplane execution not arbitrary statevector"
+}

@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "scope": "independent d15 graphlike phenomenological memory tilted path count with exact outward integer rounding, combined separate X/Z 10M logical union bound; ideal gates/reset, independent data and readout faults, NOT fully noisy quantum computation; exact CSS perfect-recovery model separate",
+  "graph_rows": [
+    {
+      "basis": "x",
+      "distance": 15,
+      "physical_per_logical": 449,
+      "detectors": 3360,
+      "graph_edges": 9658,
+      "per_logical_upper": "0.000000000015910776120900820589",
+      "joint_10m_one_basis_upper": "0.000159107761209008205882843632",
+      "exact_sha256": "2ac4253e58bef57a1822148210ceaee3b08a359ead081b84034a69bf935b3d36"
+    },
+    {
+      "basis": "z",
+      "distance": 15,
+      "physical_per_logical": 449,
+      "detectors": 3360,
+      "graph_edges": 9658,
+      "per_logical_upper": "0.000000000015910776120900820589",
+      "joint_10m_one_basis_upper": "0.000159107761209008205882843632",
+      "exact_sha256": "2ac4253e58bef57a1822148210ceaee3b08a359ead081b84034a69bf935b3d36"
+    }
+  ],
+  "both_bases_union_10m_upper": "0.000318215522418016411765687263",
+  "both_bases_strictly_below_target": true,
+  "modeled_physical_wires_per_basis": 4490000000,
+  "css_rows": [
+    {
+      "level": 1,
+      "logical_probability_upper": "0.000016277421405467120899862826",
+      "union_10m_upper": "1.000000000000000000000000000000",
+      "strictly_below_target": false,
+      "physical_data_wires": 70000000
+    },
+    {
+      "level": 2,
+      "logical_probability_upper": "0.000000003521665711647884720997",
+      "union_10m_upper": "0.035216657116478847209960817974",
+      "strictly_below_target": false,
+      "physical_data_wires": 490000000
+    },
+    {
+      "level": 3,
+      "logical_probability_upper": "0.000000000000000138527204182154",
+      "union_10m_upper": "0.000000001385272041821535200066",
+      "strictly_below_target": true,
+      "physical_data_wires": 3430000000
+    }
+  ]
+}

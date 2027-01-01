@@ -1,0 +1,63 @@
+{
+  "source_sha256": "b39c833126cf8720670580f1174e474476265211b7b06cf83c9224a687817d09",
+  "candidate_sha256": "f2e94c43aea16615eeb31fc03f1a7bcfbeea78d6fafa1dd3efa5ca85fcee9716",
+  "source_ops": 161250044,
+  "candidate_ops": 76945139,
+  "static_T_like": 317207,
+  "width": 900,
+  "old_bits": 106028,
+  "new_bits": 155168,
+  "reused_original_scratch": true,
+  "mode_only": true,
+  "mode_workspace_end": 102441,
+  "pair_workspace_end": 102441,
+  "cuts": [
+    2854759,
+    110330467,
+    160865761,
+    161249154
+  ],
+  "candidate_pairs": [],
+  "counter_cap": 16,
+  "source_sections_verified": true,
+  "raw_source_untouched": true,
+  "mode": {
+    "mode_bits": [
+      102400,
+      102401,
+      102402,
+      102403,
+      102404,
+      102405,
+      102406,
+      102407,
+      102408,
+      102409,
+      102410,
+      102411
+    ],
+    "mode_count_bits": [
+      102424,
+      102425,
+      102426,
+      102427,
+      102428,
+      102429,
+      102430,
+      102431,
+      102432,
+      102433,
+      102434,
+      102435
+    ],
+    "comparator_count": 159744,
+    "search_ops": 22523222,
+    "sentinels": 70
+  },
+  "selector": {},
+  "added_ops": 23554196,
+  "removed_ops": 107859101,
+  "added_quantum_T": 0,
+  "added_conditional_Z": 5034,
+  "scope": "exact mode sorted classical gauge and monotone 2D candidate search; retained original fixed interpolation, all original quantum core and final swaps; original raw mask restored via fresh backup; native replay separately required"
+}

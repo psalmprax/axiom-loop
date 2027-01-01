@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "schema": "qos.nexus.apedp.composition-upgrade.v1",
+  "problem_id": "dea7b8386f11fca637b6f82559c279273157a7432e8396e21fb9b89d354c68c8",
+  "apedp_commit": "c21bfb37d480104425bac447fd7571a894779f3b",
+  "source_layout_sha256": "884deb5842cc4904457a0df94068d984beb408a14aa4a576fb9b17d18410ef04",
+  "candidate_layout_sha256": "efad449816b8416c5b301e20d542c93bc595f1a1d0e3f64769767b08944e366f",
+  "parent_candidate_hashes": [
+    "11aff39b492cd183e32b704aa99e9f4f73455a387c917c180c26ad64d8b2c33c",
+    "14a884b23818183061d99f30d22d3e71dde201a1a3ff3d6ae5be82d60e0f1b65"
+  ],
+  "candidate_hashes": [
+    "cae96af35b13e0ebbe77f1012dbef1d5943437273900c6cb1a654508b90756d2",
+    "d0a9c2ee386b52c390befa1a88bafd40a23f80fec36376804ce841b358027643"
+  ],
+  "physical_positions_covered": 10000000,
+  "composed_regions": 116500,
+  "actual_offset_tiles": 100,
+  "distinct_verified_templates": 2,
+  "r4_metric": {
+    "gates": 44379900,
+    "toffoli_like": 1146400
+  },
+  "candidate_metric": {
+    "gates": 43802950,
+    "toffoli_like": 1146400
+  },
+  "gate_savings": 576950,
+  "ccx_savings": 0,
+  "upgrade_template_receipt_ids": [
+    "7c164672c7669f0e52da7c5285d348b516f2a3dd11f33032de2da719900b4e37",
+    "993de616d5b9ce27fda1e82a536513431872881f37c6af5ae0fb41f92572546a"
+  ],
+  "original_to_r4_template_receipt_ids": [
+    "9f48358e9dadebba313ea13c096cd548e48a727ebddd408ed716d8fdbd8f27bb",
+    "c1e56ab8311c367b0c6ae668767f5319862a09e35eb19066de001a2ca5b47474"
+  ],
+  "scope": "transitive original\u2192R4\u2192GTC exact arbitrary dirty values and phase; two APEDP-verified local templates, tensor product at all 100 offsets; no generic hardware claim",
+  "artifact_pins": {
+    "campaign": "d7a2252dfe60a6ed59d6699b4289258d3a10e9c054b00c49cdb8d41b438605e0",
+    "r4_parent": "3c4d64c6a1a72a2e3066d5457feb147afc348e79521a583039485a4709fbaba5",
+    "r3_program": "206f5beb7075127d713e4695b5c0d2283719675c6610f08bccc096d056d31e57",
+    "primary_upgrade_receipt": "dc569ab7a1e4658fe04a6498a7ed454f2cbb847892a21cd787b0e98902ab5274",
+    "heldout_upgrade_receipt": "95ae22fe67a0d1536a72caecb4d7470ac761a31020282da5ae8041a78e6de997"
+  }
+}

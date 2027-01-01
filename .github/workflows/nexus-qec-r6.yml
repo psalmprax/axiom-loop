@@ -29,7 +29,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate archive identities and arithmetic
-        run: python research/nexus-qec/verify.py
+        run: |
+          python research/nexus-qec/verify.py --archive-identity
+          (cd research/nexus-qec && python test_portability.py)
       - name: Run isolated optimizer and native checks
         working-directory: research/nexus-qec
         run: |

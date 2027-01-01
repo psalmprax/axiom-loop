@@ -1,0 +1,2403 @@
+{
+  "baseline_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 10,
+    "peak_workspace": 4,
+    "toffoli_count": 2
+  },
+  "binding": "30f0018e4314dcfaaa64c48e5c1ce0a3261da4e5fe5935d2f05bd72c0a527ff1",
+  "budget": 32,
+  "contract": {
+    "apedp_sources": {
+      "commit": "5816c65833db903f9b93568b71e165eb7bf28f36",
+      "files": {
+        "apedp_dyn.omega_qdc_certificate": "1aacafe07291d9506647874af55cc91484dd329be4c0831a12c93c3eb9b3e375",
+        "apedp_dyn.omega_qdc_unitary": "74cee4abfad2c052ea4cb97894f36de2deee50f58765c79ec4e594cdc7f8f71b"
+      }
+    },
+    "constraints": [
+      "mathematical_equivalence",
+      "quantum_phase",
+      "output_contract"
+    ],
+    "native_library_sha256": "25c14390625e8e678b70f2d20fdac500b453663fb6d736930ebea53783c3f9b5",
+    "objectives": [
+      "toffoli_count",
+      "peak_workspace",
+      "execution_cost"
+    ],
+    "original_sha256": "eee664bb8424faf3feda45355ee0ce6b992d87686337205a48e17c542e8027f5",
+    "schema": "nexus-q/objective-discovery/v1",
+    "search_revision": "bounded-pareto-v1",
+    "verifier": "APEDP"
+  },
+  "distinct_generated": 32,
+  "evaluated": 32,
+  "fresh_evaluations": 30,
+  "history": [
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 10,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "baseline",
+      "promoted": true,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "ff5a8486e4c96786ac03976c360cd9ea821a34a8acf21990bde28ad59fa08f9c",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "T": 10,
+              "TDG": 6,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 38,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "eee664bb8424faf3feda45355ee0ce6b992d87686337205a48e17c542e8027f5",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 1,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "native-verified-rewrite",
+      "promoted": true,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "0e02a3a49dcde40ddea749bcff197a02331fadb8d9af3c20b5409a13572df02b",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "S": 1
+            },
+            "cx": 0,
+            "depth": 1,
+            "gates": 1,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "59b21541b0209599ea9733f632ac811d4b143fc315bc37533a855964fdbbdb12",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 8,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "d7e249e928c20ae243ef0fdafc7252e0093ae512869c548beee1ca8e529f4a18",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "T": 2,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 8,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "b677a9558e117f5ae2f5aebc00a6202c8779366509add8a881798a21c211987d",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "fd34f662291d87d70598b8246af89bb2808d6789c0fceba5f34a55430de1ada2",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "T": 2,
+              "X": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 6,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "5197397b314dd4c853b251720ad3d022b713cf1a2845442faa1de215bae4faec",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 4,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "719b5604afc51c5ff73ae58d05da9ebb5d17e447e3357d4b7a6a8e259263e370",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "T": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 4,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "2b0c6ca2b2fbfa3258e65aeb67052c50f56d601213553be5d7d53ab0353ea6ea",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 2,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "b00515f870f3c3d6dbffa373568e3e5f1e4d33720a56d552fdc07de5e784f751",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "T": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 2,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "08df6ee341dc3f1c5d8df4dd714a152fe6971dd0495d8428f646754e49c9c439",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 3,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "35a8569b4ed47af990443226d1344b10a13a56b4a56b9978ab3c6c21b1db54db",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "S": 1
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 3,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "13c573c0b335ff36a5cb4e29d4ee69020b7d09fe8a4dd247d85650ab93dc8fac",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 4,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "c1607edd829438e9f56b4f727df247eaa0f5645e539222ca44441cdeab6f31be",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "T": 2,
+              "X": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 4,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "7fa35479b6152b1b4a1c4a54b064a6b31184da3f272aae071b59ac1229aa4e75",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 3,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "6de540dd985250dbf516e055205348623d248787c3c5c6890c0d2e6ba69c97c9",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "S": 1,
+              "X": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 3,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "08f6ee6085106ee846495221a51ff10803c8647f54dbf3d1275ecc62ae7f29c5",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "16f759334a89eb0312fd2a36558533f95af2dd415da99a4c76957fc1786a91cb",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "S": 1,
+              "X": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 5,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "3780831076538ae395afb6043050838275b87377b79766bfcc45821fa2e88394",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "168ced7cbd771dd68acef84d5c65c9570acf4bd1d9ba13af7e12c92f49c3fbe1",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "T": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 6,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "5cc351227772c3484145e3b431aa1b5ce40f3934f82d2d5c86e578bc854f72fd",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 4,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "0463b60ae93b64b9c541f972c82aad582ea3cf45c74da90163c9901cfec01854",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "T": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 4,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "08d9b597bd2f6c56cc9508cfab047e4986a6d7b1af0b43fb7aff0d732c7b8e55",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 3,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "eb895b3ce0feb150aeba6da0e662c42c77a57c035439a2e5c1114f64e38272c7",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "S": 1,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 3,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "48358a08d209d3b3c54c3f43db2c39e62d3da1006f9f23fd42b2243b7ac43085",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "1d6541612d332d6859327670980728789c24c641bd3b51c7274f4eb8e866a1b3",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "S": 1,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 5,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "0ad22c0e5b60cf18bac35305e2db01746fa2fc71fdb3f905173f276aa7973e02",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "c6bbed1a0368b697744a5cedd0f99c95f423525394f12d377db9718dbc6c29a9",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "T": 2,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 6,
+            "t": 2,
+            "t_depth": 2,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "83924354a572eccf08958848278ef23a26eb4f99749d72fdf92fe3a4c415d878",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "b1be04c5796d61dca76b2467efdb492b90b8e893e0b05ffa231d42486040a9d4",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "S": 1,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 5,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "4dd4bdd7e25a2dbf08f0511bcb503b9730c7440fc5035025345dc96d6ca1fa08",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 7,
+        "peak_workspace": 4,
+        "toffoli_count": 0
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "fbad19ca25a7c4c0fbb53ad8a4659f817c97704838cfd33d787a07ab14a0cebc",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "H": 2,
+              "S": 1,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 0,
+            "depth": 2,
+            "gates": 7,
+            "t": 0,
+            "t_depth": 0,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "fd7a988274f1c9d7822a33ffd734df65ca7e7292ea5756e567d189fc9dee1e3f",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 8,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "5faef0e7d899d9018194b3fcfa44739dae050e0ad25455061f8d175e64470970",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "T": 10,
+              "TDG": 6,
+              "X": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 36,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "10fd747fdbb8ec72e79826db1f221d94f5141b499e08dc939df8156901d49d5a",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "b5cef91245b14bbe5405ea643a5ab800c645ff3b26eea057fb6d84263eadf991",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "T": 10,
+              "TDG": 6,
+              "X": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 34,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "95cdbdcf7146a64590fcd9ceadb0c8d0008932976226eade0704f8339e09f910",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 4,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "67f41de56341b56e40cb6d3c196c0f66ad39df12b36e2126885303f0343005f7",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "T": 10,
+              "TDG": 6
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 32,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "c1ee710e9aaee854ee9041dc6961bed7ed853a7dd91763e52cb9384fff76f3eb",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 3,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "7111fdaae7687f3311dfe1791ca93f70c57f5c2a1a0a9c7ce3424adf614c4051",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "S": 1,
+              "T": 8,
+              "TDG": 6
+            },
+            "cx": 12,
+            "depth": 22,
+            "gates": 31,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "4a74b4b043ff98d06b8911b1bfcd9e761cda1aea617b21ac8d3efe4ade9ac35b",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "aa80875327dc31f382fd8cab27fb969cb17cb2134a78300eb66192f373f21d68",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "X": 2
+            },
+            "cx": 12,
+            "depth": 22,
+            "gates": 33,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "239bd9827701698ab2df396f1b7395d3ebe5a718f06a229891a06d77fe1bc5e6",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "052c0bd35c5a82f1d2d97491add5b7080431096be6409e5e871292ef4cd873f2",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "T": 10,
+              "TDG": 6
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 34,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "e09f3f448cceaae08ae21d6fa4658b65b5cd409b66714289c98310b58df3ea1d",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "10ecce43ed1f6956dbed57091683e74f936e1e0e3c6bbf2f9fc52787935abd7f",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "S": 1,
+              "T": 8,
+              "TDG": 6
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 33,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "47c461ad59b92d867e716fa6d4c135833ff4175519372947e7876aabf8103589",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 7,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "108a94b422492c6998583e8ef8729f7853afa6e86c0f5ea2cdda1446f7703139",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "X": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 35,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "7f2c9d403fe226275aa3c7bb36255441ca7de49d3ffa5087de091184534e4d96",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 8,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "2595676b20de4c99b4a71be30d27fd4e927a75145a05c5643fb3d849ddc7d584",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "T": 10,
+              "TDG": 6,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 36,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "b77ecdcc03f3b12f2f003482b954d006d1fcc95f92451383cc9488e71319e5f5",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 6,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "a66f860da0ae6b127ab6a2b10ffe7a7cee2636cd13b5fa3bb38d04be5f0232af",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "T": 10,
+              "TDG": 6,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 34,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "ffb5d78188c0a42c524985c920babcc11f6b54a7547dfc67b83aa41c444dc110",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 5,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "08fa81bed59717224592c9d99fa0aa26f26b496cad64a236868848b7dc5b501d",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 22,
+            "gates": 33,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "1b85bf1b4c75888f2fe8eaf34b896e9bb912bfc1f8b5902cc01c35eb2e81f5b2",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 7,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "f90e886a1716d2b316b0558d6d5d8b49b12f12ba3aee909a28c7bdc27896b4d4",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 35,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "2baa3ec8c8c71ea7f1bef744230cb7834e2a80262401226301e1f0fbc5d4c19a",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "T",
+            1
+          ],
+          [
+            "T",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 8,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "b8158385fc7c75a4a471fe3c20cbe3aa3281155e299506621810f92d6fc6fe8f",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "T": 10,
+              "TDG": 6,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 36,
+            "t": 16,
+            "t_depth": 10,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "fae99afcf9b97b2a1b01d4a509b2b09671f55b9a43b613643a6da14e493277a3",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 7,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "efd12a1768508054331c4b9f84b427abacd111a426e8bd9e96fd2afa6fc33c0c",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 4,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 22,
+            "gates": 35,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "e4c5e4498830337bc3011da33baa8d4e60e55078dca6debc4da83c7a82d6a2d3",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    },
+    {
+      "candidate": {
+        "abi": "nexus-q/0.1",
+        "bit_order": "wire-0-lsb",
+        "copies": null,
+        "gates": [
+          [
+            "CCX",
+            0,
+            1,
+            2
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "CCX",
+            1,
+            0,
+            2
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "Z",
+            3
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "X",
+            2
+          ],
+          [
+            "S",
+            1
+          ]
+        ],
+        "initial_state": "zero",
+        "measurement": "terminal-z",
+        "name": "sample",
+        "width": 4
+      },
+      "metrics": {
+        "ccz_count": 0,
+        "execution_cost": 9,
+        "peak_workspace": 4,
+        "toffoli_count": 2
+      },
+      "origin": "recursive-local-rewrite",
+      "promoted": false,
+      "proof": {
+        "apedp": {
+          "circuit_sha256": "99882589bc14001caf3152914b9b3c61d17bb27869d1163eb5145ffe24c18ac0",
+          "clean_ancillas": 0,
+          "columns": 16,
+          "problem_sha256": "4eb9b92328c04d073168f3eed016aaaee24d957f2c2afcfb6d919314d8b95473",
+          "resources": {
+            "counts": {
+              "CX": 12,
+              "H": 6,
+              "S": 1,
+              "T": 8,
+              "TDG": 6,
+              "X": 2,
+              "Z": 2
+            },
+            "cx": 12,
+            "depth": 23,
+            "gates": 37,
+            "t": 14,
+            "t_depth": 8,
+            "width": 4
+          },
+          "status": "EXACT_CLIFFORD_T_SUBSPACE"
+        },
+        "candidate_sha256": "6d1a15edf51c4886fca371f0b080f9c30c85dda1b8cf975d480b08c2ddcfbaf7",
+        "scope": "all computational basis columns, exact global phase and width/copies/terminal-Z contract",
+        "status": "CERTIFIED"
+      }
+    }
+  ],
+  "native_proposal_evaluated": true,
+  "native_proposal_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 1,
+    "peak_workspace": 4,
+    "toffoli_count": 0
+  },
+  "native_proposal_sha256": "59b21541b0209599ea9733f632ac811d4b143fc315bc37533a855964fdbbdb12",
+  "original": {
+    "abi": "nexus-q/0.1",
+    "bit_order": "wire-0-lsb",
+    "copies": null,
+    "gates": [
+      [
+        "CCX",
+        0,
+        1,
+        2
+      ],
+      [
+        "Z",
+        3
+      ],
+      [
+        "CCX",
+        1,
+        0,
+        2
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "Z",
+        3
+      ],
+      [
+        "H",
+        0
+      ],
+      [
+        "X",
+        2
+      ],
+      [
+        "X",
+        2
+      ],
+      [
+        "T",
+        1
+      ],
+      [
+        "T",
+        1
+      ]
+    ],
+    "initial_state": "zero",
+    "measurement": "terminal-z",
+    "name": "sample",
+    "width": 4
+  },
+  "policy_sha256": "ec0aa511029869f96b07615f9e2d100ce907380faa3113b435af682faf2fddba",
+  "replayed_evaluations": 2,
+  "rewrite_inspections": 244,
+  "schema": "nexus-q/objective-discovery/v1",
+  "scope": "host APEDP exact full-unitary (global phase included), bounded logical cost; not total hardware execution cost or global optimum",
+  "search_status": "BOUNDED_GRAMMAR_EXHAUSTED",
+  "selected": {
+    "abi": "nexus-q/0.1",
+    "bit_order": "wire-0-lsb",
+    "copies": null,
+    "gates": [
+      [
+        "S",
+        1
+      ]
+    ],
+    "initial_state": "zero",
+    "measurement": "terminal-z",
+    "name": "sample",
+    "width": 4
+  },
+  "selected_metrics": {
+    "ccz_count": 0,
+    "execution_cost": 1,
+    "peak_workspace": 4,
+    "toffoli_count": 0
+  },
+  "status": "PROMOTED",
+  "wall_seconds": 0.18336861599982512
+}

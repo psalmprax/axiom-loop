@@ -1,0 +1,174 @@
+{
+  "passed": true,
+  "scope": "complete native inverse-XOR primitive, all 4096 source values across two affine charts and two seeds; arbitrary dirty target/borrow, helper restore and phase; not complete decoder",
+  "rows": [
+    {
+      "chart": "identity",
+      "mode": "unconditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 148,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 39
+    },
+    {
+      "chart": "identity",
+      "mode": "unconditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 148,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 39
+    },
+    {
+      "chart": "identity",
+      "mode": "clean-unconditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 139,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "identity",
+      "mode": "clean-unconditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 139,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "identity",
+      "mode": "dirty-conditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 178,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 43
+    },
+    {
+      "chart": "identity",
+      "mode": "dirty-conditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 178,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 43
+    },
+    {
+      "chart": "identity",
+      "mode": "clean-conditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 166,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "identity",
+      "mode": "clean-conditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 166,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "unconditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 144,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 39
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "unconditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 144,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 39
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "clean-unconditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 136,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "clean-unconditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 136,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "dirty-conditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 174,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 43
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "dirty-conditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 174,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 43
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "clean-conditional",
+      "seed": 29117,
+      "lanes": 4096,
+      "T": 162,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    },
+    {
+      "chart": "Frobenius-plus-identity",
+      "mode": "clean-conditional",
+      "seed": 29119,
+      "lanes": 4096,
+      "T": 162,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "width": 44
+    }
+  ],
+  "total_lanes": 65536,
+  "stats": {
+    "unconditional_cores": 2,
+    "core_T": 743,
+    "clean_unconditional_cores": 2,
+    "dirty_conditional_cores": 2,
+    "clean_conditional_cores": 2
+  }
+}

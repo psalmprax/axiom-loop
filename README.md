@@ -27,6 +27,13 @@ Judges are always the projects' own code, imported from checkouts pinned by comm
 
 ## Cross-project verified research pilot
 
+[2027-01-01 NEXUS integration](docs/NEXUS-INTEGRATION-20270101.md) reconciles the research branch with the later stage implementation without rewriting history. The [R6 QEC optimizer](research/nexus-qec/README.md), [R8 circuit-model certificates](research/nexus-qec/r8/README.md), [R14 modeled hardware co-design](research/nexus-qec/r14/README.md), [VQC V4](research/nexus-vqc/v4/README.md) and [native NEXUS-QOS 0.2](research/nexus-os/v02/README.md) retain separate, bounded evidence contracts. They do not represent unrestricted state-vector simulation, general quantum advantage, or measured hardware reliability.
+
+[AXIOM-NEXUS R2](docs/nexus_r2/README.md) extends the linked research workflow with semantic deduplication, exact nonoverlapping search partitions, verified geometry improvements, a tested 887Q terminal component, guarded learned feedback, synthetic STEM transfer and signed evidence custody.
+
+[AXIOM-NEXUS R1](docs/nexus_r1/README.md) is a bounded five-repository integration runner: a strict mathematical contract, transactional work/evidence ledger, finite geometry transfers, and independent quantum and non-quantum pipelines. It does not replace existing benchmarks, claim a full 887Q decoder, or train model weights on held-out evidence.
+
+
 [AXIOM-LOOP × AXIOM-GTC × AXIOM-Q](docs/CROSS_VERIFIED_RESEARCH_WORKFLOW.md): bounded shared experiment ledger with independent proof and circuit gates, pinned APEDP certificate checks, and explicit holdout confirmation. Research only; no default or competition promotion.
 
 ## Long-program research
@@ -481,3 +488,12 @@ See [AXIOM Reversible Designer R5](docs/AXIOM_REVERSIBLE_DESIGNER_R5.md) for bli
 ### Consolidated R5 research checkpoint
 
 The sanitized public R5 checkpoint, its SHA-256 and stage-integration provenance are in [docs/evidence/checkpoints](docs/evidence/checkpoints/README.md). Optional standalone [joint phase/permutation compiler](research/r5-integrated/README.md) and [ideal photonic occupation geometry](research/r5-photon/README.md) remain separately executable research prototypes. To run the joint compiler tests from `research/r5-integrated`, include the LOOP repository root, matched APEDP repository root, SCIENTIA-X/GTC `src/` directories and LOOP `research/r5-independent` on `PYTHONPATH`. Photon tests need Python and NumPy only. These modules preserve the archive's original implementation and evidence; neither replaces the default simulator.
+
+### AXIOM-NEXUS R3
+
+[Cross-project verified representation and search](docs/nexus_r3/README.md):
+domain-preserving rational equivalence, exact GF4096 tensor symmetry quotient,
+lower-depth certified arithmetic, structural routing with independent holdouts,
+expanded synthetic law discovery, threshold evidence custody and a privately
+verified 887-qubit single-point locator component. No complete decoder or
+competition promotion.

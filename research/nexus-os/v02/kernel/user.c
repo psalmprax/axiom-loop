@@ -67,13 +67,24 @@ static int dense_distribution(NxJob *j){
     j->outcomes=n;j->exp=h;return 1;
 }
 int nx_step(NxJob *j){
-    if(!j||j->abi!=NX_ABI||j->kind>2||j->ngates>NX_MAX_GATES||!j->target||j->target>NX_LIMIT||j->done>j->target||!j->seed||!j->rng)return 0;
-    if(!(j->kind?wide_distribution(j):dense_distribution(j)))return 0;
+    if(!j||j->abi!=NX_ABI||(j->kind>2&&j->kind!=NX_KIND_SPARSE)||j->ngates>NX_MAX_GATES||!j->target||j->target>NX_LIMIT||j->done>j->target||!j->seed||!j->rng)return 0;
+    uint64_t labels[NX_OUTCOMES];
+    if(j->kind==NX_KIND_SPARSE){
+#if !defined(NX_HOST) || defined(NX_WITH_RUST)
+        if(!nx_sparse_distribution(j->width,j->ngates,j->gates,j->probs,labels,&j->exp,&j->outcomes))return 0;
+#else
+        /* Legacy host C-only oracle still exercises the original ABI paths. */
+        return 0;
+#endif
+    }else{
+        if(!(j->kind?wide_distribution(j):dense_distribution(j)))return 0;
+        for(unsigned i=0;i<j->outcomes;i++)labels[i]=j->kind?(i?(j->width==64?UINT64_MAX:((UINT64_C(1)<<j->width)-1)):0):i;
+    }
     uint64_t total=0;for(unsigned i=0;i<j->outcomes;i++){if(j->counts[i]>j->done-total)return 0;total+=j->counts[i];}if(total!=j->done)return 0;
     uint64_t cuts[NX_OUTCOMES];int64_t a=0,b=0;for(unsigned i=0;i<j->outcomes;i++){a+=j->probs[i].a;b+=j->probs[i].b;int64_t bound=(int64_t)1<<j->exp;if(a>bound||a< -bound||b>bound||b< -bound)return 0;cuts[i]=cutoff(a,b,j->exp);if(i&&cuts[i]<cuts[i-1])return 0;}
     if(cuts[j->outcomes-1]!=(UINT64_C(1)<<32))return 0;
     uint64_t end=j->target-j->done>NX_BATCH?j->done+NX_BATCH:j->target;
-    while(j->done<end){uint64_t u=rng_next(&j->rng)>>32;unsigned out=0;while(u>=cuts[out])out++;j->counts[out]++;uint64_t word=j->kind&&out?(j->width==64?UINT64_MAX:((UINT64_C(1)<<j->width)-1)):out;j->hash=(j->hash^word)*UINT64_C(1099511628211);j->done++;}
+    while(j->done<end){uint64_t u=rng_next(&j->rng)>>32;unsigned out=0;while(u>=cuts[out])out++;j->counts[out]++;uint64_t word=labels[out];j->hash=(j->hash^word)*UINT64_C(1099511628211);j->done++;}
     j->status=j->done==j->target?2:1;return 1;
 }
 #ifndef NX_HOST

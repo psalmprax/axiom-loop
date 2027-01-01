@@ -1,0 +1,76 @@
+{
+  "scope": "separate actual bounded-bond integer MPS baseline vs optimized hypergraph, same 100000-wire connected non-Clifford workload; exact ideal Pauli observables",
+  "passed": true,
+  "width": 100000,
+  "mps_bond": 4,
+  "mps_baseline_CCZ": 66666,
+  "hypergraph_optimized_CCZ": 33333,
+  "mps_build_seconds": 4.959651945000019,
+  "mps_metrics": {
+    "qubits": 100000,
+    "gates": 166666,
+    "max_bond": 4,
+    "logical_tensor_bytes": 68265856,
+    "peak_logical_tensor_bytes": 68265856,
+    "estimated_environment_payload_bytes": 230397888,
+    "transfer_coefficient_bits_cap": 256,
+    "local_pair_cap": 65536,
+    "resource_budget_scope": "logical tensor storage plus estimated transfer payload, not a process hard quota",
+    "peak_estimated_bytes": 298664448,
+    "mpo_span_sites": 233331,
+    "measurements": 0,
+    "transfer_cache_hits": 99995,
+    "transfer_cache_misses": 5
+  },
+  "peak_rss_kib": 261176,
+  "rows": [
+    {
+      "name": "local",
+      "mps_exact": [
+        1,
+        1
+      ],
+      "hypergraph_exact": [
+        1,
+        1
+      ],
+      "mps_contract_seconds": 0.16251863399998
+    },
+    {
+      "name": "all_B",
+      "mps_exact": [
+        1,
+        33333
+      ],
+      "hypergraph_exact": [
+        1,
+        33333
+      ],
+      "mps_contract_seconds": 0.16327807700008634
+    },
+    {
+      "name": "global",
+      "mps_exact": [
+        1,
+        33333
+      ],
+      "hypergraph_exact": [
+        1,
+        33333
+      ],
+      "mps_contract_seconds": 0.19950880999999754
+    },
+    {
+      "name": "even_Y",
+      "mps_exact": [
+        1,
+        1
+      ],
+      "hypergraph_exact": [
+        1,
+        1
+      ],
+      "mps_contract_seconds": 0.15403918800006977
+    }
+  ]
+}

@@ -55,3 +55,22 @@ jobs:
       - name: Run current companion integration against immutable revisions
         working-directory: axiom-loop
         run: bash scripts/test_research_projects.sh
+
+  live-stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          python -m pip install -r requirements-test.txt -r requirements-research-test.txt
+      - name: Validate live stage companions and strict replay
+        run: bash scripts/test_stage.sh

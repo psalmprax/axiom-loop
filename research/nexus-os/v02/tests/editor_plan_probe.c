@@ -1,0 +1,58 @@
+/* Compile actual kernel command parser with harmless host mocks (no block writes). */
+#include <stdint.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "../kernel/platform.h"
+#include "../kernel/desktop.h"
+#include "../kernel/services.h"
+#include "../rust/filesystem.h"
+static const uint8_t nx_opt_identity[32]={0};
+static DesktopState state;static NxProcess processes[3];static unsigned dirty,mutation_calls,read_calls;
+static char last[1024];static int mutation_rc=1;static uint8_t payload[960];static unsigned payload_len;static unsigned executions;static char written[961];static unsigned mount_calls;static int mount_rc=1;
+static void serial(const char*s){(void)s;}
+static void serial_num(uint64_t n){(void)n;}
+static void nx_panic(const char*s){fprintf(stderr,"panic %s\n",s);abort();}
+static void copy_bytes(void*d,const void*s,size_t n){memcpy(d,s,n);}
+static void zero_bytes(void*d,size_t n){memset(d,0,n);}
+static NxProcess make_process(void){return (NxProcess){1,2,3};}
+static int user_copy(NxProcess*p,uint64_t a,void*b,uint32_t n,int i){(void)p;(void)a;(void)b;(void)n;(void)i;return 0;}
+static int checked_invoke(NxProcess*p){(void)p;++executions;return 0;} static void shell_raise(unsigned n){state.view=n;}
+int nxfs_mount(void){++mount_calls;return mount_rc;}int nxfs_format(void){return 1;}
+int nxfs_create(const uint8_t*p,uint32_t n){++mutation_calls;snprintf(last,sizeof last,"%.*s",(int)n,p);return mutation_rc;}
+int nxfs_read(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){++read_calls;const char*s=0;
+if(n==7&&!memcmp(p,"/policy",7)) s="discover fn optimize_circuit(circuit: Circuit) { objective { minimize toffoli_count; minimize peak_workspace; minimize execution_cost; } constraints { preserve mathematical_equivalence; preserve quantum_phase; preserve output_contract; } search budget = 32; verify using APEDP; return best_verified_candidate; }";
+if(n==8&&!memcmp(p,"/circuit",8)) s="quantum fn sample()->bits[3]{ q=qubits[3](); X(q[1]); X(q[1]); return measure(q);}";
+if(n==6&&!memcmp(p,"/field",6)) s="discover fn field_multiply(a: GF<4096>, b: GF<4096>) -> GF<4096> { ensure result == a * b; minimize { quantum_gates, ancilla_qubits, computational_cost } certify exact; }";
+if(s){unsigned k=strlen(s);if(k>c)return -8;memcpy(b,s,k);return k;}
+if(n==5&&!memcmp(p,"/edit",5)&&payload_len<=c){memcpy(b,payload,payload_len);return payload_len;}return -5;}
+int nxfs_write(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){++mutation_calls;if(z<=960){memcpy(written,d,z);written[z]=0;}snprintf(last,sizeof last,"%.*s:%u",(int)n,p,z);return mutation_rc;}
+int nxfs_list(uint32_t i,uint8_t*b,uint32_t n){(void)i;(void)b;(void)n;return -5;}
+int nxfs_rename(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m){++mutation_calls;snprintf(last,sizeof last,"%.*s->%.*s",(int)n,p,(int)m,q);return mutation_rc;}
+int nxfs_delete(const uint8_t*p,uint32_t n){++mutation_calls;snprintf(last,sizeof last,"%.*s",(int)n,p);return mutation_rc;}
+int nx_fs_read_sector(uint32_t x,uint8_t*b){(void)x;(void)b;return 0;}
+int nx_fs_write_sector(uint32_t x,const uint8_t*b){(void)x;(void)b;return 0;}
+int nx_fs_flush(void){return 0;}
+uint64_t nx_source_hash(const uint8_t*p,uint32_t n){(void)p;(void)n;return 0;}
+int nx_eval_classical(const uint8_t*p,uint32_t n,NxClassical*b){(void)p;(void)n;(void)b;return 1;}
+int nx_job_equivalent(const NxJob*a,const NxJob*b){(void)a;(void)b;return 0;}
+int nx_qec_exact(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){(void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;return -1;}
+int nx_qec_exact_dense(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){return nx_qec_exact(a,b,c,d,e,f,g,h,i,j,k);}
+int nx_qec_exact_span(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const QecAlternative*e,uint32_t f,QecWide*g,uint32_t h,uint8_t*i,uint32_t j,QecResult*k){return nx_qec_exact(a,b,c,d,e,f,g,h,i,j,k);}
+#include "../kernel/services_runtime.c"
+
+#include <assert.h>
+static void line(const char*s){strcopy(state.term_input,s,sizeof state.term_input);input_len=strn(s);execute_command();}
+int main(void){
+state.fs_ready=1;state.view=4;state.file_count=1;strcpy(state.file_names[0],"/edit");payload_len=960;memset(payload,'x',sizeof payload);editor_open_selected();assert(input_len==960&&state.edit_cursor==960&&state.edit_mode);service_keyboard(0x1e);assert(input_len==960&&state.term_input[960]==0);
+service_keyboard(0xe0);service_keyboard(0x47);service_keyboard(0xe0);service_keyboard(0x53);assert(input_len==959&&state.edit_cursor==0);service_keyboard(0x1e);assert(input_len==960&&state.term_input[0]=='a'&&state.term_input[960]==0);service_keyboard(0x1c);assert(!state.edit_mode&&mutation_calls==1&&written[0]=='a'&&strlen(written)==960);
+state.file_count=1;strcpy(state.file_names[0],"/edit");payload_len=4;memcpy(payload,"abc!",4);editor_open_selected();service_keyboard(1);assert(!state.edit_mode&&mutation_calls==1);
+payload[0]=1;state.file_count=1;editor_open_selected();assert(!state.edit_mode&&mutation_calls==1);
+line("plan /policy /circuit");assert(strstr(state.term_reply,"HOST")||strstr(state.term_reply,"host verification"));line("planfield /field");assert(strstr(state.term_reply,"host only"));line("plan /.nexus-opt /circuit");assert(strstr(state.term_reply,"Reserved"));line("plan /policy /circuit extra");assert(strstr(state.term_reply,"Usage"));line("plan /policy /missing");assert(strstr(state.term_reply,"refused"));assert(executions==0&&mutation_calls==1);
+puts("actual parser: full-cap insert/delete/safe save, cancel/nonprintable refusal, actual Rust plan/field/reserved/arity/missing; zero execution or plan mutations PASS");
+state.file_count=1;strcpy(state.file_names[0],"/edit");payload[0]='x';state.fs_ready=1;editor_open_selected();assert(state.edit_mode);mutation_rc=-4;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready);
+unsigned before=mutation_calls;mount_rc=-3;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready&&mutation_calls==before);
+mount_rc=1;mutation_rc=1;service_keyboard(0x1c);assert(!state.edit_mode&&input_len==0&&state.fs_ready&&mutation_calls==before+1&&written[0]=='x'&&mount_calls==2);
+puts("storage write error preserved draft; corrupt remount refused without mutation; remount then retry saved exact draft PASS");return 0;
+}

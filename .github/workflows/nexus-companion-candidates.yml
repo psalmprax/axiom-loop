@@ -1,0 +1,42 @@
+name: NEXUS exact candidate companion integration
+on:
+  pull_request:
+    paths:
+      - 'scripts/research-pr-pins.txt'
+      - 'research/nexus-qec/**'
+      - 'axiom_loop/nexus/**'
+      - '.github/workflows/nexus-companion-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-source-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: axiom-loop
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch candidate sources at immutable commit heads
+        working-directory: axiom-loop
+        run: |
+          set -euo pipefail
+          python -B -c 'import sys; sys.path.insert(0,"research/nexus-qec"); from pathlib import Path; from verify import read_pins; read_pins(Path("scripts/research-pr-pins.txt"))'
+          while read -r repo revision; do
+            target="../$repo"
+            git init -q "$target"
+            git -C "$target" fetch --quiet --depth=1 "https://github.com/psalmprax/$repo.git" "$revision"
+            git -C "$target" checkout --quiet --detach FETCH_HEAD
+            test "$(git -C "$target" rev-parse HEAD)" = "$revision"
+            test -z "$(git -C "$target" status --porcelain --untracked-files=no)"
+            printf '%s %s\n' "$repo" "$revision"
+          done < scripts/research-pr-pins.txt
+      - name: Verify the R6 exact source and proof receipt contracts across candidates
+        working-directory: axiom-loop
+        run: |
+          python -B research/nexus-qec/verify.py --companions --pins scripts/research-pr-pins.txt --archive-identity
+          (cd research/nexus-qec && python -B test_portability.py)

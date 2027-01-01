@@ -1,0 +1,100 @@
+{
+  "complete_decoder_promoted": false,
+  "hypothetical_mirrored_prefix_roundtrip_T": 113218,
+  "original_prefix_static_T": 56609,
+  "passed": true,
+  "scope": "selected nonzero reconstruction and host-preweighted full point readout; no complete decoder or score",
+  "source_sha256": {
+    "README.md": "4c3ec3324ab5764f4a041fddf9b64d0e8ef2b33c1c132c42b41e5501ffa78f8f",
+    "carry/bank_r6.py": "75d0d70aca4d469c3b3f48a4c8a6a2eaf6923f543f157731d0ab9dd325386020",
+    "carry/frobenius_rank15.py": "34c9ecda78e43cb8eed42ab70e14ace43f751e7681bb91ae21b0944bafca37b4",
+    "carry/inverse_core.py": "76c301aa93fece97f9d768141d909d1af7820b8f2a708640e64fe63ac9d38430",
+    "carry/poly_batch.py": "f8d01c499d0730388110652ad0c20822fb01bd02a56552c66e4a0f6e29df51d4",
+    "carry/prove_endpoint.py": "240de2121aa2649da89eb5c58e6a03cf41cf1ca26a0327dcee7b3548f5748adc",
+    "carry/prove_endpoint_a.py": "0dc8e95fa8fe75af2660a92d31df1170c4366ac7f4486e92317a1e36ed32a031",
+    "carry/prove_normalizer.py": "ce81539c1445bbd89553bd9d8f9b3bf73cc7949c004202574e19aadcd8165a64",
+    "carry/rank_transvections.py": "940aaf27f6f195ceed5650d37a39c368de38b412ee3ac5989eed1a5ffc4c6d66",
+    "carry/shear_groups.py": "39e72b329368e24534f6d28fa70a89a2e5817c4aa40c89a4adbd36d933d811b5",
+    "readout/preweighted_scan.py": "43043356b1874fc8264597cc2208949e281c4748995666e8ef76125cd1740847"
+  },
+  "variants": {
+    "batch889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 629412
+    },
+    "carry889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 225220
+    },
+    "chart887": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 2260540
+    },
+    "chart889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 603428
+    },
+    "gray887": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 234284
+    },
+    "gray889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 225220
+    },
+    "joint889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 326260
+    },
+    "pivot887": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 409642
+    },
+    "pivot889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 360258
+    },
+    "toom887": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 311084
+    },
+    "toom889": {
+      "chain_receipt_passed": true,
+      "static_reconstruction_roundtrip_T": 271300
+    }
+  },
+  "widths": {
+    "887": {
+      "complete_point_readout_lanes": 160,
+      "composed_chain_lanes": 1120,
+      "conditional_subtotal_T": 408927,
+      "forward_breakdown": {
+        "division_T": 0,
+        "linear_pack_T": 0,
+        "quadratic_multiplier_T": 74880,
+        "quotient_T": 28392,
+        "unit_flag_T": 0
+      },
+      "local_signed_lanes": 1824,
+      "readout_T": 61425,
+      "readout_instructions": 27094731,
+      "reconstruction_roundtrip_T": 234284
+    },
+    "889": {
+      "complete_point_readout_lanes": 160,
+      "composed_chain_lanes": 1120,
+      "conditional_subtotal_T": 391673,
+      "forward_breakdown": {
+        "division_T": 0,
+        "linear_pack_T": 0,
+        "quadratic_multiplier_T": 71104,
+        "quotient_T": 28392,
+        "unit_flag_T": 0
+      },
+      "local_signed_lanes": 1824,
+      "readout_T": 53235,
+      "readout_instructions": 27070161,
+      "reconstruction_roundtrip_T": 225220
+    }
+  }
+}

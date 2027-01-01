@@ -1,0 +1,41 @@
+{
+  "scope": "Replay of graph-derived uniform minimum-cardinality decoder. d3 exhaustive <=2-edge faults and independent shortest-path pairing cost; d23 phenomenological noisy memory actual shots. Replay not the exact joint bound.",
+  "local": [
+    {
+      "basis": "x",
+      "minimum_cardinality_checks": 1712,
+      "differences": 0,
+      "weight0_or1_errors": 0,
+      "weight2_adverse_failures": 108
+    },
+    {
+      "basis": "z",
+      "minimum_cardinality_checks": 1712,
+      "differences": 0,
+      "weight0_or1_errors": 0,
+      "weight2_adverse_failures": 108
+    }
+  ],
+  "runs": [
+    {
+      "basis": "x",
+      "distance": 23,
+      "shot_count": 10000,
+      "seed": 7501,
+      "failures": 0,
+      "uncorrected_failures": 3320,
+      "nonzero_syndrome_shots": 10000,
+      "failures_sha256": "95b532cc4381affdff0d956e12520a04129ed49d37e154228368fe5621f0b9a2"
+    },
+    {
+      "basis": "z",
+      "distance": 23,
+      "shot_count": 10000,
+      "seed": 7502,
+      "failures": 0,
+      "uncorrected_failures": 3285,
+      "nonzero_syndrome_shots": 10000,
+      "failures_sha256": "95b532cc4381affdff0d956e12520a04129ed49d37e154228368fe5621f0b9a2"
+    }
+  ]
+}

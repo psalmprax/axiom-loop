@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -85,10 +86,46 @@ def evidence():
     print(f"{len(sources)} frozen import entries and seven archived track anchors checked")
 
 
-def companions():
+def read_pins(path):
+    """Reject missing, duplicate, non-immutable or unexpected repository pins."""
+    expected = {"axiom-gtc", "non-neural-program-search", "science", "mag-grav"}
+    pins = {}
+    for line in path.read_text().splitlines():
+        parts = line.split()
+        require(len(parts) == 2, "companion pin line")
+        repo, revision = parts
+        require(repo in expected and repo not in pins and
+                re.fullmatch(r"[0-9a-f]{40}", revision), "companion pin identity")
+        pins[repo] = revision
+    require(set(pins) == expected, "companion pin roster")
+    return pins
+
+
+def archive_identity_report():
+    """Compare portable source bytes with archived evidence identity, never migrate."""
+    r = read(R6 / "optimizer/fleet-receipt.json")
+    geom = next(t for t in r["tracks"] if t["track"] == "geometry")
+    originals = {
+        "optimizer/engine.py": r["engine_sha256"],
+        "optimizer/run_all.py": r["source_sha256"],
+        "geometry/adapter.py": geom["incumbent_results"][0]["local_hashes"]["adapter.py"],
+        "geometry/lattice.py": geom["incumbent_results"][0]["local_hashes"]["lattice.py"],
+    }
+    rows = {path: {"archive_source_sha256": digest, "portable_source_sha256": sha(R6 / path)}
+            for path, digest in originals.items()}
+    dbs = list(R6.rglob("*.sqlite"))
+    return {"archived_receipt_sha256": sha(R6 / "optimizer/fleet-receipt.json"),
+            "source_identity_differences": {p: v for p, v in rows.items()
+                         if v["archive_source_sha256"] != v["portable_source_sha256"]},
+            "sqlite_checkpoints_in_this_checkout": len(dbs),
+            "archive_anchor_authorizes_portable_resume": False,
+            "scope": "archived evidence and portable sources only; explicit fresh lineage required"}
+
+
+def companions(pins_file=None, sibling_root=None):
     root = ROOT.parents[1]
-    siblings = root.parent
-    pins = dict(line.split() for line in (root / "scripts/research-project-pins.txt").read_text().splitlines())
+    siblings = sibling_root or root.parent
+    pins = read_pins(pins_file or root / "scripts/research-project-pins.txt")
     for repo, pin in pins.items():
         head = subprocess.check_output(["git", "-C", siblings / repo, "rev-parse", "HEAD"], text=True).strip()
         require(head == pin, repo)
@@ -130,9 +167,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--companions", action="store_true")
     parser.add_argument("--tests", action="store_true")
+    parser.add_argument("--pins", type=Path, help="explicit four-repository candidate pin file")
+    parser.add_argument("--companion-root", type=Path, help="directory containing exact companion checkouts, default repository parent")
+    parser.add_argument("--archive-identity", action="store_true", help="report archived versus portable source identity and checkpoint presence")
     args = parser.parse_args()
+    if (args.pins is not None or args.companion_root is not None) and not args.companions:
+        parser.error("--pins and --companion-root require --companions")
     evidence()
+    if args.archive_identity:
+        print(json.dumps(archive_identity_report(), indent=2, sort_keys=True))
     if args.companions:
-        companions()
+        companions(args.pins, args.companion_root)
     if args.tests:
         tests()

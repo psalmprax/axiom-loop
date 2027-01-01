@@ -1,0 +1,217 @@
+name: AXIOM-NEXUS pinned cross-project validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'axiom_loop/nexus/**'
+      - 'tests/test_nexus*.py'
+      - 'docs/nexus_r1/**'
+      - 'docs/nexus_r2/**'
+      - 'docs/nexus_r3/**'
+      - 'docs/nexus_r4/**'
+      - 'docs/nexus_r5/**'
+      - 'docs/nexus_r6/**'
+      - '.github/workflows/nexus-core.yml'
+  push:
+    branches: [stage]
+    paths:
+      - 'axiom_loop/nexus/**'
+      - 'tests/test_nexus*.py'
+      - 'docs/nexus_r1/**'
+      - 'docs/nexus_r2/**'
+      - 'docs/nexus_r3/**'
+      - 'docs/nexus_r4/**'
+      - 'docs/nexus_r5/**'
+      - 'docs/nexus_r6/**'
+      - '.github/workflows/nexus-core.yml'
+permissions:
+  contents: read
+jobs:
+  public-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-test.txt
+            requirements-research-test.txt
+      - name: Install pinned dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          python -m pip install -r requirements-research-test.txt
+      - name: Fetch five immutable source checkouts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/nexus-companions"
+          python -c 'from axiom_loop.nexus.orchestrator import PINS; print("\n".join(f"{r} {c}" for r,c in PINS.items()))' > "$RUNNER_TEMP/nexus-pins.txt"
+          while read -r repo revision; do
+            target="$RUNNER_TEMP/nexus-companions/$repo"
+            git init -q "$target"
+            git -C "$target" fetch --quiet --depth=1 "https://github.com/psalmprax/$repo.git" "$revision"
+            git -C "$target" checkout --quiet --detach FETCH_HEAD
+            test "$(git -C "$target" rev-parse HEAD)" = "$revision"
+          done < "$RUNNER_TEMP/nexus-pins.txt"
+      - name: Test contract, provenance, restart and independent adapters
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          python -m pytest -q tests/test_nexus_contract.py tests/test_nexus_discovery.py tests/test_nexus_metrology.py tests/test_nexus_orchestrator.py
+      - name: Run all 89 public cases and connected pipeline
+        run: |
+          python -m axiom_loop.nexus --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-run" --profile core --workers 6
+      - name: Run seven public R2 studies including actual dependent handoff
+        run: |
+          python -m axiom_loop.nexus.r2_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r2-run" --profile public --workers 6
+      - name: Verify R2 study artifacts and frozen learning checkpoint
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R2_OUTPUT="$RUNNER_TEMP/nexus-r2-run"
+          python -m pytest -q tests/test_nexus_r2*.py
+      - name: Execute eight public R3 studies and dependent handoffs
+        run: |
+          python -m axiom_loop.nexus.r3_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r3-run" --profile public --workers 6
+      - name: Verify R3 public receipts and exact controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R3_OUTPUT="$RUNNER_TEMP/nexus-r3-run"
+          export NEXUS_R3_LEARNING_OUTPUT="$NEXUS_R3_OUTPUT/study-artifacts/learning_r3"
+          export NEXUS_R3_STEM_RECEIPT="$NEXUS_R3_OUTPUT/study-artifacts/stem_r3/stem_r3/study.json"
+          python -m pytest -q tests/test_nexus_r3*.py
+      - name: Execute six public R4 studies and dependent handoffs
+        run: |
+          python -m axiom_loop.nexus.r4_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r4-run" --profile public --workers 4 --timeout 900
+      - name: Verify R4 source-bound receipts and adverse controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R4_OUTPUT="$RUNNER_TEMP/nexus-r4-run"
+          export NEXUS_R4_STEM_RECEIPT="$NEXUS_R4_OUTPUT/study-artifacts/stem_r4/stem_r4/study.json"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); [(p/f"result-{i}.json").write_text(json.dumps(json.loads((p/f"study-{i}.json").read_bytes())["result"])) for i in (402,403,408)]' "$NEXUS_R4_OUTPUT"
+          export NEXUS_R4_PARTITION_RECEIPT="$NEXUS_R4_OUTPUT/result-402.json"
+          export NEXUS_R4_GEOMETRY_RECEIPT="$NEXUS_R4_OUTPUT/result-403.json"
+          export NEXUS_R4_PARTITION_TRANSFER_RECEIPT="$NEXUS_R4_OUTPUT/result-408.json"
+          python -m pytest -q tests/test_nexus_r4*.py --ignore=tests/test_nexus_r4_learning.py
+      - name: Fetch exact archived model evidence and replay current GTC
+        run: |
+          target="$RUNNER_TEMP/nexus-companions/r4_learning_loop"
+          git init -q "$target"
+          git -C "$target" fetch --quiet --depth=1 https://github.com/psalmprax/axiom-loop.git ef619728b420ac311080df567c71839817da01ba
+          git -C "$target" checkout --quiet --detach FETCH_HEAD
+          python -m axiom_loop.nexus.r4_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r4-model" --profile full --studies 405 --workers 1 --timeout 900
+      - name: Verify all archived hybrid model identities and exact controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_R4_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r4-model/study-artifacts/learning_r4"
+          export NEXUS_R4_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
+          python -m pytest -q tests/test_nexus_r4_learning.py
+      - name: Execute six public R5 studies, including dependent handoffs
+        run: |
+          python -m axiom_loop.nexus.r5_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r5-run" --profile public --workers 4 --timeout 900
+      - name: Verify R5 exact receipts and controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R5_OUTPUT="$RUNNER_TEMP/nexus-r5-run"
+          export NEXUS_R5_STEM_OUTPUT="$NEXUS_R5_OUTPUT/study-artifacts/stem_r5"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); [(p/f"result-{i}.json").write_text(json.dumps(json.loads((p/f"study-{i}.json").read_bytes())["result"])) for i in (502,503,508)]' "$NEXUS_R5_OUTPUT"
+          export NEXUS_R5_PARTITION_RECEIPT="$NEXUS_R5_OUTPUT/result-502.json"
+          export NEXUS_R5_PARTITION_TRANSFER_RECEIPT="$NEXUS_R5_OUTPUT/result-508.json"
+          export NEXUS_R5_GEOMETRY_RECEIPT="$NEXUS_R5_OUTPUT/result-503.json"
+          python -m pytest -q tests/test_nexus_r5*.py --ignore=tests/test_nexus_r5_learning.py --ignore=tests/test_nexus_r5_dense.py
+      - name: Replay both R5 historical actual-model experiments
+        run: |
+          python -m axiom_loop.nexus.r5_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r5-model" --profile full --studies 505,509 --workers 2 --timeout 900
+      - name: Check R5 frozen model predictions and honest cost reporting
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_R5_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r5-model/study-artifacts/learning_r5"
+          export NEXUS_R5_DENSE_OUTPUT="$RUNNER_TEMP/nexus-r5-model/study-artifacts/learning_r5_dense"
+          export NEXUS_R5_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
+          python -m pytest -q tests/test_nexus_r5_learning.py tests/test_nexus_r5_dense.py
+      - name: Execute four public R6 studies including dependent two-plane audit
+        run: |
+          python -m axiom_loop.nexus.r6_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r6-run" --profile public --workers 3 --timeout 900
+      - name: Verify R6 source-bound public receipts and controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_REPO_ROOT="$RUNNER_TEMP/nexus-companions"
+          export NEXUS_R6_OUTPUT="$RUNNER_TEMP/nexus-r6-run"
+          export NEXUS_R6_STEM_OUTPUT="$NEXUS_R6_OUTPUT/study-artifacts/stem_r6"
+          python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1]); [(p/f"result-{i}.json").write_text(json.dumps(json.loads((p/f"study-{i}.json").read_bytes())["result"])) for i in (602,603,608)]' "$NEXUS_R6_OUTPUT"
+          export NEXUS_R6_PARTITION_RECEIPT="$NEXUS_R6_OUTPUT/result-602.json"
+          export NEXUS_R6_GEOMETRY_RECEIPT="$NEXUS_R6_OUTPUT/result-603.json"
+          export NEXUS_R6_TRANSFER_RECEIPT="$NEXUS_R6_OUTPUT/result-608.json"
+          python -m pytest -q tests/test_nexus_r6*.py --ignore=tests/test_nexus_r6_learning.py
+      - name: Replay R6 frozen hybrid model in two cold paired rounds
+        run: |
+          python -m axiom_loop.nexus.r6_orchestrator --repo-root "$RUNNER_TEMP/nexus-companions" --out "$RUNNER_TEMP/nexus-r6-model" --profile full --studies 605 --workers 1 --timeout 900
+      - name: Verify R6 model identity and inference controls
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          export NEXUS_R6_LEARNING_OUTPUT="$RUNNER_TEMP/nexus-r6-model/study-artifacts/learning_r6"
+          export NEXUS_R6_LEARNING_GTC="$RUNNER_TEMP/nexus-companions/axiom-gtc"
+          python -m pytest -q tests/test_nexus_r6_learning.py
+      - name: Preserve bounded evidence and explicit private-case exclusion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-public-core
+          path: |
+            ${{ runner.temp }}/nexus-run/*.json
+            ${{ runner.temp }}/nexus-r2-run/*.json
+            ${{ runner.temp }}/nexus-r3-run/*.json
+            ${{ runner.temp }}/nexus-r3-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r4-run/*.json
+            ${{ runner.temp }}/nexus-r4-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r4-model/*.json
+            ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/study.json
+            ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/records.json
+            ${{ runner.temp }}/nexus-r4-model/study-artifacts/learning_r4/fresh-panel.json
+            ${{ runner.temp }}/nexus-r5-run/*.json
+            ${{ runner.temp }}/nexus-r5-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r5-model/*.json
+            ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5/*.json
+            ${{ runner.temp }}/nexus-r5-model/study-artifacts/learning_r5_dense/*.json
+            ${{ runner.temp }}/nexus-r6-run/*.json
+            ${{ runner.temp }}/nexus-r6-run/study-artifacts/**/*.json
+            ${{ runner.temp }}/nexus-r6-model/*.json
+            ${{ runner.temp }}/nexus-r6-model/study-artifacts/learning_r6/*.json
+          if-no-files-found: warn

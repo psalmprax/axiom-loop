@@ -1,0 +1,17 @@
+# AXIOM-NEXUS R2 linked GF12 geometry upgrade
+
+`geometry_upgrade.py` reopens the two actual admitted R1 SCIENTIA-X/GTC/LOOP/APEDP transfers from the immutable R1 pipeline receipt SHA256 `a3bf5e48a32b966e1bddd18dfbb672e1ba6c44e4708484f7f57244a397b19d5b`. It regenerates both actual SCIENTIA proposal term lists from pinned stage source and proves their Frobenius covector pullbacks exactly equal the 42-term R1 inputs. No synthetic replacement tensor or holdout-selected geometry.
+
+The portfolio first reruns the previously pinned 10,000-trial LOOP moving-row optimizer, then uses a new 30,000-trial local mutation optimizer (`local_search.cpp`) and a 30,000-trial Frobenius-start-frame portfolio (`chart_search.cpp`). Exact CNOT basis changes include final restoration; output-bank operations use inverse-dual orientation. The search objective is exact total CX, then wire-dependency depth, never holdout error or timing. Initial Frobenius frames include their preparation costs. Candidate selection on tied resources is deterministic; the chart policy tied the local result and its selected chart was identity in both cases, so no nonidentity Frobenius-start improvement is claimed.
+
+| Preserved R1 chart | R1 chosen CX/depth | Existing moving-frame transferred CX/depth | New local CX/depth | Final Q/CCX/scratch |
+|---|---:|---:|---:|---:|
+| GF12 Frobenius 1 |517/192|393/162|365/139|36/42/0|
+| GF12 Frobenius 11 |524/186|401/163|388/147|36/42/0|
+
+The negative-control chart search tried 7,390 and 7,605 nonidentity initial frames; best nonidentity CX was 463 and 474 respectively, worse than identity. All 140,000 trial plans are actual optimizer executions, not a fictional swarm. Exact arbitrary dirty-input Boolean ANF and independent APEDP FF verification bind all 36-bit computational-basis assignments per component (2^36 analytically per circuit), including final input restoration and dirty target XOR, no phase mutation. Fresh panels of 1,168 pairs each (1,024 seeded random dirty triples plus every 144 field-bit basis pair) were frozen before search and checked only after selection: all 2,336 exact. All 837 individual gate omissions were rejected by independent literal ANF; wrong output dual, appended CZ phase and APEDP omission controls also failed closed.
+
+Representative measured end-to-end run: 26,177 ms incl 5,484 ms C++ compilation, stage/local/chart search 2,692/3,081/3,488 ms first and 2,688/3,576/3,666 ms second, R1 four-policy exact replays 57/37 ms, verification and holdouts accounted separately. R2 is more costly offline search, not an end-to-end speedup claim. No new CCX reduction, native full decoder, universal tensor lower bound or physical result.
+
+## Reproduction
+Copy `geometry_upgrade.py`, `local_search.cpp`, `chart_search.cpp` together. The Python runner takes `repos` mapping stage slugs to absolute pinned checkout paths, obtains the R1 pipeline JSON from the existing integration root or local `pipeline-r1.json` only if its byte digest matches, compiles all C++ into a temporary directory, verifies exact source digests, and returns JSON-only results. No checked-in executable or stage mutation required. Run from the isolated geometry folder with `PYTHONDONTWRITEBYTECODE=1 python3 geometry_upgrade.py`. `receipt.json` records actual candidate payloads, independent APEDP receipts and R1 parent IDs; new upgrade source is custody-bound separately from the pinned stage source list rather than misattributed to GTC or LOOP stage.
