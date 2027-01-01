@@ -129,6 +129,8 @@ def test_native_and_disk(tmp_path):
     subprocess.run(['make','-C',str(HERE/'kernel'),f'BUILD={build}'],check=True)
     efi=(build/'BOOTX64.EFI').read_bytes();out=tmp_path/'vm';result=image.build(efi,out)
     assert result['format_verification']['primary_backup_gpt_crc'] and result['actual_vmware_boot']=='not tested'
+    descriptor=(out/'NEXUS-KERNEL.vmdk').read_text()
+    assert descriptor.count('RW ')==1 and '# Extent description\nRW ' in descriptor
     disk=out/'NEXUS-KERNEL-flat.vmdk'
     with disk.open('r+b') as f:f.seek(512+16);x=f.read(1);f.seek(512+16);f.write(bytes([x[0]^1]))
     with pytest.raises(ValueError,match='GPT checksum'):image.verify(disk,efi)

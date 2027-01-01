@@ -85,7 +85,7 @@ def build(efi, out):
     cluster(5,efi)
     raw=out/'NEXUS-KERNEL-flat.vmdk';raw.write_bytes(disk)
     cid=sha(disk)[:8]
-    (out/'NEXUS-KERNEL.vmdk').write_text(f'# Disk DescriptorFile\nversion=1\nencoding="UTF-8"\nCID={cid}\nparentCID=ffffffff\ncreateType="monolithicFlat"\n\nRW {TOTAL} FLAT "NEXUS-KERNEL-flat.vmdk" 0\n\nddb.adapterType = "ide"\nddb.geometry.cylinders = "8"\nddb.geometry.heads = "255"\nddb.geometry.sectors = "63"\nddb.virtualHWVersion = "16"\n')
+    (out/'NEXUS-KERNEL.vmdk').write_text(f'# Disk DescriptorFile\nversion=1\nencoding="UTF-8"\nCID={cid}\nparentCID=ffffffff\ncreateType="monolithicFlat"\n\n# Extent description\nRW {TOTAL} FLAT "NEXUS-KERNEL-flat.vmdk" 0\n\n# The Disk Data Base\n#DDB\nddb.adapterType = "ide"\nddb.geometry.cylinders = "8"\nddb.geometry.heads = "255"\nddb.geometry.sectors = "63"\nddb.virtualHWVersion = "16"\n')
     (out/'NEXUS-KERNEL.vmx').write_text('.encoding = "UTF-8"\nconfig.version = "8"\nvirtualHW.version = "16"\ndisplayName = "NEXUS-KERNEL 0.1"\nguestOS = "other-64"\nfirmware = "efi"\nuefi.secureBoot.enabled = "FALSE"\nmemsize = "256"\nnumvcpus = "1"\nide0:0.present = "TRUE"\nide0:0.fileName = "NEXUS-KERNEL.vmdk"\nide0:0.deviceType = "disk"\nsvga.present = "TRUE"\nserial0.present = "TRUE"\nserial0.fileType = "file"\nserial0.fileName = "nexus-serial.log"\nserial0.startConnected = "TRUE"\nethernet0.present = "FALSE"\nusb.present = "FALSE"\n')
     (out/'BOOTX64.EFI').write_bytes(efi)
     checks=verify(raw,efi)
