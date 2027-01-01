@@ -6,7 +6,7 @@ import unittest
 
 from certificate import verify_vector,solve,run,ROOT,load_quotient,verify_projection
 from compact import optimized_compact
-from ladder import Upper,geometry,evaluate,source_inner,arbitrary
+from ladder import Upper,geometry,evaluate,source_inner,arbitrary,verified_r8_inner
 from aggregate import union
 from replay import verify as replay
 from schedule import optimized_circuit
@@ -55,6 +55,15 @@ class R8(unittest.TestCase):
         a=arbitrary(10**12)
         q=a["joint_probability_upper"]
         self.assertTrue(Upper(q["mantissa"],q["decimal_exponent"]).le_power(10**12+2))
+
+    def test_independently_admitted_r8_sources(self):
+        rows=verified_r8_inner()
+        for d in (151,201,251):
+            matches=[r for r in rows if r[0]==d]
+            self.assertEqual(len(matches),1)
+            self.assertEqual(matches[0][1],2*d*d-1)
+            self.assertEqual(set(matches[0][3]),{"x","z"})
+        self.assertTrue(rows[-1][2].le_power(80))
 
     def test_axes_fail_closed(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -1,0 +1,59 @@
+name: NEXUS-QOS R8 independent proof admission
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r8/**'
+      - '.github/workflows/nexus-qec-r8-admission.yml'
+      - 'scripts/research-project-pins.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 82f8a899e0241904e37dee4820786cf9d5bab4dd
+          path: independent-science
+          persist-credentials: false
+          sparse-checkout: apedp_dyn/nexus_qec_r8_certificate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53060195655
+          github-token: ${{ github.token }}
+          pattern: r8-axis-*
+          path: r8-proof
+      - name: Independently verify all eight actual profile vectors
+        run: |
+          set -euo pipefail
+          for d in 101 151 201 251; do
+            for b in x z; do
+              folder="r8-proof/r8-axis-$b-$d"
+              evidence="research/nexus-qec/r8/evidence"
+              python independent-science/apedp_dyn/nexus_qec_r8_certificate.py "$folder/axis-work/quotient.txt" "$folder/axis-work/vector.json" "$folder/axis.json" > "$RUNNER_TEMP/apedp-$b$d.json"
+              python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2])); assert json.load(open(sys.argv[3]))==json.load(open(sys.argv[4]))' "$folder/axis.json" "$evidence/$b$d.json" "$RUNNER_TEMP/apedp-$b$d.json" "$evidence/apedp-$b$d.json"
+            done
+          done
+      - name: Exact expanded portfolio and manifest replay
+        working-directory: research/nexus-qec/r8
+        run: |
+          python -m pip install -r ../requirements.txt
+          python verify_manifest.py
+          python -m unittest -v test_r8
+          python ladder.py --r8-sources > "$RUNNER_TEMP/ladder-r8-sources.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open("evidence/ladder-r8-sources.json"))' "$RUNNER_TEMP/ladder-r8-sources.json"

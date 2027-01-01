@@ -44,6 +44,26 @@ the probability; no active arbitrary quantum algorithm is inferred.
 | R7 d101 incumbent | 20,401 | 1.2123983551630048e-22% |
 | R8 d101 replay, less tight | 20,401 | 1.9178132711966551e-22% |
 | R8 d151 actual graphs | 45,601 | 7.027626457236249e-39% |
+| R8 d201 actual graphs | 80,801 | 2.047458437395785e-55% |
+| R8 d251 actual graphs | 126,001 | 5.253125167595377e-72% |
+
+At d251 each basis contains 7,938,000 projected detectors, 47,250,751
+weighted undirected edges and 94,501,502 directed arcs. The quotient retains
+2,996 classes and all 15,474 distinct row profiles per basis. The strongest
+direct result is approximately 2.31e49 times lower than the R7 d101
+incumbent, at 6.18 times more physical qubit slots per memory. Ten million
+concurrent memories would occupy 1,260,010,000,000 physical slots, excluding
+other hardware. The comparison is a mathematical bound under the same noise
+contract, not an observed device error rate.
+
+Hosted [run 53060195655](https://github.com/psalmprax/axiom-loop/actions/runs/53060195655)
+passed eight axis jobs, four unions and the conditional guard. Seven local
+axis receipts match the hosted results exactly; z251 is hosted-only. All 13
+downloaded archives match their hosted SHA-256 digests. APEDP independently
+checked every supplied profile and exact bound across all eight axes
+(86,592 profile inequalities). It does not independently reconstruct the
+large physical graph. Artifact IDs, digests and pinned source are in
+`evidence/hosted-provenance.json`.
 
 All result fractions and outward decimal representations are retained in
 `evidence/`. The GitHub Actions matrix separately regenerates actual graphs
@@ -75,6 +95,31 @@ optimum. Nine selected matrix/decoder identities and 7,800 actual correctable
 native BCH cases were verified, with 1,800 over-capacity controls. The
 million-exponent conditional target is met; the arbitrary CLI also proves
 a trillion-exponent target with ten outer levels, using a fixed verified code.
+The expanded portfolio admits d151, d201 and d251 only after matching the
+independent APEDP arithmetic receipts and exact unions. With 1,194,576
+combinations evaluated, ten selected code/decoder identities, 8,200
+correctable decoder cases and 2,000 over-capacity controls, the million-
+exponent objective now costs 334,226,691,506,561 modeled inner slots
+(d201, four outer levels), 75.97% less than the earlier R8 portfolio's
+1,391,025,387,653,041. The complete bounded optimum set is recorded in
+`evidence/ladder-r8-sources.json`.
+
+| Conditional target (%) | Achieved outward bound (%) | Inner slots for 10M logical memories |
+|---|---:|---:|
+| 1e-50 | 2.562038e-66 | 4,584,843,549 |
+| 1e-100 | 1.682563e-103 | 4,937,523,822 |
+| 1e-250 | 2.364224e-273 | 6,348,244,914 |
+| 1e-500 | 9.129174e-736 | 10,933,088,463 |
+| 1e-1000 | 9.086668e-1356 | 21,866,176,926 |
+| 1e-10000 | 1.260683e-10918 | 127,911,427,455 |
+| 1e-1000000 | 4.368348e-1021818 | 334,226,691,506,561 |
+| 1e-1000000000000 (fixed-code witness) | 3.431984e-7816691707019 | 2,332,041,991,526,694,906,770,375,963,521 |
+
+The last row's resource count is impractical and none of these numbers
+prices the outer encoding circuit. For any finite target, the analytic
+fixed-family contraction permits a sufficiently deep ladder; this proves
+a limit of zero, not zero error at finite resources.
+
 Those extreme values are upper bounds for the stated ideal-outer model,
 not observed or experimentally measured error percentages. Physical resources
 grow and ideal outer encoding remains unpriced.
@@ -89,6 +134,7 @@ Run in the existing pinned NEXUS-QOS Python 3.12 environment:
     python certificate.py --basis z --distance 151 --work /absolute/path/z151 > z151.json
     python aggregate.py x151.json z151.json
     python ladder.py
+    python ladder.py --r8-sources
     python ladder.py --target-percent-exponent 1000000000000
 
 For a frozen d101 graph replay, use `replay.py --folder ... --receipt ...`.

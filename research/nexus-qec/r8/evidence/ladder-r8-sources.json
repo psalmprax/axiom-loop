@@ -1,0 +1,868 @@
+{
+  "scope": "conditional terminal X/Z basis readouts; disjoint independent inner circuits, ideal outer codeword preparation and noiseless classical decoding; physical outer encoding and live gates not certified",
+  "evaluations": 1194576,
+  "code_catalogue": [
+    {
+      "m": 3,
+      "t": 1,
+      "n": 7,
+      "k": 1,
+      "distance_lower": 3,
+      "H_sha256": "7f7ac4aaf6324794ecf768de0568f8e755141da8065819fc4ad1c72abe614aa5"
+    },
+    {
+      "m": 5,
+      "t": 3,
+      "n": 31,
+      "k": 1,
+      "distance_lower": 7,
+      "H_sha256": "1c8ce527396c8eecf59c0d382c190c3a8e81b69c1df597120c12725ede1fd58d"
+    },
+    {
+      "m": 7,
+      "t": 7,
+      "n": 127,
+      "k": 29,
+      "distance_lower": 15,
+      "H_sha256": "7a5c4cd1d9f95c17fddd09c4ab012905b5cf39fbb239fb5a6a531db8b3c983e0"
+    },
+    {
+      "m": 7,
+      "t": 6,
+      "n": 127,
+      "k": 43,
+      "distance_lower": 13,
+      "H_sha256": "de25d53e1124904f34a77b4b0dfe19fb71d58d836561eb10d4b2f83d475451be"
+    },
+    {
+      "m": 5,
+      "t": 2,
+      "n": 31,
+      "k": 11,
+      "distance_lower": 5,
+      "H_sha256": "04caf3c8ca6e3f67390c09cceb78b10c0cacea676a5ed7d2ba6b2f554798715f"
+    },
+    {
+      "m": 6,
+      "t": 3,
+      "n": 63,
+      "k": 27,
+      "distance_lower": 7,
+      "H_sha256": "b248c77837b10c55c778e04a932dafbda7f57b6c4914b330af405b59a79addae"
+    },
+    {
+      "m": 7,
+      "t": 5,
+      "n": 127,
+      "k": 57,
+      "distance_lower": 11,
+      "H_sha256": "80864ed5f46f6c67c92c2ba619fa29ec2a49a399e52f077b285c5d1d41320a48"
+    },
+    {
+      "m": 9,
+      "t": 15,
+      "n": 511,
+      "k": 241,
+      "distance_lower": 31,
+      "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+    },
+    {
+      "m": 8,
+      "t": 7,
+      "n": 255,
+      "k": 143,
+      "distance_lower": 15,
+      "H_sha256": "5f6b95e11dd6a030418423ff4c039dd2aa546c343e8e27fae4be283be88fe4ab"
+    },
+    {
+      "m": 7,
+      "t": 4,
+      "n": 127,
+      "k": 71,
+      "distance_lower": 9,
+      "H_sha256": "266f5b0e86db58a70b1fbdf1b2642377cd9ea46eda0cca8db8782e8d5fbbdc96"
+    },
+    {
+      "m": 9,
+      "t": 11,
+      "n": 511,
+      "k": 313,
+      "distance_lower": 23,
+      "H_sha256": "00d9602a6cceb427072ee3e796d195d34489a2b6b5f108f0d2354fd7e9c00ffa"
+    },
+    {
+      "m": 8,
+      "t": 6,
+      "n": 255,
+      "k": 159,
+      "distance_lower": 13,
+      "H_sha256": "0e74365f8089872ea6fb3549346de4f0750b03ae3a214dba1825c381bff145a9"
+    },
+    {
+      "m": 9,
+      "t": 9,
+      "n": 511,
+      "k": 349,
+      "distance_lower": 19,
+      "H_sha256": "f5c14ceecba74f66b84e5c5b4eba56ac25be9f9397f2e2c8738304b6305db4c7"
+    },
+    {
+      "m": 6,
+      "t": 2,
+      "n": 63,
+      "k": 39,
+      "distance_lower": 5,
+      "H_sha256": "d60fe43cef2d567a66f144f77543fa2134ab492560e23737405d1d49c07ed479"
+    },
+    {
+      "m": 8,
+      "t": 5,
+      "n": 255,
+      "k": 175,
+      "distance_lower": 11,
+      "H_sha256": "3d43ccf4819b5a025e6d562ca60cb3ee4569413e3d6896c2bf57dd54741c984c"
+    },
+    {
+      "m": 10,
+      "t": 15,
+      "n": 1023,
+      "k": 723,
+      "distance_lower": 31,
+      "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+    },
+    {
+      "m": 7,
+      "t": 3,
+      "n": 127,
+      "k": 85,
+      "distance_lower": 7,
+      "H_sha256": "7114b8ad8be86252b408197e6c44697021460fb74d03abdb54a9fe22dddeebda"
+    },
+    {
+      "m": 9,
+      "t": 7,
+      "n": 511,
+      "k": 385,
+      "distance_lower": 15,
+      "H_sha256": "5d22f5aee2912e3a2de5bc06f9ae4563f8c9445b453512ec205d4dd0e30433cc"
+    },
+    {
+      "m": 8,
+      "t": 4,
+      "n": 255,
+      "k": 191,
+      "distance_lower": 9,
+      "H_sha256": "559f10bf98751b1a40611243c0fbb61d8d68a134be23fdd8bad7f32e4c7cabf8"
+    },
+    {
+      "m": 10,
+      "t": 11,
+      "n": 1023,
+      "k": 803,
+      "distance_lower": 23,
+      "H_sha256": "f6e9b028462f182db11f83ece188962d051da9a308d5ae23b8c97736a7837b51"
+    },
+    {
+      "m": 9,
+      "t": 6,
+      "n": 511,
+      "k": 403,
+      "distance_lower": 13,
+      "H_sha256": "c87598bedcff866ea567a013a4156d765ed8e39875c92f6073e6a957d282102b"
+    },
+    {
+      "m": 10,
+      "t": 9,
+      "n": 1023,
+      "k": 843,
+      "distance_lower": 19,
+      "H_sha256": "9234decb2f375b9a0c9bbf7df968cea05937c8e1df040088016feb1a3647225b"
+    },
+    {
+      "m": 5,
+      "t": 1,
+      "n": 31,
+      "k": 21,
+      "distance_lower": 3,
+      "H_sha256": "a93bcbe52f3be4f4fe4a2ad8d0fc3dd91dae713d9a1f960bbea8157b3dbd43e0"
+    },
+    {
+      "m": 9,
+      "t": 5,
+      "n": 511,
+      "k": 421,
+      "distance_lower": 11,
+      "H_sha256": "237357d8383a47d9608955111ba1b8fd816c52073d777bda4b5b13bd4c745bbf"
+    },
+    {
+      "m": 8,
+      "t": 3,
+      "n": 255,
+      "k": 207,
+      "distance_lower": 7,
+      "H_sha256": "59231866c12fb152e7af1347418b7cd6dfb6021dda8f50f6380d69f4a611d0fe"
+    },
+    {
+      "m": 7,
+      "t": 2,
+      "n": 127,
+      "k": 99,
+      "distance_lower": 5,
+      "H_sha256": "68ee98fd56cba8282099add52b76d2c3bd5ed5fb615b5c06a1a5b71d4ba5ad60"
+    },
+    {
+      "m": 10,
+      "t": 7,
+      "n": 1023,
+      "k": 883,
+      "distance_lower": 15,
+      "H_sha256": "f4318b92c8a77bd1043453193937b00bc505c0d1f1dcb36841d5f99411726a41"
+    },
+    {
+      "m": 9,
+      "t": 4,
+      "n": 511,
+      "k": 439,
+      "distance_lower": 9,
+      "H_sha256": "b297445e544dead00ee0fc9ea391fd0fa97f92d0c55405436ac997cea3521e0d"
+    },
+    {
+      "m": 10,
+      "t": 6,
+      "n": 1023,
+      "k": 903,
+      "distance_lower": 13,
+      "H_sha256": "1c51e3bf74c58ab66daae46b6a90202835fe1a8e36dcbb78e54f6270072b7776"
+    },
+    {
+      "m": 10,
+      "t": 5,
+      "n": 1023,
+      "k": 923,
+      "distance_lower": 11,
+      "H_sha256": "424f746d743682a0c7c7c9b962062bf1c25e6e2789bc8b7dfa0c65e37ef5e516"
+    },
+    {
+      "m": 9,
+      "t": 3,
+      "n": 511,
+      "k": 457,
+      "distance_lower": 7,
+      "H_sha256": "853c40953debeff77481865eaeac67e0f78831e4a67ae5207dfe55b735071471"
+    },
+    {
+      "m": 8,
+      "t": 2,
+      "n": 255,
+      "k": 223,
+      "distance_lower": 5,
+      "H_sha256": "9b534e61255f5f6763e525a6276844156cf7d9fd7b59278cee9db2866a724315"
+    },
+    {
+      "m": 10,
+      "t": 4,
+      "n": 1023,
+      "k": 943,
+      "distance_lower": 9,
+      "H_sha256": "c5cda2ec5164e1b3ae7d7ec7e19aa93f77d2f54416d12a82dd9979d1ef665a0d"
+    },
+    {
+      "m": 6,
+      "t": 1,
+      "n": 63,
+      "k": 51,
+      "distance_lower": 3,
+      "H_sha256": "9324e82ad1fb5ee180361dd3c807a3d2cc512ace6bb1cc4f81212bdf799cd3a0"
+    },
+    {
+      "m": 10,
+      "t": 3,
+      "n": 1023,
+      "k": 963,
+      "distance_lower": 7,
+      "H_sha256": "87f863764034f752cbd93079d74d800e2ae15cb4f46b187a73cd243f34fe3149"
+    },
+    {
+      "m": 9,
+      "t": 2,
+      "n": 511,
+      "k": 475,
+      "distance_lower": 5,
+      "H_sha256": "b1d47a55476808d6a3f8de6fcc8a2d8af4a78cc99ad83364c5f21fe8287ff385"
+    },
+    {
+      "m": 7,
+      "t": 1,
+      "n": 127,
+      "k": 113,
+      "distance_lower": 3,
+      "H_sha256": "22a42d258fa69a2cfd99110da350e08620dbd0d12674de79771617946b0a3827"
+    },
+    {
+      "m": 10,
+      "t": 2,
+      "n": 1023,
+      "k": 983,
+      "distance_lower": 5,
+      "H_sha256": "6176f604198af802cd9883c24c31ea0044f662e50086423c92b08bb5da522cf9"
+    },
+    {
+      "m": 8,
+      "t": 1,
+      "n": 255,
+      "k": 239,
+      "distance_lower": 3,
+      "H_sha256": "a3fdfdcb45199a0b95eac30081683d167bf291d44330e06050b95e7fc32a9e65"
+    },
+    {
+      "m": 9,
+      "t": 1,
+      "n": 511,
+      "k": 493,
+      "distance_lower": 3,
+      "H_sha256": "3af1e00466aef7b0da7cf0f91d3bcb97f2309e66c0e3de5dd02bb59fcbf96a96"
+    },
+    {
+      "m": 10,
+      "t": 1,
+      "n": 1023,
+      "k": 1003,
+      "distance_lower": 3,
+      "H_sha256": "c3c58932431db85686905df0a4560189cba917803d5305a694f6aa0de64ef3b6"
+    }
+  ],
+  "portfolio_scope": "all canonical multisets of 1\u20134 layers plus single-code repetitions of depth 5\u201312; exact cost pruning, no global architecture optimality",
+  "targets": [
+    {
+      "target_percent_exponent": 50,
+      "inner_distance": 13,
+      "inner_physical_slots": 337,
+      "inner_certificate_pins": {
+        "x": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+        "z": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f"
+      },
+      "inner_upper": {
+        "mantissa": 175651353415326285025798,
+        "decimal_exponent": 27,
+        "scientific": "175651353415326285025798e-27"
+      },
+      "levels": [
+        {
+          "m": 10,
+          "t": 9,
+          "n": 1023,
+          "k": 843,
+          "distance_lower": 19,
+          "H_sha256": "9234decb2f375b9a0c9bbf7df968cea05937c8e1df040088016feb1a3647225b"
+        },
+        {
+          "m": 10,
+          "t": 5,
+          "n": 1023,
+          "k": 923,
+          "distance_lower": 11,
+          "H_sha256": "424f746d743682a0c7c7c9b962062bf1c25e6e2789bc8b7dfa0c65e37ef5e516"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 925433112941259840463118,
+          "decimal_exponent": 38,
+          "scientific": "925433112941259840463118e-38"
+        },
+        {
+          "mantissa": 985399003122496259848291,
+          "decimal_exponent": 93,
+          "scientific": "985399003122496259848291e-93"
+        }
+      ],
+      "inner_blocks_per_tile": 1046529,
+      "capacity_per_tile": 778089,
+      "tiles": 13,
+      "physical_inner_slots": 4584843549,
+      "logical_capacity": 10115157,
+      "joint_probability_upper": {
+        "mantissa": 256203740811849027560556,
+        "decimal_exponent": 91,
+        "scientific": "256203740811849027560556e-91"
+      }
+    },
+    {
+      "target_percent_exponent": 100,
+      "inner_distance": 13,
+      "inner_physical_slots": 337,
+      "inner_certificate_pins": {
+        "x": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+        "z": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f"
+      },
+      "inner_upper": {
+        "mantissa": 175651353415326285025798,
+        "decimal_exponent": 27,
+        "scientific": "175651353415326285025798e-27"
+      },
+      "levels": [
+        {
+          "m": 10,
+          "t": 11,
+          "n": 1023,
+          "k": 803,
+          "distance_lower": 23,
+          "H_sha256": "f6e9b028462f182db11f83ece188962d051da9a308d5ae23b8c97736a7837b51"
+        },
+        {
+          "m": 10,
+          "t": 6,
+          "n": 1023,
+          "k": 903,
+          "distance_lower": 13,
+          "H_sha256": "1c51e3bf74c58ab66daae46b6a90202835fe1a8e36dcbb78e54f6270072b7776"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 221750221580869098325352,
+          "decimal_exponent": 41,
+          "scientific": "221750221580869098325352e-41"
+        },
+        {
+          "mantissa": 600915296287253587566444,
+          "decimal_exponent": 130,
+          "scientific": "600915296287253587566444e-130"
+        }
+      ],
+      "inner_blocks_per_tile": 1046529,
+      "capacity_per_tile": 725109,
+      "tiles": 14,
+      "physical_inner_slots": 4937523822,
+      "logical_capacity": 10151526,
+      "joint_probability_upper": {
+        "mantissa": 168256282960431004518605,
+        "decimal_exponent": 128,
+        "scientific": "168256282960431004518605e-128"
+      }
+    },
+    {
+      "target_percent_exponent": 250,
+      "inner_distance": 13,
+      "inner_physical_slots": 337,
+      "inner_certificate_pins": {
+        "x": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+        "z": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f"
+      },
+      "inner_upper": {
+        "mantissa": 175651353415326285025798,
+        "decimal_exponent": 27,
+        "scientific": "175651353415326285025798e-27"
+      },
+      "levels": [
+        {
+          "m": 10,
+          "t": 15,
+          "n": 1023,
+          "k": 723,
+          "distance_lower": 31,
+          "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+        },
+        {
+          "m": 10,
+          "t": 11,
+          "n": 1023,
+          "k": 803,
+          "distance_lower": 23,
+          "H_sha256": "f6e9b028462f182db11f83ece188962d051da9a308d5ae23b8c97736a7837b51"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 501893605203267386250878,
+          "decimal_exponent": 49,
+          "scientific": "501893605203267386250878e-49"
+        },
+        {
+          "mantissa": 656728712021087185264199,
+          "decimal_exponent": 300,
+          "scientific": "656728712021087185264199e-300"
+        }
+      ],
+      "inner_blocks_per_tile": 1046529,
+      "capacity_per_tile": 580569,
+      "tiles": 18,
+      "physical_inner_slots": 6348244914,
+      "logical_capacity": 10450242,
+      "joint_probability_upper": {
+        "mantissa": 236422336327591386695112,
+        "decimal_exponent": 298,
+        "scientific": "236422336327591386695112e-298"
+      }
+    },
+    {
+      "target_percent_exponent": 500,
+      "inner_distance": 13,
+      "inner_physical_slots": 337,
+      "inner_certificate_pins": {
+        "x": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+        "z": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f"
+      },
+      "inner_upper": {
+        "mantissa": 175651353415326285025798,
+        "decimal_exponent": 27,
+        "scientific": "175651353415326285025798e-27"
+      },
+      "levels": [
+        {
+          "m": 10,
+          "t": 15,
+          "n": 1023,
+          "k": 723,
+          "distance_lower": 31,
+          "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+        },
+        {
+          "m": 10,
+          "t": 15,
+          "n": 1023,
+          "k": 723,
+          "distance_lower": 31,
+          "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+        },
+        {
+          "m": 5,
+          "t": 1,
+          "n": 31,
+          "k": 21,
+          "distance_lower": 3,
+          "H_sha256": "a93bcbe52f3be4f4fe4a2ad8d0fc3dd91dae713d9a1f960bbea8157b3dbd43e0"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 501893605203267386250878,
+          "decimal_exponent": 49,
+          "scientific": "501893605203267386250878e-49"
+        },
+        {
+          "mantissa": 990773200645785551960047,
+          "decimal_exponent": 394,
+          "scientific": "990773200645785551960047e-394"
+        },
+        {
+          "mantissa": 4564586638298207267751,
+          "decimal_exponent": 759,
+          "scientific": "4564586638298207267751e-759"
+        }
+      ],
+      "inner_blocks_per_tile": 32442399,
+      "capacity_per_tile": 10977309,
+      "tiles": 1,
+      "physical_inner_slots": 10933088463,
+      "logical_capacity": 10977309,
+      "joint_probability_upper": {
+        "mantissa": 9129173276596414535502,
+        "decimal_exponent": 759,
+        "scientific": "9129173276596414535502e-759"
+      }
+    },
+    {
+      "target_percent_exponent": 1000,
+      "inner_distance": 13,
+      "inner_physical_slots": 337,
+      "inner_certificate_pins": {
+        "x": "801b1bb11e16a34e2281d6582ba72af297a115e50a9f7e6d86aed1300154f370",
+        "z": "90d9320b9404d706b3e3531c10a36020a830b186180d885a6cfabd66449fe26f"
+      },
+      "inner_upper": {
+        "mantissa": 175651353415326285025798,
+        "decimal_exponent": 27,
+        "scientific": "175651353415326285025798e-27"
+      },
+      "levels": [
+        {
+          "m": 5,
+          "t": 2,
+          "n": 31,
+          "k": 11,
+          "distance_lower": 5,
+          "H_sha256": "04caf3c8ca6e3f67390c09cceb78b10c0cacea676a5ed7d2ba6b2f554798715f"
+        },
+        {
+          "m": 10,
+          "t": 15,
+          "n": 1023,
+          "k": 723,
+          "distance_lower": 31,
+          "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+        },
+        {
+          "m": 10,
+          "t": 15,
+          "n": 1023,
+          "k": 723,
+          "distance_lower": 31,
+          "H_sha256": "ad75573bb78bbfbf21b5d70ac2bbe34dafee38d112c475c9780288059bfde43f"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 243603877829086546649545,
+          "decimal_exponent": 31,
+          "scientific": "243603877829086546649545e-31"
+        },
+        {
+          "mantissa": 940015063692872413382146,
+          "decimal_exponent": 111,
+          "scientific": "940015063692872413382146e-111"
+        },
+        {
+          "mantissa": 227166698611467014668867,
+          "decimal_exponent": 1381,
+          "scientific": "227166698611467014668867e-1381"
+        }
+      ],
+      "inner_blocks_per_tile": 32442399,
+      "capacity_per_tile": 5750019,
+      "tiles": 2,
+      "physical_inner_slots": 21866176926,
+      "logical_capacity": 11500038,
+      "joint_probability_upper": {
+        "mantissa": 908666794445868058675468,
+        "decimal_exponent": 1381,
+        "scientific": "908666794445868058675468e-1381"
+      }
+    },
+    {
+      "target_percent_exponent": 10000,
+      "inner_distance": 31,
+      "inner_physical_slots": 1921,
+      "inner_certificate_pins": {
+        "x": "46448f1efb0fc5435e61462a3b0d6b7bd722627badbc38abc596d0e49d509500",
+        "z": "5b2e3f2c504bcecfbdd3cb15518ffb380e94195df300fad2f5cdc35486114f5d"
+      },
+      "inner_upper": {
+        "mantissa": 788294065019641633767648,
+        "decimal_exponent": 33,
+        "scientific": "788294065019641633767648e-33"
+      },
+      "levels": [
+        {
+          "m": 9,
+          "t": 15,
+          "n": 511,
+          "k": 241,
+          "distance_lower": 31,
+          "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+        },
+        {
+          "m": 9,
+          "t": 15,
+          "n": 511,
+          "k": 241,
+          "distance_lower": 31,
+          "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+        },
+        {
+          "m": 8,
+          "t": 5,
+          "n": 255,
+          "k": 175,
+          "distance_lower": 11,
+          "H_sha256": "3d43ccf4819b5a025e6d562ca60cb3ee4569413e3d6896c2bf57dd54741c984c"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 181172744346007010977688,
+          "decimal_exponent": 139,
+          "scientific": "181172744346007010977688e-139"
+        },
+        {
+          "mantissa": 109790954483569049220586,
+          "decimal_exponent": 1845,
+          "scientific": "109790954483569049220586e-1845"
+        },
+        {
+          "mantissa": 63034100082421002798734,
+          "decimal_exponent": 10943,
+          "scientific": "63034100082421002798734e-10943"
+        }
+      ],
+      "inner_blocks_per_tile": 66585855,
+      "capacity_per_tile": 10164175,
+      "tiles": 1,
+      "physical_inner_slots": 127911427455,
+      "logical_capacity": 10164175,
+      "joint_probability_upper": {
+        "mantissa": 126068200164842005597468,
+        "decimal_exponent": 10943,
+        "scientific": "126068200164842005597468e-10943"
+      }
+    },
+    {
+      "target_percent_exponent": 1000000,
+      "inner_distance": 201,
+      "inner_physical_slots": 80801,
+      "inner_certificate_pins": {
+        "x": "f0b95c53b225ed5bdc16dc0072736110a82f1bae62c18f809d04dc87cceff6f3",
+        "z": "7bd8745ddc3f389e6fbed35391e79403b5f24610f35abe2b8e8fd3215131658b"
+      },
+      "inner_upper": {
+        "mantissa": 102382118315793519557679,
+        "decimal_exponent": 87,
+        "scientific": "102382118315793519557679e-87"
+      },
+      "levels": [
+        {
+          "m": 5,
+          "t": 3,
+          "n": 31,
+          "k": 1,
+          "distance_lower": 7,
+          "H_sha256": "1c8ce527396c8eecf59c0d382c190c3a8e81b69c1df597120c12725ede1fd58d"
+        },
+        {
+          "m": 9,
+          "t": 15,
+          "n": 511,
+          "k": 241,
+          "distance_lower": 31,
+          "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+        },
+        {
+          "m": 9,
+          "t": 15,
+          "n": 511,
+          "k": 241,
+          "distance_lower": 31,
+          "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+        },
+        {
+          "m": 9,
+          "t": 15,
+          "n": 511,
+          "k": 241,
+          "distance_lower": 31,
+          "H_sha256": "26bc0034ebb7cf8550c83047613f4bbf92cf3e4629fc5f61f56ee1748619492e"
+        }
+      ],
+      "level_uppers": [
+        {
+          "mantissa": 345719741841636914261866,
+          "decimal_exponent": 275,
+          "scientific": "345719741841636914261866e-275"
+        },
+        {
+          "mantissa": 33936545668101505835208,
+          "decimal_exponent": 4016,
+          "scientific": "33936545668101505835208e-4016"
+        },
+        {
+          "mantissa": 252210348538251228413444,
+          "decimal_exponent": 63889,
+          "scientific": "252210348538251228413444e-63889"
+        },
+        {
+          "mantissa": 218417378698807628000116,
+          "decimal_exponent": 1021843,
+          "scientific": "218417378698807628000116e-1021843"
+        }
+      ],
+      "inner_blocks_per_tile": 4136417761,
+      "capacity_per_tile": 13997521,
+      "tiles": 1,
+      "physical_inner_slots": 334226691506561,
+      "logical_capacity": 13997521,
+      "joint_probability_upper": {
+        "mantissa": 436834757397615256000232,
+        "decimal_exponent": 1021843,
+        "scientific": "436834757397615256000232e-1021843"
+      }
+    }
+  ],
+  "family_theorem": "For any fixed verified code with a=t+1>1, C=binomial(n,a), p0*C**(1/(a-1))<1 implies p_l<=C**((a**l-1)/(a-1))*p0**(a**l) -> 0; resource n**l, capacity k**l. Exact rounded bounds checked separately; no zero error or noisy outer operations.",
+  "decoder_verification": {
+    "codes": [
+      {
+        "m": 5,
+        "t": 1,
+        "n": 31,
+        "k": 21,
+        "matrix_sha256": "417cfc875fabdeffed68f86b85c031eafe74cec1ef39c1041e4c732d43f609c6",
+        "decoder_sha256": "c80350d7a0aa6c206599eb3b26feff9f2f372843bec659b691784bb02ec4e8b2"
+      },
+      {
+        "m": 5,
+        "t": 2,
+        "n": 31,
+        "k": 11,
+        "matrix_sha256": "720328e379424e8eda635e3c97492ef755db980e97b9583d57c47f84ef951f30",
+        "decoder_sha256": "dc19290f9549c7299c8cfb76b05b0047d8063230543b9c19d98e4113ba00d79d"
+      },
+      {
+        "m": 5,
+        "t": 3,
+        "n": 31,
+        "k": 1,
+        "matrix_sha256": "810f4670e8810f4f4f7f986cf6c23a2c60b5da37baef55d7a85db04cbbf8d36c",
+        "decoder_sha256": "c635bd4c96701459d6367799b3d008739c7fb8764b2d0fac1a50ba2e5baa9ff6"
+      },
+      {
+        "m": 8,
+        "t": 5,
+        "n": 255,
+        "k": 175,
+        "matrix_sha256": "482e5aedabd3d7bd3c82872184035f79fd0c98e08397c00980bb895e0aa6bccd",
+        "decoder_sha256": "595eb36a52ffc09a6419bf617ceb5cc355c35d582f78f0e5948307c5ef7db683"
+      },
+      {
+        "m": 9,
+        "t": 15,
+        "n": 511,
+        "k": 241,
+        "matrix_sha256": "3230b43406fb7986bbae791e48ebfb6d5e23a8304dd76b38a0c30cd4bac2803a",
+        "decoder_sha256": "e86156cfc5125312cc40b19cdf337bb69cc4c5071933cc466bcb72bdebe6c1ba"
+      },
+      {
+        "m": 10,
+        "t": 5,
+        "n": 1023,
+        "k": 923,
+        "matrix_sha256": "7e25143933e030c61d9fbfaceaa5b3a0cc0688b29af59669984d6501f69b1bed",
+        "decoder_sha256": "3712d2fccf345a8fa327c4bc3fd5ee69b5564a11d2ffbc985b8ef2445c3cd231"
+      },
+      {
+        "m": 10,
+        "t": 6,
+        "n": 1023,
+        "k": 903,
+        "matrix_sha256": "11f348e06afc084f0b93aba4945d7eff280cd1a77001b03ed487d02902713623",
+        "decoder_sha256": "889876855f050c0d4d36a1b14c9d1666bcd281c8b6ba6ad0f462268d46173e6f"
+      },
+      {
+        "m": 10,
+        "t": 9,
+        "n": 1023,
+        "k": 843,
+        "matrix_sha256": "92454f835e56f51d5dcb4948d9fcb04482af9de677310b152d0bcdaecdc2db91",
+        "decoder_sha256": "3583d0af216906d1adc6477d9af74f82f55e44c4e51a4d01a6d785c2ca719879"
+      },
+      {
+        "m": 10,
+        "t": 11,
+        "n": 1023,
+        "k": 803,
+        "matrix_sha256": "911f11845d150fe1f22d3129c349f89dfad9dcc97ef9f5462a7d3612b8c7016e",
+        "decoder_sha256": "f39a894b1b586ce2a4516c052950eb230cbffb6a931513f81efdeeb6c52bd684"
+      },
+      {
+        "m": 10,
+        "t": 15,
+        "n": 1023,
+        "k": 723,
+        "matrix_sha256": "51b7237d49fc0cfdef78d452fc0b6db4bb606572f36fbae6f921b289d47e355d",
+        "decoder_sha256": "9e50e52ebc6707657a35f5884c5a1b308520acb22a97a9e2d6f3c7d191c8ade2"
+      }
+    ],
+    "passed": true,
+    "actual_correctable_cases": 8200,
+    "over_capacity_controls": 2000
+  }
+}

@@ -164,7 +164,29 @@ def evaluate(inner,seq):
                 joint_probability_upper=upper.json()),upper
 
 
-def search():
+def verified_r8_inner():
+    """Additional admitted direct circuits, with independent APEDP receipts."""
+    rows=source_inner()
+    for d in (151,201,251):
+        q=[];pins={}
+        for b in "xz":
+            p=HERE/f"evidence/{b}{d}.json"
+            a=json.loads(p.read_text())
+            v=json.loads((HERE/f"evidence/apedp-{b}{d}.json").read_text())
+            req(a["basis"]==b and a["distance"]==d and a["physical_qubits"]==2*d*d-1
+                and v["passed"] is True and v["basis"]==b and v["distance"]==d
+                and v["per_memory_upper"]==a["per_memory_upper"]
+                and v["quotient_sha256"]==a["quotient_sha256"]
+                and v["vector_sha256"]==a["vector_sha256"],"R8 independent admission")
+            q.append(Fraction(a["per_memory_upper"]));pins[b]=digest_file(p)
+        u=json.loads((HERE/f"evidence/union{d}.json").read_text())
+        req(u["source_sha256"]==pins and Fraction(u["union_10M_probability"])==
+            min(1,sum(q)*N),"R8 exact union source")
+        rows.append((d,2*d*d-1,Upper.from_fraction(max(q)),pins))
+    return rows
+
+
+def search(sources=None):
     # Finite bounded catalogue including higher-rate codes, verified
     # exactly by CSS algebra and Vandermonde root coverage.
     catalogue=[]
@@ -178,7 +200,7 @@ def search():
     # through exact search, not billions of redundant permutations.
     # All single codes and all pairs/triples/quadruples are tested. Longer ladders
     # repeat a single code to avoid a combinatorial explosion.
-    inner=source_inner();best={};evaluations=0
+    inner=source_inner() if sources is None else sources;best={};evaluations=0
     def check(seq):
         nonlocal evaluations
         n=k=1
@@ -268,10 +290,11 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--target-percent-exponent",type=int)
+    parser.add_argument("--r8-sources",action="store_true")
     args=parser.parse_args()
     if args.target_percent_exponent is not None:
         report=arbitrary(args.target_percent_exponent)
     else:
-        report=search()
+        report=search(verified_r8_inner() if args.r8_sources else None)
         with tempfile.TemporaryDirectory() as work:report["decoder_verification"]=test_decoders(report,work)
     print(json.dumps(report,indent=2))
