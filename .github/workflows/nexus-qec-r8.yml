@@ -1,0 +1,114 @@
+name: NEXUS-QOS R8 exact error suppression
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r8/**'
+      - '.github/workflows/nexus-qec-r8.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact guards and conditional ladder replay
+        working-directory: research/nexus-qec/r8
+        run: |
+          python -m pip install -r ../requirements.txt
+          python verify_manifest.py
+          python -m unittest -v test_r8
+          python ladder.py > "$RUNNER_TEMP/ladder.json"
+          python ladder.py --target-percent-exponent 1000000000000 > "$RUNNER_TEMP/arbitrary.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open("evidence/ladder.json")); assert json.load(open(sys.argv[2]))==json.load(open("evidence/arbitrary-trillion.json"))' "$RUNNER_TEMP/ladder.json" "$RUNNER_TEMP/arbitrary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r8-conditional-ladder
+          path: |
+            ${{ runner.temp }}/ladder.json
+            ${{ runner.temp }}/arbitrary.json
+  axes:
+    strategy:
+      fail-fast: false
+      matrix:
+        distance: [101,151,201,251]
+        basis: [x,z]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      DISTANCE: ${{ matrix.distance }}
+      BASIS: ${{ matrix.basis }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate and verify actual native physical graph
+        working-directory: research/nexus-qec/r8
+        run: |
+          python -m pip install -r ../requirements.txt
+          python certificate.py --basis "$BASIS" --distance "$DISTANCE" --work "$RUNNER_TEMP/axis-work" > "$RUNNER_TEMP/axis.json"
+          if [ "$DISTANCE" = 101 ]; then
+            python replay.py --folder "$RUNNER_TEMP/axis-work" --receipt "$RUNNER_TEMP/axis.json"
+          fi
+          expected="evidence/${BASIS}${DISTANCE}.json"
+          if [ -f "$expected" ]; then
+            python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))' "$expected" "$RUNNER_TEMP/axis.json"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r8-axis-${{ matrix.basis }}-${{ matrix.distance }}
+          path: |
+            ${{ runner.temp }}/axis.json
+            ${{ runner.temp }}/axis-work/quotient.txt
+            ${{ runner.temp }}/axis-work/vector.json
+            ${{ runner.temp }}/axis-work/checkpoint.json
+  unions:
+    if: always()
+    needs: axes
+    strategy:
+      matrix:
+        distance: [101,151,201,251]
+    runs-on: ubuntu-24.04
+    env:
+      DISTANCE: ${{ matrix.distance }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: r8-axis-x-${{ matrix.distance }}
+          path: x
+      - uses: actions/download-artifact@v4
+        with:
+          name: r8-axis-z-${{ matrix.distance }}
+          path: z
+      - name: Exact same-distance union
+        run: |
+          python -m pip install -r research/nexus-qec/requirements.txt
+          python research/nexus-qec/r8/aggregate.py x/axis.json z/axis.json > "$RUNNER_TEMP/union.json"
+          python -c 'import json,sys; a=json.load(open(sys.argv[1])); print(a["distance"],a["percent_upper_outward"],a["physical_slots_10M"])' "$RUNNER_TEMP/union.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r8-union-${{ matrix.distance }}
+          path: ${{ runner.temp }}/union.json
