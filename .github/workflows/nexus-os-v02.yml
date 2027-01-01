@@ -217,7 +217,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net, dynamic-nql, algorithms, algorithm-challengers, math-discovery]
+        route: [stream-volume, persist-jobs, native-net, native-net-e1000, dynamic-nql, algorithms, algorithm-challengers, math-discovery, desktop-welcome-r15, science-studio-r15]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -248,7 +248,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
           rustup toolchain install 1.85.1 --profile minimal --target x86_64-unknown-none
-      - name: Build exact R14 firmware and state image
+      - name: Build exact R15 firmware and state image
         run: |
           set -euo pipefail
           root=research/nexus-os/v02
@@ -288,15 +288,44 @@ jobs:
         if: matrix.route == 'persist-jobs'
         run: python research/nexus-os/v02/tools/boot_persist_jobs.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
       - name: Independent native Ethernet bounded frame oracle
-        if: matrix.route == 'native-net'
+        if: matrix.route == 'native-net' || matrix.route == 'native-net-e1000'
         run: |
           set -euo pipefail
           root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
           gcc -DNX_NET_HOST -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -fPIC -shared -fsanitize=undefined "$root/kernel/native_net.c" -o "$b/libnative_net.so"
           python "$root/tools/test_native_net.py" "$b/libnative_net.so" "$e/net-reference.json"
+          python "$root/tools/test_native_net_inventory.py" "$b/libnative_net.so" "$e/net-inventory-reference.json"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror "$root/kernel/test_net_mmio_policy.c" -o "$b/net-mmio-policy"
+          "$b/net-mmio-policy" | tee "$e/net-mmio-policy.log"
       - name: Actual native RTL8139 DMA ARP IPv4 UDP exact parity, hostile and absent NIC controls
         if: matrix.route == 'native-net'
         run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: Actual R15 E1000 virtual adapter inventory, isolated DMA and unsupported controls
+        if: matrix.route == 'native-net-e1000'
+        run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence" --model e1000
+      - name: Independent exact R15 GOP fallback and desktop controls
+        if: matrix.route == 'desktop-welcome-r15'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -fshort-wchar "$root/kernel/test_display_gop.c" -o "$b/display-gop-tests"
+          "$b/display-gop-tests" | tee "$e/display-gop-tests.log"
+          python "$root/tools/test_image_v02_display.py" "$b/BOOTX64.EFI" | tee "$e/vmx-package-tests.log"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -DNX_HOST -I"$b" "$root/kernel/test_network_ui.c" "$root/kernel/user.c" "$b/assets.o" -o "$b/network-ui-tests"
+          mkdir -p "$e/host-ui"; "$b/network-ui-tests" "$e/host-ui" | tee "$e/network-ui-tests.log"
+      - name: Actual R15 welcome cards and native Grover experiment
+        if: matrix.route == 'desktop-welcome-r15'
+        run: python research/nexus-os/v02/tools/boot_welcome_r15.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
+      - name: Independent R15 actual target-linked Science Studio service
+        if: matrix.route == 'science-studio-r15'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -Wno-misleading-indentation -no-pie -Wl,--gc-sections "$root/tests/science_discovery_probe.c" "$b/services.a" -o "$b/science-discovery-probe"
+          "$b/science-discovery-probe" | tee "$e/science-discovery-probe.json"
+      - name: Actual R15 guided Science Studio, edit, save and cold replay
+        if: matrix.route == 'science-studio-r15'
+        run: python research/nexus-os/v02/tools/boot_science_studio_r15.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
       - name: Independent exact dynamic quantum density-matrix oracle
         if: matrix.route == 'dynamic-nql'
         run: |

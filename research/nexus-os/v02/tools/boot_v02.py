@@ -49,11 +49,13 @@ def shell_ppm(path,page):
     return {'width':w,'height':h,'page':page,'distinct_main_colors':len(hist),'distinct_dock_colors':len(dock),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
 
 class VM:
-    def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None,net_fd=None):
+    def __init__(self,root,disk,state,firmware,vars_template,tag,out,bridge=None,net_fd=None,net_model="rtl8139",net_mac="52:54:00:11:22:33"):
         self.out=out;self.tag=tag;self.serial=out/f'{tag}-serial.log';self.serial.unlink(missing_ok=True);self.stderr=(out/f'{tag}-stderr.log').open('wb');self.qmp=root/f'{tag}.sock';self.vars=root/f'{tag}-vars.fd';shutil.copyfile(vars_template,self.vars)
         if bridge is not None and Path(bridge).resolve()==self.qmp.resolve():raise ValueError('QMP and COM2 socket paths must be distinct')
+        if net_model not in ('rtl8139','e1000','virtio-net-pci','vmxnet3'):raise ValueError('unapproved isolated test adapter')
+        if net_mac not in ('52:54:00:11:22:33','52:54:00:44:55:66'):raise ValueError('unapproved isolated test MAC')
         qemu=shutil.which('qemu-system-x86_64');assert qemu
-        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown',*(['-net','none'] if net_fd is None else ['-netdev',f'socket,id=nqnet,fd={net_fd}','-device','rtl8139,netdev=nqnet,mac=52:54:00:11:22:33']),'-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr,pass_fds=() if net_fd is None else (net_fd,))
+        self.proc=subprocess.Popen([qemu,'-machine','pc,accel=tcg','-cpu','qemu64,+nx','-m','256','-smp','1','-display','none','-vga','std','-no-reboot','-no-shutdown',*(['-net','none'] if net_fd is None else ['-netdev',f'socket,id=nqnet,fd={net_fd}','-device',f'{net_model},id=nqnic,netdev=nqnet,mac={net_mac}']),'-monitor','none','-serial',f'file:{self.serial.resolve()}',*(['-serial',f'unix:{bridge},server=on,wait=off'] if bridge else []),'-qmp',f'unix:{self.qmp},server=on,wait=off','-drive',f'if=pflash,format=raw,unit=0,readonly=on,file={firmware}','-drive',f'if=pflash,format=raw,unit=1,file={self.vars}','-drive',f'if=ide,index=0,format=raw,file={disk.resolve()},snapshot=on','-drive',f'if=ide,index=1,format=raw,file={state.resolve()}','-boot','order=c'],stdout=subprocess.DEVNULL,stderr=self.stderr,pass_fds=() if net_fd is None else (net_fd,))
         self.sock=None
     def text(self):return self.serial.read_text(errors='replace') if self.serial.exists() else ''
     def wait(self,marker,timeout=100,after=0):
@@ -199,8 +201,8 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             shell_click(360,303,'NX02:STUDIO_SELECTED:1');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_RESULT:1:1:2',after=after);time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-studio-parameter'),'studio-parameter'))
             shell_click(360,375,'NX02:STUDIO_SELECTED:2');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_RESULT:2:1:3',after=after)
             shell_click(360,447,'NX02:STUDIO_SELECTED:3');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_RESULT:3:1:4',after=after)
-            shell_click(360,519,'NX02:STUDIO_SELECTED:4');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_HOST_REQUIRED:4',after=after);time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-studio-host-required'),'studio-host-required'))
-            shell_click(360,591,'NX02:STUDIO_SELECTED:5');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_HOST_REQUIRED:5',after=after)
+            shell_click(360,519,'NX02:STUDIO_SELECTED:4');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_RESULT:4:1:5',after=after);vm.wait('NX14:MATH_DONE:1:1:3:4:2:1:3:3:2:0:0:0',after=after);time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-studio-discovery'),'studio-discovery'))
+            shell_click(360,591,'NX02:STUDIO_SELECTED:5');after=len(vm.text());vm.key('ret');vm.wait('NX02:STUDIO_RESULT:5:1:6',after=after);vm.wait('NX14:MATH_SCAN:1:1',after=after)
             after=len(vm.text());vm.key('f1');vm.wait('NX02:STUDIO_HELP',after=after);time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-studio-guide'),'studio-guide'));after=len(vm.text());vm.key('esc');vm.wait('NX02:STUDIO_HOME',after=after)
             after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_FULLSCREEN',after=after);after=len(vm.text());vm.key('1');vm.wait('NX02:VIEW:0',after=after);time.sleep(.4);graphics=ppm(vm.shot('desktop-overview'));pages=[graphics]
             assert f"NX02:GOP:{graphics['width']}:{graphics['height']}" in text

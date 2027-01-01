@@ -11,9 +11,17 @@ static const char* const math_names[]={"","poly","recurrence","conic"};
 static const char* const math_forms[]={"","y(n)=sum c[k]*C(n,k), n starts at 0","d*y(n)=c0*y(n-1)+c1*y(n-2)","c0+c1*x+c2*y+c3*x^2+c4*x*y+c5*y^2=0"};
 static const char* const math_examples[]={"","math-discover poly 4 3 6 11 18 27 38","math-discover recurrence 5 1 1 2 3 5 8 13","math-discover conic 3 0 1 1 3 2 5 3 7 4 9"};
 static unsigned math_kind(const char*name){for(unsigned k=1;k<=3;k++)if(same(name,math_names[k]))return k;return 0;}
-static void math_invalidate(void){math_last_valid=0;math_last_count=0;}
+static void math_invalidate(void){math_last_valid=0;math_last_count=0;
+#ifdef NX_SCIENCE_GUI
+ science_math_clear();
+#endif
+}
 static void math_clear_ui(void){state.structured_state=0;state.classical_state=0;state.classical_preview[0]=0;}
-static void math_error(unsigned code){math_invalidate();math_clear_ui();reply("Math discovery refused: grammar, bounds, or inconsistent saved receipt.");serial("NX14:MATH_REFUSED:");serial_num(code);serial("\r\n");}
+static void math_error(unsigned code){math_invalidate();math_clear_ui();reply("Math discovery refused: grammar, bounds, or inconsistent saved receipt.");serial("NX14:MATH_REFUSED:");serial_num(code);serial("\r\n");
+#ifdef NX_SCIENCE_GUI
+ science_math_refused(code);
+#endif
+}
 static int math_white(uint8_t c){return c==' '||c=='\t'||c=='\n'||c=='\r';}
 /* Length-bounded tokenizer: no implicit NUL termination or prefix acceptance. */
 static int math_token(const uint8_t*src,unsigned len,unsigned*at,char token[32]){
@@ -65,6 +73,9 @@ static void math_run(const uint8_t*src,unsigned len){
  if(nx_math_stack_call(k,train,values,count,receipt)||!math_valid_receipt(receipt,k,train,hold)){math_error(4);return;}
  if(has_expect){if(receipt[1]!=1||!bytes_equal(expected,receipt,sizeof receipt)){math_error(5);return;}serial("NX14:MATH_CERTIFICATE_REPLAYED\r\n");}
  math_serial_receipt("NX14:MATH_DONE",receipt);
+#ifdef NX_SCIENCE_GUI
+ science_math_result(receipt,values,count,has_expect);
+#endif
  if(receipt[1]==2){reply("No admitted equation: ambiguous, outside supported family, arithmetic bound, or holdout mismatch. No model stored.");serial("NX14:MATH_ABSTAIN\r\n");return;}
  copy_bytes(math_last,receipt,sizeof receipt);copy_bytes(math_last_values,values,count*sizeof(int64_t));math_last_count=count;math_last_valid=1;math_page(1);
 }
@@ -83,17 +94,20 @@ static void math_scan(const char*args){
  else if(p||q)reply(p?"Poly matches, recurrence abstains. Inspect with math-discover poly. Bounded hypothesis only.":"Recurrence matches, poly abstains. Inspect with math-discover recurrence. Bounded hypothesis only.");
  else reply("Neither supported sequence family fits uniquely on training and held-out observations.");
  serial("NX14:MATH_SCAN:");serial_num(p);serial(":");serial_num(q);serial("\r\n");
+#ifdef NX_SCIENCE_GUI
+ science_scan_result(r,values,count,train);
+#endif
 }
-static void math_save(const char*path){
- if(!math_last_valid||!*path||reserved(path)||!volume_ready(0)){reply("No admitted hypothesis to save, or invalid/unavailable path.");serial("NX14:MATH_SAVE_REFUSED\r\n");return;}
+static int math_save(const char*path){
+ if(!math_last_valid||!*path||reserved(path)||!volume_ready(0)){reply("No admitted hypothesis to save, or invalid/unavailable path.");serial("NX14:MATH_SAVE_REFUSED\r\n");return 0;}
  /* Worst case is less than 960 bytes: 64*9 input chars, 12*21 receipt chars,
   * and <45 header chars. Persist request+result, not a proof of universality. */
  static char b[NX_FILE_CAP+1];unsigned at=0,cap=sizeof b;b[0]=0;
  at=math_text(b,at,cap,"math-discover ");at=math_text(b,at,cap,math_names[(unsigned)math_last[0]]);at=math_text(b,at,cap," ");at=append_uint(b,at,cap,(uint64_t)math_last[3]);
  for(unsigned i=0;i<math_last_count;i++){at=math_text(b,at,cap," ");at=append_signed(b,at,cap,math_last_values[i]);}
  at=math_text(b,at,cap," expect");for(unsigned i=0;i<NX_MATH_WORDS;i++){at=math_text(b,at,cap," ");at=append_signed(b,at,cap,math_last[i]);}
- if(at>=NX_FILE_CAP){reply("Receipt exceeds bounded file capacity.");serial("NX14:MATH_SAVE_REFUSED\r\n");return;}
- int r=nxfs_user_create_data((const uint8_t*)path,strn(path),(const uint8_t*)b,at);fs_result(r,"MATH_CERTIFICATE");fs_refresh();
+ if(at>=NX_FILE_CAP){reply("Receipt exceeds bounded file capacity.");serial("NX14:MATH_SAVE_REFUSED\r\n");return 0;}
+ int r=nxfs_user_create_data((const uint8_t*)path,strn(path),(const uint8_t*)b,at);fs_result(r,"MATH_CERTIFICATE");fs_refresh();return r>=0;
 }
 static int r14_command(const char*cmd,const char*path,char*p){
  if(same(cmd,"math-discoveries")){if(*path||*p){math_error(2);return 1;}reply("Hypotheses: math-discover poly/recurrence/conic TRAIN VALUES; math-result PAGE; math-example FAMILY PATH; math-save PATH; math-scan sequence TRAIN VALUES.");serial("NX14:MATH_CATALOG:3\r\n");return 1;}

@@ -11,17 +11,29 @@ static Display screen;
 static uint32_t color(uint32_t rgb){if(screen.format==1)return rgb;return ((rgb&0xff)<<16)|(rgb&0xff00)|((rgb>>16)&0xff);}
 #include "desktop_fhd.c"
 static void save(const char*out,const char*name){char path[512];assert(snprintf(path,sizeof(path),"%s/%s.ppm",out,name)>0);FILE*f=fopen(path,"wb");assert(f);fprintf(f,"P6\n%u %u\n255\n",screen.width,screen.height);uint32_t*p=(uint32_t*)(uintptr_t)screen.base;for(unsigned y=0;y<screen.height;y++)for(unsigned x=0;x<screen.width;x++){uint32_t v=p[y*screen.stride+x];unsigned char rgb[3]={(unsigned char)(v>>16),(unsigned char)(v>>8),(unsigned char)v};assert(fwrite(rgb,1,3,f)==3);}fclose(f);}
-static void studio_hit_tests(const NxWindow*w){
+static void studio_hit_tests(DesktopState*d,const NxWindow*w){
     SciLayout l=sci_layout(sci_client(w));unsigned checks=0;
     for(unsigned i=0;i<6;i++){
-      SciRect r=l.nav[i];assert(scientific_client_action(w,(unsigned)(r.x+r.w/2),(unsigned)(r.y+r.h/2))==NX_SCI_SELECT_0+i);
-      assert(scientific_client_action(w,(unsigned)(r.x-1),(unsigned)r.y)==0);
-      assert(scientific_client_action(w,(unsigned)r.x,(unsigned)(r.y+r.h))==0);
+      SciRect r=l.nav[i];assert(scientific_client_action(d,w,(unsigned)(r.x+r.w/2),(unsigned)(r.y+r.h/2))==NX_SCI_SELECT_0+i);
+      assert(scientific_client_action(d,w,(unsigned)(r.x-1),(unsigned)r.y)==0);
+      assert(scientific_client_action(d,w,(unsigned)r.x,(unsigned)(r.y+r.h))==0);
       checks+=3;
     }
     const SciRect r[]={l.run,l.guide,l.back};const unsigned action[]={NX_SCI_RUN,NX_SCI_HELP,NX_SCI_BACK};
-    for(unsigned i=0;i<3;i++){assert(scientific_client_action(w,(unsigned)(r[i].x+r[i].w/2),(unsigned)(r[i].y+r[i].h/2))==action[i]);assert(scientific_client_action(w,(unsigned)(r[i].x+r[i].w),(unsigned)(r[i].y+r[i].h-1))==0);checks+=2;}
-    assert(!scientific_client_action(w,(unsigned)w->x,(unsigned)w->y));assert(checks==24);
+    for(unsigned i=0;i<3;i++){assert(scientific_client_action(d,w,(unsigned)(r[i].x+r[i].w/2),(unsigned)(r[i].y+r[i].h/2))==action[i]);assert(scientific_client_action(d,w,(unsigned)(r[i].x+r[i].w),(unsigned)(r[i].y+r[i].h-1))==0);checks+=2;}
+    assert(!scientific_client_action(d,w,(unsigned)w->x,(unsigned)w->y));assert(checks==24);
+    /* Same layout drives visible controls and hit testing at all window sizes. */
+    SciMathLayout m=sci_math_layout(l,4);SciRect b=sci_client(w);unsigned save_sel=d->scientific_selection,save_mode=d->scientific_view_mode;
+    d->scientific_selection=4;d->scientific_view_mode=0;d->science_math_family=1;d->science_math_status=1;d->science_math_result_family=1;
+    for(unsigned i=0;i<3;i++){SciRect f=m.family[i];assert(sci_inside(b,f.x,f.y)&&sci_inside(b,f.x+f.w-1,f.y+f.h-1));assert(scientific_client_action(d,w,f.x+f.w/2,f.y+f.h/2)==NX_SCI_MATH_FAMILY+i);}
+    const SciRect math_rects[]={m.edit,m.starter,m.save,m.replay};const unsigned math_actions[]={NX_SCI_MATH_EDIT,NX_SCI_MATH_STARTER,NX_SCI_MATH_SAVE,NX_SCI_MATH_REPLAY};
+    for(unsigned i=0;i<4;i++){SciRect f=math_rects[i];assert(sci_inside(b,f.x,f.y)&&sci_inside(b,f.x+f.w-1,f.y+f.h-1));assert(scientific_client_action(d,w,f.x+f.w/2,f.y+f.h/2)==math_actions[i]);}
+    d->science_math_status=0;assert(scientific_client_action(d,w,m.save.x+2,m.save.y+2)==0);
+    d->scientific_view_mode=2;assert(scientific_client_action(d,w,m.edit.x+2,m.edit.y+2)==0);
+    d->scientific_selection=5;d->scientific_view_mode=0;SciMathLayout scan=sci_math_layout(l,5);
+    assert(scientific_client_action(d,w,scan.edit.x+2,scan.edit.y+2)==NX_SCI_SCAN_EDIT);assert(scientific_client_action(d,w,scan.starter.x+2,scan.starter.y+2)==NX_SCI_SCAN_STARTER);
+    d->scientific_selection=save_sel;d->scientific_view_mode=save_mode;d->science_math_family=d->science_math_status=d->science_math_result_family=0;
+
 }
 static uint64_t studio_hash(SciRect r){uint64_t v=14695981039346656037ull;for(int y=r.y;y<r.y+r.h;y++)for(int x=r.x;x<r.x+r.w;x++){v^=canvas[(unsigned)y*CW+(unsigned)x];v*=1099511628211ull;}return v;}
 static void studio_clipping(DesktopState*d,NxWindow w){
@@ -131,11 +143,11 @@ int main(int argc,char**argv){assert(argc==2);uint32_t*frame=calloc(CW*CH,sizeof
       {.x=90,.y=80,.w=860,.h=620,.opened=1,.z=3},
       {.x=8,.y=54,.w=1904,.h=928,.opened=1,.z=3} };
     d.scientific_selection=0;d.scientific_view_mode=0;d.scientific_status=0;d.scientific_result_selection=0;
-    for(unsigned i=0;i<3;i++){studio_hit_tests(&layouts[i]);studio_clipping(&d,layouts[i]);}
+    for(unsigned i=0;i<3;i++){studio_hit_tests(&d,&layouts[i]);studio_clipping(&d,layouts[i]);}
     for(unsigned i=0;i<6;i++){unsigned x=654+(i%3)*207+75,y=521+(i/3)*174+60;assert(shell_launcher_app_at(x,y)==i);}
     assert(shell_launcher_app_at(1345,590)==6);assert(shell_launcher_app_at(1262,590)==NX_DESKTOP_APPS);
     assert(shell_shortcut_app_at(83,690)==6);assert(shell_shortcut_app_at(180,690)==NX_DESKTOP_APPS);
-    SciLayout fsci=sci_layout(sci_workspace());assert(scientific_workspace_action((unsigned)(fsci.run.x+20),(unsigned)(fsci.run.y+20))==NX_SCI_RUN);
+    SciLayout fsci=sci_layout(sci_workspace());assert(scientific_workspace_action(&d,(unsigned)(fsci.run.x+20),(unsigned)(fsci.run.y+20))==NX_SCI_RUN);
     d.shell_enabled=1;d.shell_focus=7;d.view=6;d.windows[6]=layouts[0];nx_draw(&d);save(argv[1],"science-studio-idle");
     d.scientific_status=1;d.scientific_result_selection=0;d.scientific_run_count=1;d.scientific_view_mode=1;
     snprintf(d.scientific_title,sizeof d.scientific_title,"HOST QA fixture - native service state");
@@ -143,10 +155,12 @@ int main(int argc,char**argv){assert(argc==2);uint32_t*frame=calloc(CW*CH,sizeof
     nx_draw(&d);save(argv[1],"science-studio-receipt-fixture");
     d.scientific_selection=4;SciRect br=sci_client(&d.windows[6]);
     scientific_draw(&d,br);uint64_t stale=studio_hash(br);d.scientific_status=0;scientific_draw(&d,br);assert(studio_hash(br)==stale);
-    d.scientific_status=3;d.scientific_result_selection=4;d.scientific_run_count=2;
-    snprintf(d.scientific_title,sizeof d.scientific_title,"HOST QA fixture - host route refused");
-    snprintf(d.scientific_detail,sizeof d.scientific_detail,"No guest host transport. No scientific discovery result is claimed.");
-    d.windows[6]=layouts[1];nx_draw(&d);save(argv[1],"science-studio-compact-host-boundary");
+    d.scientific_status=1;d.scientific_result_selection=4;d.scientific_run_count=2;
+    d.science_math_family=1;d.science_math_status=1;d.science_math_result_family=1;d.science_math_receipt[3]=4;d.science_math_receipt[4]=2;
+    snprintf(d.science_math_equation[0],sizeof d.science_math_equation[0],"y(n) = 3 + 3*n");
+    snprintf(d.science_math_equation[1],sizeof d.science_math_equation[1]," + 2*C(n,2)");
+    snprintf(d.science_math_notice,sizeof d.science_math_notice,"HOST QA fixture only. Native computation verified separately by actual QEMU.");
+    d.windows[6]=layouts[1];nx_draw(&d);save(argv[1],"science-studio-compact-discovery-fixture");
     d.windows[6]=layouts[2];d.scientific_view_mode=2;nx_draw(&d);save(argv[1],"science-studio-maximized-guide");
     d.shell_enabled=0;d.view=6;d.scientific_view_mode=0;nx_draw(&d);save(argv[1],"science-studio-fullscreen");
     d.windows[6].opened=0;d.shell_focus=0;d.scientific_status=0;

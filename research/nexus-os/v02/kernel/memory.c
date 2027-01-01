@@ -7,6 +7,8 @@
 static uint64_t nx_pool,nx_pool_next,nx_pool_end;
 static uint64_t nx_kernel_root,nx_identity_pd[4];
 static unsigned nx_nx;
+static uint64_t nx_boot_map_size,nx_boot_map_stride;
+#include "net_mmio_policy.h"
 volatile uint64_t nx_ticks;
 uint64_t nx_return_rsp;
 static _Alignas(16) uint8_t nx_interrupt_stack[32768];
@@ -39,6 +41,41 @@ static void paging_init(void){
     uint64_t sp;__asm__ volatile("mov %%rsp,%0":"=r"(sp));
     if(sp>=UINT64_C(0x100000000)||(uint64_t)(uintptr_t)&nx_ticks>=UINT64_C(0x100000000)||nx_pool_end>UINT64_C(0x100000000))nx_panic("low identity map constraint");
     set_cr3(nx_kernel_root);serial("NX02:OWN_CR3\r\n");
+}
+/* Shared low-4GiB supervisor identity mapping. A known virtual device BAR
+ * can be split from a 2MiB identity PDE into exact 4KiB pages. No user bit,
+ * and only the validated device pages receive UC+NX. */
+int nx_net_mmio_allow(uint32_t base32,uint32_t length){
+    uint64_t base=base32,span=length;
+    if(!nx_kernel_root||read_cpl()!=0||nx_boot_map_size>sizeof(memory_map)||
+       !nx_mmio_policy(base,span,memory_map,nx_boot_map_size,nx_boot_map_stride,screen.base,screen.size))return 0;
+    uint32_t a,b,c,d;__asm__ volatile("cpuid":"=a"(a),"=b"(b),"=c"(c),"=d"(d):"a"(1u),"c"(0));
+    if(!(d&(1u<<16)))return 0;
+    uint64_t patbits;if(!nx_mmio_pat_bits(msr_read(0x277u),&patbits))return 0;
+    unsigned outer=(unsigned)(base>>30),inner=(unsigned)((base>>21)&511u);
+    uint64_t huge=(uint64_t)outer<<30|(uint64_t)inner<<21;
+    uint64_t*pd=(void*)(uintptr_t)nx_identity_pd[outer],pde=pd[inner];
+    if(!(pde&PTE_P)||(pde&PTE_U)||base+span>huge+UINT64_C(2097152))return 0;
+    const uint64_t addr_mask=UINT64_C(0x000ffffffffff000);
+    uint64_t*pt;
+    if(pde&PTE_PS){
+        if((pde&UINT64_C(0x000fffffffe00000))!=huge||nx_pool_end-nx_pool_next<PAGE)return 0;
+        uint64_t page=new_page();pt=(void*)(uintptr_t)page;
+        for(unsigned j=0;j<512;j++)pt[j]=(huge+((uint64_t)j<<12))|PTE_P|PTE_W;
+        pd[inner]=page|PTE_P|PTE_W;
+    }else{
+        uint64_t page=pde&addr_mask;
+        if(page<nx_pool||page>=nx_pool_next||page%PAGE)return 0;
+        pt=(void*)(uintptr_t)page;
+    }
+    unsigned first=(unsigned)((base-huge)>>12),n=(unsigned)(span>>12);
+    for(unsigned j=first;j<first+n;j++){
+        uint64_t leaf=pt[j];
+        if(!(leaf&PTE_P)||(leaf&PTE_U)||(leaf&addr_mask)!=(huge+((uint64_t)j<<12)))return 0;
+    }
+    for(unsigned j=first;j<first+n;j++)pt[j]=(huge+((uint64_t)j<<12))|PTE_P|PTE_W|patbits|(nx_nx?PTE_NX:0);
+    set_cr3(nx_kernel_root);
+    return 1;
 }
 static NxProcess make_process(void){
     NxProcess p={0};p.root=mk_root();uint64_t *pdpt=pdpt_for(p.root);uint64_t pd=new_page(),pt=new_page();pdpt[(NX_USER_BASE>>30)&511]=pd|PTE_P|PTE_W|PTE_U;

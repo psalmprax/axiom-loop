@@ -1,6 +1,7 @@
 #ifndef NX_DESKTOP_H
 #define NX_DESKTOP_H
 #include "abi.h"
+#include "native_net.h"
 #define NX_DESKTOP_APPS 7u
 #define NX_EXPLORER_MAX 128u
 #define NX_FILE_PATH 81u
@@ -33,6 +34,14 @@
 #define NX_SCI_RUN 100u
 #define NX_SCI_HELP 101u
 #define NX_SCI_BACK 102u
+#define NX_SCI_MATH_FAMILY 110u
+#define NX_SCI_MATH_EDIT 113u
+#define NX_SCI_MATH_STARTER 114u
+#define NX_SCI_MATH_SAVE 115u
+#define NX_SCI_MATH_REPLAY 116u
+#define NX_SCI_SCAN_EDIT 117u
+#define NX_SCI_SCAN_STARTER 118u
+#define NX_SCI_MATH_INPUT_CAP 961u
 typedef struct {int x,y,w,h;unsigned opened,minimized,maximized,z;int restore_x,restore_y,restore_w,restore_h;} NxWindow;
 typedef struct {uint64_t id,source_hash,target,done,result_hash;unsigned state,volume,width,outcomes;char path[NX_FILE_PATH];} NxTaskView;
 typedef struct {
@@ -61,6 +70,14 @@ typedef struct {
     char task_status[96];
     char file_path[NX_FILE_PATH],file_query[NX_FILE_PATH],file_status[96];
     char file_names[NX_EXPLORER_MAX][NX_FILE_PATH],file_preview[128],term_input[1024],term_reply[160];
+    /* R15 Science Studio: ephemeral inputs and authoritative native receipt mirrors.
+     * Persistent hypotheses are files, not these transient view fields. */
+    unsigned science_math_family,science_math_status,science_math_result_family,science_math_editor;
+    unsigned science_scan_status,science_math_certified_replay,science_math_saved;
+    int64_t science_math_receipt[12],science_scan_receipts[2][12];
+    char science_math_source[3][NX_SCI_MATH_INPUT_CAP],science_scan_source[NX_SCI_MATH_INPUT_CAP];
+    char science_math_equation[3][96],science_math_notice[160],science_math_saved_path[NX_FILE_PATH];
+    NxNetInventory network_inventory;
 } DesktopState;
 static void nx_draw(const DesktopState*);
 #endif
