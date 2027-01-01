@@ -1,0 +1,99 @@
+name: NEXUS-QOS native desktop and isolated execution 0.2
+on:
+  push:
+    branches: [stage, 'research/nexus-os-v02*']
+    paths:
+      - 'research/nexus-os/v02/**'
+      - '.github/workflows/nexus-os-v02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-desktop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned runtime and QEMU
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf
+      - name: Independent native mathematical reference
+        run: |
+          mkdir -p "$RUNNER_TEMP/nx02-evidence"
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python research/nexus-os/v02/tools/host_reference.py "$RUNNER_TEMP/nx02-evidence/host-reference.json"
+      - name: Reproducible image and independent disk checks
+        run: |
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-build" PYTHON=python
+          make -C research/nexus-os/v02/kernel BUILD="$RUNNER_TEMP/nx02-rebuild" PYTHON=python
+          cmp "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-rebuild/BOOTX64.EFI"
+          python research/nexus-os/v02/tools/image_v02.py "$RUNNER_TEMP/nx02-build/BOOTX64.EFI" "$RUNNER_TEMP/nx02-vm"
+          qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL.vmdk"
+          qemu-img compare -f raw -F vmdk "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE.vmdk"
+      - name: Actual native boot, isolation, graphics, input and cold recovery
+        run: |
+          python research/nexus-os/v02/tools/boot_v02.py "$RUNNER_TEMP/nx02-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx02-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx02-evidence/host-reference.json" "$RUNNER_TEMP/nx02-evidence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-qos-native-v02-and-evidence
+          path: |
+            ${{ runner.temp }}/nx02-vm/
+            ${{ runner.temp }}/nx02-evidence/
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: 48bdba63f2eef0767a376922ddfc889f42065448
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 5816c65833db903f9b93568b71e165eb7bf28f36
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run existing VQC and v0.1 suites
+        run: |
+          python -m pip install -r research/nexus-qec/r9/requirements.txt pytest==9.2.0
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/native.c -o "$RUNNER_TEMP/vqc_native.so"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/factor_native.c -o "$RUNNER_TEMP/vqc_factor_native.so"
+          gcc -O3 -std=c99 -Wall -Wextra -Werror -fPIC -shared axiom_loop/vqc/hybrid_native.c -o "$RUNNER_TEMP/vqc_hybrid_native.so"
+          export VQC_NATIVE="$RUNNER_TEMP/vqc_native.so" VQC_FACTOR_NATIVE="$RUNNER_TEMP/vqc_factor_native.so" VQC_HYBRID_NATIVE="$RUNNER_TEMP/vqc_hybrid_native.so"
+          python -m pytest -q research/nexus-os/test_nexus.py research/nexus-vqc/v1/test_vqc.py research/nexus-vqc/v2/test_adaptive.py research/nexus-vqc/v3/test_factorized.py research/nexus-vqc/v4/test_hybrid.py

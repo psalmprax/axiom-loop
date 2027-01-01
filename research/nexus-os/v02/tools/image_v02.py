@@ -1,0 +1,19 @@
+"""Build verified boot disk with a dedicated, separately writable checkpoint disk."""
+import argparse,hashlib,importlib.util,json,struct
+from pathlib import Path
+HERE=Path(__file__).resolve().parent
+spec=importlib.util.spec_from_file_location('v01_image',HERE.parents[1]/'image.py');v01=importlib.util.module_from_spec(spec);spec.loader.exec_module(v01)
+DISK_MAGIC=0x324b53494458534e
+IDENTITY=0x825c6236a21338d2
+
+def build(efi,out):
+    m=v01.build(efi.read_bytes(),out)
+    checkpoint=bytearray(4*1024*1024);struct.pack_into('<QQQ',checkpoint,0,DISK_MAGIC,IDENTITY,2)
+    flat=out/'NEXUS-STATE-flat.vmdk';flat.write_bytes(checkpoint)
+    desc=out/'NEXUS-STATE.vmdk';desc.write_text('# Disk DescriptorFile\nversion=1\nencoding="UTF-8"\nCID='+hashlib.sha256(checkpoint).hexdigest()[:8]+'\nparentCID=ffffffff\ncreateType="monolithicFlat"\n\n# Extent description\nRW 8192 FLAT "NEXUS-STATE-flat.vmdk" 0\n\n# The Disk Data Base\n#DDB\nddb.adapterType = "ide"\nddb.geometry.cylinders = "8"\nddb.geometry.heads = "16"\nddb.geometry.sectors = "63"\nddb.virtualHWVersion = "16"\n')
+    vm=out/'NEXUS-KERNEL.vmx';s=vm.read_text().replace('NEXUS-KERNEL 0.1','NEXUS-QOS 0.2');s+='ide0:1.present = "TRUE"\nide0:1.fileName = "NEXUS-STATE.vmdk"\nide0:1.deviceType = "disk"\n';vm.write_text(s)
+    m.update({'revision':'0.2','scope':'native isolated quantum pilot and interactive desktop; not complete V4 or CPython','checkpoint_disk':'separate primary IDE slave; sector 0 magic; alternating sectors 1/2','actual_vmware_boot':'not tested'})
+    for p in (vm,flat,desc):m['files'][p.name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+    (out/'manifest.json').write_text(json.dumps(m,indent=2)+'\n');return m
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('efi',type=Path);p.add_argument('output',type=Path);a=p.parse_args();print(json.dumps(build(a.efi,a.output),indent=2))

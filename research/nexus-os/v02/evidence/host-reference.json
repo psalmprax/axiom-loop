@@ -1,0 +1,122 @@
+{
+  "native_abi": 2,
+  "examples": [
+    {
+      "name": "stream_10m",
+      "program_sha256": "ea3a7d5230f54ffa48e2d7b60cce551419fedf38f3206df6633ca776e8c1a0f1",
+      "shots": 250000,
+      "slots": 10000000,
+      "counts": [
+        213657,
+        36343
+      ],
+      "fnv64": 485772804975021846,
+      "probability_exponent": 2,
+      "probability_pairs": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "independent_sample_parity": true,
+      "exact_distribution_reference": "V4 expectation"
+    },
+    {
+      "name": "entangle",
+      "program_sha256": "b30296da0872bb888ccf9d912a14abe0d015250645a3c1833356e4bf8f98e1dc",
+      "shots": 8192,
+      "slots": 16384,
+      "counts": [
+        4120,
+        0,
+        0,
+        4072
+      ],
+      "fnv64": 12175530647655329843,
+      "probability_exponent": 1,
+      "probability_pairs": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "independent_sample_parity": true,
+      "exact_distribution_reference": "APEDP basis probabilities"
+    },
+    {
+      "name": "phase",
+      "program_sha256": "46f166ec6f74bbd5510767fa4bf2fac95d853a3a7f7053e4a965936f1ddd4990",
+      "shots": 8192,
+      "slots": 24576,
+      "counts": [
+        3451,
+        632,
+        0,
+        599,
+        0,
+        0,
+        3510,
+        0
+      ],
+      "fnv64": 1485885000514714822,
+      "probability_exponent": 4,
+      "probability_pairs": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          -2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          -2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "independent_sample_parity": true,
+      "exact_distribution_reference": "APEDP basis probabilities"
+    }
+  ],
+  "random_circuits": 100,
+  "independent_exact_outcomes": 1500,
+  "rejected_malformed_cases": 3,
+  "physical_qpu": false,
+  "native_scope": "bounded mathematical subset, not full V4"
+}
