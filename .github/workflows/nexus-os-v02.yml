@@ -229,14 +229,14 @@ jobs:
         if: matrix.route == 'math-discovery'
         with:
           repository: psalmprax/axiom-gtc
-          ref: 2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf
+          ref: bc163d2537d4444f2d0ea505785688c6a4c54df6
           path: companions/r14-gtc
           persist-credentials: false
       - uses: actions/checkout@v4
         if: matrix.route == 'math-discovery'
         with:
           repository: psalmprax/non-neural-program-search
-          ref: 9812a6f0ec44c12a8a3bb8caa28e866651c7d531
+          ref: 0a3909c751e5fd33c41ee7ae04170717ceb2e2d2
           path: companions/r14-scientia
           persist-credentials: false
       - uses: actions/setup-python@v5

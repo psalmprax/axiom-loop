@@ -6,8 +6,8 @@ libraries were imported, their module paths and all selected file hashes checked
 against read-only Git blobs at the exact pinned commits:
 
 - AXIOM-LOOP / AXIOM-GEO: restored R13 local head `6a1866347279fd16bd19bb6a59dbd8bdd820ef77`, all selected source blobs byte-identical to earlier audited local R10 `7d80a0102f66b03aa117bf5ccbe48aeb76eb4e3b`
-- SCIENTIA-X: `9812a6f0ec44c12a8a3bb8caa28e866651c7d531`
-- AXIOM-GTC: `2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf`
+- SCIENTIA-X: local audit `9812a6f0ec44c12a8a3bb8caa28e866651c7d531`; reachable remote stage merge `0a3909c751e5fd33c41ee7ae04170717ceb2e2d2` (default)
+- AXIOM-GTC: local audit `2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf`; reachable remote stage merge `bc163d2537d4444f2d0ea505785688c6a4c54df6` (default)
 
 Run from a trusted source tree with Python and NumPy:
 
@@ -18,8 +18,8 @@ PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 python crossrepo_math.py \
   --out /fresh/output-directory
 ```
 
-The LOOP commit override must equal actual Git HEAD; all selected files must also match hardcoded source-byte pins and the Git blobs at that head. This permits replay from a later exact source revision with unchanged verified companion modules, but refuses drift. Omit `--native` to execute just the three host companions. Native test inputs
-and expected full receipts are also retained in `run-native-final/native-panel.json`.
+All three explicit commit overrides must equal actual lowercase 40-hex Git HEAD; all selected files must also match hardcoded source-byte pins and the Git blobs at that head. This permits replay from an exact alternate source revision with unchanged verified companion modules, but refuses drift. For the preexisting local audit checkouts use `--gtc-commit 2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf --scientia-commit 9812a6f0ec44c12a8a3bb8caa28e866651c7d531`. The two default remote stage merges have been retrieved from GitHub by exact commit and all six decoded source files compared directly byte-for-byte; see `remote-source-pins.json`. Omit `--native` to execute just the three host companions. Native test inputs
+and expected full receipts are also retained in `run-native-remotepins/native-panel.json`.
 Native library SHA-256 in the matched receipt:
 `076592e291dbc516dc86aeff11a57d58fa4cb9126cb8769406c2abcd967a5663`.
 
@@ -74,4 +74,4 @@ identities are exact algebraic equivalence within the supported grammar,
 not proof of physical universality or novelty. No unrestricted
 mathematical discovery claim, no quantum hardware or advantage claim.
 
-The compact checked result is `crossrepo-summary.json`. All raw final proof/holdout evidence is in `run-native-final/`; earlier host and native attempts are retained separately. Copy `crossrepo_math.py` into repository tools without workspace path dependencies; the CLI always takes its three trust-root checkouts and fresh artifact output explicitly.
+The compact checked result is `crossrepo-summary.json`. All raw final proof/holdout evidence is in `run-native-remotepins/`; earlier host and native attempts are retained separately. Copy `crossrepo_math.py` into repository tools without workspace path dependencies; the CLI always takes its three trust-root checkouts and fresh artifact output explicitly.

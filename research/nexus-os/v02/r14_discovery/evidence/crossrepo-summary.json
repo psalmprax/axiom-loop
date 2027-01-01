@@ -2,8 +2,8 @@
   "artifacts_sha256": {
     "native-panel.json": "73acbf1fbc277822e272faf2e70ada99084717037d34e73417f415466a897a34",
     "portfolio-request.json": "5a897a2e11dc22bcfc5def430b12a40dc75057be9b9ca1873007f5a2ab0204a3",
-    "portfolio/portfolio.json": "a68a11b3eb630bbecc4c08c0a7f9020f74b8b1181a365419cd4f362b3ca7c579",
-    "receipt.json": "c7145029d7ab4b044849a5b8c85cf5c34026b9caf01ea869c34b1f88682914f3"
+    "portfolio/portfolio.json": "ec76dae9914f659e5cb7e053eb879616cf56cfb93f8efa2fa0991a42cc62a96e",
+    "receipt.json": "095c35aa7052093b85b9327475feddb5def12da2e929996bb9ca1f27ac07cd19"
   },
   "certificate_mutations_refused": 26,
   "checks": {
@@ -65,9 +65,14 @@
   },
   "positive_cases": 74,
   "rejected_symbolic_negative": 30,
+  "remote_pin_evidence_sha256": "a8cc296174b55aeafe9ac5b78e4bb89bfa5dc2bd492f799c313aaf37214d036d",
+  "remote_stage_defaults": {
+    "gtc": "bc163d2537d4444f2d0ea505785688c6a4c54df6",
+    "scientia": "0a3909c751e5fd33c41ee7ae04170717ceb2e2d2"
+  },
   "schema": "nexus.native-math.crossrepo.v1",
   "scope": "host actual pinned companion calls; native Rust separate bounded implementation; no universal equation or physical claim",
-  "script_sha256": "5adb855f724a56867e1c17b371076d19cd46d4fd5a5ba38e91a14a3967c5e3ab",
+  "script_sha256": "c43aceb0843090368d957d6935fd2d46f5b409854e52a294a88bd052eb72002d",
   "seed": 141370121,
   "source_pins": {
     "gtc": {
@@ -77,7 +82,7 @@
       }
     },
     "loop": {
-      "commit": "6a1866347279fd16bd19bb6a59dbd8bdd820ef77",
+      "commit": "712c681c09b6869e50a5be81d74d6ca79a155b77",
       "source_sha256": {
         "axiom_loop/geometry/invariants.py": "6816948e535b291e268b246d29bd8c31d21ebb03af5f69f028130676ffb36229",
         "axiom_loop/nexusq/scientific/discovery/app.py": "cc2796c9a532a5dc51d09dfee9849f6a113ddd1add351a6eb84b701c33f27dd5",

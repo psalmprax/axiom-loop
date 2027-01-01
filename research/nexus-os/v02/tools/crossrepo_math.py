@@ -23,8 +23,8 @@ PINS={
  "src/scientia_x/verification.py":"efb0572503d149310fb6e9be6d69adf16e677069994bccc44149c62f57dab2bf"},
  "gtc":{"src/axiom_gtc/rank2_skeleton.py":"6e152a32cdc73ab82c2c675177d58a130b2ad65a50c3dccabde1c20e49e3dc0f"}}
 COMMITS={"loop":"7d80a0102f66b03aa117bf5ccbe48aeb76eb4e3b",
-"scientia":"9812a6f0ec44c12a8a3bb8caa28e866651c7d531",
-"gtc":"2ff3ddd8f207e0f9d2dff1ebcc891cbc3cee3bdf"}
+"scientia":"0a3909c751e5fd33c41ee7ae04170717ceb2e2d2",
+"gtc":"bc163d2537d4444f2d0ea505785688c6a4c54df6"}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def file_sha(p):return sha(p.read_bytes())
 def git(root,*args):return subprocess.check_output(["git","-C",str(root),*args],stderr=subprocess.PIPE)
@@ -130,15 +130,16 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in PINS:p.add_argument("--"+k,type=Path,required=True)
     p.add_argument("--out",type=Path,required=True);p.add_argument("--native",type=Path)
-    p.add_argument("--loop-commit",default=COMMITS["loop"],help="explicit current exact Git HEAD; all pinned source bytes must still agree")
+    for k, head in COMMITS.items():p.add_argument("--"+k+"-commit",default=head,help="explicit current exact Git HEAD; all pinned source bytes must still agree")
     opt=p.parse_args();roots={k:getattr(opt,k).resolve() for k in PINS}
     out=opt.out.resolve()
     require(not any(out.is_relative_to(r) for r in roots.values()),"output overlaps source")
     require(not out.exists(),"fresh output required")
     out.mkdir(parents=True)
     sys.dont_write_bytecode=True
-    require(re.fullmatch(r"[0-9a-f]{40}",opt.loop_commit) is not None,"exact LOOP commit required")
-    provenance=verify_sources(roots,{**COMMITS,"loop":opt.loop_commit})
+    commits={k:getattr(opt,k+"_commit") for k in COMMITS}
+    require(all(re.fullmatch(r"[0-9a-f]{40}",v) is not None for v in commits.values()),"exact Git commits required")
+    provenance=verify_sources(roots,commits)
     sys.path[:0]=[str(roots["loop"]),str(roots["scientia"]/"src"),str(roots["gtc"]/"src")]
     import numpy as np
     poly=module("scientia_x.polynomial_trajectory","scientia",roots)
