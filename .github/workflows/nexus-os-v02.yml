@@ -241,6 +241,16 @@ jobs:
           gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/compiler_driver.c" "$b/compiler.a" -o "$b/compiler-driver"
           gcc -std=c17 -O2 -Wall -Wextra -Werror -no-pie "$root/tools/developer_sparse_driver.c" "$b/sparse.a" -o "$b/sparse-driver"
           python "$root/tools/test_developer_workspace.py" . axiom_loop/nexusq/developer_workspace.py "$b/compiler-driver" "$b/sparse-driver" "$RUNNER_TEMP/nx02-evidence/developer-workspace.json"
+      - name: Public scientific acceleration router and exact backend replay
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02
+          export PYTHONPATH="$PWD:$PWD/companions/science:$PWD/companions/axiom-gtc/src"
+          rustc_path=$(rustup which --toolchain 1.85.1 rustc)
+          python -m axiom_loop.nexusq scientific --build-native "$RUNNER_TEMP/nexus-scientific-native" --rustc "$rustc_path" --output "$RUNNER_TEMP/nx02-evidence/scientific-native-build.json"
+          python -m axiom_loop.nexusq scientific --capabilities --native-dir "$RUNNER_TEMP/nexus-scientific-native" --output "$RUNNER_TEMP/nx02-evidence/scientific-capabilities.json"
+          anchor=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["anchor"])' "$RUNNER_TEMP/nx02-evidence/fleet-resume.json")
+          python "$root/tools/scientific_reference.py" --native-dir "$RUNNER_TEMP/nexus-scientific-native" --gtc-root "$PWD/companions/axiom-gtc" --rustc "$rustc_path" --fleet-work "$RUNNER_TEMP/nexus-optimizer" --fleet-anchor "$anchor" --output "$RUNNER_TEMP/nx02-evidence/scientific-cli-reference.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

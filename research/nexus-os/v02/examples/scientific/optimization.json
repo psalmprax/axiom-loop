@@ -1,0 +1,31 @@
+{
+  "schema": "nexus.scientific.operation.v1",
+  "operation": "optimization.shortest_paths",
+  "input_sha256": "3b82581e11cb636b8243510eaf754acfd0ec8d9da77cef1b2c882d5ac0ab5040",
+  "params": {
+    "vertex_count": 4,
+    "source": 0,
+    "edges": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        2,
+        8
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ]
+  }
+}

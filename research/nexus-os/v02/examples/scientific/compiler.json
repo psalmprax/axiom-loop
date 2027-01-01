@@ -1,0 +1,35 @@
+{
+  "schema": "nexus.scientific.operation.v1",
+  "operation": "quantum.compiler.optimize",
+  "input_sha256": "de63238009755852f85e0c88e2743028b8494efbf22f98cd26959ad2bb27a93c",
+  "params": {
+    "width": 3,
+    "gates": [
+      [
+        "CCX",
+        0,
+        1,
+        2
+      ],
+      [
+        "Z",
+        0
+      ],
+      [
+        "CCX",
+        0,
+        1,
+        2
+      ],
+      [
+        "X",
+        1
+      ],
+      [
+        "X",
+        1
+      ]
+    ],
+    "budget": 8
+  }
+}

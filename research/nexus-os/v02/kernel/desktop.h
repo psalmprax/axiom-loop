@@ -12,7 +12,8 @@ typedef struct {
     unsigned fs_ready,file_count,file_selected,command_mode,app_state,opt_trials,opt_promoted,opt_reused,opt_rejected,qec_verified;
     unsigned file_len,app_width,app_gates,app_original_gates,qec_fast_visits,qec_dense_visits;
     uint64_t app_shots,app_hash,qec_failure,qec_denominator;
-    unsigned classical_state,edit_mode,edit_cursor;
+    unsigned classical_state,edit_mode,edit_cursor,structured_state;
+    char structured_preview[160];
     char classical_preview[160];
     char file_names[8][33],file_preview[128],term_input[1024],term_reply[160];
 } DesktopState;
