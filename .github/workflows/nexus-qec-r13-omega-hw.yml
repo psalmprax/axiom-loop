@@ -1,0 +1,55 @@
+name: NEXUS-QOS OMEGA-HW R13 verification
+on:
+  push:
+    branches: [stage]
+    paths:
+      - 'research/nexus-qec/r13/**'
+      - '.github/workflows/nexus-qec-r13-omega-hw.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hardware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/axiom-gtc
+          ref: ef194c9500e159a71f3bb41c972750dde7d3b04d
+          path: companions/axiom-gtc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/non-neural-program-search
+          ref: 372b80bcda50b4a56cd587c7c1163a97401c87a9
+          path: companions/non-neural-program-search
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/science
+          ref: 683ad37b9c0283337fc284a422df0ce47c7148a9
+          path: companions/science
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: psalmprax/mag-grav
+          ref: 343ec800cb75f95d826afc9a74ecde0290f4773f
+          path: companions/mag-grav
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simulator and decoder dependencies
+        run: python -m pip install -r research/nexus-qec/r9/requirements.txt pytest ldpc==3.0.0
+      - name: Verify native placement build and independent receipts
+        run: |
+          export PYTHONPATH="$PWD/research/nexus-qec/r13:$PWD/research/nexus-qec/r12:$PWD/research/nexus-qec/r11:$PWD/companions/science:$PWD/companions/axiom-gtc/src:$PWD/companions/non-neural-program-search/src:$PWD/companions/mag-grav/omega"
+          g++ -std=c++20 -O3 -shared -fPIC research/nexus-qec/r13/placement.cpp -o "$RUNNER_TEMP/placement.so"
+          python -m pytest -q research/nexus-qec/r13/test_r13.py companions/axiom-gtc/tests/test_hardware_code_core.py companions/non-neural-program-search/tests/test_hardware_parity_r13.py companions/science/tests/test_nexus_hardware_r13.py companions/mag-grav/omega/test_nexus_hardware_r13_control.py companions/mag-grav/omega/test_nexus_hardware_r12_control.py

@@ -1,0 +1,324 @@
+{
+  "scope": "bounded joint core/layout/dirty-tree search; historical target, no physical measurements",
+  "census": {
+    "input_witnesses": 977,
+    "distinct_core_bases": 966,
+    "factorized": 67
+  },
+  "total_placement_moves": 17272000,
+  "selected": [
+    "rot-13-0-0",
+    "css-13-33694725836703-1-1"
+  ],
+  "comparisons": [
+    {
+      "name": "rot-13-0-0",
+      "strict_admission": true,
+      "rows": [
+        {
+          "basis": "x",
+          "profile": "nominal",
+          "method": "full_failures",
+          "baseline": 19073,
+          "candidate": 16316,
+          "baseline_lower": 0.2857995482774945,
+          "candidate_upper": 0.25398510432292437,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "x",
+          "profile": "drift",
+          "method": "full_failures",
+          "baseline": 22644,
+          "candidate": 19609,
+          "baseline_lower": 0.34003769655881244,
+          "candidate_upper": 0.3045219021793438,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "x",
+          "profile": "correlated",
+          "method": "full_failures",
+          "baseline": 23078,
+          "candidate": 20104,
+          "baseline_lower": 0.3466351418012076,
+          "candidate_upper": 0.3121116696702106,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "x",
+          "profile": "overlap",
+          "method": "full_failures",
+          "baseline": 22812,
+          "candidate": 20889,
+          "baseline_lower": 0.3425914075853771,
+          "candidate_upper": 0.32414453871131754,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "z",
+          "profile": "nominal",
+          "method": "full_failures",
+          "baseline": 18761,
+          "candidate": 14918,
+          "baseline_lower": 0.28106488523717915,
+          "candidate_upper": 0.23250401254180547,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "z",
+          "profile": "drift",
+          "method": "full_failures",
+          "baseline": 22405,
+          "candidate": 18969,
+          "baseline_lower": 0.33640504272084815,
+          "candidate_upper": 0.2947063221870996,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "z",
+          "profile": "correlated",
+          "method": "full_failures",
+          "baseline": 22754,
+          "candidate": 19660,
+          "baseline_lower": 0.3417097493809974,
+          "candidate_upper": 0.3053039568269392,
+          "separated": true,
+          "proof_bound_improves": true
+        },
+        {
+          "basis": "z",
+          "profile": "overlap",
+          "method": "full_failures",
+          "baseline": 23642,
+          "candidate": 19896,
+          "baseline_lower": 0.3552105135691333,
+          "candidate_upper": 0.3089226405594592,
+          "separated": true,
+          "proof_bound_improves": true
+        }
+      ]
+    },
+    {
+      "name": "css-13-33694725836703-1-1",
+      "strict_admission": false,
+      "rows": [
+        {
+          "basis": "x",
+          "profile": "nominal",
+          "method": "projected_failures",
+          "baseline": 20038,
+          "candidate": 32549,
+          "baseline_lower": 0.300447992559055,
+          "candidate_upper": 0.5024377353670949,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "x",
+          "profile": "drift",
+          "method": "projected_failures",
+          "baseline": 23191,
+          "candidate": 32838,
+          "baseline_lower": 0.3483531009788252,
+          "candidate_upper": 0.5068472261966527,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "x",
+          "profile": "correlated",
+          "method": "projected_failures",
+          "baseline": 23699,
+          "candidate": 32653,
+          "baseline_lower": 0.3560772813730285,
+          "candidate_upper": 0.5040245934641088,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "x",
+          "profile": "overlap",
+          "method": "projected_failures",
+          "baseline": 23290,
+          "candidate": 32698,
+          "baseline_lower": 0.3498582801557003,
+          "candidate_upper": 0.5047111967358472,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "z",
+          "profile": "nominal",
+          "method": "projected_failures",
+          "baseline": 23612,
+          "candidate": 32306,
+          "baseline_lower": 0.35475432790371647,
+          "candidate_upper": 0.498729753752925,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "z",
+          "profile": "drift",
+          "method": "projected_failures",
+          "baseline": 26327,
+          "candidate": 32765,
+          "baseline_lower": 0.3960607567813209,
+          "candidate_upper": 0.5057334525510068,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "z",
+          "profile": "correlated",
+          "method": "projected_failures",
+          "baseline": 26694,
+          "candidate": 32655,
+          "baseline_lower": 0.401647630008288,
+          "candidate_upper": 0.5040551093962041,
+          "separated": false,
+          "proof_bound_improves": false
+        },
+        {
+          "basis": "z",
+          "profile": "overlap",
+          "method": "projected_failures",
+          "baseline": 26999,
+          "candidate": 32881,
+          "baseline_lower": 0.4062912525169192,
+          "candidate_upper": 0.5075032712400738,
+          "separated": false,
+          "proof_bound_improves": false
+        }
+      ]
+    }
+  ],
+  "wall_seconds": 276.5132682799999,
+  "training_parts": [
+    {
+      "file": "joint-training-00.json",
+      "sha256": "bf063bb37678285cdef696aee70acd24424aac1c2e2125eca366f0677b518647"
+    },
+    {
+      "file": "joint-training-01.json",
+      "sha256": "af20d79e847423f6cb020fcead14b883d0d9b556c7268ef01289b40f26ab1447"
+    },
+    {
+      "file": "joint-training-02.json",
+      "sha256": "9933d6806994b63539b1818969c44df0eed335880e6c06ddbd896c5d0e82e13c"
+    },
+    {
+      "file": "joint-training-03.json",
+      "sha256": "4dc63bfc1202ae13a4f14b5dc8a8848ea09fe524dac6b02e3f0fc7eb4e291f24"
+    },
+    {
+      "file": "joint-training-04.json",
+      "sha256": "c24765ccbae3ee22d7824a1285351b2d31815864c6169655f6af623cb616592f"
+    },
+    {
+      "file": "joint-training-05.json",
+      "sha256": "8a035a1b2b7262feb36d69b1a4574db1bf053ef52abda87a23cc0b2d680ced2f"
+    },
+    {
+      "file": "joint-training-06.json",
+      "sha256": "1d534eb63675360f63b506a819e761517bb2f6913b511f3b07f372193b895d42"
+    },
+    {
+      "file": "joint-training-07.json",
+      "sha256": "7551029dc79d6bec15464914080b1500609a3550129efddbe009a9b12c049e9a"
+    },
+    {
+      "file": "joint-training-08.json",
+      "sha256": "cef2889ee46dbb591326fe36d949e8e227ace52c46e0ed0809ec9fb9abb275ae"
+    },
+    {
+      "file": "joint-training-09.json",
+      "sha256": "3886ee97141c712110c03ec7f12d3862da86cd18873d5939fe5fdfea84235dd1"
+    },
+    {
+      "file": "joint-training-10.json",
+      "sha256": "94c617b38521ab936bde52e577d3728f1027f91c59b37ac0b04113f4b3411973"
+    },
+    {
+      "file": "joint-training-11.json",
+      "sha256": "4fff68cfb8a8f6113ba36b2dee0e3166d67ed0ccd16b7c8faff5e0dd81f50cbd"
+    },
+    {
+      "file": "joint-training-12.json",
+      "sha256": "507773b5546c940ed170da424f0fc8996dd667825b0986e874263b9c2e16f6bc"
+    },
+    {
+      "file": "joint-training-13.json",
+      "sha256": "576a6eb3389467314bfb89b5ebde22c1bfefb6a483ee0d0e23b14d89736300b1"
+    },
+    {
+      "file": "joint-training-14.json",
+      "sha256": "c653aeebdff92b4a256018826355be673e53afe910b6f153a6743780868035b7"
+    },
+    {
+      "file": "joint-training-15.json",
+      "sha256": "ff20b112728610a372865262fe175372c9f5ff4e1998c75eaa7dd2257a63709b"
+    },
+    {
+      "file": "joint-training-16.json",
+      "sha256": "c4de4c211a2ed63b22959a99473ceed76265529abb20a3978df652653c72a649"
+    },
+    {
+      "file": "joint-training-17.json",
+      "sha256": "5a96b9c31d67e48ae1cf587c63db657b2cfb82b1e86b2d831e002daa504f7a7f"
+    },
+    {
+      "file": "joint-training-18.json",
+      "sha256": "bd6f11f2cac770d6cdfde5940a5a3f2264b5bd658972c0b68dcd27e14ea3c9b7"
+    },
+    {
+      "file": "joint-training-19.json",
+      "sha256": "979b07c0ceae5d4bebbcdda622b67ff4249c5e9a9cedb2141e042b2fc557e72c"
+    },
+    {
+      "file": "joint-training-20.json",
+      "sha256": "ee0d643dd078427eeb108f8a3fd3e46c5465d969c085852c8362ac1b5c7e02a2"
+    },
+    {
+      "file": "joint-training-21.json",
+      "sha256": "accc6a034b4b39caeaffbc8b3cb0ff55e7c3de28ccca5b49a7265540c1dfef72"
+    },
+    {
+      "file": "joint-training-22.json",
+      "sha256": "3f9b061952a655fdcf4871e3712f8f1a395c4706d2a4bb4d85bbb4d4b98a58bd"
+    }
+  ],
+  "final_parts": [
+    {
+      "file": "joint-final-00.json",
+      "sha256": "c320f31badfea22968f29ccce3db7b4f196f1d86c61a4f8360799d75c5b578b2"
+    },
+    {
+      "file": "joint-final-01.json",
+      "sha256": "079918ad324d76159c705803ce14ce7bbfa55efce0e7efea4e86884bd3007ae8"
+    },
+    {
+      "file": "joint-final-02.json",
+      "sha256": "87b5c95552b5884144ccfc09dc487f2af2ae749b02620bd3a6095200583ac205"
+    },
+    {
+      "file": "joint-final-03.json",
+      "sha256": "46c98a2246bfdf373fa88b5d77eb614a347bd6ff4c020834926105472ff57ba3"
+    },
+    {
+      "file": "joint-final-04.json",
+      "sha256": "0817241709ced746f764f3b8af69ccdf22f09e9434c52a08a91881d8b765db45"
+    },
+    {
+      "file": "joint-final-05.json",
+      "sha256": "3bf6bdad6663bbeb367415e2c0f9c47134da45d6375f12ac2bfdf95cd8971ace"
+    }
+  ]
+}

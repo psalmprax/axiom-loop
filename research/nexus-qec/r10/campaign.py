@@ -29,7 +29,7 @@ def read_binary(path):
 def scaled(c,scale):
     out=stim.Circuit()
     for op in c:
-        if op.name in {"PAULI_CHANNEL_1","DEPOLARIZE1","DEPOLARIZE2","X_ERROR","Y_ERROR","Z_ERROR","E"}:
+        if op.name in {"PAULI_CHANNEL_1","PAULI_CHANNEL_2","DEPOLARIZE1","DEPOLARIZE2","X_ERROR","Y_ERROR","Z_ERROR","E"}:
             a=[x*scale for x in op.gate_args_copy()]
             require(sum(a)<=1,"drift exits valid probability simplex")
             out.append(op.name,op.targets_copy(),a)

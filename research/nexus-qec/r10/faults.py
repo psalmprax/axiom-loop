@@ -64,9 +64,11 @@ def signatures(c):
             # Stim order X,Y,Z (mask 1,3,2).
             pp=ps if name=="PAULI_CHANNEL_1" else [ps[0]/3]*3
             for q in ids:add([(pauli(q,k),v) for k,v in zip((1,3,2),pp)])
-        elif name=="DEPOLARIZE2":
+        elif name in {"DEPOLARIZE2","PAULI_CHANNEL_2"}:
+            pairs=[(k,j) for k in (0,1,3,2) for j in (0,1,3,2) if k or j] if name=="PAULI_CHANNEL_2" else [(k,j) for k in range(4) for j in range(4) if k or j]
+            pp=ps if name=="PAULI_CHANNEL_2" else [ps[0]/15]*15
             for a,b in zip(ids[::2],ids[1::2]):
-                add([(pauli(a,k)^pauli(b,j),ps[0]/15) for k in range(4) for j in range(4) if k or j])
+                add([(pauli(a,k)^pauli(b,j),v) for (k,j),v in zip(pairs,pp)])
         elif name=="E":
             k=0
             for t in ts:k^=pauli(t.value,1 if t.is_x_target else 2 if t.is_z_target else 3)

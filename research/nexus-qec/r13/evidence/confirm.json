@@ -1,0 +1,212 @@
+{
+  "scope": "fresh frozen common X/Z layout comparison against stronger basis-specific R11/R12 incumbents; historical calibration model only",
+  "rows": [
+    {
+      "name": "incumbent-pair",
+      "basis": "x",
+      "resources": {
+        "ecr": 237,
+        "qubits": 17,
+        "duration_ns": 68174.22222222245,
+        "pulses": 574,
+        "overlap_ecr_fraction_sum": 66.58666666666652
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 131072,
+          "failures": 38157,
+          "seed": 20270113033
+        },
+        {
+          "profile": "drift",
+          "shots": 131072,
+          "failures": 45108,
+          "seed": 20270113304
+        },
+        {
+          "profile": "correlated",
+          "shots": 131072,
+          "failures": 46105,
+          "seed": 20270113575
+        },
+        {
+          "profile": "overlap",
+          "shots": 131072,
+          "failures": 45900,
+          "seed": 20270113846
+        }
+      ]
+    },
+    {
+      "name": "incumbent-pair",
+      "basis": "z",
+      "resources": {
+        "ecr": 228,
+        "qubits": 17,
+        "duration_ns": 58147.55555555571,
+        "pulses": 454,
+        "overlap_ecr_fraction_sum": 80.98666666666657
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 131072,
+          "failures": 37152,
+          "seed": 20270113134
+        },
+        {
+          "profile": "drift",
+          "shots": 131072,
+          "failures": 45037,
+          "seed": 20270113405
+        },
+        {
+          "profile": "correlated",
+          "shots": 131072,
+          "failures": 45894,
+          "seed": 20270113676
+        },
+        {
+          "profile": "overlap",
+          "shots": 131072,
+          "failures": 47201,
+          "seed": 20270113947
+        }
+      ]
+    },
+    {
+      "name": "rot-13-0-0",
+      "basis": "x",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 355,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 131072,
+          "failures": 32937,
+          "seed": 20270113033
+        },
+        {
+          "profile": "drift",
+          "shots": 131072,
+          "failures": 39432,
+          "seed": 20270113304
+        },
+        {
+          "profile": "correlated",
+          "shots": 131072,
+          "failures": 39934,
+          "seed": 20270113575
+        },
+        {
+          "profile": "overlap",
+          "shots": 131072,
+          "failures": 41699,
+          "seed": 20270113846
+        }
+      ]
+    },
+    {
+      "name": "rot-13-0-0",
+      "basis": "z",
+      "resources": {
+        "ecr": 168,
+        "qubits": 18,
+        "duration_ns": 44970.66666666675,
+        "pulses": 360,
+        "overlap_ecr_fraction_sum": 63.74666666666667
+      },
+      "rows": [
+        {
+          "profile": "nominal",
+          "shots": 131072,
+          "failures": 30301,
+          "seed": 20270113134
+        },
+        {
+          "profile": "drift",
+          "shots": 131072,
+          "failures": 37841,
+          "seed": 20270113405
+        },
+        {
+          "profile": "correlated",
+          "shots": 131072,
+          "failures": 38997,
+          "seed": 20270113676
+        },
+        {
+          "profile": "overlap",
+          "shots": 131072,
+          "failures": 40275,
+          "seed": 20270113947
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "basis": "x",
+      "profile": "nominal",
+      "baseline_lower": 0.2876885182730005,
+      "candidate_upper": 0.25457926214538656,
+      "separated": true
+    },
+    {
+      "basis": "x",
+      "profile": "drift",
+      "baseline_lower": 0.3405610961032597,
+      "candidate_upper": 0.30431799201274606,
+      "separated": true
+    },
+    {
+      "basis": "x",
+      "profile": "correlated",
+      "baseline_lower": 0.34814895433056403,
+      "candidate_upper": 0.3081602102781822,
+      "separated": true
+    },
+    {
+      "basis": "x",
+      "profile": "overlap",
+      "baseline_lower": 0.3465886803819373,
+      "candidate_upper": 0.32166696916221116,
+      "separated": true
+    },
+    {
+      "basis": "z",
+      "profile": "nominal",
+      "baseline_lower": 0.28004851270590714,
+      "candidate_upper": 0.2343770948446529,
+      "separated": true
+    },
+    {
+      "basis": "z",
+      "profile": "drift",
+      "baseline_lower": 0.3400207757644338,
+      "candidate_upper": 0.2921388500893713,
+      "separated": true
+    },
+    {
+      "basis": "z",
+      "profile": "correlated",
+      "baseline_lower": 0.34654301446758967,
+      "candidate_upper": 0.30098834769374644,
+      "separated": true
+    },
+    {
+      "basis": "z",
+      "profile": "overlap",
+      "baseline_lower": 0.3564914281401536,
+      "candidate_upper": 0.31077000113347414,
+      "separated": true
+    }
+  ],
+  "strict_admission": true
+}
