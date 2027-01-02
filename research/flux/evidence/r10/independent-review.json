@@ -1,0 +1,86 @@
+{
+  "source_sha256": "3515dbb3a73d829eae29feb85545cb0abc0cfdbe52aee9a362800ea95d4c0275",
+  "exact_cases": 1800,
+  "status_counts": {
+    "ABSTAIN": 975,
+    "EXACT_HORIZON": 825
+  },
+  "nonempty_certificates": 1006,
+  "failures": [],
+  "delayed_alternative": {
+    "status": "EXACT_HORIZON",
+    "horizon": 4,
+    "prediction_len5": 0,
+    "truth_len5": 1,
+    "longest_observation": 4
+  },
+  "correlated_readout_countermodel": {
+    "latent_bit": 0,
+    "observed_bit": 1,
+    "status": "STATISTICAL_HORIZON",
+    "predicted_empty": 1,
+    "preparations": 64,
+    "note": "Deliberate bias/assumption violation, not a bug or genuine guarantee."
+  },
+  "shot_union_upper": {
+    "1": {
+      "checkpoints": [
+        0.000518798828125,
+        0.0005350527353584766,
+        0.0015627893448280279,
+        0.0009959968742712611
+      ],
+      "all_words_upper": 0.0036126377825827657,
+      "target_alpha": 0.05
+    },
+    "16": {
+      "checkpoints": [
+        3.0517578125e-05,
+        1.9301194697618484e-05,
+        7.733076881287027e-05,
+        5.877404617853758e-05
+      ],
+      "all_words_upper": 0.002974777405024421,
+      "target_alpha": 0.05
+    },
+    "128": {
+      "checkpoints": [
+        0.0,
+        2.5560148060321808e-06,
+        7.069487542545679e-06,
+        4.922847559437514e-06
+      ],
+      "all_words_upper": 0.0018621887882259679,
+      "target_alpha": 0.05
+    }
+  },
+  "shot_cases": 200,
+  "shot_status_counts": {
+    "STATISTICAL_HORIZON": 130,
+    "ABSTAIN": 70
+  },
+  "shot_wrong_horizons": 0,
+  "operation_cases": 468,
+  "operation_status_counts": {
+    "ABSTAIN": 351,
+    "EXACT_TABLE": 117
+  },
+  "malformed_operations": {
+    "1.0": {
+      "status": "ABSTAIN",
+      "reads": 1
+    },
+    "True": {
+      "status": "ABSTAIN",
+      "reads": 1
+    },
+    "7": {
+      "status": "ABSTAIN",
+      "reads": 1
+    },
+    "-1": {
+      "status": "ABSTAIN",
+      "reads": 1
+    }
+  }
+}
