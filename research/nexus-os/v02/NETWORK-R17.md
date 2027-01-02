@@ -77,3 +77,14 @@ not an established cause. The corrected harness keeps a separate passive
 pre-ExitBootServices journal, refuses all unsolicited post-EBS traffic, binds
 each explicit guest started receipt to its exact transaction ID, and retains
 wire captures even on failure. DMA and protocol admission are unchanged.
+
+## Third hosted outcome and integration decision
+
+The clean, option-ROM-disabled E1000 fixture also refused admission with
+`NX17:DHCP_UNAVAILABLE:8` (prior PCI bus-master ownership) on exact
+candidate 4c33e612cb9e5a77cf025011165003b81628a349, job 164823884105.
+No positive native DHCP transaction was established. No DMA ownership
+rule was relaxed. Source remains recoverable at this immutable commit.
+The stage-targeted integration branch restores the verified R16 networking
+implementation; R17 is rejected as a release candidate, not passed by
+weakening its test. Actual VMware networking remains outstanding.
