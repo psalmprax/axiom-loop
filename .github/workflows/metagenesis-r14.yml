@@ -1,0 +1,36 @@
+name: METAGENESIS R14 reversible CCX arithmetic
+on:
+  pull_request:
+    paths:
+      - 'research/flux/**'
+      - '.github/workflows/metagenesis-r14.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: research/flux/r14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sha256sum -c FROZEN_SHA256.txt
+      - run: python -m unittest -v test_bilinear
+      - run: |
+          python benchmark.py /tmp/r14.json
+          python fixed_span.py > /tmp/r14-fixed.json
+          python actual_span.py > /tmp/r14-actual.json
+          python verify_live.py selected-plan.txt > /tmp/r14-live.json
+          python independent/challenge.py > /tmp/r14-independent.json
+          python independent/symmetric_search.py > /tmp/r14-symmetric.json
+          g++ -O3 -std=c++17 native_replay.cpp -o /tmp/r14-native
+          /tmp/r14-native old.ops new.ops > /tmp/r14-native.json
+          g++ -O3 -std=c++17 warm_search.cpp -o /tmp/r14-search
+          /tmp/r14-search terms.txt selected-plan.txt /tmp/r14-small-resume.txt 32
+          python verify_live.py /tmp/r14-small-resume.txt > /tmp/r14-resume.json
+          python replay_check.py receipt.json /tmp/r14.json fixed-span-receipt.json /tmp/r14-fixed.json actual-span-receipt.json /tmp/r14-actual.json live-receipt.json /tmp/r14-live.json independent/results.json /tmp/r14-independent.json independent/symmetric-search-results.json /tmp/r14-symmetric.json native-receipt.json /tmp/r14-native.json
