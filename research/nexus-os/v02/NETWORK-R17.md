@@ -62,3 +62,12 @@ present. There is no packet path for ordinary IP traffic.
 
 This work provides a staged, bounded candidate towards guest network support,
 not a new production release or proof of a functioning Internet connection.
+
+Initial hosted wire run (commit d7063a44741529835c09da1164e237dbcde37687,
+job 164819911029) passed native boot and the independent packet oracle but
+failed the pre-request quiet-wire assertion. The original harness did not
+retain packet capture on that failure, so firmware traffic is a hypothesis,
+not an established cause. The corrected harness keeps a separate passive
+pre-ExitBootServices journal, refuses all unsolicited post-EBS traffic, binds
+each explicit guest started receipt to its exact transaction ID, and retains
+wire captures even on failure. DMA and protocol admission are unchanged.
