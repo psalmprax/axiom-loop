@@ -217,7 +217,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [stream-volume, persist-jobs, native-net, native-net-e1000, dynamic-nql, algorithms, algorithm-challengers, math-discovery, desktop-welcome-r15, science-studio-r15, live-display-r16]
+        route: [stream-volume, persist-jobs, native-net, native-net-e1000, native-dhcp-r17, dynamic-nql, algorithms, algorithm-challengers, math-discovery, desktop-welcome-r15, science-studio-r15, live-display-r16]
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -305,6 +305,16 @@ jobs:
       - name: Actual R15 E1000 virtual adapter inventory, isolated DMA and unsupported controls
         if: matrix.route == 'native-net-e1000'
         run: python research/nexus-os/v02/tools/boot_native_net.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence" --model e1000
+      - name: Independent R17 DHCP packet and state oracle (UBSan)
+        if: matrix.route == 'native-dhcp-r17'
+        run: |
+          set -euo pipefail
+          root=research/nexus-os/v02; b="$RUNNER_TEMP/nx11-build"; e="$RUNNER_TEMP/nx11-evidence"
+          gcc -std=c17 -O2 -Wall -Wextra -Werror -fPIC -shared -fsanitize=undefined "$root/kernel/native_dhcp.c" -o "$b/libdhcp.so"
+          UBSAN_OPTIONS=halt_on_error=1 python "$root/tools/test_native_dhcp.py" "$b/libdhcp.so" | tee "$e/dhcp-reference.json"
+      - name: Actual R17 generic-MAC QEMU E1000 DHCP private link and teardown
+        if: matrix.route == 'native-dhcp-r17'
+        run: python research/nexus-os/v02/tools/boot_native_dhcp.py "$RUNNER_TEMP/nx11-vm/NEXUS-KERNEL-flat.vmdk" "$RUNNER_TEMP/nx11-vm/NEXUS-STATE-flat.vmdk" "$RUNNER_TEMP/nx11-evidence"
       - name: Independent exact R15 GOP fallback and desktop controls
         if: matrix.route == 'desktop-welcome-r15'
         run: |

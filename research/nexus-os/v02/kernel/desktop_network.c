@@ -61,5 +61,5 @@ static void network_system_card(int x,int y,int w,int h,const DesktopState*d){
     unsigned ok[]={n->version==1&&n->adapter!=0,n->version==1&&n->adapter!=0,n->version==1&&n->adapter&&n->link==NX_NET_LINK_UP,n->version==1&&(n->flags&NX_NET_MAC_VALID)!=0,0,0};
     for(unsigned i=0;i<6;i++){int yy=y+83+(int)i*43;if(i)fill(x+24,yy-27,w-48,1,LINE);text(x+24,yy,0,k[i],MUTED);right(x+w-24,yy,7,v[i],ok[i]?MINT:GOLD);}
     text(x+24,y+h-52,6,"VMware: virtual Ethernet through the host's network.",MUTED);
-    text(x+24,y+h-26,6,"No guest Wi-Fi scan, DHCP or Internet route. Desktop status refreshes.",DIM);
+    text(x+24,y+h-26,6,"Terminal netdhcp: opt-in QEMU pilot; no active IP or Internet.",DIM);
 }

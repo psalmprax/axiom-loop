@@ -1,6 +1,7 @@
 /* QEMU TCG opt-in isolated Ethernet/ARP/IPv4/UDP test adapter.
- * No general NIC binding, routing, DHCP, TCP, Internet or physical media. */
+ * No general routing, TCP, Internet or physical media. */
 #include "native_net.h"
+#include "native_dhcp.h"
 #include <stddef.h>
 static const uint8_t guestip[4]={10,42,0,2},peerip[4]={10,42,0,1};
 static const uint8_t guestmac[6]={0x52,0x54,0,0x11,0x22,0x33},peermac[6]={0x52,0x54,0,0xaa,0xbb,1};
@@ -157,6 +158,8 @@ int nx_net_inventory_with(NxNetInventory*out,NxNetPciRead pci,void*ctx){
  * statically allocated in the kernel's low identity-mapped EFI image. */
 static _Alignas(256) volatile uint8_t rxring[8192+16+2048];
 static _Alignas(256) uint8_t txbuf[4][1536];
+static int e_dma_quarantined;
+static NxDhcp *dhcp_owner;
 static uint16_t io,old_command;static uint32_t mmio;static uint8_t slot,txslot,active;static uint16_t rxoff;
 static inline void out8(uint16_t p,uint8_t v){__asm__ volatile("outb %0,%1"::"a"(v),"Nd"(p):"memory");}
 static inline void out16(uint16_t p,uint16_t v){__asm__ volatile("outw %0,%1"::"a"(v),"Nd"(p):"memory");}
@@ -238,6 +241,7 @@ static int rtl_stop(void){
 }
 static int rtl_init(NxNet*s){
     if(!tcg()){s->diagnostic=1;return 0;}
+    if(active||e_dma_quarantined){s->diagnostic=7;return 0;}
     uintptr_t r=(uintptr_t)rxring,t=(uintptr_t)txbuf;
     if(r>UINT32_MAX-(sizeof(rxring)-1)||t>UINT32_MAX-(sizeof(txbuf)-1)){s->diagnostic=2;return 0;}
     unsigned match=0;uint8_t selected=0;uint16_t base=0;
@@ -327,7 +331,9 @@ static int e_stop(void){
     /* Our fixture has overwritten the old device context; busmaster must
      * remain disabled regardless of reset outcome. */
     int ok=e_reset();cfg_command(slot,(uint16_t)(old_command&~4u));
-    int disabled=!(cfg_read(slot,4)&4u);active=0;return initially_disabled&&ok&&disabled;
+    int disabled=!(cfg_read(slot,4)&4u);active=0;
+    int clean=initially_disabled&&ok&&disabled;
+    if(!clean)e_dma_quarantined=1;return clean;
 }
 static int e_read_eeprom_mac(uint8_t mac[6]){
     /* Only the emulated 82540EM EERD read command; no EEPROM writes. */
@@ -341,12 +347,14 @@ static int e_read_eeprom_mac(uint8_t mac[6]){
     return mac_valid(mac);
 }
 static int fits_dma(const volatile void*p,size_t n){return (uintptr_t)p<=UINT32_MAX-(n-1u);}
-static int e_init(NxNet*s,uint8_t selected){
+static int e_init(NxNet*s,uint8_t selected,int generic,uint8_t *observed_mac){
+    if(active||e_dma_quarantined){s->diagnostic=7;return 0;}
     if(!fits_dma(e_rx,sizeof(e_rx))||!fits_dma(e_tx,sizeof(e_tx))||
        !fits_dma(e_rxbuf,sizeof(e_rxbuf))||!fits_dma(e_txbuf,sizeof(e_txbuf))){s->diagnostic=2;return 0;}
     NxNetInventory q={0};q.bus=0;q.slot=selected;q.function=0;q.device=0x100e;q.adapter=NX_NET_ADAPTER_E1000;
     uint32_t base=inventory_mmio(cfg_read_bdf,0,&q);if(!base||!nx_net_mmio_allow(base,0x20000u)){s->diagnostic=3;return 0;}
     slot=selected;mmio=base;old_command=(uint16_t)cfg_read(slot,4);
+    if(generic&&(old_command&4u)){s->diagnostic=4;return 0;}
     /* Observe MAC with decode already enabled whenever possible. A temporary
      * memory-decode-only change is allowed only if no prior DMA is active;
      * on generic-MAC refusal this restores the untouched, non-DMA state. */
@@ -355,7 +363,7 @@ static int e_init(NxNet*s,uint8_t selected){
         cfg_command(slot,(uint16_t)(old_command|2u));
         if(!(cfg_read(slot,4)&2u)){cfg_command(slot,old_command);s->diagnostic=5;return 0;}
     }
-    uint8_t mac[6];if((!e1000_mac(mmio,mac)&&!e_read_eeprom_mac(mac))||!eq(mac,guestmac,6)){
+    uint8_t mac[6];if((!e1000_mac(mmio,mac)&&!e_read_eeprom_mac(mac))||(!generic&&!eq(mac,guestmac,6))){
         if(!(old_command&2u))cfg_command(slot,old_command);s->diagnostic=4;return 0;
     }
     cfg_command(slot,(uint16_t)((old_command|2u)&~4u));active=2;
@@ -385,6 +393,7 @@ static int e_init(NxNet*s,uint8_t selected){
      * strip Ethernet CRC, broadcast accepted; no promiscuous/jumbo mode. */
     e1000_write(mmio,0x400u,0x0004010au);e1000_write(mmio,0x100u,0x04008002u);
     if(!(e1000_read(mmio,0x400u)&2u)||!(e1000_read(mmio,0x100u)&2u)){e_stop();s->diagnostic=5;return 0;}
+    if(observed_mac)copy(observed_mac,mac,6);
     return 1;
 }
 static int e_send(const uint8_t*p,uint32_t n){
@@ -407,6 +416,7 @@ static int init_nic(NxNet*s){
     /* Active DMA is deliberately limited to an explicitly configured QEMU
      * TCG fixture, on bus0 function0 with its fixed MAC and one supported NIC. */
     if(!tcg()){s->diagnostic=1;return 0;}
+    if(active||e_dma_quarantined){s->diagnostic=7;return 0;}
     unsigned matches=0;uint32_t chosen=0;uint8_t device=0;
     for(uint8_t d=0;d<32;d++){
         uint32_t id=cfg_read(d,0);
@@ -415,12 +425,13 @@ static int init_nic(NxNet*s){
         }
     }
     if(matches!=1u){s->diagnostic=3;return 0;}
-    return chosen==UINT32_C(0x100e8086)?e_init(s,device):rtl_init(s);
+    return chosen==UINT32_C(0x100e8086)?e_init(s,device,0,0):rtl_init(s);
 }
 static int stop_nic(void){return active==2u?e_stop():active==1u?rtl_stop():0;}
 static int send_frame(const uint8_t*p,uint32_t n){return active==2u?e_send(p,n):rtl_send(p,n);}
 static int receive_frame(uint8_t*out,uint32_t*len){return active==2u?e_receive(out,len):rtl_receive(out,len);}
 int nx_net_native_begin(NxNet*s,uint64_t n,uint64_t mask,uint64_t tick){
+    if(active||e_dma_quarantined)return 0;
     if(!nx_net_protocol_begin(s,n,mask,tick))return 0;
     if(!init_nic(s)){s->status=NX_NET_DEVICE;return 0;}return 1;
 }
@@ -451,6 +462,58 @@ uint32_t nx_net_native_step(NxNet*s,uint64_t tick){
         n=nx_net_request(s,frame,sizeof(frame));int r=send_frame(frame,n);if(r<0)return finish(s,NX_NET_DEVICE);if(r)s->tx++;
     }
     return s->status;
+}
+/* Only explicit TCG E1000 admission. A generic MAC is not by itself
+ * evidence of a trusted hypervisor, or permission to replace existing DMA. */
+static uint32_t dhcp_finish(NxDhcp*s){
+    if(dhcp_owner!=s)return nx_dhcp_fail(s,NX_DHCP_DEVICE);
+    int stopped=e_stop();dhcp_owner=0;s->dma_stopped=(uint32_t)stopped;
+    if(!stopped){s->diagnostic=7;return nx_dhcp_fail(s,NX_DHCP_DEVICE);}
+    return s->status;
+}
+int nx_dhcp_native_begin(NxDhcp*s,uint64_t tick){
+    if(!s||nx_dhcp_active(s))return 0;
+    uint32_t previous=s->xid;
+    nx_dhcp_fail(s,NX_DHCP_DEVICE);s->dma_stopped=0;s->diagnostic=0;s->tx=s->rx=s->ignored=0;
+    if(!tcg()){s->diagnostic=1;return 0;}
+    if(active||dhcp_owner||e_dma_quarantined){s->diagnostic=7;return 0;}
+    NxNetInventory q;
+    if(!nx_net_inventory_with(&q,cfg_read_bdf,0)||q.devices!=1u||
+       q.flags&NX_NET_SCAN_INCOMPLETE||!(q.flags&NX_NET_MMIO_BAR_VALID)||
+       q.adapter!=NX_NET_ADAPTER_E1000||q.vendor!=0x8086u||q.device!=0x100eu||
+       q.bus||q.function||q.subclass){s->diagnostic=3;return 0;}
+    NxNet setup={0};uint8_t mac[6];
+    if(!e_init(&setup,q.slot,1,mac)){s->diagnostic=setup.diagnostic;return 0;}
+    uint32_t lo,hi;__asm__ volatile("rdtsc":"=a"(lo),"=d"(hi));
+    uint32_t xid=lo^hi^(uint32_t)tick^(uint32_t)s->seq;
+    if(!xid||xid==previous)xid=previous==UINT32_MAX?1u:previous+1u;
+    if(!nx_dhcp_begin(s,mac,xid,tick)){
+        s->dma_stopped=(uint32_t)e_stop();s->diagnostic=7;
+        return 0;
+    }
+    dhcp_owner=s;return 1;
+}
+uint32_t nx_dhcp_native_step(NxDhcp*s,uint64_t tick){
+    if(!s)return NX_DHCP_DEVICE;
+    if(!nx_dhcp_active(s))return s->status;
+    if(dhcp_owner!=s||active!=2u){s->diagnostic=7;return nx_dhcp_fail(s,NX_DHCP_DEVICE);}
+    nx_dhcp_deadline(s,tick);
+    if(!nx_dhcp_active(s))return dhcp_finish(s);
+    uint8_t frame[NX_DHCP_MAX_FRAME];uint32_t n=nx_dhcp_frame(s,tick,frame,sizeof(frame));
+    if(n){int r=e_send(frame,n);if(r<0){s->diagnostic=6;nx_dhcp_fail(s,NX_DHCP_DEVICE);return dhcp_finish(s);}
+        if(r&&!nx_dhcp_sent(s,tick)){s->diagnostic=6;nx_dhcp_fail(s,NX_DHCP_DEVICE);return dhcp_finish(s);}}
+    for(unsigned i=0;i<4;i++){
+        int r=e_receive(frame,&n);
+        if(r<0){s->diagnostic=6;nx_dhcp_fail(s,NX_DHCP_DEVICE);return dhcp_finish(s);}
+        if(!r)break;
+        nx_dhcp_receive(s,frame,n,tick);
+        if(!nx_dhcp_active(s))return dhcp_finish(s);
+    }
+    return s->status;
+}
+void nx_dhcp_native_cancel(NxDhcp*s){
+    if(!s)return;nx_dhcp_fail(s,NX_DHCP_CANCELED);
+    if(dhcp_owner==s)(void)dhcp_finish(s);
 }
 #else
 int nx_net_inventory(NxNetInventory*out){if(!out)return 0;zero((uint8_t*)out,sizeof(*out));out->version=1;return 1;}
