@@ -39,6 +39,7 @@ static void shell_minimize(unsigned app){if(shell_drag_app==app)shell_drag_type=
 static void shell_close(unsigned app){if(shell_drag_app==app)shell_drag_type=0;if(app==4&&state.edit_mode){reply("Save or cancel the unsaved file before closing.");shell_event("CLOSE_REFUSED",app);return;}state.windows[app].opened=0;state.windows[app].minimized=0;state.windows[app].maximized=0;if(app==4){state.command_mode=0;state.edit_mode=0;state.edit_cursor=0;state.term_input[0]=0;}shell_next();shell_event("CLOSED",app);}
 static void shell_maximize(unsigned app){if(shell_drag_app==app)shell_drag_type=0;NxWindow*w=&state.windows[app];if(w->maximized){w->x=w->restore_x;w->y=w->restore_y;w->w=w->restore_w;w->h=w->restore_h;w->maximized=0;shell_event("RESTORED",app);}else{w->restore_x=w->x;w->restore_y=w->y;w->restore_w=w->w;w->restore_h=w->h;w->x=8;w->y=54;w->w=1904;w->h=928;w->maximized=1;shell_event("MAXIMIZED",app);}}
 static void shell_toggle_launcher(void){state.shell_launcher=!state.shell_launcher;serial(state.shell_launcher?"NX02:SHELL_LAUNCHER_OPEN\r\n":"NX02:SHELL_LAUNCHER_CLOSED\r\n");dirty=1;}
+static void workspace_command(unsigned sc);
 static void keyboard(unsigned sc){
     if(sc==0x57){shell_drag_type=0;state.shell_enabled=!state.shell_enabled;state.shell_launcher=0;state.overlay=0;if(state.shell_enabled&&state.shell_focus)state.view=state.shell_focus-1;serial(state.shell_enabled?"NX02:SHELL_DESKTOP\r\n":"NX02:SHELL_FULLSCREEN\r\n");dirty=1;return;}
     if(state.shell_enabled&&sc==0x44){shell_toggle_launcher();return;}
@@ -47,6 +48,10 @@ static void keyboard(unsigned sc){
     if(task_keyboard(sc))return;
     if((!state.shell_enabled||state.shell_focus==5||sc==0x2a||sc==0x36||sc==0xaa||sc==0xb6)&&service_keyboard(sc))return;
     if(state.view==6&&(!state.shell_enabled||state.shell_focus==7)){if(sc==0x1c){science_action(NX_SCI_RUN);return;}if(sc==0x1a||sc==0x1b){science_action(1+(state.scientific_selection+(sc==0x1a?5:1))%6);return;}if(sc==0x3b){science_action(NX_SCI_HELP);return;}if(sc==1){science_action(NX_SCI_BACK);return;}}
+    workspace_command(sc);
+}
+/* Pointer commands bypass text input, including a focused terminal. */
+static void workspace_command(unsigned sc){
     if(sc>=2&&sc<=8){if(state.shell_enabled)shell_raise(sc-2);else{state.view=sc-2;state.overlay=0;}serial("NX02:VIEW:");serial_num(state.view);serial("\r\n");}
     else if(sc==0x1e||sc==0x30||sc==0x2e){state.selected_job=sc==0x1e?0:sc==0x30?1:2;if(state.shell_enabled)shell_raise(1);state.view=1;state.overlay=0;serial("NX02:JOB_VIEW:");serial_num(state.selected_job);serial("\r\n");}
     else if(state.shell_enabled&&sc==0x0f){unsigned start=state.shell_focus?state.shell_focus-1:NX_DESKTOP_APPS-1;for(unsigned i=1;i<=NX_DESKTOP_APPS;i++){unsigned n=(start+i)%NX_DESKTOP_APPS;if(state.windows[n].opened){shell_raise(n);break;}}}
@@ -54,14 +59,14 @@ static void keyboard(unsigned sc){
     dirty=1;
 }
 static void workspace_click(unsigned x,unsigned y){
-    if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)keyboard(1);return;}
-    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+NX_DESKTOP_APPS*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<NX_DESKTOP_APPS&&(y-NAV_Y)%NAV_STEP<55)keyboard(i+2);}
+    if(state.overlay){if(x>=1456&&x<=1513&&y>=255&&y<=303)workspace_command(1);return;}
+    if(x>=14&&x<266&&y>=NAV_Y&&y<NAV_Y+NX_DESKTOP_APPS*NAV_STEP){unsigned i=(y-NAV_Y)/NAV_STEP;if(i<NX_DESKTOP_APPS&&(y-NAV_Y)%NAV_STEP<55)workspace_command(i+2);}
+    else if(y>=88&&y<=136&&x>=1578&&x<1720)workspace_command(0x19);else if(y>=88&&y<=136&&x>=1734&&x<1880)workspace_command(0x13);
+    else if(y>=1025&&y<=1073&&x>=1400&&x<=1545)workspace_command(0x1f);else if(y>=1025&&y<=1073&&x>=1558&&x<=1703)workspace_command(0x26);else if(y>=1025&&y<=1073&&x>=1716&&x<=1880)workspace_command(0x14);
     else if(state.view==6){unsigned action=scientific_workspace_action(&state,x,y);if(action)science_action(action);}
     else if(state.view==2){unsigned action=tasks_workspace_action(&state,x,y);if(action)task_action(action);}
     else if(state.view==5){unsigned action=files_workspace_action(&state,x,y);if(action)explorer_action(action);}
-    else if(state.view==1&&y>=190&&y<242&&x>=MAIN&&x<MAIN+930){unsigned i=(x-MAIN)/310;if(i<3&&(x-MAIN)%310<294)keyboard(i==0?0x1e:i==1?0x30:0x2e);}
-    else if(y>=88&&y<=136&&x>=1578&&x<1720)keyboard(0x19);else if(y>=88&&y<=136&&x>=1734&&x<1880)keyboard(0x13);
-    else if(y>=1025&&y<=1073&&x>=1400&&x<=1545)keyboard(0x1f);else if(y>=1025&&y<=1073&&x>=1558&&x<=1703)keyboard(0x26);else if(y>=1025&&y<=1073&&x>=1716&&x<=1880)keyboard(0x14);
+    else if(state.view==1&&y>=190&&y<242&&x>=MAIN&&x<MAIN+930){unsigned i=(x-MAIN)/310;if(i<3&&(x-MAIN)%310<294)workspace_command(i==0?0x1e:i==1?0x30:0x2e);}
 }
 static int clampi(int v,int lo,int hi){return v<lo?lo:v>hi?hi:v;}
 static void welcome_dispatch(unsigned);
