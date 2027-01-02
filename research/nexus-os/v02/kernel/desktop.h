@@ -23,6 +23,9 @@
 #define NX_FILE_CHUNK_NEXT 312u
 #define NX_FILE_CHUNK_HOME 313u
 #define NX_FILE_SUBMIT 314u
+#define NX_FILE_NEW 315u
+#define NX_FILE_COPY 316u
+#define NX_FILE_RENAME 317u
 #define NX_TASK_SLOT 400u
 #define NX_TASK_PAUSE 410u
 #define NX_TASK_CANCEL 411u

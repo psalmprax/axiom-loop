@@ -1,6 +1,6 @@
 /* Native bounded explorer. Data originates in guest filesystem services.
  * Filter, paging, hit tests and drawing use one exact list projection. */
-typedef struct {SciRect bounds,up,refresh,search,clear,volume,list,preview,row[NX_FILE_ROWS],prev,next,open,edit,run,submit,chunk_prev,chunk_next,chunk_home;int compact;} FilesLayout;
+typedef struct {SciRect bounds,up,refresh,search,clear,new_file,copy_file,rename_file,volume,list,preview,row[NX_FILE_ROWS],prev,next,open,edit,run,submit,chunk_prev,chunk_next,chunk_home;int compact;} FilesLayout;
 static void files_copy(char*out,unsigned cap,const char*in){unsigned n=0;if(!cap)return;for(;n+1<cap&&in[n];n++)out[n]=in[n];out[n]=0;}
 static int files_ready(const DesktopState*d){return d->file_volume==2?d->fs3_ready:d->file_volume==1?d->fs2_ready:d->file_volume==0?d->fs_ready:0;}
 static unsigned files_count(const DesktopState*d){return files_ready(d)?(d->file_count>NX_EXPLORER_MAX?NX_EXPLORER_MAX:d->file_count):0;}
@@ -22,7 +22,12 @@ static FilesLayout files_layout(SciRect b){
     int pad=l.compact?14:22, x=b.x+pad,w=b.w-2*pad, ty=b.y+57;
     l.volume=(SciRect){x+w-175,b.y+5,175,38};
     l.up=(SciRect){x,ty,76,44};l.refresh=(SciRect){x+86,ty,96,44};
-    l.search=(SciRect){x+192,ty,w-192-68-8,44};l.clear=(SciRect){x+w-68,ty,68,44};
+    int r=x+w;int aw=l.compact?70:98,ag=8;
+    l.clear=(SciRect){r-68,ty,68,44};
+    l.rename_file=(SciRect){r-68-ag-aw,ty,aw,44};
+    l.copy_file=(SciRect){l.rename_file.x-ag-aw,ty,aw,44};
+    l.new_file=(SciRect){l.copy_file.x-ag-aw,ty,aw,44};
+    l.search=(SciRect){x+192,ty,l.new_file.x-ag-(x+192),44};
     int top=b.y+121,bottom=b.y+b.h-63,lh=bottom-top,left=(w*55)/100;
     l.list=(SciRect){x,top,left,lh};l.preview=(SciRect){x+left+12,top,w-left-12,lh};
     int px=l.preview.x+16,py=l.preview.y+25,pw=l.preview.w-32;
@@ -41,12 +46,15 @@ static unsigned files_action_rect(const DesktopState*d,SciRect bounds,unsigned x
     if(!files_ready(d))return 0;
     if(sci_inside(l.up,(int)x,(int)y)&&!files_root(d))return NX_FILE_UP;
     if(sci_inside(l.search,(int)x,(int)y))return NX_FILE_SEARCH;
+    if(!d->file_volume&&sci_inside(l.new_file,(int)x,(int)y))return NX_FILE_NEW;
     if(sci_inside(l.clear,(int)x,(int)y)&&d->file_query[0])return NX_FILE_CLEAR;
     if(sci_inside(l.prev,(int)x,(int)y)&&p)return NX_FILE_PREV;
     if(sci_inside(l.next,(int)x,(int)y)&&start+files_page_size()<n)return NX_FILE_NEXT;
     for(unsigned i=0;i<NX_FILE_ROWS&&start+i<n;i++)if(sci_inside(l.row[i],(int)x,(int)y))return NX_FILE_ROW+ids[start+i];
     if(files_selected_visible(d,ids,n)){
         unsigned sel=d->file_selected;
+        if(!d->file_volume&&!d->file_kind[sel]&&sci_inside(l.copy_file,(int)x,(int)y))return NX_FILE_COPY;
+        if(!d->file_volume&&!d->file_kind[sel]&&sci_inside(l.rename_file,(int)x,(int)y))return NX_FILE_RENAME;
         if(d->file_kind[sel]==1&&sci_inside(l.open,(int)x,(int)y))return NX_FILE_OPEN;
         if(d->file_kind[sel]==0&&files_small_action(d)&&sci_inside(l.edit,(int)x,(int)y))return NX_FILE_EDIT;
         if(d->file_kind[sel]==0&&files_small_action(d)&&sci_inside(l.run,(int)x,(int)y))return NX_FILE_RUN;
@@ -72,6 +80,7 @@ static void files_draw(const DesktopState*d,SciRect bounds){
     files_button(l.volume,d->file_volume==2?"Volume: Stream":d->file_volume==1?"Volume: Hierarchical":"Volume: Legacy",1,0);
     if(d->file_usage_valid&&files_ready(d)){char u[112];unsigned t=0;t=files_append(u,sizeof u,t,number(d->file_used_entries,num));t=files_append(u,sizeof u,t," / ");t=files_append(u,sizeof u,t,number(d->file_max_entries,num));t=files_append(u,sizeof u,t," entries  |  ");t=files_append(u,sizeof u,t,number(d->file_used_bytes,num));t=files_append(u,sizeof u,t," bytes  |  file cap ");t=files_append(u,sizeof u,t,number(d->file_max_file_bytes,num));if(d->file_staging_active)files_append(u,sizeof u,t,"  |  staging");sci_fit(x+94,bounds.y+47,w-284,6,u,DIM);}
     files_button(l.up,"Up",files_ready(d)&&!files_root(d),0);files_button(l.refresh,"Refresh",1,0);files_button(l.clear,"Clear",files_ready(d)&&d->file_query[0],0);
+    files_button(l.new_file,"New",files_ready(d)&&!d->file_volume,0);files_button(l.copy_file,"Copy",regular&&!d->file_volume,0);files_button(l.rename_file,"Rename",regular&&!d->file_volume,0);
     rounded(l.search.x,l.search.y,l.search.w,l.search.h,9,d->file_search_mode?MINT:LINE);rounded(l.search.x+1,l.search.y+1,l.search.w-2,l.search.h-2,8,INSET);
     dot(l.search.x+18,l.search.y+18,7,DIM);dot(l.search.x+18,l.search.y+18,5,INSET);thick(l.search.x+23,l.search.y+23,l.search.x+29,l.search.y+29,DIM);
     char query[NX_FILE_PATH];for(unsigned i=0;i<NX_FILE_PATH;i++){query[i]=d->file_query[i];if(!query[i])break;}query[NX_FILE_PATH-1]=0;

@@ -47,7 +47,15 @@ int nx_qec_exact_span(uint32_t a,uint32_t b,const QecLocation*c,uint32_t d,const
  * fail-closed mocks retain the original editor-plan mutation oracle. */
 int nxfs_user_create_data(const uint8_t*p,uint32_t n,const uint8_t*d,uint32_t z){(void)d;(void)z;if(n==11&&!memcmp(p,"/.nexus-opt",11))return -13;return nxfs_create(p,n);}
 int nxfs_user_copy(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m){(void)p;(void)n;(void)q;(void)m;return -1;}
-int nxfs_user_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){(void)p;(void)n;(void)b;(void)c;return -1;}
+static unsigned stat_enabled,stat_generation=1,stat_hash=42;
+int nxfs_user_stat(const uint8_t*p,uint32_t n,uint8_t*b,uint32_t c){
+ if(!stat_enabled||n!=5||memcmp(p,"/edit",5)||c<56)return -1;
+ memset(b,0,56);b[0]=1;b[4]=4;b[8]=(uint8_t)stat_generation;memset(b+24,stat_hash,32);return 56;
+}
+int nxfs_user_copy_if(const uint8_t*p,uint32_t n,const uint8_t*q,uint32_t m,uint64_t gen,const uint8_t*sha,uint32_t len){
+ if(!stat_enabled||n!=5||memcmp(p,"/edit",5)||gen!=stat_generation||len!=32||sha[0]!=stat_hash)return -12;
+ ++mutation_calls;snprintf(last,sizeof last,"%.*s=>%.*s",(int)n,p,(int)m,q);return mutation_rc;
+}
 int nxfs_user_export(uint8_t*b,uint32_t c){(void)b;(void)c;return -1;}
 int nx_eval_parameterized(const uint8_t*p,uint32_t n,const int64_t*a,uint32_t c,NxParameterized*r){(void)p;(void)n;(void)a;(void)c;(void)r;return 1;}
 int nx_geo_guest(const uint8_t*p,uint32_t n,NxGeoGuest*r){(void)p;(void)n;(void)r;return 1;}
@@ -88,6 +96,24 @@ int nx_qecmodel_eval(const uint8_t*a,uint32_t b,void*c,uint32_t d,NxQecModelRece
 
 #include <assert.h>
 static void line(const char*s){strcopy(state.term_input,s,sizeof state.term_input);input_len=strn(s);execute_command();}
+static void files_seed(void){state.fs_ready=1;state.file_volume=0;state.view=5;state.file_count=1;state.file_selected=0;state.file_kind[0]=0;strcpy(state.file_names[0],"/edit");}
+static void file_dialog_input(const char*p){assert(file_op_mode&&state.view==4&&state.edit_mode);strcopy(state.term_input,p,sizeof state.term_input);input_len=strn(p);state.edit_cursor=input_len;service_keyboard(0x1c);assert(!file_op_mode&&!state.edit_mode&&state.view==5);}
+static void file_dialog_tests(void){
+ unsigned before=mutation_calls;const char*invalid[]={"/","/..","/.","/.nexus-opt","/bad/path","notabsolute","/with space","/bad?","/012345678901234567890123456789012"};
+ for(unsigned i=0;i<sizeof invalid/sizeof invalid[0];i++){files_seed();explorer_action(NX_FILE_NEW);file_dialog_input(invalid[i]);assert(mutation_calls==before);}
+ files_seed();explorer_action(NX_FILE_NEW);service_keyboard(1);assert(!file_op_mode&&state.view==5&&mutation_calls==before);
+ files_seed();explorer_action(NX_FILE_NEW);file_dialog_input("/fresh.txt");assert(mutation_calls==++before&&!strcmp(last,"/fresh.txt"));
+ files_seed();state.file_volume=1;assert(file_op_start(NX_FILE_NEW));assert(!file_op_mode&&mutation_calls==before);
+ files_seed();stat_enabled=1;explorer_action(NX_FILE_COPY);file_dialog_input("/v2.txt");assert(mutation_calls==++before&&!strcmp(last,"/edit=>/v2.txt"));
+ files_seed();explorer_action(NX_FILE_COPY);stat_generation++;file_dialog_input("/stale.txt");assert(mutation_calls==before);
+ files_seed();explorer_action(NX_FILE_RENAME);stat_hash++;file_dialog_input("/stale.txt");assert(mutation_calls==before);
+ files_seed();explorer_action(NX_FILE_RENAME);file_dialog_input("/edit");assert(mutation_calls==before);
+ files_seed();explorer_action(NX_FILE_RENAME);file_dialog_input("/new-name.txt");assert(mutation_calls==++before&&!strcmp(last,"/edit->/new-name.txt"));
+ files_seed();explorer_action(NX_FILE_COPY);mutation_rc=-6;file_dialog_input("/existing.txt");assert(mutation_calls==++before&&strstr(state.file_status,"already exists"));mutation_rc=1;
+ files_seed();state.command_mode=1;explorer_action(NX_FILE_COPY);assert(!file_op_mode&&mutation_calls==before);state.command_mode=0;
+ files_seed();explorer_action(NX_FILE_NEW);input_overflow=1;file_dialog_input("/truncated.txt");assert(mutation_calls==before);
+ puts("Native File Explorer dialog controls: valid create, version copy, rename, collision, stale generation and SHA, busy editor, cancel, reserved/invalid path, unsupported volume and overflow PASS");
+}
 int main(void){
 state.fs_ready=1;state.view=4;state.file_count=1;state.file_selected=0;strcpy(state.file_names[0],"/edit");payload_len=960;memset(payload,'x',sizeof payload);editor_open_selected();assert(input_len==960&&state.edit_cursor==960&&state.edit_mode);service_keyboard(0x1e);assert(input_len==960&&state.term_input[960]==0);
 service_keyboard(0xe0);service_keyboard(0x47);service_keyboard(0xe0);service_keyboard(0x53);assert(input_len==959&&state.edit_cursor==0);service_keyboard(0x1e);assert(input_len==960&&state.term_input[0]=='a'&&state.term_input[960]==0);service_keyboard(0x1c);assert(!state.edit_mode&&mutation_calls==1&&written[0]=='a'&&strlen(written)==960);
@@ -98,5 +124,5 @@ puts("actual parser: full-cap insert/delete/safe save, cancel/nonprintable refus
 state.file_count=1;state.file_selected=0;strcpy(state.file_names[0],"/edit");payload[0]='x';state.fs_ready=1;editor_open_selected();assert(state.edit_mode);mutation_rc=-4;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready);
 unsigned before=mutation_calls;mount_rc=-3;service_keyboard(0x1c);assert(state.edit_mode&&input_len==4&&state.term_input[0]=='x'&&!state.fs_ready&&mutation_calls==before);
 mount_rc=1;mutation_rc=1;service_keyboard(0x1c);assert(!state.edit_mode&&input_len==0&&state.fs_ready&&mutation_calls==before+1&&written[0]=='x'&&mount_calls==2);
-puts("storage write error preserved draft; corrupt remount refused without mutation; remount then retry saved exact draft PASS");return 0;
+puts("storage write error preserved draft; corrupt remount refused without mutation; remount then retry saved exact draft PASS");file_dialog_tests();return 0;
 }

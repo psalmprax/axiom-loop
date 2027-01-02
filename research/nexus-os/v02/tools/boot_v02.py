@@ -263,13 +263,36 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');vm.key('end');time.sleep(.2);vm.key('z');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:12:{fnv(NOTE+b"z")}')
             after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,390,'NX02:FILE_SELECTED:1');file_window_click(1560,550,'NX02:EDITOR_OPEN');time.sleep(.4);shell_pages.append(shell_ppm(vm.shot('desktop-shell-editor'),'shell-editor'));vm.key('end');time.sleep(.2);vm.key('backspace');time.sleep(.15);after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after);vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
             after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after);file_window_click(500,457,'NX02:FILE_SELECTED:2');seen=file_window_click(1750,550,app_counts);assert app_marker in seen and 'NX02:OPT_REUSED:2' in seen;time.sleep(.5);shell_pages.append(shell_ppm(vm.shot('desktop-shell-files-terminal'),'shell-files-terminal'))
+            # R20 Files dialogs exercise actual native mouse and keyboard paths,
+            # exact durable data, version copy and no-overwrite rename refusal.
+            after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after)
+            shell_click(1183,208,'NX20:FILE_DIALOG_OPEN:315');after=len(vm.text());vm.key('ret');vm.wait('NX20:FILE_DIALOG_DONE:315:/new.txt',after=after)
+            after=len(vm.text());vm.key('ret');vm.wait('NX02:EDITOR_OPEN',after=after)
+            for c in 'alpha':vm.key(c);time.sleep(.12)
+            after=len(vm.text());vm.key('ret');vm.wait('NX02:FILE_OK:EDIT',after=after)
+            after=len(vm.text());vm.key('6');vm.wait('NX02:SHELL_OPEN:5',after=after)
+            shell_click(1289,208,'NX20:FILE_DIALOG_OPEN:316');after=len(vm.text());vm.key('ret');vm.wait('NX20:FILE_DIALOG_DONE:316:/copy.txt',after=after)
+            shell_click(1395,208,'NX20:FILE_DIALOG_OPEN:317')
+            def change_dialog(old,new):
+                vm.key('end');time.sleep(.15)
+                for _ in old:vm.key('backspace');time.sleep(.12)
+                for c in new:vm.key({'/':'slash','.':'dot','-':'minus'}.get(c,c));time.sleep(.12)
+            change_dialog('/renamed.txt','/gui-version.txt');after=len(vm.text());vm.key('ret');vm.wait('NX20:FILE_DIALOG_DONE:317:/gui-version.txt',after=after)
+            shell_click(1395,208,'NX20:FILE_DIALOG_OPEN:317');change_dialog('/renamed.txt','/new.txt')
+            after=len(vm.text());vm.key('ret');vm.wait('NX20:FILE_DIALOG_REFUSED:317',after=after)
+            shell_click(1183,208,'NX20:FILE_DIALOG_OPEN:315');after=len(vm.text());vm.key('esc');vm.wait('NX20:FILE_DIALOG_CANCEL:315',after=after)
+            shell_pages.append(shell_ppm(vm.shot('desktop-r20-files-version'),'r20-files-version'))
+            after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
+            vm.terminal('read /new.txt',f'NX02:FILE_READ:5:{fnv(b"alpha")}');vm.terminal('read /gui-version.txt',f'NX02:FILE_READ:5:{fnv(b"alpha")}')
+            vm.terminal('read /copy.txt','NX02:FILE_REFUSED:READ')
+
 
         finally:vm.close()
         # Corrupt the latest slot and prove that the older CRC-valid checkpoint recovers.
         data=bytearray(state.read_bytes());assert struct.unpack_from('<Q',data,512+16)[0]==1 and struct.unpack_from('<Q',data,1024+16)[0]==2
         for offset in (512,1024):
             rec=bytearray(data[offset:offset+512]);crc=struct.unpack_from('<I',rec,84)[0];struct.pack_into('<I',rec,84,0);assert zlib.crc32(rec)&0xffffffff==crc
-        seq1,files1=disk_files(data);assert set(files1)=={'/.nexus-opt','/invalid.nq','/note.txt','/sample.nq'} and files1['/note.txt']==NOTE and files1['/sample.nq']==EXAMPLE and files1['/invalid.nq']==b'not-a-circuit';check_opt(files1['/.nexus-opt'],app_hash)
+        seq1,files1=disk_files(data);assert set(files1)=={'/.nexus-opt','/invalid.nq','/note.txt','/sample.nq','/new.txt','/gui-version.txt'} and files1['/new.txt']==files1['/gui-version.txt']==b'alpha' and files1['/note.txt']==NOTE and files1['/sample.nq']==EXAMPLE and files1['/invalid.nq']==b'not-a-circuit';check_opt(files1['/.nexus-opt'],app_hash)
         assert data[:512]==virgin[:512] and data[37*512:167*512]==virgin[37*512:167*512] and data[201*512:]==virgin[201*512:]
         data[1024+120]^=1;state.write_bytes(data)
         vm=VM(root,disk,state,firmware,vars_template,'boot2',out)
@@ -278,7 +301,10 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
             after=len(vm.text());vm.key('f11');vm.wait('NX02:SHELL_FULLSCREEN',after=after);time.sleep(.4);pages.append(ppm(vm.shot('desktop-recovered'),'recovered'))
             after=len(vm.text());vm.key('5');vm.wait('NX02:VIEW:4',after=after)
             vm.terminal('read /note.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}')
-            vm.terminal('ls','NX02:FILE_LIST:3')
+            vm.terminal('ls','NX02:FILE_LIST:5')
+            vm.terminal('read /new.txt',f'NX02:FILE_READ:5:{fnv(b"alpha")}')
+            vm.terminal('read /gui-version.txt',f'NX02:FILE_READ:5:{fnv(b"alpha")}')
+            vm.terminal('delete /new.txt','NX02:FILE_OK:DELETE');vm.terminal('delete /gui-version.txt','NX02:FILE_OK:DELETE')
             after=len(vm.text());text=vm.terminal('run /sample.nq',app_counts);assert app_marker in text[after:] and 'NX02:OPT_REUSED:2' in text[after:] and 'NX02:OPT_PROMOTED' not in text[after:]
             vm.terminal('rename /note.txt /renamed.txt','NX02:FILE_OK:RENAME')
             vm.terminal('read /renamed.txt',f'NX02:FILE_READ:{len(NOTE)}:{fnv(NOTE)}');vm.terminal('read /note.txt','NX02:FILE_REFUSED:READ')
@@ -301,7 +327,7 @@ def run(disk,state_path,reference_path,out,firmware,vars_template):
         assert len({s['sha256'] for s in shell_pages})==len(shell_pages)
         final=state.read_bytes();seq3,files3=disk_files(final);assert seq3==seq2 and files3==files2 and final[:512]==virgin[:512] and final[37*512:167*512]==virgin[37*512:167*512] and final[201*512:]==virgin[201*512:]
         (out/'native-filesystem-disk-oracle.json').write_text(json.dumps({'initial_user_files':sorted(k for k in files1 if k!='/.nexus-opt'),'final_user_files':['/sample.nq'],'bank_generations':[seq1,seq2,seq3],'exact_persistent_content':True,'reserved_optimizer_receipt_unchanged':True,'outside_fs_journal_regions_unchanged':True,'file_program_full_counts':counts,'file_program_hash':app_hash,'classical_matrix_exact':[5,11,11,25],'classical_shape':[2,2],'original_gates':7,'selected_gates':3,'comparison_runs':2,'cache_reuses':5,'no_duplicate_comparison':True,'qec_terminal':{'risk_numerator':122956,'risk_denominator':268435456,'span_candidate_visits':1021,'dense_default_visits':2432}},indent=2)+'\n')
-        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_structured_exact_symbolic_event':True,'native_scientific_studio':True,'native_matrix_geometry_exact':True,'native_parameterized_nql':True,'native_readonly_hardware_inventory':{'vendor':vendor,'flags':int(flags),'buses':int(buses),'devices':int(devices),'retained':int(retained)},'native_atomic_copy_stat_snapshot':True,'native_declared_target_admission':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'windowed_editor_and_run':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
+        receipt={'status':'passed','emulator':'QEMU TCG pc/OVMF','actual_vmware':False,'native_scope':'bounded file-loaded NEXUS-Q and ring3 dense/sparse pilot, flat Rust filesystem, not complete V4 or general OS','native_rust_sparse_probe':True,'native_rust_kernel_policy':True,'native_rust_qec_terminal':True,'native_persistent_file_service':True,'native_desktop_shell':True,'shell_mouse_window_actions':True,'shell_drag_resize':True,'shell_launcher_and_dock':True,'shell_page_captures':shell_pages,'native_classical_exact_matrix':True,'native_structured_exact_symbolic_event':True,'native_scientific_studio':True,'native_matrix_geometry_exact':True,'native_parameterized_nql':True,'native_readonly_hardware_inventory':{'vendor':vendor,'flags':int(flags),'buses':int(buses),'devices':int(devices),'retained':int(retained)},'native_atomic_copy_stat_snapshot':True,'gui_file_create_edit_version_rename':True,'gui_file_collision_and_cancel_refusal':True,'gui_file_cold_raw_disk_readback':True,'native_declared_target_admission':True,'native_objective_plan_host_required':True,'native_field_plan_host_required':True,'native_text_editor_save_and_revert':True,'windowed_editor_and_run':True,'native_file_manager_run':True,'file_loaded_ring3_program':True,'optimization_exact_cold_resume':True,'graphics':graphics,'actual_page_captures':pages,'full_distribution_match':True,'semantic_mouse_navigation':True,'pause_resume':True,'kernel_markers':list(MARKERS),'native_jobs':result,'keyboard_navigation':True,'mouse_click':True,'console_open_close':True,'checkpoint_save':True,'checkpoint_corruption_fallback_and_cold_restart':True,'checkpoint_crc_valid_semantic_tamper_rejected':True,'kernel_fault_probes':2,'physical_gpu':False,'physical_qpu':False,'native_cpython':False}
         (out/'native-acceptance.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('disk',type=Path);p.add_argument('state',type=Path);p.add_argument('reference',type=Path);p.add_argument('out',type=Path);p.add_argument('--firmware',type=Path,default=Path('/usr/share/OVMF/OVMF_CODE_4M.fd'));p.add_argument('--vars',type=Path,default=Path('/usr/share/OVMF/OVMF_VARS_4M.fd'));a=p.parse_args();run(a.disk,a.state,a.reference,a.out,a.firmware,a.vars)
