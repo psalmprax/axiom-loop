@@ -41,6 +41,13 @@ static void shell_maximize(unsigned app){if(shell_drag_app==app)shell_drag_type=
 static void shell_toggle_launcher(void){state.shell_launcher=!state.shell_launcher;serial(state.shell_launcher?"NX02:SHELL_LAUNCHER_OPEN\r\n":"NX02:SHELL_LAUNCHER_CLOSED\r\n");dirty=1;}
 static void workspace_command(unsigned sc);
 static void keyboard(unsigned sc){
+    if(sc==0x58){
+        shell_drag_type=0;
+        nx_fill_screen=!nx_fill_screen;
+        serial(nx_fill_screen?"NX21:DISPLAY_FILL\r\n":"NX21:DISPLAY_FIT\r\n");
+        dirty=1;
+        return;
+    }
     if(sc==0x57){shell_drag_type=0;state.shell_enabled=!state.shell_enabled;state.shell_launcher=0;state.overlay=0;if(state.shell_enabled&&state.shell_focus)state.view=state.shell_focus-1;serial(state.shell_enabled?"NX02:SHELL_DESKTOP\r\n":"NX02:SHELL_FULLSCREEN\r\n");dirty=1;return;}
     if(state.shell_enabled&&sc==0x44){shell_toggle_launcher();return;}
     if(state.shell_enabled&&state.shell_launcher){if(sc==1){shell_toggle_launcher();return;}if(sc>=2&&sc<=8){shell_raise(sc-2);return;}return;}
