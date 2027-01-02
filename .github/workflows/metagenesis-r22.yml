@@ -1,0 +1,31 @@
+name: Metagenesis R22 inverse-polar geometry and native Pareto
+on:
+  pull_request:
+    paths:
+      - 'research/flux/r22/**'
+      - '.github/workflows/metagenesis-r22.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [native, portfolio, lift, proofloop, mixed, exterior, geometry, asymmetric]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: matrix.track == 'lift' || matrix.track == 'mixed'
+        run: python -m pip install numpy==2.3.5
+      - run: python research/flux/r22/prepare.py /tmp/r22-verified
+      - run: python /tmp/r22-verified/R22/replay.py ${{ matrix.track }}
