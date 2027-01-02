@@ -67,7 +67,20 @@ def compile_cnot(n, gates, trials=16):
     target = matrix(n, gates)
     if n <= 4:
         return shortest(n)[target]
-    best = gates
+    # Equal CNOTs cancel through any intervening commuting gates.
+    stack = []
+    for a, b in gates:
+        for j in range(len(stack)-1, -1, -1):
+            c, d = stack[j]
+            if a == c and b == d:
+                stack.pop(j)
+                break
+            if a == d or b == c:
+                stack.append((a, b))
+                break
+        else:
+            stack.append((a, b))
+    best = tuple(stack)
     rng = Random(23)
     for dual in (False, True):
         base = (tuple(sum(((r >> j) & 1) << i for i, r in enumerate(target))
@@ -122,6 +135,7 @@ def benchmark(n, cases, sparse=False):
         ref = [tuple(q.find_bit(x).index for x in op.qubits) for op in q.data]
         if verify(n, ours) != verify(n, source) or verify(n, ref) != verify(n, source):
             raise ArithmeticError((n, seed))
+        ref = min((source, ref), key=len)
         for i, sequence in enumerate((source, ours, ref)):
             total[i] += len(sequence)
         wins += len(ours) < len(ref)
