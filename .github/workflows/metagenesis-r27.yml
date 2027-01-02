@@ -1,0 +1,60 @@
+name: Metagenesis R27 exact verification
+on:
+  push:
+    paths:
+      - 'research/flux/r27/**'
+      - '.github/workflows/metagenesis-r27.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: R27 ${{ matrix.track }} ${{ matrix.args }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - track: native
+          - track: native-rank
+          - track: portfolio
+          - track: kernel2
+          - track: asymmetric-growth
+          - track: asymmetric-three
+          - track: asymmetric-open
+          - track: mixed-coordinate
+          - track: mixed-native
+          - track: mixed-gf128
+          - track: gf32-native
+          - track: proofloop-controls
+          - track: proofloop-campaign
+          - track: geometry-middle
+          - track: geometry-broad
+          - track: geometry-symmetry
+          - track: geometry-class
+            args: smoke A B C
+          - track: geometry-class
+            args: D E F
+          - track: exterior-audit
+          - track: exterior-0
+          - track: exterior-3
+          - track: exterior-5
+          - track: exterior-7
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          python -m pip install numpy==2.3.5
+          if [ "${{ matrix.track }}" = native ]; then python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0; fi
+      - name: Reconstruct immutable experiment
+        run: python research/flux/r27/prepare.py "${{ runner.temp }}/r27"
+      - name: Independent scoped replay
+        working-directory: ${{ runner.temp }}/r27
+        run: python R27/replay.py ${{ matrix.track }} ${{ matrix.args }}
