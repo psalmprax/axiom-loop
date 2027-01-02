@@ -1,0 +1,37 @@
+{
+  "model_count": 1054,
+  "signature_bound": 8,
+  "summary": {
+    "in_family": {
+      "cases": 64,
+      "statuses": {
+        "CONDITIONAL_FAMILY": 64
+      },
+      "mean_reads": 19.078125,
+      "mean_discovery_reads": 10.15625,
+      "conditional_wrong": 0,
+      "conditional_correct": 64
+    },
+    "delayed_outside": {
+      "cases": 64,
+      "statuses": {
+        "CONDITIONAL_FAMILY": 64
+      },
+      "mean_reads": 19.0,
+      "mean_discovery_reads": 10.0,
+      "conditional_wrong": 64,
+      "conditional_correct": 0
+    },
+    "random_outside": {
+      "cases": 64,
+      "statuses": {
+        "REFUTE_FAMILY": 50,
+        "CONDITIONAL_FAMILY": 14
+      },
+      "mean_reads": 14.75,
+      "mean_discovery_reads": 10.09375,
+      "conditional_wrong": 14,
+      "conditional_correct": 0
+    }
+  }
+}

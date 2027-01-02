@@ -1,0 +1,595 @@
+{
+  "schema": "nexus.shor.grouped.r13.v1",
+  "source_sha256": "3bc08da22e94958941b03186230276f36d904ddbb97ccdf4bf4d27df5b2b0c2c",
+  "baseline_sha256": "bc7e00e31b2d7f180a28aaef3c2e92553a29f65554390ede5b41424aaaaef630",
+  "cases": 54,
+  "phase_bins": 2016,
+  "max_absolute_probability_error_dense": 2.220446049250313e-16,
+  "max_absolute_probability_error_r12": 5.551115123125783e-17,
+  "matched_receipts": 54,
+  "factor_bearing_runs": 32,
+  "order_only_runs": 16,
+  "unresolved_runs": 6,
+  "hostile_refusals_each": 9,
+  "case_term_reductions": 54,
+  "baseline_phase_terms": 96768,
+  "candidate_phase_terms": 39360,
+  "phase_term_reduction": 0.5932539682539683,
+  "case_counts": [
+    {
+      "N": 15,
+      "base": 2,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 64,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 2,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 256,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 2,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1024,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 4,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 4,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 4,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 7,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 64,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 7,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 256,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 7,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1024,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 8,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 64,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 8,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 256,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 8,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1024,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 11,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 11,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 11,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 13,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 64,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 13,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 256,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 13,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1024,
+      "groups": 4,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 14,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 14,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 15,
+      "base": 14,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 2,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 2,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 2,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 4,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 176,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 4,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 672,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 4,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2752,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 5,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 5,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 5,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 8,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 8,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 8,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 10,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 10,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 10,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 11,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 11,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 11,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 13,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 13,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 13,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 16,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 176,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 16,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 672,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 16,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2752,
+      "groups": 3,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 17,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 17,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 17,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 19,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 80,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 19,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 352,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 19,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 1344,
+      "groups": 6,
+      "classes": 2
+    },
+    {
+      "N": 21,
+      "base": 20,
+      "bits": 4,
+      "baseline_terms": 256,
+      "grouped_terms": 128,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 20,
+      "bits": 5,
+      "baseline_terms": 1024,
+      "grouped_terms": 512,
+      "groups": 2,
+      "classes": 1
+    },
+    {
+      "N": 21,
+      "base": 20,
+      "bits": 6,
+      "baseline_terms": 4096,
+      "grouped_terms": 2048,
+      "groups": 2,
+      "classes": 1
+    }
+  ],
+  "timings": {
+    "cold": {
+      "calls_per_variant_process": 54,
+      "independent_process_pairs": 21,
+      "baseline_median_ns_call": 7246.425925925926,
+      "challenger_median_ns_call": 4268.814814814815,
+      "speedup": 1.6975264189904389,
+      "samples_ns_call": [
+        [
+          6614.0,
+          7696.37037037037,
+          8817.666666666666,
+          6924.277777777777,
+          8438.222222222223,
+          7246.425925925926,
+          6631.259259259259,
+          6675.2037037037035,
+          7470.2962962962965,
+          7184.111111111111,
+          6643.87037037037,
+          8622.944444444445,
+          6623.277777777777,
+          7681.148148148148,
+          6618.62962962963,
+          7117.7037037037035,
+          7270.925925925926,
+          8856.611111111111,
+          6996.7962962962965,
+          8807.296296296296,
+          7926.888888888889
+        ],
+        [
+          5046.648148148148,
+          4226.537037037037,
+          4268.814814814815,
+          4255.277777777777,
+          4233.388888888889,
+          5782.018518518518,
+          4240.62962962963,
+          5045.351851851852,
+          4250.462962962963,
+          4891.592592592592,
+          4213.925925925926,
+          4655.12962962963,
+          4220.962962962963,
+          5093.185185185185,
+          4568.537037037037,
+          4623.611111111111,
+          4260.648148148148,
+          4252.5,
+          4213.925925925926,
+          4276.981481481482,
+          4311.277777777777
+        ]
+      ]
+    },
+    "warm": {
+      "calls_per_variant_process": 10800,
+      "independent_process_pairs": 9,
+      "baseline_median_ns_call": 7162.175833333334,
+      "challenger_median_ns_call": 4029.9296296296297,
+      "speedup": 1.7772458805916105,
+      "samples_ns_call": [
+        [
+          7166.43462962963,
+          6582.6135185185185,
+          8511.106851851851,
+          7162.175833333334,
+          6449.205925925926,
+          7160.838703703704,
+          7531.2946296296295,
+          7219.536018518518,
+          6589.233888888889
+        ],
+        [
+          3852.2722222222224,
+          3989.107314814815,
+          5547.950555555555,
+          4029.9296296296297,
+          4190.161296296296,
+          3881.225,
+          4258.870462962963,
+          4021.5680555555555,
+          5236.76074074074
+        ]
+      ]
+    }
+  },
+  "scope": "coherent sparse-state simulator arithmetic; no quantum gate or hardware claim"
+}

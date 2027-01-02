@@ -1,0 +1,43 @@
+name: R24 native and mixed equivalence
+on:
+  pull_request:
+    paths: ['research/r23/**', '.github/workflows/r24-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install qiskit==2.6.3
+      - shell: bash
+        working-directory: research/r23
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror -fPIC -shared native.cpp -o libcx.so
+          python - <<'PY'
+          from native import compile_native
+          assert compile_native(64, []) == ()
+          assert compile_native(64, [(63,0),(63,0)]) == ()
+          for case in [(65, []), (6, [(0,6)]), (6, [(0,0)]), (6, [], 0)]:
+              try:
+                  compile_native(*case)
+              except ValueError:
+                  continue
+              raise AssertionError(case)
+          PY
+          python mixed.py | tee mixed.txt
+          python native.py | tee native.txt
+          test "$(wc -l < native.txt)" -eq 17
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r24-replay
+          path: research/r23/*.txt

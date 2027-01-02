@@ -1,0 +1,90 @@
+{
+  "baseline_comparison": {
+    "actual_baseline_intermediate_empty_destination": true,
+    "atomic_copy_cold_recovery_never_partial": true,
+    "atomic_copy_flushes": 2,
+    "atomic_copy_sectors": 17,
+    "baseline_create_plus_write_sectors": 34,
+    "baseline_flushes": 4
+  },
+  "corruption": {
+    "dual_bank_refused": true,
+    "no_destructive_format": true,
+    "single_bank_fallback": 5
+  },
+  "native_process_invocations": 1904,
+  "negative_controls": [
+    "reserved-stat",
+    "reserved-source-copy",
+    "reserved-target-copy",
+    "reserved-create",
+    "duplicate-copy",
+    "missing-source",
+    "short-stat",
+    "null-stat",
+    "short-export",
+    "null-export",
+    "null-data-nonempty",
+    "oversize",
+    "malformed-nul",
+    "invalid-path-''",
+    "invalid-path-'/'",
+    "invalid-path-'a'",
+    "invalid-path-'/.'",
+    "invalid-path-'/..'",
+    "invalid-path-'/a/b'",
+    "invalid-path-'/\u00fc'",
+    "invalid-path-'/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'",
+    "stale-generation",
+    "stale-sha",
+    "short-guard",
+    "zero-generation",
+    "user-capacity-create",
+    "user-capacity-copy",
+    "legacy-full-copy",
+    "legacy-eight-files-exported-no-truncation"
+  ],
+  "randomized": {
+    "all_raw_states_matched": true,
+    "export_matches": 178,
+    "operations": 720,
+    "panels": [
+      {
+        "final_user_files": 6,
+        "operations": 240,
+        "seed": 202701011050
+      },
+      {
+        "final_user_files": 7,
+        "operations": 240,
+        "seed": 202701011051
+      },
+      {
+        "final_user_files": 7,
+        "operations": 240,
+        "seed": 202701011052
+      }
+    ],
+    "sha_stat_matches": 36
+  },
+  "scope": "actual Rust native filesystem host-file adapter, independently parsed NXFSv001; no physical power-loss/hardware guarantee",
+  "seconds": 3.289260282999976,
+  "sha_boundary_stat_export_roundtrips": 124,
+  "source_sha256": "eba9abdadd4a52c81a43f3002af6bfd233a087cedd6230b1603c1bc307377cb7",
+  "transaction_recovery": {
+    "copy": {
+      "actual_process_exits": 36,
+      "io_cuts": 70,
+      "legacy_reader_exact": true,
+      "old_or_complete_new_only": true,
+      "torn_sector_cuts": 17
+    },
+    "create-data": {
+      "actual_process_exits": 36,
+      "io_cuts": 70,
+      "legacy_reader_exact": true,
+      "old_or_complete_new_only": true,
+      "torn_sector_cuts": 17
+    }
+  }
+}

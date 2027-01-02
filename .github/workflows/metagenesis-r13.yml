@@ -1,0 +1,32 @@
+name: METAGENESIS R13 coherent operator geometry
+on:
+  pull_request:
+    paths:
+      - 'research/flux/**'
+      - '.github/workflows/metagenesis-r13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: research/flux/r13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: sha256sum -c FROZEN_SHA256.txt
+      - run: python -m unittest -v test_coherent
+      - run: |
+          python benchmark.py /tmp/r13-amplitude.json
+          python compiler_benchmark.py /tmp/r13-compiler.json
+          python two_wire_benchmark.py /tmp/r13-two-wire.json
+          python compression_benchmark.py /tmp/r13-compression.json
+          python external_compiler_replay.py > /tmp/r13-external.json
+          python independent/challenge.py > /tmp/r13-independent.json
+          python replay_check.py receipt.json /tmp/r13-amplitude.json compiler-receipt.json /tmp/r13-compiler.json two-wire-receipt.json /tmp/r13-two-wire.json compression-receipt.json /tmp/r13-compression.json external-replay.json /tmp/r13-external.json independent/results.json /tmp/r13-independent.json

@@ -1,0 +1,41 @@
+{
+  "seed": 202701011539,
+  "actual_source": "NEXUS-QOS freestanding x86_64-unknown-none services.a, R13 baseline/opt + R14 discovery",
+  "archive_sha256": "1aa388cdf1681f9475ff95e46379a2b9a6714da9e704b409d28a46af08a82432",
+  "driver_sha256": "14f60a7b84b5f047dc149e166ff8cee8098473e44e66ef1df34c23b972c0ca51",
+  "algorithm_trajectories": 304,
+  "matched_algorithm_pairs": 3154,
+  "actual_algorithm_calls": 6308,
+  "all_16_field_comparisons": 50464,
+  "independent_exact_dense_grover_probability_checks": 2706,
+  "discovery_admissions": 96,
+  "native_abstentions": 0,
+  "training_scale_preprocessor_refusals": 208,
+  "preprocessor_refusal_reasons": {
+    "zero_scale": 0,
+    "nonintegral": 0,
+    "outside_native_bound": 208
+  },
+  "strict_free_running_heldout_predictions": 360,
+  "mutated_holdout_cases_refused": 360,
+  "mutated_receipts_refused": 96,
+  "actual_math_service_calls": 456,
+  "by_family": {
+    "grover": {
+      "admitted": 38,
+      "abstained": 0,
+      "heldout": 190
+    },
+    "qpe": {
+      "admitted": 30,
+      "abstained": 0,
+      "heldout": 90
+    },
+    "qft": {
+      "admitted": 28,
+      "abstained": 0,
+      "heldout": 80
+    }
+  },
+  "limitations": "Exact bounded software simulation and finite-data arithmetic. Grover recurrence, QPE bin rule and QFT uniformity are known mathematics, not new discoveries or quantum advantage. Generic Grover fractions may be unrepresentable in the training-derived bounded integer chart after ppb quantization; they abstain, rather than refit or claim universality."
+}

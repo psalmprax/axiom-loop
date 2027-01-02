@@ -1,0 +1,31 @@
+name: METAGENESIS R12 structural realization
+on:
+  pull_request:
+    paths:
+      - 'research/flux/**'
+      - '.github/workflows/metagenesis-r12.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: research/flux/r12
+    env:
+      PYTHONPATH: ..:../r11
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sha256sum -c FROZEN_SHA256.txt
+      - run: python -m unittest -v test_structural
+      - run: |
+          python benchmark.py /tmp/r12.json
+          python portfolio_benchmark.py /tmp/r12-portfolio.json
+          python equivalence_benchmark.py /tmp/r12-equivalence.json
+          python independent/challenge.py > /tmp/r12-independent.json
+          python replay_check.py receipt.json /tmp/r12.json portfolio-receipt.json /tmp/r12-portfolio.json equivalence-receipt.json /tmp/r12-equivalence.json independent/results.json /tmp/r12-independent.json

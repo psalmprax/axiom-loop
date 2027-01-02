@@ -1,0 +1,98 @@
+{
+  "field": "QQ<sqrt(2) + I>",
+  "identities": {
+    "H^2": true,
+    "T^8": true,
+    "T^2=S": true,
+    "HZH=X": true,
+    "HXH=Z": true,
+    "XZXZ=-I": true,
+    "TdagT": true
+  },
+  "generator_unitarity_pass": 7,
+  "alphabets": {
+    "I": {
+      "hankel_side": 3,
+      "scalar_hankel_rank": 1,
+      "certified_span_dimensions": {
+        "operator": 1,
+        "reachable": 1,
+        "observable": 1
+      },
+      "closure_checks": 3
+    },
+    "Z": {
+      "hankel_side": 3,
+      "scalar_hankel_rank": 1,
+      "certified_span_dimensions": {
+        "operator": 2,
+        "reachable": 1,
+        "observable": 1
+      },
+      "closure_checks": 4
+    },
+    "X,Z": {
+      "hankel_side": 7,
+      "scalar_hankel_rank": 2,
+      "certified_span_dimensions": {
+        "operator": 4,
+        "reachable": 2,
+        "observable": 2
+      },
+      "closure_checks": 16
+    },
+    "H,T": {
+      "hankel_side": 7,
+      "scalar_hankel_rank": 2,
+      "certified_span_dimensions": {
+        "operator": 4,
+        "reachable": 2,
+        "observable": 2
+      },
+      "closure_checks": 16
+    },
+    "H,T,X,Z": {
+      "hankel_side": 21,
+      "scalar_hankel_rank": 2,
+      "certified_span_dimensions": {
+        "operator": 4,
+        "reachable": 2,
+        "observable": 2
+      },
+      "closure_checks": 32
+    }
+  },
+  "invisible_operator_subspace": {
+    "all_scalar_words_identical": true,
+    "analytic_reason": "I^n|0>=Z^n|0>=|0> for all n",
+    "one_gate_matrices_equal": false,
+    "one_gate_input1_equal": false
+  },
+  "controlled_phase": {
+    "isolated_equivalent_up_to_global_phase": true,
+    "controlled_matrix_equal": false,
+    "I_probe": [
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    "minus_I_probe": [
+      "0",
+      "0",
+      "1",
+      "0"
+    ]
+  },
+  "probability_not_amplitude": {
+    "same_z_statistics": true,
+    "z_statistics": [
+      "1/2",
+      "1/2"
+    ],
+    "amplitude_vectors_equal": false,
+    "T_phase": "1/2 + I/2",
+    "Tdg_phase": "1/2 - I/2"
+  },
+  "random_word_inverse_replays": 1000
+}

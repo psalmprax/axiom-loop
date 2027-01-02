@@ -81,3 +81,37 @@ nx_dead:
 1:  hlt
     jmp 1b
 .section .note.GNU-stack,"",@progbits
+
+/* Dedicated bounded algorithm stack: avoid relying on inherited firmware stack.
+ * Only the single-threaded kernel service calls this; interrupt handlers use
+ * the same stack for ring-0 timer ticks. No FPU/SSE use in the Rust none target. */
+.section .bss
+.balign 16
+nx_algorithm_stack:
+.skip 131072
+nx_algorithm_stack_top:
+.section .text
+.globl nx_algorithm_stack_call
+nx_algorithm_stack_call:
+    push %r12
+    mov %rsp,%r12
+    lea nx_algorithm_stack_top(%rip),%rsp
+    call nx_eval_algorithm
+    mov %r12,%rsp
+    pop %r12
+    ret
+.section .note.GNU-stack,"",@progbits
+
+/* The math service shares the dedicated algorithm stack; kernel entry is
+ * synchronous and nonrecursive. All five SysV arguments remain in registers. */
+.section .text
+.globl nx_math_stack_call
+nx_math_stack_call:
+    push %r12
+    mov %rsp,%r12
+    lea nx_algorithm_stack_top(%rip),%rsp
+    call nx_math_discover
+    mov %r12,%rsp
+    pop %r12
+    ret
+.section .note.GNU-stack,"",@progbits

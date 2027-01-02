@@ -1,0 +1,16 @@
+{
+  "synthetic_error_semantics_checks": 28,
+  "original_races_reproduced": 50,
+  "original_delayed_requests": 50,
+  "corrected_delayed_requests": 200,
+  "corrected_actual_shutdown_races": 200,
+  "all_corrected_delayed_empty": true,
+  "valid_reply_after_stress": true,
+  "actual_default_protocol_suites": 100,
+  "actual_malformed_frames_refused": 1100,
+  "shutdown_errno_histogram": {
+    "107": 250
+  },
+  "worker_sha256": "a981cc5f99cf95d19a95382db8b6bec2f1d14b1350b7e4b116ed504ce94d0483",
+  "patch_sha256": "eb0ba37c166f513004255fc0e80183d05b790c783347a728c124bb55a5926e54"
+}

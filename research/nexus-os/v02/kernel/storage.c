@@ -2,20 +2,36 @@
 static inline void outw(uint16_t port,uint16_t v){__asm__ volatile("outw %0,%1"::"a"(v),"Nd"(port));}
 static inline uint16_t inw(uint16_t port){uint16_t v;__asm__ volatile("inw %1,%0":"=a"(v):"Nd"(port));return v;}
 static void ata_delay(void){for(unsigned i=0;i<4;i++)(void)inb(0x3f6);}
-/* ATA PIO readiness is phase-specific. Completion requires BSY and DRQ
- * clear; accepting DRQ-set as idle can issue a subsequent command into an
- * unfinished transfer. Delay after drive selection/command/last data word. */
-static int ata_wait(int data){for(unsigned i=0;i<2000000;i++){uint8_t s=inb(0x1f7);if(s==0xff||s==0)return 0;if(s&0x80)continue;if(s&0x21)return 0;if(!!(s&8)==!!data)return 1;}return 0;}
-static int ata_failed(const char*phase){serial("NX02:ATA_PHASE_FAILURE:");serial(phase);serial("\r\n");return 0;}
+#include "ata_phase.h"
+static uint8_t ata_last_status;static unsigned ata_timed_out;
+/* Bounded polling. Read alternate status during handoff; acknowledge the
+ * primary register once at confirmed readiness. A new command is never sent
+ * until the previous command is not busy and not DRQ. */
+static int ata_wait(enum NxAtaPhase phase){ata_timed_out=0;for(unsigned i=0;i<20000000;i++){
+    uint8_t s=inb(0x3f6);ata_last_status=s;enum NxAtaStatus state=nx_ata_status(s,phase);
+    if(state==NX_ATA_ERROR)return 0;
+    if(state==NX_ATA_READY){s=inb(0x1f7);ata_last_status=s;state=nx_ata_status(s,phase);if(state==NX_ATA_READY)return 1;if(state==NX_ATA_ERROR)return 0;}
+}ata_timed_out=1;return 0;}
+static void ata_hexbyte(uint8_t n){const char hex[]="0123456789abcdef";char b[3]={hex[n>>4],hex[n&15],0};serial(b);}
+static int ata_failed(const char*phase){serial("NX02:ATA_PHASE_FAILURE:");serial(phase);serial(ata_timed_out?":timeout:":":status:");ata_hexbyte(ata_last_status);if((ata_last_status&0x81)==1){serial(":");ata_hexbyte(inb(0x1f1));}serial("\r\n");return 0;}
+/* FLUSH CACHE is idempotent on the already selected dedicated slave. Retry
+ * only this command, never replay a sector data write with uncertain status.
+ * The caller still requires full journal/filesystem bank readback. */
+static int ata_flush_selected(void){for(unsigned i=0;i<3;i++){
+    if(!ata_wait(NX_ATA_IDLE))return ata_failed("flush-idle");
+    outb(0x1f7,0xe7);ata_delay();if(ata_wait(NX_ATA_COMPLETE))return 1;
+    ata_failed("flush-complete");
+}return 0;}
 static int ata_sector(uint32_t lba,void *buf,int write){
-    if(lba>36)return 0;
+    if(lba>33857)return 0;
     /* Slave selection, then wait. The writable partition is separately provisioned. */
+    if(!ata_wait(NX_ATA_IDLE))return ata_failed("preselect-idle");
     outb(0x1f6,(uint8_t)(0xf0|((lba>>24)&15)));ata_delay();
-    if(!ata_wait(0))return ata_failed("select-idle");
-    outb(0x1f2,1);outb(0x1f3,(uint8_t)lba);outb(0x1f4,(uint8_t)(lba>>8));outb(0x1f5,(uint8_t)(lba>>16));outb(0x1f7,write?0x30:0x20);ata_delay();if(!ata_wait(1))return ata_failed(write?"write-data":"read-data");
+    if(!ata_wait(NX_ATA_IDLE))return ata_failed("select-idle");
+    outb(0x1f2,1);outb(0x1f3,(uint8_t)lba);outb(0x1f4,(uint8_t)(lba>>8));outb(0x1f5,(uint8_t)(lba>>16));outb(0x1f7,write?0x30:0x20);ata_delay();if(!ata_wait(NX_ATA_DATA))return ata_failed(write?"write-data":"read-data");
     uint8_t *p=buf;for(unsigned i=0;i<256;i++){if(write)outw(0x1f0,(uint16_t)(p[i*2]|((uint16_t)p[i*2+1]<<8)));else{uint16_t v=inw(0x1f0);p[i*2]=(uint8_t)v;p[i*2+1]=(uint8_t)(v>>8);}}
-    ata_delay();if(!ata_wait(0))return ata_failed(write?"write-complete":"read-complete");
-    if(write){outb(0x1f7,0xe7);ata_delay();if(!ata_wait(0))return ata_failed("flush-complete");}
+    ata_delay();if(!ata_wait(NX_ATA_COMPLETE))return ata_failed(write?"write-complete":"read-complete");
+    if(write&&!ata_flush_selected())return 0;
     return 1;
 }
 static unsigned journal_ready(void){uint64_t sector[64];return ata_sector(0,sector,0)&&sector[0]==NX_DISK_MAGIC&&sector[1]==NX_JOURNAL_ID&&sector[2]==2;}
@@ -44,4 +60,18 @@ static int save_job(const NxJob *j,uint64_t *sequence){
  * Revalidate disk identity before every access; journal 0..2 unreachable. */
 int nx_fs_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=3&&lba<=36&&journal_ready()&&ata_sector(lba,buf,0);}
 int nx_fs_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=3&&lba<=36&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
-int nx_fs_flush(void){if(!journal_ready())return 0;outb(0x1f6,0xf0);ata_delay();if(!ata_wait(0))return 0;outb(0x1f7,0xe7);ata_delay();return ata_wait(0);}
+int nx_fs_flush(void){if(!journal_ready())return 0;outb(0x1f6,0xf0);ata_delay();return ata_flush_selected();}
+
+/* Separate bounded hierarchical volume; never write old journal/flat filesystem. */
+int nx_fs2_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=37&&lba<=166&&journal_ready()&&ata_sector(lba,buf,0);}
+int nx_fs2_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=37&&lba<=166&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
+int nx_fs2_flush(void){return nx_fs_flush();}
+
+/* Disjoint persistent queue (167..200) and R11 volume (1024..33857).
+ * All callbacks verify the separately provisioned primary slave identity. */
+static int nx_jobs_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=167&&lba<=200&&journal_ready()&&ata_sector(lba,buf,0);}
+static int nx_jobs_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=167&&lba<=200&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
+static int nx_jobs_flush(void){return nx_fs_flush();}
+int nx_fs3_read_sector(uint32_t lba,uint8_t*buf){return buf&&lba>=1024&&lba<=33857&&journal_ready()&&ata_sector(lba,buf,0);}
+int nx_fs3_write_sector(uint32_t lba,const uint8_t*buf){return buf&&lba>=1024&&lba<=33857&&journal_ready()&&ata_sector(lba,(void*)buf,1);}
+int nx_fs3_flush(void){return nx_fs_flush();}

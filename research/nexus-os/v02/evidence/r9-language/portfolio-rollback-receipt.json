@@ -1,0 +1,40 @@
+{
+  "schema": "nexus.portfolio.rollback-test.v1",
+  "controls": {
+    "refusal": {
+      "restored_exact_bytes": true,
+      "incumbent_preserved": true,
+      "continued": true,
+      "decision": "refused_retained_incumbent"
+    },
+    "exception": {
+      "restored_exact_bytes": true,
+      "incumbent_preserved": true,
+      "continued": true,
+      "decision": "refused_retained_incumbent"
+    },
+    "exact_mutant": {
+      "restored_exact_bytes": true,
+      "incumbent_preserved": true,
+      "continued": true,
+      "decision": "refused_retained_incumbent"
+    },
+    "tie": {
+      "restored_exact_bytes": true,
+      "incumbent_preserved": true,
+      "continued": true,
+      "decision": "retained_verified_incumbent"
+    },
+    "preflight_tamper": {
+      "unchanged": true,
+      "dispatch_calls": 0,
+      "rollback": false
+    },
+    "resealed_child_hash": {
+      "refused": true
+    },
+    "resealed_history": {
+      "refused": true
+    }
+  }
+}

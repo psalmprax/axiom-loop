@@ -1,0 +1,280 @@
+{
+  "r11_source": "7f4944213bc786f48a46d6df27db277d216400ead0c3cc51974c447b9568218d",
+  "risk_arithmetic": {
+    "sequential_probability_cases": 93664,
+    "required_size_controls": 2144,
+    "mismatches": []
+  },
+  "predictable_audit_attack": {
+    "status": "FINITE_RISK_BOUND",
+    "verified": true,
+    "reported_upper_count": 93,
+    "actual_errors": 479,
+    "domain_size": 511,
+    "distinct_observations": 32,
+    "condition_violated": "truth chosen using known audit seed; independence absent"
+  },
+  "delayed_hankel": [
+    {
+      "L": 2,
+      "truncated_side": 1,
+      "truncated_rank": 0,
+      "full_side": 3,
+      "full_rank": 3,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    },
+    {
+      "L": 4,
+      "truncated_side": 2,
+      "truncated_rank": 0,
+      "full_side": 5,
+      "full_rank": 5,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    },
+    {
+      "L": 8,
+      "truncated_side": 4,
+      "truncated_rank": 0,
+      "full_side": 9,
+      "full_rank": 9,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    },
+    {
+      "L": 12,
+      "truncated_side": 6,
+      "truncated_rank": 0,
+      "full_side": 13,
+      "full_rank": 13,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    },
+    {
+      "L": 16,
+      "truncated_side": 8,
+      "truncated_rank": 0,
+      "full_side": 17,
+      "full_rank": 17,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    },
+    {
+      "L": 24,
+      "truncated_side": 12,
+      "truncated_rank": 0,
+      "full_side": 25,
+      "full_rank": 25,
+      "proof": "anti-diagonal permutation matrix has determinant 1 mod 2"
+    }
+  ],
+  "lfsr": {
+    "orbit": [
+      1,
+      3,
+      7,
+      15,
+      14,
+      13,
+      10,
+      5,
+      11,
+      6,
+      12,
+      9,
+      2,
+      4,
+      8
+    ],
+    "moore_min_states": 15,
+    "linear_rank": 4,
+    "joint_product_pairs": 15,
+    "joint_edges_verified": 30
+  },
+  "phase_sensitive_witness": {
+    "H I H": [
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1",
+          "0"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "I",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1",
+          "0"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "H",
+        "Z": [
+          "1",
+          "0"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    ],
+    "H Z H": [
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1",
+          "0"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "Z",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "0",
+          "1"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "H",
+        "Z": [
+          "0",
+          "1"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    ],
+    "H S H": [
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1",
+          "0"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "S",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "1",
+          "0"
+        ]
+      },
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "H Sdg H": [
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1",
+          "0"
+        ],
+        "Y": [
+          "1/2",
+          "1/2"
+        ]
+      },
+      {
+        "gate": "Sdg",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "gate": "H",
+        "Z": [
+          "1/2",
+          "1/2"
+        ],
+        "X": [
+          "1/2",
+          "1/2"
+        ],
+        "Y": [
+          "1",
+          "0"
+        ]
+      }
+    ]
+  }
+}

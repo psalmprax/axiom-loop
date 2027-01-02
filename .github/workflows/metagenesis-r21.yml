@@ -1,0 +1,31 @@
+name: Metagenesis R21 mixed-product separation and exact proof frontier
+on:
+  pull_request:
+    paths:
+      - 'research/flux/r21/**'
+      - '.github/workflows/metagenesis-r21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [native, portfolio, exterior, mixed, lift, proofloop, geometry, asymmetric, guide_code]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: matrix.track == 'mixed' || matrix.track == 'lift'
+        run: python -m pip install numpy==2.3.5
+      - run: python research/flux/r21/prepare.py /tmp/r21-verified
+      - run: python /tmp/r21-verified/R21/replay.py ${{ matrix.track }}

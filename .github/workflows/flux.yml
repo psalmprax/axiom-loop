@@ -1,0 +1,44 @@
+name: FLUX parity calculus
+on:
+  pull_request:
+    paths: ['research/flux/**', '.github/workflows/flux.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install qiskit==2.6.3 qiskit-aer==0.18.4
+      - working-directory: research/flux
+        run: |
+          python check_flux.py
+          python flux_aer.py
+          python domain.py
+          python domain_aer.py
+          python code_order.py
+          python code_bound.py
+          python code_order_aer.py
+          python recovery.py
+          python fused.py
+          python recovery_aer.py
+          python instrument.py
+          python instrument_line.py
+          python instrument_aer.py
+          python frame.py
+          python frame_guard.py
+          python frame_aer.py
+          python blind_exact.py
+          python blind_panel.py
+          python blind_stress.py
+          python witness_checks.py
+          python paired_panel.py
+          python genesis_audit.py
+          python genesis_control.py

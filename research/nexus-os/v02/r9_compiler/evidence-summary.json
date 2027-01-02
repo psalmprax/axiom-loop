@@ -1,0 +1,194 @@
+{
+  "aggregate": {
+    "cases": 112,
+    "promoted": 85,
+    "target_profiles": {
+      "all_logical": {
+        "admitted": 112,
+        "total": 112
+      },
+      "all_native_clifford_t": {
+        "admitted": 75,
+        "total": 112
+      },
+      "line_native_clifford_t": {
+        "admitted": 38,
+        "total": 112
+      }
+    },
+    "target_replays": 336,
+    "totals": {
+      "raw": {
+        "ccx": 130,
+        "ccz": 109,
+        "gates": 2414,
+        "logical_depth": 1679,
+        "native_cx": 2430,
+        "native_depth": 4802,
+        "native_gates": 7090,
+        "native_t": 2055,
+        "native_t_depth": 1230,
+        "peak_workspace": 335
+      },
+      "selected": {
+        "ccx": 118,
+        "ccz": 76,
+        "gates": 1612,
+        "logical_depth": 1113,
+        "native_cx": 1753,
+        "native_depth": 3429,
+        "native_gates": 5150,
+        "native_t": 1588,
+        "native_t_depth": 928,
+        "peak_workspace": 335
+      },
+      "strongest_v8_incumbent": {
+        "ccx": 122,
+        "ccz": 91,
+        "gates": 1935,
+        "logical_depth": 1395,
+        "native_cx": 2145,
+        "native_depth": 4148,
+        "native_gates": 6039,
+        "native_t": 1747,
+        "native_t_depth": 1037,
+        "peak_workspace": 335
+      }
+    }
+  },
+  "panels": [
+    {
+      "cases": 64,
+      "prior_wall_s": 6.6177347549999865,
+      "promoted": 52,
+      "schema": "nexus.r9.compiler-benchmark.v1",
+      "scope": "fresh bounded width2..4 mixed gates, exact signed full operator; no physical execution",
+      "seed": 20270101409,
+      "target_admitted": 64,
+      "target_hostile_refused": [
+        "global-phase counterexample",
+        "unsupported gate",
+        "reversed placement",
+        "gate cap",
+        "depth cap",
+        "width cap",
+        "target identity"
+      ],
+      "total_wall_s": 12.465665832999974,
+      "totals": {
+        "raw": {
+          "ccx": 72,
+          "ccz": 59,
+          "gates": 1419,
+          "logical_depth": 971,
+          "native_cx": 1367,
+          "native_depth": 2698,
+          "native_gates": 4033,
+          "native_t": 1146,
+          "native_t_depth": 686,
+          "peak_workspace": 191
+        },
+        "selected": {
+          "ccx": 66,
+          "ccz": 44,
+          "gates": 952,
+          "logical_depth": 647,
+          "native_cx": 1009,
+          "native_depth": 1970,
+          "native_gates": 2978,
+          "native_t": 905,
+          "native_t_depth": 522,
+          "peak_workspace": 191
+        },
+        "strongest_v8_incumbent": {
+          "ccx": 68,
+          "ccz": 51,
+          "gates": 1138,
+          "logical_depth": 805,
+          "native_cx": 1228,
+          "native_depth": 2358,
+          "native_gates": 3470,
+          "native_t": 984,
+          "native_t_depth": 582,
+          "peak_workspace": 191
+        }
+      },
+      "unplanted": true
+    },
+    {
+      "cases": 48,
+      "prior_wall_s": 4.747775350999802,
+      "promoted": 33,
+      "schema": "nexus.r9.compiler-benchmark.v1",
+      "scope": "fresh bounded width2..4 mixed gates, exact signed full operator; no physical execution",
+      "seed": 20270101417,
+      "target_admitted": 48,
+      "target_hostile_refused": [
+        "global-phase counterexample",
+        "unsupported gate",
+        "reversed placement",
+        "gate cap",
+        "depth cap",
+        "width cap",
+        "target identity"
+      ],
+      "total_wall_s": 8.423274774999697,
+      "totals": {
+        "raw": {
+          "ccx": 58,
+          "ccz": 50,
+          "gates": 995,
+          "logical_depth": 708,
+          "native_cx": 1063,
+          "native_depth": 2104,
+          "native_gates": 3057,
+          "native_t": 909,
+          "native_t_depth": 544,
+          "peak_workspace": 144
+        },
+        "selected": {
+          "ccx": 52,
+          "ccz": 32,
+          "gates": 660,
+          "logical_depth": 466,
+          "native_cx": 744,
+          "native_depth": 1459,
+          "native_gates": 2172,
+          "native_t": 683,
+          "native_t_depth": 406,
+          "peak_workspace": 144
+        },
+        "strongest_v8_incumbent": {
+          "ccx": 54,
+          "ccz": 40,
+          "gates": 797,
+          "logical_depth": 590,
+          "native_cx": 917,
+          "native_depth": 1790,
+          "native_gates": 2569,
+          "native_t": 763,
+          "native_t_depth": 455,
+          "peak_workspace": 144
+        }
+      },
+      "unplanted": true
+    }
+  ],
+  "scope": "host finite exact full signed unitary synthesis; declared native capability only",
+  "sha256": {
+    "compiler_r9.py": "1864c99098b29e93ed73f74b7da8ff7913063c113fa1868220761e3aa1e50d83",
+    "fresh.json": "8829b16a06c60b7d6b4039098da5cb712312c670b0ec454fd7914556a81d1760",
+    "fresh2.json": "1b7163e60b4add0c302a9af36eb653c4cacf58621aa7162690943358a63c24df",
+    "libtarget_admit.so": "2359f00d6037ad414f2ac6a9d97a503bf365d0c8cea8e18c84686b573d2740d5",
+    "monomial": "d0339ad9291a7603b07647769b470d1b28d35b565d4806cc7cb7fa45990d1c75",
+    "monomial-tests.log": "8887dd90eab2135c0882989d6da7292fbc7b406de8481504b2adfde0fedcbc03",
+    "monomial.rs": "dabb08055fcc4d401a3fcf746d9f4f6cb868e775cff55ecbab348d3d8a094d55",
+    "run_bench.py": "708f9011507f0c144533cee33c868b0ef3a880f8d84889587b659a3471ba6e89",
+    "target-none.a": "739af082f4c2d5f7f7537a37f6aa97fab8ed7e754e78c0a427ebf73a7a4800b5",
+    "target-replay.json": "043c227b7fa21d2cc1caba1c6e04dcfe8a0ed770e2159f996f0989957157f776",
+    "target-replay2.json": "e81f074e74e794bd601060fc0cb8f765406681e90349957f0b15d5dfc4b4dfe3",
+    "target-tests.log": "b73e87b72926a9c1cafb8ca84d87f61e83f196ace4e24759dd29f57c9c5d3e89",
+    "target_admit.rs": "9da7312312cc59def5b72a0754a16959534841b7154727d3a0fa8cebefc460b9",
+    "target_replay.py": "3add23d0c8338f41db7300763c36917f1ccc069e6da54736ef9919a418b40b5c"
+  }
+}

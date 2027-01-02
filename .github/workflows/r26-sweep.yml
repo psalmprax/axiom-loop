@@ -1,0 +1,31 @@
+name: R26 native graph synthesis
+on:
+  pull_request:
+    paths: ['research/r23/**', '.github/workflows/r26-sweep.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install qiskit==2.6.3
+      - shell: bash
+        working-directory: research/r23
+        run: |
+          g++ -O3 -march=native -std=c++17 -fPIC -shared native.cpp -o libcx.so
+          g++ -O3 -march=native -std=c++17 -fPIC -shared sweep.cpp -o libsweep.so
+          python check_sweep.py
+          python sweep_eval.py | tee sweep.txt
+          test "$(wc -l < sweep.txt)" -eq 9
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r26-sweep
+          path: research/r23/sweep.txt

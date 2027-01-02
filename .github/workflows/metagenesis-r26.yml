@@ -1,0 +1,59 @@
+name: Metagenesis R26 GF32 optimum and rank escape
+on:
+  pull_request:
+    paths:
+      - 'research/flux/r26/**'
+      - '.github/workflows/metagenesis-r26.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {track: native, args: ''}
+          - {track: portfolio, args: ''}
+          - {track: asymmetric, args: ''}
+          - {track: transfer, args: ''}
+          - {track: lift-controls, args: ''}
+          - {track: lift-pilot, args: ''}
+          - {track: lift-chart, args: ''}
+          - {track: lift-asym, args: ''}
+          - {track: lift-crt, args: ''}
+          - {track: lift-r20, args: ''}
+          - {track: mixed-native, args: ''}
+          - {track: mixed-smt, args: ''}
+          - {track: mixed-hull, args: '2 3'}
+          - {track: mixed-hull, args: '6 12 13'}
+          - {track: mixed-hull, args: '7 8 14 15'}
+          - {track: mixed-forced, args: ''}
+          - {track: proofloop-controls, args: ''}
+          - {track: proofloop-snapshot, args: '7'}
+          - {track: proofloop-snapshot, args: '8 15'}
+          - {track: geometry-closure, args: ''}
+          - {track: geometry-dense, args: ''}
+          - {track: geometry-sparse, args: ''}
+          - {track: exterior-audit, args: ''}
+          - {track: exterior-0, args: ''}
+          - {track: exterior-3, args: ''}
+          - {track: exterior-5, args: ''}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: matrix.track == 'mixed-smt'
+        run: python -m pip install z3-solver==5.4.1.0
+      - if: matrix.track == 'asymmetric'
+        run: python -m pip install numpy==2.3.5
+      - run: python research/flux/r26/prepare.py /tmp/r26-verified
+      - run: python /tmp/r26-verified/R26/replay.py ${{ matrix.track }} ${{ matrix.args }}

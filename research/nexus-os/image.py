@@ -45,9 +45,9 @@ def pe_info(data):
     if block<12 or block>size or not any((s.unpack_from('<H',data,reloc_file+i)[0]>>12)==10 for i in range(8,block,2)):raise ValueError('missing DIR64 base relocation')
     return {'machine':'x86_64','subsystem':'EFI application','entry_rva':entry,'image_bytes':image_size,'relocation_bytes':size,'sha256':sha(data)}
 
-def build(efi, out):
+def build(efi, out, *, payload_limit=1024*1024):
     pe=pe_info(efi)
-    if len(efi)>1024*1024:raise ValueError('EFI size budget')
+    if type(payload_limit) is not int or not 1024*1024<=payload_limit<=8*1024*1024 or len(efi)>payload_limit:raise ValueError('EFI size budget')
     out.mkdir(parents=True,exist_ok=True)
     disk=bytearray(TOTAL*SECTOR)
     def write(lba,data): disk[lba*SECTOR:lba*SECTOR+len(data)]=data
@@ -88,13 +88,14 @@ def build(efi, out):
     (out/'NEXUS-KERNEL.vmdk').write_text(f'# Disk DescriptorFile\nversion=1\nencoding="UTF-8"\nCID={cid}\nparentCID=ffffffff\ncreateType="monolithicFlat"\n\n# Extent description\nRW {TOTAL} FLAT "NEXUS-KERNEL-flat.vmdk" 0\n\n# The Disk Data Base\n#DDB\nddb.adapterType = "ide"\nddb.geometry.cylinders = "8"\nddb.geometry.heads = "255"\nddb.geometry.sectors = "63"\nddb.virtualHWVersion = "16"\n')
     (out/'NEXUS-KERNEL.vmx').write_text('.encoding = "UTF-8"\nconfig.version = "8"\nvirtualHW.version = "16"\ndisplayName = "NEXUS-KERNEL 0.1"\nguestOS = "other-64"\nfirmware = "efi"\nuefi.secureBoot.enabled = "FALSE"\nmemsize = "256"\nnumvcpus = "1"\nide0:0.present = "TRUE"\nide0:0.fileName = "NEXUS-KERNEL.vmdk"\nide0:0.deviceType = "disk"\nsvga.present = "TRUE"\nserial0.present = "TRUE"\nserial0.fileType = "file"\nserial0.fileName = "nexus-serial.log"\nserial0.startConnected = "TRUE"\nethernet0.present = "FALSE"\nusb.present = "FALSE"\n')
     (out/'BOOTX64.EFI').write_bytes(efi)
-    checks=verify(raw,efi)
+    checks=verify(raw,efi,payload_limit=payload_limit)
     files={p.name:{'sha256':sha(p.read_bytes()),'bytes':p.stat().st_size} for p in (raw,out/'NEXUS-KERNEL.vmdk',out/'NEXUS-KERNEL.vmx',out/'BOOTX64.EFI')}
     manifest={'revision':'0.1','scope':'native kernel bootstrap; no installed runtime','format_verification':checks,'pe':pe,'actual_vmware_boot':'not tested','files':files}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
 
-def verify(path, expected_efi):
+def verify(path, expected_efi, *, payload_limit=1024*1024):
+    if type(payload_limit) is not int or not 1024*1024<=payload_limit<=8*1024*1024 or len(expected_efi)>payload_limit:raise ValueError("EFI size budget")
     # Independent disk reader, derives offsets from metadata rather than builder constants.
     raw=path.read_bytes(); total=len(raw)//512
     if len(raw)%512 or raw[510:512]!=b'\x55\xaa' or raw[450]!=0xee:raise ValueError('protective MBR')
@@ -123,12 +124,12 @@ def verify(path, expected_efi):
     fa=raw[(start+res)*512:(start+res+fat)*512];fb=raw[(start+res+fat)*512:(start+res+2*fat)*512]
     if fa!=fb:raise ValueError('FAT copies')
     first=start+res+2*fat;max_cluster=end-first+2
-    def chain(index):
+    def chain(index, cluster_limit=1):
         seen=set();data=bytearray()
         while index<0x0ffffff8:
             if index in seen or not 2<=index<=max_cluster or index*4+4>len(fa):raise ValueError('FAT chain cycle or bounds')
             seen.add(index);data.extend(sector(first+index-2));index=s.unpack_from('<I',fa,index*4)[0]&0x0fffffff
-            if len(seen)>4096:raise ValueError('chain budget')
+            if len(seen)>cluster_limit:raise ValueError('chain budget')
         return bytes(data)
     def find(directory,name,isdir):
         for i in range(0,len(directory),32):
@@ -138,7 +139,10 @@ def verify(path, expected_efi):
                 return (s.unpack_from('<H',e,20)[0]<<16)|s.unpack_from('<H',e,26)[0],s.unpack_from('<I',e,28)[0]
         raise ValueError('missing EFI path')
     efi_dir,_=find(chain(root),b'EFI        ',True);boot_dir,_=find(chain(efi_dir),b'BOOT       ',True);file,size=find(chain(boot_dir),b'BOOTX64 EFI',False)
-    data=chain(file)[:size]
+    if size!=len(expected_efi):raise ValueError("EFI size mismatch")
+    count=(size+511)//512;payload=chain(file,count)
+    if len(payload)!=count*512 or any(payload[size:]):raise ValueError("noncanonical EFI chain/padding")
+    data=payload[:size]
     if data!=expected_efi:raise ValueError('EFI payload mismatch')
     return {'protective_mbr':True,'primary_backup_gpt_crc':True,'fat32_mirrors':True,'efi_path':'EFI/BOOT/BOOTX64.EFI','efi_payload_sha256':sha(data),'disk_bytes':len(raw),'status':'passed format checks only'}
 

@@ -1,0 +1,30 @@
+# R11 durable dynamic isolated scientific job queue
+
+Additive kernel service for the two existing R10 isolated process slots. Existing R10 source and test harness remain unchanged; integrate replacement runtime include. Dedicated data disk sectors 167..200 only (two banks of 17 sectors each, 512-byte header plus 8192-byte canonical payload). No write to preset journal0..2, flat FS3..36, hierarchical37..166, or stream FS1024+. No physical durability or cryptographic authenticity claim.
+
+## Exact identity and restart
+
+Each submitted job snapshots full source bytes (up to960), source volume/path (legacy max32, hierarchical max59, stream max80), source FNV display identity (not authentication), compiled canonical initial descriptor including gate list/input count/seed, and full committed progress with cookie normalized to zero. The build identifier is existing generated SHA-256 service identity, requiring kernel build to include both new persisted source files in the exact identity tuple, plus existing compiler/services/user image. CRC-protected canonical payload and header bind generation/bank/version. Full bytes, not hash alone, are used for independent replay: at mount recompile snapshotted source and compare exact initial descriptor; install into scrubbed isolated process; replay every committed batch and compare complete terminal/progress result bytes, then leave READY process at verified prefix. Terminal/cancelled/failed processes scrubbed. The original source file may be edited/deleted after submission without changing immutable accepted source snapshot. Source or descriptor mismatches, bad CRC-valid progress, wrong build identity, noncanonical shape, stale IDs refuse. A CRC-valid but semantically stale latest bank is not silently replaced by older scientific evidence. Torn/CRC-damaged inactive bank can recover complete surviving bank from crash. Corruption of both banks refuses without formatting. A damaged latest bank after acknowledged persistence can fall back to older complete state; no guarantee against arbitrary media corruption or forged/resealed host-level data.
+
+Two banks are inactive-data write, flush, publish header, flush, complete readback. A failed operation may have published a complete bank; no success marker until readback. Queue stops and scrubs both process slots on uncertain I/O; `jobs-mount` resolves old/new state only via full validation. IDs monotone in accepted recovered lineage; oldest terminal slot evicted only on successful new admission. Cancelled or failed result unavailable. Persisted cancellation and failed states do not resume; their prior successful prefixes can be replayed to confirm integrity. Existing legacy optimizer checkpoint bytes remain untouched by queue operations; changed build identity may invalidate its optimization cache (safe miss rather than false compatibility).
+
+## Integration
+
+- Copy `kernel/job_persist.h` and `kernel/job_persist_runtime.c`; replace only the include of `job_queue_runtime.c` with `job_persist_runtime.c` in current kernel services runtime. The existing `nx_dynamic_command`, `nx_dynamic_boot`, `nx_dynamic_tick`, `dyn_active` entrypoints remain. No direct replacement of original R10 source.
+- Add internal disk callbacks `static int nx_jobs_read_sector(uint32_t, uint8_t*)`, `nx_jobs_write_sector(uint32_t,const uint8_t*)`, `nx_jobs_flush(void)`, disjoint LBA167..200, journal disk identity before every access.
+- Add new sources to kernel dependency and build identity SHA tuple. Native process slots and page scrub retained. No user process permission to call storage directly.
+- GUI can render `nx_dynamic.mounted`, `nx_dynamic.active.slots[k]` (state/id/volume/path[88] NUL padded/initial.target/progress.done/hash), `nx_replayed_batches`. In offline state no result admitted.
+- `submit`, `v2submit`, `v3submit`, `jobs`, `cancel ID`, `result ID`, `jobs-mount` and `jobs-step` (only while globally paused, exactly one ready batch). Stream files >960 refuse; no truncation. Existing ready/batch/result/cancel serial markers preserved plus durable mount generation/last_id/replayed_batches, checkpoint uncertainty and offline refusal.
+
+## Tests
+
+Actual Rust NQL compiler and native C terminal executor, simulated independent cold stores and regular-memory block disk fault cuts. 70 exact panels, 267 deliberately injected fail-before/after-operation/torn-write schedules (89 each across submit, batch advance and cancel), six negative controls including CRC-valid altered progress hash, altered source with recomputed source hash, altered last-ID, wrong build identity and path/absent cancellation. Host exact interleaved two long jobs 10003/12001 shots cold mounted at4096 each, both full prefixes replayed, then continued to uninterrupted exact result; partial cancellation at4096 survives cold restore; max80 stream path accepted. Adjacent sectors remain sentinel-identical. Simulated torn writes use partial211 bytes, not physical-media guarantee.
+
+```sh
+K=research/nexus-os/v02/kernel
+rustc --edition=2021 --crate-type staticlib -C opt-level=3 -C overflow-checks=yes research/nexus-os/v02/rust/compiler_harness.rs -o compiler.a
+cc -std=c11 -O2 -Wall -Wextra -Werror -Wno-unused-function -Wno-misleading-indentation -DNX_HOST -I"$K" research/nexus-os/v02/tests/job_persist_test.c "$K/user.c" compiler.a -ldl -lpthread -lm -o job-persist-test
+./job-persist-test
+```
+
+Actual QEMU acceptance path `tools/boot_persist_jobs.py`: two paused long jobs each committed one batch, edit submitted file, shut down, compare independent raw bank bytes and expected exact 4096 prefixes, reboot and require replay2 then complete exact both results, evict stale ID, cancel new ID after one batch, reboot and require cancellation and completed survivor, CRC-valid semantic corruption rejects without queue mutation. Existing adjacent volume bytes compared. Python script syntax checked in isolated implementation; actual guest boot and cold replay must be run by LOOP using integrated image/OVMF and must not be reported before verification.

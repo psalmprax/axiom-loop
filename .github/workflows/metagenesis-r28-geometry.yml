@@ -1,0 +1,55 @@
+name: Metagenesis R28 geometry verification
+on:
+  push:
+    paths:
+      - 'research/flux/r28/**'
+      - '.github/workflows/metagenesis-r28-geometry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: R28 ${{ matrix.track }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        track:
+          - geometry-batch-A
+          - geometry-batch-B
+          - geometry-batch-C
+          - geometry-batch-D
+          - geometry-batch-E
+          - geometry-batch-F
+          - geometry-batch-G
+          - geometry-batch-H
+          - exterior-audit
+          - exterior-star-0
+          - exterior-star-3
+          - exterior-star-5
+          - exterior-star-7
+          - exterior-j0-0
+          - exterior-j0-3
+          - exterior-j0-5
+          - exterior-j0-7
+          - exterior-plus-0
+          - exterior-plus-3
+          - exterior-plus-5
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: startsWith(matrix.track, 'curve-') || matrix.track == 'asymmetric'
+        run: python -m pip install numpy==2.3.5
+      - name: Reconstruct immutable experiment
+        run: python research/flux/r28/prepare.py "${{ runner.temp }}/r28"
+      - name: Independent scoped replay
+        working-directory: ${{ runner.temp }}/r28
+        run: python R28/replay.py ${{ matrix.track }}

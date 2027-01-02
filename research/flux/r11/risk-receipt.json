@@ -1,0 +1,1981 @@
+{
+  "seed": 480332719,
+  "summary": {
+    "moore3": {
+      "admitted": 32,
+      "correct8": 32,
+      "correct10": 32,
+      "violations": 0,
+      "max_upper": 25,
+      "mean_reads": 65.5,
+      "mean_cost": 694.0
+    },
+    "modular": {
+      "admitted": 31,
+      "correct8": 31,
+      "correct10": 31,
+      "violations": 0,
+      "max_upper": 25,
+      "mean_reads": 66.6875,
+      "mean_cost": 712.75
+    },
+    "delayed": {
+      "admitted": 32,
+      "correct8": 32,
+      "correct10": 32,
+      "violations": 0,
+      "max_upper": 25,
+      "mean_reads": 69.75,
+      "mean_cost": 756.78125
+    },
+    "substring": {
+      "admitted": 22,
+      "correct8": 21,
+      "correct10": 21,
+      "violations": 0,
+      "max_upper": 25,
+      "mean_reads": 69.34375,
+      "mean_cost": 747.9375
+    },
+    "random_outside": {
+      "admitted": 0,
+      "correct8": 0,
+      "correct10": 0,
+      "violations": 0,
+      "max_upper": null,
+      "mean_reads": 65.5,
+      "mean_cost": 694.71875
+    },
+    "rare_outside": {
+      "admitted": 32,
+      "correct8": 32,
+      "correct10": 0,
+      "violations": 0,
+      "max_upper": 24,
+      "mean_reads": 73.0,
+      "mean_cost": 794.3125
+    }
+  },
+  "rows": [
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 684
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 681
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 698
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 693
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 71,
+      "cost": 758
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 700
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 677
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 705
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 685
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 712
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 710
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 699
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 699
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 697
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 688
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 690
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 684
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 684
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 675
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 683
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 704
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 693
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 704
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 695
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 698
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 684
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 674
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 696
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 678
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 694
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 64,
+      "cost": 679
+    },
+    {
+      "group": "moore3",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 707
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 696
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 798
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 701
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 710
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 699
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 697
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 720
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 698
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 696
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 696
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 709
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 700
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 711
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 689
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 70,
+      "cost": 744
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 710
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 700
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 724
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 688
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 703
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 685
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 696
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 704
+    },
+    {
+      "group": "modular",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 786
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 775
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 681
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 780
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 708
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 698
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 694
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 714
+    },
+    {
+      "group": "modular",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 698
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 733
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 793
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 695
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 787
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 793
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 71,
+      "cost": 778
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 711
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 701
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 812
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 737
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 799
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 711
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 782
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 706
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 701
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 706
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 789
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 720
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 770
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 782
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 710
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 737
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 71,
+      "cost": 786
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 775
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 783
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 781
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 804
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 783
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 790
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 696
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 788
+    },
+    {
+      "group": "delayed",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 72,
+      "cost": 778
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 776
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 69,
+      "cost": 757
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 17,
+      "errors10": 128,
+      "upper": 24,
+      "reads": 73,
+      "cost": 778
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 708
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 804
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 794
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 800
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 711
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 720
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 700
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 791
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 700
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 728
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 726
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 71,
+      "cost": 756
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 726
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 794
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 735
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 702
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 66,
+      "cost": 706
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 786
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 708
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 696
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 786
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 67,
+      "cost": 716
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 68,
+      "cost": 748
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 69,
+      "cost": 757
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 789
+    },
+    {
+      "group": "substring",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 73,
+      "cost": 790
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 25,
+      "reads": 65,
+      "cost": 698
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 69,
+      "cost": 754
+    },
+    {
+      "group": "substring",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 0,
+      "upper": 24,
+      "reads": 73,
+      "cost": 794
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 704
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 692
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 661
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 701
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 709
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 688
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 700
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 694
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 685
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 706
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 701
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 674
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 685
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 698
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 684
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 67,
+      "cost": 711
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 680
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 700
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 690
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 688
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 688
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 692
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 691
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 693
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 687
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 67,
+      "cost": 716
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 721
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 68,
+      "cost": 727
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 695
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 681
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 66,
+      "cost": 697
+    },
+    {
+      "group": "random_outside",
+      "admitted": false,
+      "status": "REFUTE_AUDIT",
+      "errors8": null,
+      "errors10": null,
+      "upper": null,
+      "reads": 65,
+      "cost": 692
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 823
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 785
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 798
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 801
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 790
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 804
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 803
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 782
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 799
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 786
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 812
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 787
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 796
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 777
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 782
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 790
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 787
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 796
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 804
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 799
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 777
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 797
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 800
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 793
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 802
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 782
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 793
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 774
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 792
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 817
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 802
+    },
+    {
+      "group": "rare_outside",
+      "admitted": true,
+      "status": "FINITE_RISK_BOUND",
+      "errors8": 0,
+      "errors10": 5,
+      "upper": 24,
+      "reads": 73,
+      "cost": 788
+    }
+  ]
+}

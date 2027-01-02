@@ -37,4 +37,16 @@ int nxfs_read(const uint8_t *path,uint32_t path_len,uint8_t *out,uint32_t capaci
 int nxfs_list(uint32_t sorted_index,uint8_t *out,uint32_t capacity);
 int nxfs_rename(const uint8_t *path,uint32_t path_len,const uint8_t *new_path,uint32_t new_path_len);
 int nxfs_delete(const uint8_t *path,uint32_t path_len);
+
+/* Additive user policy ABI. Raw internal operations remain unchanged. */
+#define NXFS_USER_CAPACITY 7u
+#define NXFS_STAT_LEN 56u
+#define NXFS_EXPORT_MAX 8320u
+#define NXFS_STALE (-12)
+#define NXFS_RESERVED (-13)
+int nxfs_user_create_data(const uint8_t *path,uint32_t path_len,const uint8_t *data,uint32_t data_len);
+int nxfs_user_copy(const uint8_t *path,uint32_t path_len,const uint8_t *new_path,uint32_t new_path_len);
+int nxfs_user_copy_if(const uint8_t *path,uint32_t path_len,const uint8_t *new_path,uint32_t new_path_len,uint64_t expected_generation,const uint8_t *expected_sha,uint32_t expected_sha_len);
+int nxfs_user_stat(const uint8_t *path,uint32_t path_len,uint8_t *out,uint32_t capacity);
+int nxfs_user_export(uint8_t *out,uint32_t capacity);
 #endif

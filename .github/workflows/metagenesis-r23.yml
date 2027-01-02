@@ -1,0 +1,31 @@
+name: Metagenesis R23 kernel and expanded-span verification
+on:
+  pull_request:
+    paths:
+      - 'research/flux/r23/**'
+      - '.github/workflows/metagenesis-r23.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [native, portfolio, lift-chart, lift-asym, lift-crt, lift-r20, proofloop, mixed, exterior, geometry, asymmetric]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native' || matrix.track == 'mixed'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: startsWith(matrix.track, 'lift-')
+        run: python -m pip install numpy==2.3.5
+      - run: python research/flux/r23/prepare.py /tmp/r23-verified
+      - run: python /tmp/r23-verified/R23/replay.py ${{ matrix.track }}

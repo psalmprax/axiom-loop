@@ -1,0 +1,90 @@
+{
+  "exact": {
+    "cases": 96,
+    "r9_h5_exact": 34,
+    "r9_held_exact": 34,
+    "r10_h5_certified": 96,
+    "r10_h5_certified_wrong": 0,
+    "r10_held_exact": 96,
+    "r10_mean_reads": 67.19791666666667,
+    "r9_mean_reads": 4.208333333333333,
+    "r10_mean_states": 3.4479166666666665,
+    "r10_refusals": 0,
+    "counterexamples": 95,
+    "r10_mean_symbol_steps": 286.5520833333333
+  },
+  "operations": {
+    "associative": {
+      "cases": 64,
+      "r9_wrong": 0,
+      "8": {
+        "complete": 0,
+        "wrong": 0,
+        "contradictions": 0
+      },
+      "12": {
+        "complete": 0,
+        "wrong": 0,
+        "contradictions": 0
+      },
+      "16": {
+        "complete": 64,
+        "wrong": 0,
+        "contradictions": 0
+      }
+    },
+    "hidden_mutation": {
+      "cases": 64,
+      "r9_wrong": 64,
+      "8": {
+        "complete": 0,
+        "wrong": 0,
+        "contradictions": 5
+      },
+      "12": {
+        "complete": 0,
+        "wrong": 0,
+        "contradictions": 23
+      },
+      "16": {
+        "complete": 64,
+        "wrong": 0,
+        "contradictions": 64
+      }
+    }
+  },
+  "noise": {
+    "0.05": {
+      "cases": 24,
+      "certified": 24,
+      "abstained": 0,
+      "wrong_certified": 0,
+      "classified_wrong": 0,
+      "mean_shots": 2374.6666666666665
+    },
+    "0.15": {
+      "cases": 24,
+      "certified": 24,
+      "abstained": 0,
+      "wrong_certified": 0,
+      "classified_wrong": 0,
+      "mean_shots": 3924.0
+    },
+    "0.3": {
+      "cases": 24,
+      "certified": 0,
+      "abstained": 24,
+      "wrong_certified": 0,
+      "classified_wrong": 0,
+      "mean_shots": 328.0
+    },
+    "0.45": {
+      "cases": 24,
+      "certified": 0,
+      "abstained": 24,
+      "wrong_certified": 0,
+      "classified_wrong": 0,
+      "mean_shots": 128.0
+    }
+  }
+}

@@ -1,5 +1,6 @@
 """Actual subprocess/TCP and immutable checkpoint replay smoke, stdlib-only."""
 from pathlib import Path
+import errno
 import hashlib
 import hmac
 import json
@@ -17,17 +18,26 @@ def frame(key, session, kind=1, job=0, lo=0, hi=30, mask=53, count=0, end=0, has
     return body+hmac.new(key,body,hashlib.sha256).digest()
 
 
-def request(port, data):
+def request(port, data, *, expect_no_reply=False):
     with socket.create_connection(("127.0.0.1",port),timeout=4) as s:
         s.settimeout(4)
         s.sendall(data)
-        s.shutdown(socket.SHUT_WR)
+        try:
+            s.shutdown(socket.SHUT_WR)
+        except OSError as e:
+            # A malformed frame can make the worker close/reset before this
+            # half-close. Only negative controls permit that exact race.
+            if not expect_no_reply or e.errno not in (errno.ENOTCONN, errno.ECONNRESET):
+                raise
         x=b""
         try:
             while y:=s.recv(1024):
                 x+=y
-        except ConnectionResetError:
-            pass
+        except OSError as e:
+            if not expect_no_reply or e.errno not in (errno.ENOTCONN, errno.ECONNRESET):
+                raise
+        # Always preserve any received bytes, even after a reset: callers
+        # asserting an empty response must reject partial or unexpected payloads.
         return x
 
 
@@ -45,7 +55,7 @@ def test_protocol(binary):
                     good+b"trailing",good[:-1],frame(key,session,job=1024),
                     frame(key,session,lo=30,hi=30),frame(key,session,hi=100_000_001),
                     frame(key,session,count=1),frame(b"X"*32,session)):
-            assert request(port,bad)==b""
+            assert request(port,bad,expect_no_reply=True)==b""
         assert request(port,good)==answer
         state=42; one=0; hv=14695981039346656037
         for i in range(30):
@@ -56,7 +66,7 @@ def test_protocol(binary):
             one += bit
             hv=((hv^(((1<<40)-1) if bit else 0))*1099511628211)&((1<<64)-1)
         assert request(port,frame(key,session,kind=3,mask=42))==frame(key,session,kind=4,mask=42,count=one,end=state,hash_value=hv)
-        assert request(port,frame(key,session,kind=3,mask=41))==b""
+        assert request(port,frame(key,session,kind=3,mask=41),expect_no_reply=True)==b""
         return {"actual_python_authenticated_frame_match":True,"malformed_frames_refused":11,"worker_survived_controls":True,"actual_python_ghz_frame_match":True}
     finally:
         proc.kill();proc.wait(timeout=5)

@@ -70,14 +70,32 @@ unsafe extern "C" fn memcmp(a:*const u8,b:*const u8,n:usize)->i32{for i in 0..n{
 
 #[cfg(feature="compiler")]
 #[path="compiler.rs"] mod compiler;
+#[cfg(feature="compiler")]
+#[path="../r9_compiler/target_admit.rs"] mod target_admit;
 #[cfg(feature="discovery")]
 #[path="discover.rs"] mod discover;
 #[cfg(feature="classical")]
 #[path="classical.rs"] mod classical;
+#[cfg(feature="classical")]
+#[path="parameterized.rs"] mod parameterized;
+#[cfg(feature="geometry")]
+#[path="geometry_guest.rs"] mod geometry_guest;
+#[cfg(feature="classical")]
+#[path="control.rs"] mod control;
+#[cfg(feature="filesystem")]
+#[path="filesystem2.rs"] mod filesystem2;
+#[cfg(feature="filesystem")]
+#[path="filesystem3.rs"] mod filesystem3;
 #[cfg(feature="filesystem")]
 #[path="filesystem.rs"] mod filesystem;
 #[cfg(feature="qec")]
 #[path="qec.rs"] mod qec;
+#[cfg(feature="qec")]
+#[path="qecmodel.rs"] mod qecmodel;
+#[cfg(feature="qec")]
+#[path="qeccircuit.rs"] mod qeccircuit;
+#[cfg(feature="qec")]
+#[path="dynamic_quantum.rs"] mod dynamic_quantum;
 
 #[cfg(test)]
 mod tests{use super::*;
@@ -86,3 +104,9 @@ mod tests{use super::*;
  #[test]fn immutable_job_and_counters(){let a=job();let mut b=a;b.done=4096;b.counts[0]=2048;b.counts[1]=2048;b.status=2;assert!(transition(&a,&b,1,99));let mut x=b;x.width=2;assert!(!transition(&a,&x,1,99));x=b;x.gates[0].op=2;assert!(!transition(&a,&x,1,99));x=b;x.counts[2]=1;assert!(!transition(&a,&x,1,99));assert!(!transition(&a,&b,-14,99));assert!(!transition(&a,&a,1,99));x=b;x.cookie=0;assert!(!transition(&a,&x,1,99));x=b;x.probs[0].a=2;assert!(!transition(&a,&x,1,99));x=b;x.counts[0]-=1;assert!(!transition(&a,&x,1,99))}
  #[test]fn exact_dense_equivalence(){let mut a=job();a.done=4096;a.status=2;a.counts[0]=2048;a.counts[1]=2048;let mut b=a;b.exp=2;b.probs[0].a=2;b.probs[1].a=2;assert!(equivalent(&a,&b));b.probs[0].a=1;assert!(!equivalent(&a,&b));b=a;b.kind=5;assert!(!equivalent(&a,&b));b=a;b.hash=1;assert!(!equivalent(&a,&b))}
 }
+
+#[cfg(feature="algorithms")]
+#[path="algorithms.rs"] mod algorithms;
+
+#[cfg(feature="math_discovery")]
+#[path="math_discovery.rs"] mod math_discovery;

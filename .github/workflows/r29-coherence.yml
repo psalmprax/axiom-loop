@@ -1,0 +1,44 @@
+name: R29 coherence replay
+on:
+  pull_request:
+    paths: ['research/r23/**', '.github/workflows/r29-coherence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        panel: [primary, stress]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install qiskit==2.6.3 qiskit-aer==0.18.4
+      - shell: bash
+        working-directory: research/r23
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          PANEL: ${{ matrix.panel }}
+        run: |
+          g++ -O3 -march=native -std=c++17 -fPIC -shared sweep.cpp -o libsweep.so
+          if [[ "$PANEL" == stress ]]; then
+            python stress_check.py | tee oracle29.txt
+            python replay29.py --stress > results29.jsonl
+          else
+            python validate29.py | tee oracle29.txt
+            python replay29.py > results29.jsonl
+          fi
+          python report29.py results29.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r29-${{ matrix.panel }}
+          path: |
+            research/r23/oracle29.txt
+            research/r23/results29.jsonl

@@ -1,0 +1,57 @@
+name: METAGENESIS R10 assumption challenges
+on:
+  pull_request:
+    branches: [stage, master]
+    paths: ['research/flux/**', '.github/workflows/metagenesis-r10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-and-noisy-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - working-directory: research/flux
+        run: |
+          sha256sum -c FROZEN_SHA256_R10.txt
+          sha256sum -c VERSION_SHA256_R10.txt
+          python -m unittest -v test_metagenesis
+          python r9_independent_challenge.py > r9-replay-check.json
+          python metagenesis_benchmark.py r10-replay.json
+          python version_space_benchmark.py r10-version-replay.json
+          python evidence_audit.py r10-evidence-replay.json
+          python independent-review/review.py > r10-independent-replay.json
+          python - <<'PY'
+          import json
+          s=json.load(open("r10-replay.json"))["summary"]
+          assert s["exact"]["r10_h5_certified"]==96
+          assert s["exact"]["r10_h5_certified_wrong"]==0
+          assert s["exact"]["r9_h5_exact"]==34
+          assert s["operations"]["hidden_mutation"]["r9_wrong"]==64
+          assert s["operations"]["hidden_mutation"]["16"]["wrong"]==0
+          assert s["operations"]["hidden_mutation"]["16"]["complete"]==64
+          assert all(v["wrong_certified"]==0 for v in s["noise"].values())
+          v=json.load(open("r10-version-replay.json"))
+          assert v["model_count"]==1054
+          assert v["summary"]["in_family"]["conditional_correct"]==64
+          assert v["summary"]["delayed_outside"]["conditional_wrong"]==64
+          assert v["summary"]["random_outside"]["conditional_wrong"]==14
+          assert v["summary"]["random_outside"]["statuses"]["REFUTE_FAMILY"]==50
+          e=json.load(open("r10-evidence-replay.json"))["summary"]
+          assert e["receipts"]==48 and e["tampered_refused"]==336
+          i=json.load(open("r10-independent-replay.json"))
+          assert i["exact_cases"]==1800 and i["failures"]==[] and i["shot_wrong_horizons"]==0
+          assert json.load(open("r9-replay-check.json"))["single_cell_unqueried_mutations"]==85053
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: metagenesis-r10-complete-replay
+          path: research/flux/*replay*.json
+          if-no-files-found: warn
