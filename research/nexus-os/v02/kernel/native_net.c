@@ -354,7 +354,8 @@ static int e_init(NxNet*s,uint8_t selected,int generic,uint8_t *observed_mac){
     NxNetInventory q={0};q.bus=0;q.slot=selected;q.function=0;q.device=0x100e;q.adapter=NX_NET_ADAPTER_E1000;
     uint32_t base=inventory_mmio(cfg_read_bdf,0,&q);if(!base||!nx_net_mmio_allow(base,0x20000u)){s->diagnostic=3;return 0;}
     slot=selected;mmio=base;old_command=(uint16_t)cfg_read(slot,4);
-    if(generic&&(old_command&4u)){s->diagnostic=4;return 0;}
+    /* Distinct reason for prior PCI DMA ownership; no config write. */
+    if(generic&&(old_command&4u)){s->diagnostic=8;return 0;}
     /* Observe MAC with decode already enabled whenever possible. A temporary
      * memory-decode-only change is allowed only if no prior DMA is active;
      * on generic-MAC refusal this restores the untouched, non-DMA state. */

@@ -13,14 +13,46 @@ DNS=ip("10.47.0.53")
 SERVER=ip("10.47.0.2")
 LEASE=600
 
+def busy_probe(root,disk,state,firmware,vars_template,out):
+    """Ordinary E1000 boot is the prior-firmware DMA refusal control.
+    No packet is answered, and no guest/hypervisor PCI write is attempted."""
+    before=[];after=[];errors=[];stop=threading.Event()
+    parent,child=socket.socketpair();parent.settimeout(45)
+    vm=VM(root,disk,state,firmware,vars_template,"native-dhcp-busy",out,
+          net_fd=child.fileno(),net_model="e1000",net_mac="52:54:00:44:55:66")
+    child.close()
+    def observer():
+        try:
+            while not stop.is_set():
+                if not select.select([parent],[],[],.1)[0]:continue
+                f=recv_eth(parent)
+                if f is None:break
+                (after if "NEXUS:EXIT_BOOT_SERVICES_OK" in vm.text() else before).append(f.hex())
+                assert len(before)+len(after)<=100
+        except Exception:
+            if not stop.is_set():errors.append(traceback.format_exc())
+    th=threading.Thread(target=observer,daemon=True);th.start()
+    try:
+        vm.wait("NX02:FRAMEBUFFER_DONE")
+        vm.key("5");vm.wait("NX02:VIEW:4")
+        vm.terminal("netdhcp","NX17:DHCP_UNAVAILABLE:8",timeout=10)
+        vm.terminal("netip","NX17:DHCP_IP:0:7:0")
+        time.sleep(.5)
+        assert not after and not errors and "NX17:DHCP_STARTED:" not in vm.text(),(after,errors)
+    finally:
+        stop.set();vm.close();parent.close();th.join(2)
+        (out/"native-dhcp-busy-wire.json").write_text(json.dumps({"firmware_pre_exit_frames":before,
+              "post_exit_packet_hex":after,"errors":errors,"serial":vm.text()},indent=2)+"\n")
+
 def run(disk,state_path,out,firmware,vars_template):
     out.mkdir(parents=True,exist_ok=True)
     records=[];errors=[];frames=[];firmware_frames=[];unexpected=[];xids={};stop=threading.Event()
     with tempfile.TemporaryDirectory(prefix="nx17dhcp-") as td:
         root=Path(td);state=root/"state.raw";shutil.copyfile(state_path,state)
+        busy_probe(root,disk,state,firmware,vars_template,out)
         parent,child=socket.socketpair();parent.settimeout(45)
         vm=VM(root,disk,state,firmware,vars_template,"native-dhcp-r17",out,
-              net_fd=child.fileno(),net_model="e1000",net_mac="52:54:00:44:55:66")
+              net_fd=child.fileno(),net_model="e1000",net_mac="52:54:00:44:55:66",no_nic_rom=True)
         child.close()
         # The BIOS/OVMF may emit PXE or other frames before ExitBootServices.
         # Neither classify nor answer them as the guest protocol. Admission on
@@ -112,7 +144,7 @@ def run(disk,state_path,out,firmware,vars_template):
             absent.terminal("netdhcp","NX17:DHCP_UNAVAILABLE:3")
             absent.terminal("netip","NX17:DHCP_IP:0:7:0")
         finally:absent.close()
-    print("R17 actual QEMU generic E1000 DORA/ARP, stale/wrong-peer refusal, NAK, timeout, absent adapter and DMA teardown: PASS")
+    print("R17 actual QEMU generic E1000 DORA/ARP, stale/wrong-peer refusal, NAK, timeout, prior-DMA/absent adapter refusal and DMA teardown: PASS")
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for name in ("disk","state","out"):p.add_argument(name,type=Path)

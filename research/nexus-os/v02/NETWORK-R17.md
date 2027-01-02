@@ -52,7 +52,13 @@ present. There is no packet path for ordinary IP traffic.
   controls. Legacy Ethernet/ARP/IPv4/UDP and PCI inventory tests also passed.
 - A dedicated GitHub Actions route `native-dhcp-r17` is prepared for an actual
   QEMU private socket Ethernet fixture: legacy default refusal, generic DORA/ARP,
-  invalid packets, wrong server, NAK, timeout, and absent adapter.
+  invalid packets, wrong server, NAK, timeout, and absent adapter. The ordinary
+  option-ROM-enabled boot is a separate prior-DMA refusal control; diagnostic 8
+  specifically identifies the existing PCI busmaster bit before any mutation.
+  The positive experiment uses a powered-off QEMU fixture configured with
+  `romfile=` to suppress the NIC option ROM. Actual PCI DMA state is still checked
+  by the same guest admission logic. This fixture may still refuse if OVMF leaves
+  the busmaster enabled; refusal is never bypassed.
 - QEMU is not installed on the isolated local worker; **the native R17 real-wire
   route has not yet been executed**. A hosted pass on the exact candidate is
   required before promoting R17; firmware may leave the device DMA active, in
