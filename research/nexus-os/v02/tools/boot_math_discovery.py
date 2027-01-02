@@ -85,6 +85,23 @@ def run(disk, state_path, out, firmware, vars_template):
             data=saved(C).encode(); vm.terminal('read /conic.nq',f'NX02:FILE_READ:{len(data)}:{fnv(data)}')
             before=len(vm.text()); vm.terminal('run /conic.nq',marker(C)); vm.wait('NX14:MATH_CERTIFICATE_REPLAYED',after=before)
             checks.append({'route':'immediate certificate replay','exact_file_readback':True,**C})
+            # R18: actual user dataset, canonical CSV and automatic certificate
+            # persisted through the real native filesystem, not the IO double.
+            csv=b'value\n3\n6\n11\n18\n27\n38\n'
+            vm.terminal('math-data-help','NX18:DATASET_HELP')
+            vm.terminal('math-dataset poly /obs.csv 3 6 11 18 27 38',f'NX18:DATASET_SAVED:1:6:{len(csv)}')
+            vm.terminal('read /obs.csv',f'NX02:FILE_READ:{len(csv)}:{fnv(csv)}')
+            before=len(vm.text());vm.terminal('math-import poly 4 /obs.csv /obs.nq','NX18:DATASET_CERTIFICATE_SAVED')
+            assert marker(P) in vm.text()[before:]
+            cert=saved(P).encode();vm.terminal('read /obs.nq',f'NX02:FILE_READ:{len(cert)}:{fnv(cert)}')
+            vm.terminal('math-dataset poly /obs.csv 42','NX18:DATASET_REFUSED')
+            vm.terminal('math-dataset-revise poly /obs.csv /obs2.csv 3 6 11 18 28 38','NX18:DATASET_SAVED:1:6:')
+            before=len(vm.text());vm.terminal('math-import poly 4 /obs2.csv /no.nq','NX18:DATASET_CERTIFICATE_REFUSED')
+            assert 'NX14:MATH_ABSTAIN' in vm.text()[before:]
+            vm.terminal('math-result 1','NX14:MATH_PAGE_REFUSED')
+            vm.terminal('read /obs.csv',f'NX02:FILE_READ:{len(csv)}:{fnv(csv)}')
+            vm.terminal('delete /obs2.csv','NX02:FILE_OK:DELETE')
+            checks.append({'route':'R18 native CSV user dataset, versioned revision, holdout refusal, no-overwrite and saved certificate','dataset_bytes':len(csv),'receipt_bytes':len(cert)})
             safe(vm)
         finally: vm.close()
         vm = VM(root,disk,state,firmware,vars_template,'math-discovery-cold',out)
@@ -94,6 +111,11 @@ def run(disk, state_path, out, firmware, vars_template):
             data=saved(C).encode();vm.terminal('read /conic.nq',f'NX02:FILE_READ:{len(data)}:{fnv(data)}')
             before=len(vm.text());vm.terminal('run /conic.nq',marker(C));vm.wait('NX14:MATH_CERTIFICATE_REPLAYED',after=before)
             checks.append({'route':'cold certificate replay','exact_file_readback':True,**C})
+            vm.terminal('read /obs.csv',f'NX02:FILE_READ:{len(csv)}:{fnv(csv)}')
+            vm.terminal('math-import poly 4 /obs.csv',marker(P))
+            before=len(vm.text());vm.terminal('run /obs.nq',marker(P));vm.wait('NX14:MATH_CERTIFICATE_REPLAYED',after=before)
+            checks.append({'route':'R18 actual cold dataset import and certificate replay','exact_file_readback':True,**P})
+            vm.terminal('run /conic.nq',marker(C))
             vm.terminal('math-result 4','NX14:MATH_PAGE:4');time.sleep(.4)
             screens.append(shell_ppm(vm.shot('desktop-r14-math-cold'),'r14-math-cold'))
             # A syntactically valid but wrong stored receipt must not be trusted.

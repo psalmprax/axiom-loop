@@ -103,7 +103,7 @@ static void sci_discovery_guide(const DesktopState*d,SciLayout l,unsigned route)
     if(route==4){
         sci_wrap(x,y+53,w,6,"1. Choose Polynomial, Recurrence or Conic. Click Discover to run the starter. TRAIN is the number of training observations; remaining values are held out.",3,20,MUTED);
         sci_wrap(x,y+122,w,6,"2. Edit input opens the native Terminal editor. Use Arrow/Home/End/Delete; Enter discovers and returns here. Conic values are x,y pairs; TRAIN counts pairs.",3,20,MUTED);
-        sci_wrap(x,y+191,w,6,"3. Save result creates a NEW certificate file (no overwrite). Replay saved accepts that file, recomputes the equation and verifies the stored receipt even after cold boot.",3,20,MUTED);
+        sci_wrap(x,y+191,w,6,"3. Save result creates a NEW certificate. Replay recomputes it even after cold boot. For CSV datasets, open Terminal and type math-data-help.",3,20,MUTED);
         sci_wrap(x,y+260,w,6,"64 signed integer values, absolute value <= 1,000,000; at least two held-out observations. Exact fit is a finite hypothesis, not a proof of universal mathematics.",3,20,GOLD);
     }else{
         sci_wrap(x,y+53,w,6,"Run scan compares polynomial and rational recurrence hypotheses on one sequence. Edit the TRAIN count and values. If both fit, no single model is selected.",3,20,MUTED);

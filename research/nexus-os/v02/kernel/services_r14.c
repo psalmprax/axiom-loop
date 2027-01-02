@@ -4,6 +4,7 @@
 #define NX_MATH_WORDS 12u
 #define NX_MATH_MAX_VALUES 64u
 #define NX_MATH_BOUND 1000000
+#include "math_dataset.h"
 extern int32_t nx_math_stack_call(uint32_t,uint32_t,const int64_t*,uint32_t,int64_t*);
 static int64_t math_last[NX_MATH_WORDS],math_last_values[NX_MATH_MAX_VALUES];
 static unsigned math_last_count,math_last_valid;
@@ -109,8 +110,63 @@ static int math_save(const char*path){
  if(at>=NX_FILE_CAP){reply("Receipt exceeds bounded file capacity.");serial("NX14:MATH_SAVE_REFUSED\r\n");return 0;}
  int r=nxfs_user_create_data((const uint8_t*)path,strn(path),(const uint8_t*)b,at);fs_result(r,"MATH_CERTIFICATE");fs_refresh();return r>=0;
 }
+/* Persist observations as an ordinary editable native file; never overwrite
+ * an existing dataset or receipt implicitly. Import reads raw filesystem
+ * bytes (not a truncated visual preview) and invokes the same exact solver. */
+static void math_dataset_refuse(void){math_error(2);serial("NX18:DATASET_REFUSED\r\n");}
+static void math_dataset_create(unsigned k,const char*path,const char*args){
+ math_invalidate();math_clear_ui();
+ if(!k||!*path||reserved(path)||!volume_ready(0)){math_dataset_refuse();return;}
+ int64_t vals[NX_MATH_MAX_VALUES],v;unsigned count=0,pos=0,n=strn(args),cols=k==3?2:1;
+ char tok[32];int rc;
+ while((rc=math_token((const uint8_t*)args,n,&pos,tok))==1){
+  if(count>=NX_MATH_MAX_VALUES||!parse_i64(tok,&v)||v<-NX_MATH_BOUND||v>NX_MATH_BOUND){math_dataset_refuse();return;}
+  vals[count++]=v;
+ }
+ if(rc<0||!count||count%cols){math_dataset_refuse();return;}
+ static char csv[NX_FILE_CAP+1];unsigned at=0;csv[0]=0;
+ at=math_text(csv,at,sizeof csv,cols==2?"x,y\n":"value\n");
+ for(unsigned i=0;i<count;i++){
+  at=append_signed(csv,at,sizeof csv,vals[i]);
+  at=math_text(csv,at,sizeof csv,(i+1)%cols?",":"\n");
+ }
+ int r=nxfs_user_create_data((const uint8_t*)path,strn(path),(const uint8_t*)csv,at);
+ fs_result(r,"MATH_DATASET");fs_refresh();
+ if(r<0){serial("NX18:DATASET_REFUSED\r\n");return;}
+ serial("NX18:DATASET_SAVED:");serial_num(k);serial(":");serial_num(count/cols);serial(":");serial_num(at);serial("\r\n");
+ reply("Saved new dataset CSV. Run math-import FAMILY TRAIN PATH to discover a relationship.");
+}
+static void math_dataset_revise(unsigned k,const char*old,const char*next,const char*args){
+ math_invalidate();math_clear_ui();
+ if(!k||!*old||!*next||same(old,next)||reserved(old)||reserved(next)||!volume_ready(0)){math_dataset_refuse();return;}
+ static uint8_t prior[NX_FILE_CAP];int n=volume_read(0,old,prior,sizeof prior);
+ int64_t vals[NX_MATH_MAX_VALUES];unsigned count=0;
+ if(n<=0||(unsigned)n>sizeof prior||!dataset_parse(prior,(unsigned)n,k==3?2:1,vals,&count)){math_dataset_refuse();return;}
+ math_dataset_create(k,next,args);
+}
+static void math_dataset_import(unsigned k,unsigned train,const char*path,const char*cert){
+ math_invalidate();math_clear_ui();
+ if(!k||!*path||reserved(path)||(*cert&&reserved(cert))||!volume_ready(0)){math_dataset_refuse();return;}
+ static uint8_t csv[NX_FILE_CAP];int n=volume_read(0,path,csv,sizeof csv);
+ int64_t vals[NX_MATH_MAX_VALUES];unsigned count=0,hold,cols=k==3?2:1;
+ if(n<=0||(unsigned)n>sizeof csv||!dataset_parse(csv,(unsigned)n,cols,vals,&count)||!math_shape(k,train,count,&hold)){math_dataset_refuse();return;}
+ static char source[NX_FILE_CAP+1];unsigned at=0;source[0]=0;
+ at=math_text(source,at,sizeof source,"math-discover ");at=math_text(source,at,sizeof source,math_names[k]);
+ at=math_text(source,at,sizeof source," ");at=append_uint(source,at,sizeof source,train);
+ for(unsigned i=0;i<count;i++){at=math_text(source,at,sizeof source," ");at=append_signed(source,at,sizeof source,vals[i]);}
+ serial("NX18:DATASET_IMPORTED:");serial_num(k);serial(":");serial_num(train);serial(":");serial_num(count/cols);serial(":");serial_num((unsigned)n);serial("\r\n");
+ math_run((const uint8_t*)source,at);
+ if(*cert){int saved=math_save(cert);serial(saved?"NX18:DATASET_CERTIFICATE_SAVED\r\n":"NX18:DATASET_CERTIFICATE_REFUSED\r\n");}
+}
 static int r14_command(const char*cmd,const char*path,char*p){
- if(same(cmd,"math-discoveries")){if(*path||*p){math_error(2);return 1;}reply("Hypotheses: math-discover poly/recurrence/conic TRAIN VALUES; math-result PAGE; math-example FAMILY PATH; math-save PATH; math-scan sequence TRAIN VALUES.");serial("NX14:MATH_CATALOG:3\r\n");return 1;}
+ if(same(cmd,"math-dataset")){unsigned k=math_kind(path);char*name=word(&p);while(*p==' ')p++;math_dataset_create(k,name,p);return 1;}
+ if(same(cmd,"math-dataset-revise")){unsigned k=math_kind(path);char*old=word(&p),*next=word(&p);while(*p==' ')p++;math_dataset_revise(k,old,next,p);return 1;}
+ if(same(cmd,"math-import")){unsigned k=math_kind(path);int64_t train;char*t=word(&p),*name=word(&p),*cert=word(&p);while(*p==' ')p++;
+  if(*p||!parse_i64(t,&train)||train<1||train>64){math_dataset_refuse();return 1;}
+  math_dataset_import(k,(unsigned)train,name,cert);return 1;}
+ if(same(cmd,"math-data-help")){if(*path||*p){math_dataset_refuse();return 1;}
+  reply("CSV: math-dataset FAMILY PATH VALUES; math-dataset-revise FAMILY OLD NEW VALUES; math-import FAMILY TRAIN PATH [CERT].");serial("NX18:DATASET_HELP\r\n");return 1;}
+ if(same(cmd,"math-discoveries")){if(*path||*p){math_error(2);return 1;}reply("CSV workflows: math-data-help. Hypotheses: math-discover FAMILY TRAIN VALUES; math-result PAGE; math-example FAMILY PATH; math-save PATH; math-scan sequence.");serial("NX14:MATH_CATALOG:3\r\n");return 1;}
  if(same(cmd,"math-scan")){if(!same(path,"sequence")){math_error(2);return 1;}math_scan(p);return 1;}
  if(same(cmd,"math-result")){int64_t page;if(*p||!parse_i64(path,&page)||page<1||page>4){math_page(0);}else math_page((unsigned)page);return 1;}
  if(same(cmd,"math-save")){if(*p){reply("Usage: math-save PATH");serial("NX14:MATH_SAVE_REFUSED\r\n");}else math_save(path);return 1;}
