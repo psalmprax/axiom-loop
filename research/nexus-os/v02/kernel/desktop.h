@@ -41,6 +41,8 @@
 #define NX_SCI_MATH_REPLAY 116u
 #define NX_SCI_SCAN_EDIT 117u
 #define NX_SCI_SCAN_STARTER 118u
+#define NX_SCI_MATH_DATA_SAVE 119u
+#define NX_SCI_MATH_DATA_IMPORT 120u
 #define NX_SCI_MATH_INPUT_CAP 961u
 typedef struct {int x,y,w,h;unsigned opened,minimized,maximized,z;int restore_x,restore_y,restore_w,restore_h;} NxWindow;
 typedef struct {uint64_t id,source_hash,target,done,result_hash;unsigned state,volume,width,outcomes;char path[NX_FILE_PATH];} NxTaskView;
@@ -76,7 +78,7 @@ typedef struct {
     unsigned science_scan_status,science_math_certified_replay,science_math_saved;
     int64_t science_math_receipt[12],science_scan_receipts[2][12];
     char science_math_source[3][NX_SCI_MATH_INPUT_CAP],science_scan_source[NX_SCI_MATH_INPUT_CAP];
-    char science_math_equation[3][96],science_math_notice[160],science_math_saved_path[NX_FILE_PATH];
+    char science_math_equation[3][96],science_math_notice[160],science_math_saved_path[NX_FILE_PATH],science_dataset_path[3][NX_FILE_PATH];
     NxNetInventory network_inventory;
 } DesktopState;
 static void nx_draw(const DesktopState*);

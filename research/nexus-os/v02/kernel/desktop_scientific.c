@@ -35,13 +35,20 @@ static SciLayout sci_layout(SciRect b){
     l.back=(SciRect){l.body.x,by,108,bh};
     return l;
 }
-typedef struct {SciRect family[3],edit,starter,save,replay,result;int source_y,compact;} SciMathLayout;
+typedef struct {SciRect family[3],edit,starter,save,replay,data_save,data_import,result;int source_y,compact;} SciMathLayout;
 static SciMathLayout sci_math_layout(SciLayout l,unsigned route){
     SciMathLayout m={0};m.compact=l.compact;int pad=l.compact?16:24,x=l.body.x+pad,w=l.body.w-2*pad;
     int top=l.body.y+(l.compact?63:85),h=l.compact?32:40,gap=8;
     if(route==4){int fw=(w-2*gap)/3;for(unsigned i=0;i<3;i++)m.family[i]=(SciRect){x+(int)i*(fw+gap),top,i==2?w-2*(fw+gap):fw,h};top+=h+12;}
     m.source_y=top+12;top+=l.compact?36:42;int bw=(w-gap)/2;
-    m.edit=(SciRect){x,top,bw,h};m.starter=(SciRect){x+bw+gap,top,w-bw-gap,h};top+=h+12;
+    if(route==4&&l.compact){
+        int q=(w-3*gap)/4;
+        m.edit=(SciRect){x,top,q,h};m.starter=(SciRect){x+q+gap,top,q,h};
+        m.data_save=(SciRect){x+2*(q+gap),top,q,h};m.data_import=(SciRect){x+3*(q+gap),top,w-3*(q+gap),h};top+=h+12;
+    }else{
+        m.edit=(SciRect){x,top,bw,h};m.starter=(SciRect){x+bw+gap,top,w-bw-gap,h};top+=h+12;
+        if(route==4){m.data_save=(SciRect){x,top,bw,h};m.data_import=(SciRect){x+bw+gap,top,w-bw-gap,h};top+=h+12;}
+    }
     int bottom=l.body.y+l.body.h-pad;
     if(route==4){bottom-=h+10;m.save=(SciRect){x,bottom+10,bw,h};m.replay=(SciRect){x+bw+gap,bottom+10,w-bw-gap,h};}
     m.result=(SciRect){x,top,w,bottom-top};return m;
@@ -59,6 +66,8 @@ static unsigned scientific_action_rect(const DesktopState*d,SciRect bounds,unsig
         unsigned k=d->science_math_family>=1&&d->science_math_family<=3?d->science_math_family:1;
         if(sci_inside(m.save,(int)x,(int)y))return d->science_math_status==1&&d->science_math_result_family==k?NX_SCI_MATH_SAVE:0;
         if(sci_inside(m.replay,(int)x,(int)y))return NX_SCI_MATH_REPLAY;
+        if(sci_inside(m.data_save,(int)x,(int)y))return NX_SCI_MATH_DATA_SAVE;
+        if(sci_inside(m.data_import,(int)x,(int)y))return NX_SCI_MATH_DATA_IMPORT;
     }else{if(sci_inside(m.edit,(int)x,(int)y))return NX_SCI_SCAN_EDIT;if(sci_inside(m.starter,(int)x,(int)y))return NX_SCI_SCAN_STARTER;}
     return 0;
 }
@@ -103,7 +112,7 @@ static void sci_discovery_guide(const DesktopState*d,SciLayout l,unsigned route)
     if(route==4){
         sci_wrap(x,y+53,w,6,"1. Choose Polynomial, Recurrence or Conic. Click Discover to run the starter. TRAIN is the number of training observations; remaining values are held out.",3,20,MUTED);
         sci_wrap(x,y+122,w,6,"2. Edit input opens the native Terminal editor. Use Arrow/Home/End/Delete; Enter discovers and returns here. Conic values are x,y pairs; TRAIN counts pairs.",3,20,MUTED);
-        sci_wrap(x,y+191,w,6,"3. Save result creates a NEW certificate. Replay recomputes it even after cold boot. For CSV datasets, open Terminal and type math-data-help.",3,20,MUTED);
+        sci_wrap(x,y+191,w,6,"3. Save CSV writes your observations. Import CSV runs a file with your TRAIN count. Save result/Replay saved persist and recalculate a certificate.",3,20,MUTED);
         sci_wrap(x,y+260,w,6,"64 signed integer values, absolute value <= 1,000,000; at least two held-out observations. Exact fit is a finite hypothesis, not a proof of universal mathematics.",3,20,GOLD);
     }else{
         sci_wrap(x,y+53,w,6,"Run scan compares polynomial and rational recurrence hypotheses on one sequence. Edit the TRAIN count and values. If both fit, no single model is selected.",3,20,MUTED);
@@ -135,7 +144,8 @@ static void sci_native_discovery(const DesktopState*d,SciLayout l,unsigned route
             sci_fit(tx,ty,tw/2,7,nt,INK);sci_fit(tx+tw/2,ty,tw/2,7,nh,INK);ty+=23;
             if(status==1)for(unsigned i=0;i<3;i++)if(d->science_math_equation[i][0]){sci_fit(tx,ty,tw,l.compact?6:0,d->science_math_equation[i],MINT);ty+=20;}
         }
-        if(ty+13<r.y+r.h)sci_wrap(tx,ty,tw,6,status&&d->science_math_notice[0]?d->science_math_notice:"Choose a family and click Discover. The starter can be edited before execution.",l.compact?2:3,18,MUTED);
+        if(ty+13<r.y+r.h)sci_wrap(tx,ty,tw,6,d->science_math_notice[0]?d->science_math_notice:"Choose a family and click Discover. The starter can be edited before execution.",l.compact?2:3,18,MUTED);
+        sci_small_button(m.data_save,"Save CSV",0,1);sci_small_button(m.data_import,"Import CSV",0,1);
         sci_small_button(m.save,"Save result",0,status==1);sci_small_button(m.replay,"Replay saved",0,1);
     }else{
         sci_fit(tx,ty,tw,7,label,labcolor);ty+=23;

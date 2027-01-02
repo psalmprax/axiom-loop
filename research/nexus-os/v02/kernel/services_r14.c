@@ -114,16 +114,10 @@ static int math_save(const char*path){
  * an existing dataset or receipt implicitly. Import reads raw filesystem
  * bytes (not a truncated visual preview) and invokes the same exact solver. */
 static void math_dataset_refuse(void){math_error(2);serial("NX18:DATASET_REFUSED\r\n");}
-static void math_dataset_create(unsigned k,const char*path,const char*args){
- math_invalidate();math_clear_ui();
- if(!k||!*path||reserved(path)||!volume_ready(0)){math_dataset_refuse();return;}
- int64_t vals[NX_MATH_MAX_VALUES],v;unsigned count=0,pos=0,n=strn(args),cols=k==3?2:1;
- char tok[32];int rc;
- while((rc=math_token((const uint8_t*)args,n,&pos,tok))==1){
-  if(count>=NX_MATH_MAX_VALUES||!parse_i64(tok,&v)||v<-NX_MATH_BOUND||v>NX_MATH_BOUND){math_dataset_refuse();return;}
-  vals[count++]=v;
- }
- if(rc<0||!count||count%cols){math_dataset_refuse();return;}
+static int math_dataset_write(unsigned k,const char*path,const int64_t*vals,unsigned count){
+ unsigned cols=k==3?2:1;
+ if(k<1||k>3||!*path||reserved(path)||!volume_ready(0)||!vals||!count||count>NX_MATH_MAX_VALUES||count%cols)return 0;
+ for(unsigned i=0;i<count;i++)if(vals[i]<-NX_MATH_BOUND||vals[i]>NX_MATH_BOUND)return 0;
  static char csv[NX_FILE_CAP+1];unsigned at=0;csv[0]=0;
  at=math_text(csv,at,sizeof csv,cols==2?"x,y\n":"value\n");
  for(unsigned i=0;i<count;i++){
@@ -132,9 +126,21 @@ static void math_dataset_create(unsigned k,const char*path,const char*args){
  }
  int r=nxfs_user_create_data((const uint8_t*)path,strn(path),(const uint8_t*)csv,at);
  fs_result(r,"MATH_DATASET");fs_refresh();
- if(r<0){serial("NX18:DATASET_REFUSED\r\n");return;}
+ if(r<0)return 0;
  serial("NX18:DATASET_SAVED:");serial_num(k);serial(":");serial_num(count/cols);serial(":");serial_num(at);serial("\r\n");
- reply("Saved new dataset CSV. Run math-import FAMILY TRAIN PATH to discover a relationship.");
+ reply("Saved new dataset CSV. Run math-import FAMILY TRAIN PATH to discover a relationship.");return 1;
+}
+static void math_dataset_create(unsigned k,const char*path,const char*args){
+ math_invalidate();math_clear_ui();
+ if(!k||!*path||reserved(path)||!volume_ready(0)){math_dataset_refuse();return;}
+ int64_t vals[NX_MATH_MAX_VALUES],v;unsigned count=0,pos=0,n=strn(args);
+ char tok[32];int rc;
+ while((rc=math_token((const uint8_t*)args,n,&pos,tok))==1){
+  if(count>=NX_MATH_MAX_VALUES||!parse_i64(tok,&v)||v<-NX_MATH_BOUND||v>NX_MATH_BOUND){math_dataset_refuse();return;}
+  vals[count++]=v;
+ }
+ if(rc<0||!count||(k==3&&count%2u)){math_dataset_refuse();return;}
+ if(!math_dataset_write(k,path,vals,count))serial("NX18:DATASET_REFUSED\r\n");
 }
 static void math_dataset_revise(unsigned k,const char*old,const char*next,const char*args){
  math_invalidate();math_clear_ui();
