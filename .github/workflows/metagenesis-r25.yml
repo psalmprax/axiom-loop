@@ -1,0 +1,48 @@
+name: Metagenesis R25 field direct sum and exact parity frontier
+on:
+  pull_request:
+    paths:
+      - 'research/flux/r25/**'
+      - '.github/workflows/metagenesis-r25.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {track: native, args: ''}
+          - {track: portfolio, args: ''}
+          - {track: joint, args: ''}
+          - {track: asymmetric, args: ''}
+          - {track: proofloop, args: ''}
+          - {track: geometry, args: ''}
+          - {track: exterior-audit, args: ''}
+          - {track: exterior-0, args: ''}
+          - {track: exterior-3, args: ''}
+          - {track: exterior-5, args: ''}
+          - {track: mixed-branch, args: ''}
+          - {track: mixed-smt, args: ''}
+          - {track: mixed-projection, args: '1 2 7 8 14 15'}
+          - {track: mixed-projection, args: '3 12 13'}
+          - {track: mixed-projection, args: '6'}
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.track == 'native'
+        run: python -m pip install z3-solver==5.4.1.0 cvc5==1.5.0
+      - if: matrix.track == 'mixed-smt'
+        run: python -m pip install z3-solver==4.13.3.0
+      - if: matrix.track == 'asymmetric' || matrix.track == 'joint'
+        run: python -m pip install numpy==2.3.5
+      - run: python research/flux/r25/prepare.py /tmp/r25-verified
+      - run: python /tmp/r25-verified/R25/replay.py ${{ matrix.track }} ${{ matrix.args }}
