@@ -1,0 +1,2 @@
+# R13 coherent compiler transfer
+Frozen seed 927419. 96 random and 96 planted one-qubit words, lengths 10–24 before planted identities. Exact catalogue all <=4 words over H,T,T†,X,Z,S,S†. Strict lexicographic cost T/T† count then gate count; accept only full exact matrix equivalence all computational inputs and preserve global phase. Record every case, compare original and replacement, and retain XZXZ=-I counterexample. No Toffoli/full decoder or fault-tolerant hardware claim.

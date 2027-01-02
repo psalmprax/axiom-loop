@@ -1,0 +1,2 @@
+# Two-wire exact compiler comparison
+Seed 82014272; 80 random and 80 planted entangling/mixed programs, original lengths 12–24. Compare conventional adjacent inverse/phase/Hadamard rules with exact full-matrix catalogue over 17 local/entangling gates, window<=3, Pareto nonincrease T, two-qubit gate count, total gates with at least one decrease each rewrite. Exact all-four-input matrix check including global phase. Report wins/ties/losses vs conventional rules, no claim of global optimum, no CCX or full decoder improvement.
